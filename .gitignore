@@ -1,0 +1,23 @@
+# RE working output / local environments
+re/export/
+re/export.log
+re/.venv/
+re/captures/
+
+# Ghidra project (local binary database, locks)
+Shadow.gpr
+Shadow.rep/
+Shadow.lock
+Shadow.lock~
+*.lock
+*.lock~
+
+# Python
+__pycache__/
+*.py[cod]
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp

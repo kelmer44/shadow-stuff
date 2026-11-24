@@ -1,0 +1,15 @@
+D.CC4        153603  table   11 entries, first data at 0x2c, monotonic True, last offset 0x23a17 <= size True
+E.CC4        128575  table   11 entries, first data at 0x2c, monotonic True, last offset 0x1dd21 <= size True
+I.CC4        132857  table   11 entries, first data at 0x2c, monotonic True, last offset 0x1ec14 <= size True
+R00.CC4       36992  table   84 entries, first data at 0x150, monotonic True, last offset 0x902d <= size True
+R01.CC4       54032  table  115 entries, first data at 0x1cc, monotonic True, last offset 0xd074 <= size True
+R02.CC4       12737  table   26 entries, first data at 0x68, monotonic True, last offset 0x28d2 <= size True
+R03.CC4         110  table    1 entries, first data at 0x4, monotonic True, last offset 0x4 <= size True
+R04.CC4       16792  table   50 entries, first data at 0xc8, monotonic True, last offset 0x3fab <= size True
+R05.CC4        1179  table    6 entries, first data at 0x18, monotonic True, last offset 0x47d <= size True
+R06.CC4       14147  table   23 entries, first data at 0x5c, monotonic True, last offset 0x3676 <= size True
+R07.CC4        3898  table    5 entries, first data at 0x14, monotonic True, last offset 0x9a2 <= size True
+R08.CC4        3451  table    4 entries, first data at 0x10, monotonic True, last offset 0x8ab <= size True
+R09.CC4         830  table   10 entries, first data at 0x28, monotonic True, last offset 0x329 <= size True
+S.CC4        130816  table   11 entries, first data at 0x2c, monotonic True, last offset 0x1e5cd <= size True
+T.CC4        146474  table   11 entries, first data at 0x2c, monotonic True, last offset 0x2208b <= size True

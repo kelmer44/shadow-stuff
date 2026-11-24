@@ -1,0 +1,21 @@
+A00.PAK           515208  entries   98  types {1: 84, 0: 14}  named 98  out-of-bounds 0  unpacked total 1082287
+A01.PAK           660602  entries  122  types {1: 122}  named 122  out-of-bounds 0  unpacked total 1389046
+A02.PAK           251415  entries   50  types {1: 50}  named 50  out-of-bounds 0  unpacked total 535348
+A03.PAK             4908  entries    1  types {1: 1}  named 1  out-of-bounds 0  unpacked total 7941
+A04.PAK           219669  entries   39  types {1: 38, 0: 1}  named 39  out-of-bounds 0  unpacked total 404032
+A05.PAK           186242  entries   22  types {1: 22}  named 22  out-of-bounds 0  unpacked total 324342
+A06.PAK           187982  entries   43  types {1: 42, 0: 1}  named 43  out-of-bounds 0  unpacked total 423802
+A07.PAK           191628  entries   34  types {1: 34}  named 34  out-of-bounds 0  unpacked total 509905
+A08.PAK           113123  entries   17  types {1: 17}  named 17  out-of-bounds 0  unpacked total 230132
+D00.PAK           815772  entries   54  types {1: 45, 0: 9}  named 54  out-of-bounds 0  unpacked total 1791866
+D01.PAK           561601  entries   70  types {1: 54, 0: 16}  named 70  out-of-bounds 0  unpacked total 2092993
+D02.PAK           669181  entries   48  types {1: 32, 0: 16}  named 48  out-of-bounds 0  unpacked total 1398440
+D03.PAK            21315  entries    2  types {1: 1, 0: 1}  named 2  out-of-bounds 0  unpacked total 64040
+D04.PAK           424311  entries   38  types {1: 32, 0: 6}  named 38  out-of-bounds 0  unpacked total 1251166
+D05.PAK            67140  entries   12  types {1: 5, 0: 7}  named 12  out-of-bounds 0  unpacked total 320280
+D06.PAK           589831  entries   46  types {1: 39, 0: 7}  named 46  out-of-bounds 0  unpacked total 1537573
+D07.PAK           370465  entries   32  types {1: 17, 0: 15}  named 32  out-of-bounds 0  unpacked total 971224
+D08.PAK            75431  entries    8  types {1: 7, 0: 1}  named 8  out-of-bounds 0  unpacked total 267080
+MUS.PAK             6611  entries    7  types {1: 7}  named 7  out-of-bounds 0  unpacked total 43507
+RES.PAK            36163  entries    1  types {1: 1}  named 1  out-of-bounds 0  unpacked total 93167
+SMP.PAK           475884  entries   30  types {1: 27, 0: 3}  named 30  out-of-bounds 0  unpacked total 681272

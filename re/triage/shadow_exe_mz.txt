@@ -1,0 +1,36 @@
+file 134812 declared 134812 header 7168 image 127644 overlay 0
+entry 0000:0000  stack 1dfd:0458  minalloc 0x0 maxalloc 0xffff relocs 1661
+distinct segment values referenced by relocations: 111
+  code/data segment bases (value:count): 0000:114 0062:33 012a:30 04ce:1 05d7:8 05ef:4 0607:2 0613:3 0617:1 068f:105 08dd:135 0b34:65 0c9c:3 0cc6:19 0d46:1 0d54:34 0dbc:12 0e68:1 0ecd:17 0f04:27 0f8c:4 0f95:11 0f9e:1 0fb1:27 0fc3:1 1004:15 1073:10 107c:62 110c:1 1206:7 1216:16 1238:17 123e:15 1282:34 1307:1 130e:2 1315:82 134a:6 134f:21 136a:10
+  string b'Turbo-C' at image+0x17c44
+  string b'Borland' at image+0x17c61
+  string b'Divide error' at image+0x17c6f
+int n byte pairs (upper bound, may include data):
+  int 10 (video BIOS): 11
+  int 11 (equipment): 2
+  int 16 (keyboard BIOS): 1
+  int 1a (timer/RTC BIOS): 2
+  int 21 (DOS): 78
+  int 2f (multiplex): 2
+  int 33 (mouse): 3
+  int 67 (EMS): 5
+DOS calls with immediate AH (mov ah,xx; int 21h):
+  ah=09 print $      x3  first at image+0x13b64
+  ah=0e select drive x3  first at image+0x13210
+  ah=19 get drive    x3  first at image+0xfbe8
+  ah=2c get time     x1  first at image+0x10724
+  ah=30 DOS version  x1  first at image+0x8
+  ah=3b chdir        x1  first at image+0xfc29
+  ah=3c create       x1  first at image+0x131eb
+  ah=3d open         x2  first at image+0x1319c
+  ah=3e close        x1  first at image+0x13387
+  ah=3f read         x3  first at image+0x13328
+  ah=40 write        x5  first at image+0x444
+  ah=41 delete       x1  first at image+0x1349f
+  ah=48 alloc        x2  first at image+0x13925
+  ah=49 free         x1  first at image+0x1395e
+  ah=4a resize       x1  first at image+0x1399d
+  ah=4d ?            x1  first at image+0x615
+  mov ax,13h; int 10h (VGA mode 13h): ['0x154de']
+  mov ax,3; int 10h (text mode): []
+  mov ax,0; int 33h (mouse reset): []
