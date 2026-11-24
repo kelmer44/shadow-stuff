@@ -125,35 +125,53 @@ def draw_element(scr, spr, frame, x, y, depth=0, mode=None, param=0, c12=0):
         else:                         # rotated: bits 14..29 of px*cos -/+ py*sin, cos = table[a+64], sin = table[a]
             a = param & 0xFF; sn = sin[a]; cs = sin[(a + 0x40) & 0xFF]
             P = [(_s16(_s16((px * cs - py * sn) >> 14) + x), _s16(_s16((py * cs + px * sn) >> 14) + y)) for px, py in pts]
-        if t == 0:
-            # 207c:0819: nested index = param2 | dh in the high byte (then masked by 0A0/0F in the callee), param1 low; restored afterwards
-            draw_element(scr, spr, (((p2 | hf) & 0xFF) << 8) | p1, P[0][0], P[0][1], depth + 1)
-        elif t == 1:
-            # 207c:0856: the index word is XORed with dh<<8 (bit 15 = mirror request toggled by flag 0x80); mirror X: x -= width*16 (2516:000e),
-            # mirror Y: y += height (2516:0056). The bitmap pixels themselves are never flipped vertically.
-            ix = (p1 | (((p2 ^ hf) & 0xFF) << 8))
-            bx, by = P[0]
-            if hf & 0x80: bx = _s16(bx - spr.bitmap(ix & 0xFFF)[1] * 16)
-            if hf & 0x20: by = _s16(by + spr.bitmap(ix & 0xFFF)[2])
-            draw_bitmap(scr, spr, ix, bx, by)
-        elif t == 4:
-            scr.poly(P, 0, 0, p2)
-            if p1 != 0xFF:
-                Q = P + [P[0]]
-                for a, b in zip(Q, Q[1:]): scr.line(a[0], a[1], b[0], b[1], p1)
-        elif t == 5:
-            (xa, ya), (xb, yb) = P[0], P[1]
-            xa, xb = sorted((xa, xb)); ya, yb = sorted((ya, yb))
-            scr.fill_rect(xa, ya, xb, yb, p2)
-            if p1 != 0xFF: scr.outline(xa, ya, xb, yb, p1)
-        elif t in (6, 8, 9):
-            for a, b in zip(P, P[1:]): scr.line(a[0], a[1], b[0], b[1], p2)
-        elif t == 7:
-            for px, py in P: scr.plot(px, py, p2)
-        elif t == 10:
-            draw_type10(scr, spr, (p2 << 8) | p1, P[0][0], P[0][1])
-        elif t in (2, 3): pass
-        else: spr.unsupported[f'type {t}'] = spr.unsupported.get(f'type {t}', 0) + 1
+        exec_cmd(scr, spr, t, p1, p2, P, hf, depth)
+
+
+def exec_cmd(scr, spr, t, p1, p2, P, hf, depth=0):
+    if t == 0:
+        # 207c:0819: nested index = param2 | dh in the high byte (then masked by 0A0/0F in the callee), param1 low; restored afterwards
+        draw_element(scr, spr, (((p2 | hf) & 0xFF) << 8) | p1, P[0][0], P[0][1], depth + 1)
+    elif t == 1:
+        # 207c:0856: the index word is XORed with dh<<8 (bit 15 = mirror request toggled by flag 0x80); mirror X: x -= width*16 (2516:000e),
+        # mirror Y: y += height (2516:0056). The bitmap pixels themselves are never flipped vertically.
+        ix = (p1 | (((p2 ^ hf) & 0xFF) << 8))
+        bx, by = P[0]
+        if hf & 0x80: bx = _s16(bx - spr.bitmap(ix & 0xFFF)[1] * 16)
+        if hf & 0x20: by = _s16(by + spr.bitmap(ix & 0xFFF)[2])
+        draw_bitmap(scr, spr, ix, bx, by)
+    elif t == 4:
+        scr.poly(P, 0, 0, p2)
+        if p1 != 0xFF:
+            Q = P + [P[0]]
+            for a, b in zip(Q, Q[1:]): scr.line(a[0], a[1], b[0], b[1], p1)
+    elif t == 5:
+        (xa, ya), (xb, yb) = P[0], P[1]
+        xa, xb = sorted((xa, xb)); ya, yb = sorted((ya, yb))
+        scr.fill_rect(xa, ya, xb, yb, p2)
+        if p1 != 0xFF: scr.outline(xa, ya, xb, yb, p1)
+    elif t in (6, 8, 9):
+        for a, b in zip(P, P[1:]): scr.line(a[0], a[1], b[0], b[1], p2)
+    elif t == 7:
+        for px, py in P: scr.plot(px, py, p2)
+    elif t == 10:
+        draw_type10(scr, spr, (p2 << 8) | p1, P[0][0], P[0][1])
+    elif t in (2, 3): pass
+    else: spr.unsupported[f'type {t}'] = spr.unsupported.get(f'type {t}', 0) + 1
+
+
+def draw_interpolated(scr, spr, frame_a, frame_b, factor, x, y, c12=0, xa=0, ya=0, xb=0, yb=0):
+    """1e68:000d builds the merged element, 207c:06ad draws it (factor 8.8, signed 16-bit). Returns False if it hit an unsupported command."""
+    import morph
+    buf = morph.build(spr.d, frame_a, xa, ya, spr.d, frame_b, xb, yb)
+    cmds, bad = morph.parse_draw(buf, factor)
+    if bad: spr.unsupported['type 2/3 in an interpolated element'] = 1; return False
+    # types 0/1/10 look up the element table / section 1 relative to the pointer 06ad was given = the MERGED BUFFER, not the sprite (found by running):
+    # the original reads garbage there, no real morph pair contains them (all 23 are polygons/pixels), so they are not modelled
+    if any(c[0] in (0, 1, 10) for c in cmds): spr.unsupported['type 0/1/10 in an interpolated element (handler reads the merged buffer as a sprite)'] = 1; return False
+    for t, p1, p2, P in cmds:
+        exec_cmd(scr, spr, t, p1, p2, [(_s16(px + x), _s16(py + y)) for px, py in P], c12)
+    return True
 
 
 def save_png(px, palette, path, scale=3, region=None):

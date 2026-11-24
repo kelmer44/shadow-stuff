@@ -19,8 +19,10 @@ Findings so far: [TRIAGE.md](TRIAGE.md). Raw tool output: `triage/`.
 - `tools/annotate.py`: annotated disassembly (resolved calls and strings) into `annotated/`; `tools/va2.py`: vector-sprite parser/format check; `tools/emu_puzzle.py`, `tools/emu_hittest.py`: Unicorn checks of the puzzle logic and the hit test; `ghidra/DefineDrawHandlers.java`: creates the shape handlers Ghidra missed.
 - `tools/type10.py` (decoder of the type-10 bitmaps, from 210c:0678 and its fragments), `tools/emu_type10.py` (real routine vs decoder: all records + fuzzing).
 - `tools/render_va2.py`: our own sprite renderer (`re/renders/` output, ignored: game art); `tools/emu_draw.py`: real `207c:0483` vs our renderer (`--all` for every CD sprite).
+- `tools/va2anim.py` (section 2 = animation table parser + exact-fit check), `tools/morph.py` (models of 1e68:000d / 207c:06ad), `tools/emu_interp.py` (real morph routines vs the models), `tools/render_morph.py` (factor sequence PNG).
 - `tools/disasm.py` (Capstone straight from the file, for code Ghidra has no function for), `tools/emu_raster.py` (primitives vs models in Unicorn), `tools/va2bitmaps.py` (bitmap record format check).
 - `tools/emu_palette.py` (palette/DAC routines in Unicorn with OUT/IN hooks vs models), `tools/render_scene.py` (RAW backgrounds under the four palettes, background + sprite composite).
+- `tools/emu_scene.py` (the real scene-layer routines in Unicorn on every D0n background: copy, bake, depth list, whole frame with actors; `BREAK=1|2` proves it notices wrong models), `tools/render_layers.py` (RAW + overlay, and a full scene with actors in depth order).
 - `tools/mark.py`, `tools/make_checklist.py`: record a status/name/tier/note change and regenerate the checklist.
 - `tools/export_ghidra.py`, `tools/build_ledger.py`: Ghidra export and ledger (`build_ledger.py` keeps the hand-edited fields `name status engine notes tier`). `ghidra/FixRealModeSwitches.java`: switch repair.
 

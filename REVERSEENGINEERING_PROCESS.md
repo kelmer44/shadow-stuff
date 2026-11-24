@@ -560,6 +560,78 @@ but nothing yet has been compared with the real game running.
 
 ---
 
+## Step 21: How the game picks a background and starts a scene (24 Nov)
+
+**Question.** We can draw a background and a sprite, but who tells the game *which* background, and when do the fades start? We want the chain from "the player walks off the screen" to "new picture appears".
+
+**What we did.**
+- Worked backwards from the palette code: who calls the fades, and who loads the 64,000-byte pictures. Followed the calls up to a routine that runs every frame.
+- Found the **script interpreter**: a loop that reads one byte, uses it as a number into a table of 0x68 routines, and calls that routine. Most of those routines are not known to Ghidra (it only finds code that something calls directly, and here the calls go through a table), so I read the table straight out of the program file and looked at the handlers one by one.
+- Searched the whole program for every place that writes into the two variables that should start a fade.
+
+**What we learned.**
+- Each frame the game compares "the chapter and scene we are in" with "the chapter and scene we want to go to". If they differ it changes the digits in three file names (sprites, backgrounds, scene scripts), loads the scene's script, starts every character's script, places the player and draws.
+- A background in the picture archive is a **pair**: the full-screen picture and the sprite that is drawn over it. A script command picks the pair by number.
+- The commands that change scene and chapter are tiny: they just store a number; the per-frame code does the real work.
+- Surprise: **nothing in the program ever sets the variables that start a scripted fade**, except the sliding puzzle's own fade. So in this build the fade-in and fade-out requests look unreachable, even though the code and the old engine's command list suggest they once existed.
+
+**Dead ends and slips.** My first attempt at the command table failed because I ran it from the wrong folder. The tool that tells which function a code address belongs to is wrong for code Ghidra has no function for (it blamed the neighbouring function), so I did not trust it and checked the code by hand.
+
+**Not certain.** The "fades never start" result is from reading, not running: a command could write through a computed address I cannot see. Most script commands are still unread, as is the routine that places the player. Nothing was observed in the running original.
+
+**What is next.** Run a scene change in the emulator, or read the remaining script commands, to see whether any fade ever happens; then the animation tables in the sprite files.
+
+---
+
+## Step 22: The black patches, and how a whole scene is stacked (24 Nov)
+
+**Question.** The beach picture we drew had black patches (left edge, bottom corners). Is that a decoding mistake, a hidden second picture, or something the game paints on top? And how does the game stack background, foreground objects and the walking character so he can pass behind a crate?
+
+**What we did.**
+- Listed what is inside every picture archive. A suspicious file type (`.ADD`) turned out to be music, not graphics, so that lead was dead.
+- Read the routine that loads a background: it loads the big picture *and* the small vector file stored right after it. Then read the routines that run every frame and found the list the game draws from.
+- Drew the first vector element of that second file on top of the picture: the patches filled in with crates, nets and furniture.
+- Ran the game's own routines in the emulator on all 155 backgrounds (copy, "paint the pieces onto the background", the sorted draw list, and a whole frame with random characters placed in it) and compared every pixel with a small Python model of what we think they do. Then broke the model on purpose twice to see the test complain (it did).
+- Rendered a full scene with five characters standing at different heights and looked at it.
+
+**What we learned.**
+- The big picture is **not finished**: it has holes (colour 0) where foreground objects stand. The vector file next to it has, as its first element, a list of **pieces** that fill those holes. At scene load the game paints the pieces over the picture and stores the result as the real background.
+- Every frame the game copies that background to the work screen, then draws a **depth list**: pieces and characters sorted by how low they stand on the screen (their y). Lower things are drawn later, so they cover higher things. A character whose feet are above a crate's base is hidden by it; below it, he is in front. This is the classic "painter's order".
+- All 155 backgrounds, with random characters, match the model pixel for pixel; in 81 of 930 test frames a piece really hides part of a character. The beach, the interiors and the lighthouse look right; the patches are filled.
+- Most of the remaining black in some scenes (lighthouse railing, dark rooms) is real black in the artwork.
+
+**Dead ends and slips.** The first test run showed mismatches. Two were mistakes in *my test*, not in the game: the emulator kept an old copy of code that the game rewrites about itself, and a leftover shortcut from the puzzle tests silently ignored one of the clip edges. I only trusted the result after finding both. A third slip: my file-name reader cut names at ten characters, so the first run quietly covered only 101 of the 155 backgrounds; I noticed because the count did not match an earlier one.
+
+**Not certain.** How a character's animation steps and where its position comes from (scripts). The other elements of the scene's vector file (the beach file has four; only the first is the foreground) are drawn by something else we have not found. How the old engine does it (not compared yet). Nothing was watched in the running original.
+
+**What is next.** Compare with the old engine's scene drawing, then read the animation stepping and the actor records (walking, scripts).
+
+---
+
+## Step 23: The "morph" draw routine, and what the animation sections really are (24 Nov)
+
+**Question.** One drawing routine was left that we had never run: the one that seems to blend between two shapes. Which part of the sprite file does it read, who calls it, and what is the number it blends with? The file header also has two sections we could not explain.
+
+**What we did.**
+- Read the routine and its only caller. A guess from the last step turned out wrong: the routine does **not** read the file at all. It reads a small temporary "blended shape" that another routine (1,612 bytes, never read before) builds from two normal shapes.
+- Read that builder and wrote down its rules: it pairs up the drawing commands of shape A and shape B, point by point; if one has more points it repeats the last one; if the two commands are different kinds (say pixels versus polygon) it draws both, each collapsing to or growing from a single point.
+- Found the "who": the actor drawing code looks up **section 2** of the file, which is an **animation table** (a list of steps, each saying which shape to show, how to draw it, and how far to move). A step marked "morph" blends towards the next step's shape; the blend number is the step counter divided by the step length.
+- Wrote a parser for the animation table and checked it on all 615 CD files (and the 589 floppy files): every animation ends exactly where the next begins. Section 3 turned out to be empty everywhere.
+- Wrote models of the builder and the draw routine and ran the game's own code in the emulator on the real data, then on thousands of random pairs of shapes. Drew a sequence of one real seagull shape at five blend values and looked at it.
+
+**What we learned.**
+- Only 23 steps in the whole game use morphing (seagulls, a few characters and objects); the rest are plain draws (22,940) or scaled draws (145). Nobody uses the rotated draw.
+- The real morph pairs, the builder bytes, the drawn pictures and the whole actor routine match the models exactly on all 23 real morph steps (322 builder/draw cases, 224 whole-routine cases). Random pairs from all files were mostly unusable (bitmaps, empty shapes), so only 58 of 2,500 were compared, all identical. The seagull sequence shows a wing smoothly drooping: it does look like a morph.
+- The blended-shape routine hands the **blended buffer** to the drawing handlers as if it were a sprite file. That is harmless for polygons and pixels (all real pairs) but would read garbage for bitmaps, so the game never morphs those.
+
+**Dead ends and slips.** I first assumed the routine read the two unexplained sections and spent time on that. My first test run showed hundreds of "differences": they came from shapes containing bitmaps (the game never does that), from empty shapes (the routine loops forever on them), and from one over-long shape that overflowed the builder's small scratch space and then **poisoned the memory used by later test cases**; I only believed the results after restoring memory before every run. The first parser of the animation table also miscounted its entries by one (the table has two padding bytes).
+
+**Not certain.** Who advances the step number and when (only the draw reads the counter). Shapes with more than 49 points in a command, bitmap shapes and unequal command counts are not game-relevant and were only tested where safe. Nothing was watched in the running original; the old engine has not been compared yet.
+
+**What is next.** Compare with the old engine's animation code, then read who advances actor steps (the scripts).
+
+---
+
 ## Template for the next steps
 
 ```

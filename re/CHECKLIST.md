@@ -8,14 +8,14 @@ Generated from `ledger.json` by `tools/make_checklist.py`. Update with `tools/ma
 | Stage | Count | Share |
 |---|---|---|
 | untouched or later | 596 | 100% |
-| decompiled or later | 74 | 12% |
-| understood or later | 74 | 12% |
-| ported or later | 41 | 6% |
-| emu-compared or later | 41 | 6% |
+| decompiled or later | 99 | 16% |
+| understood or later | 99 | 16% |
+| ported or later | 51 | 8% |
+| emu-compared or later | 51 | 8% |
 | original-compared or later | 0 | 0% |
 | replaced by a ScummVM service | 0 | |
 
-Current counts: untouched 522, understood 33, emu-compared 41.
+Current counts: untouched 497, understood 48, emu-compared 51.
 
 ## Game code by cluster (one cluster = one code segment)
 
@@ -138,7 +138,7 @@ Current counts: untouched 522, understood 33, emu-compared 41.
 - [ ] `1617:0103` FUN_1617_0103 · depth 3 · 369 B · 49 lines · **untouched**
 - [ ] `1617:0275` FUN_1617_0275 · depth 3 · 1290 B · 206 lines · **untouched**
 
-### Cluster 168f: 67 functions, 0 understood or later, 0 compared
+### Cluster 168f: 67 functions, 9 understood or later, 2 compared
 
 - [ ] `168f:0000` FUN_168f_0000 · depth 0 · 28 B · 8 lines · **untouched**
 - [ ] `168f:001d` FUN_168f_001d · depth 0 · 39 B · 8 lines · **untouched**
@@ -147,7 +147,7 @@ Current counts: untouched 522, understood 33, emu-compared 41.
 - [ ] `168f:00c9` FUN_168f_00c9 · depth 0 · 60 B · 14 lines · **untouched**
 - [ ] `168f:038b` FUN_168f_038b · depth 0 · 58 B · 16 lines · **untouched**
 - [ ] `168f:03c6` FUN_168f_03c6 · depth 0 · 73 B · 16 lines · **untouched**
-- [ ] `168f:0c0b` FUN_168f_0c0b · depth 0 · 90 B · 23 lines · **untouched**
+- [ ] `168f:0c0b` inferred_patch_chapter_digits · depth 0 · 90 B · 23 lines · **understood** — writes chapter/10 and chapter%10 as ASCII at +1,+2 of the three name templates. Read, not run
 - [ ] `168f:0f53` FUN_168f_0f53 · depth 0 · 20 B · 7 lines · **untouched**
 - [ ] `168f:108c` FUN_168f_108c · depth 0 · 42 B · 12 lines · **untouched**
 - [ ] `168f:10b7` FUN_168f_10b7 · depth 0 · 36 B · 12 lines · **untouched**
@@ -161,10 +161,10 @@ Current counts: untouched 522, understood 33, emu-compared 41.
 - [ ] `168f:0173` FUN_168f_0173 · depth 1 · 126 B · 21 lines · **untouched**
 - [ ] `168f:01f2` FUN_168f_01f2 · depth 1 · 112 B · 26 lines · **untouched**
 - [ ] `168f:0528` FUN_168f_0528 · depth 1 · 52 B · 7 lines · **untouched**
-- [ ] `168f:055d` FUN_168f_055d · depth 1 · 118 B · 12 lines · **untouched**
+- [ ] `168f:055d` inferred_vector_file_section_entry · depth 1 · 118 B · 12 lines · **understood** — Step 22: (far file, section, index) -> far pointer to an entry of a section of a VA2 file (0 elements, 2 animation tables); used by the layer code
 - [ ] `168f:09a9` FUN_168f_09a9 · depth 1 · 40 B · 6 lines · **untouched**
 - [ ] `168f:09d2` FUN_168f_09d2 · depth 1 · 98 B · 21 lines · **untouched**
-- [ ] `168f:0cb3` FUN_168f_0cb3 · depth 1 · 25 B · 7 lines · **untouched**
+- [ ] `168f:0cb3` inferred_set_chapter_files · depth 1 · 25 B · 7 lines · **understood** — stores next chapter/scene (DS:2DF4/2DFA) and 168f:0c0b patches the 2 digits of the three file name templates A0n.PAK (DS:422E), D0n.PAK (DS:4232), R0n.CC4 (DS:4236). Read, not run
 - [ ] `168f:0e85` FUN_168f_0e85 · depth 1 · 27 B · 5 lines · **untouched**
 - [ ] `168f:0f3a` FUN_168f_0f3a · depth 1 · 24 B · 6 lines · **untouched**
 - [ ] `168f:10dc` FUN_168f_10dc · depth 1 · 94 B · 24 lines · **untouched**
@@ -175,8 +175,8 @@ Current counts: untouched 522, understood 33, emu-compared 41.
 - [ ] `168f:05d4` FUN_168f_05d4 · depth 2 · 397 B · 15 lines · **untouched**
 - [ ] `168f:0762` FUN_168f_0762 · depth 2 · 27 B · 12 lines · **untouched**
 - [ ] `168f:077e` FUN_168f_077e · depth 2 · 327 B · 60 lines · **untouched**
-- [ ] `168f:08c6` FUN_168f_08c6 · depth 2 · 114 B · 18 lines · **untouched**
-- [ ] `168f:0939` FUN_168f_0939 · depth 2 · 111 B · 21 lines · **untouched**
+- [x] `168f:08c6` confirmed_depth_list_insert · depth 2 · 114 B · 18 lines · **emu-compared** — Step 22: sorted insert (key y&0xFF, value actor) after entries with key <= y; emu_scene.py T2 155/155 with random inserts
+- [x] `168f:0939` confirmed_depth_list_seed · depth 2 · 111 B · 21 lines · **emu-compared** — Step 22: DS:34DE/34E0 list seeded with (low byte of y, 0x10) per overlay command; emu_scene.py T2 155/155
 - [ ] `168f:0a35` FUN_168f_0a35 · depth 2 · 97 B · 10 lines · **untouched**
 - [ ] `168f:0a97` FUN_168f_0a97 · depth 2 · 371 B · 41 lines · **untouched**
 - [ ] `168f:0c66` FUN_168f_0c66 · depth 2 · 20 B · 6 lines · **untouched**
@@ -184,7 +184,7 @@ Current counts: untouched 522, understood 33, emu-compared 41.
 - [ ] `168f:0ea1` FUN_168f_0ea1 · depth 2 · 152 B · 14 lines · **untouched**
 - [ ] `168f:1f9f` FUN_168f_1f9f · depth 2 · 40 B · 15 lines · **untouched**
 - [ ] `168f:0f68` FUN_168f_0f68 · depth 3 · 112 B · 24 lines · **untouched**
-- [ ] `168f:1f2e` FUN_168f_1f2e · depth 3 · 68 B · 13 lines · **untouched**
+- [ ] `168f:1f2e` inferred_depth_list_insert_actors · depth 3 · 68 B · 13 lines · **understood** — Step 22: for each of 11 actor records with +0x1A and +0x32 set calls 168f:08c6(record y, n); not run directly
 - [ ] `168f:2100` FUN_168f_2100 · depth 3 · 718 B · 1 lines · **untouched**
 - [ ] `168f:0fd9` FUN_168f_0fd9 · depth 4 · 178 B · 29 lines · **untouched**
 - [ ] `168f:120d` FUN_168f_120d · depth 4 · 227 B · 42 lines · **untouched**
@@ -198,17 +198,17 @@ Current counts: untouched 522, understood 33, emu-compared 41.
 - [ ] `168f:1fc8` FUN_168f_1fc8 · depth 6 · 104 B · 21 lines · **untouched**
 - [ ] `168f:19d5` FUN_168f_19d5 · depth 7 · 339 B · 63 lines · **untouched**
 - [ ] `168f:1de3` FUN_168f_1de3 · depth 7 · 186 B · 24 lines · **untouched**
-- [ ] `168f:179a` FUN_168f_179a · depth 8 · 174 B · 29 lines · **untouched**
+- [ ] `168f:179a` inferred_scene_change · depth 8 · 174 B · 29 lines · **understood** — cur<-next scene/chapter (DS:2DF6/2DF0 keep the previous), loads the scene's script record (18dd:01f5) and runs 168f:1559(prev scene, prev chapter). Read, not run
 - [ ] `168f:1e9e` FUN_168f_1e9e · depth 8 · 85 B · 17 lines · **untouched**
 - [ ] `168f:0263` FUN_168f_0263 · depth 9 · 206 B · 27 lines · **untouched**
-- [ ] `168f:1849` FUN_168f_1849 · depth 9 · 34 B · 10 lines · **untouched**
+- [ ] `168f:1849` inferred_chapter_change · depth 9 · 34 B · 10 lines · **understood** — if DS:2DF4 != -1: 168f:0106, 0c66, 168f:0cb3(next chapter, scene) patches file names, then 168f:179a. Read, not run
 - [ ] `168f:0332` FUN_168f_0332 · depth 10 · 88 B · 15 lines · **untouched**
-- [ ] `168f:23cf` FUN_168f_23cf · depth 10 · 283 B · 67 lines · **untouched**
+- [ ] `168f:23cf` inferred_game_tick · depth 10 · 283 B · 67 lines · **understood** — per-frame game update: if DS:2DF4 != DS:2DF2 (next chapter) -> 168f:1849; if DS:2DFA != DS:2DF8 (next scene) -> 168f:179a; then actors, draw, 1b34:0003 (palette swaps, fade requests, frame flip). Read, not run
 - [ ] `168f:0410` FUN_168f_0410 · depth 11 · 115 B · 18 lines · **untouched**
 - [ ] `168f:0484` FUN_168f_0484 · depth 12 · 163 B · 32 lines · **untouched**
 - [ ] `168f:0ccd` FUN_168f_0ccd · depth 13 · 439 B · 65 lines · **untouched**
 
-### Cluster 18dd: 73 functions, 5 understood or later, 3 compared
+### Cluster 18dd: 73 functions, 8 understood or later, 3 compared
 
 - [ ] `18dd:00ac` FUN_18dd_00ac · depth 0 · 17 B · 4 lines · **untouched**
 - [ ] `18dd:00be` FUN_18dd_00be · depth 0 · 102 B · 18 lines · **untouched**
@@ -226,7 +226,7 @@ Current counts: untouched 522, understood 33, emu-compared 41.
 - [ ] `18dd:1ce6` FUN_18dd_1ce6 · depth 0 · 19 B · 8 lines · **untouched**
 - [ ] `18dd:20c8` FUN_18dd_20c8 · depth 0 · 92 B · 21 lines · **untouched**
 - [ ] `18dd:2239` FUN_18dd_2239 · depth 0 · 39 B · 20 lines · **untouched**
-- [ ] `18dd:000b` FUN_18dd_000b · depth 1 · 160 B · 21 lines · **untouched**
+- [ ] `18dd:000b` inferred_read_indexed_record · depth 1 · 160 B · 21 lines · **understood** — (name, index, dest, size): file header offset table, seek, read. Read, not run
 - [ ] `18dd:0154` FUN_18dd_0154 · depth 1 · 87 B · 19 lines · **untouched**
 - [ ] `18dd:0384` FUN_18dd_0384 · depth 1 · 16 B · 5 lines · **untouched**
 - [x] `18dd:0a12` confirmed_fade_palette_group · depth 1 · 98 B · 11 lines · **emu-compared** — scale 16 colours at group*16, wait retrace, DAC 16 colours; emu_palette.py identical
@@ -276,42 +276,42 @@ Current counts: untouched 522, understood 33, emu-compared 41.
 - [ ] `18dd:1e18` FUN_18dd_1e18 · depth 5 · 126 B · 22 lines · **untouched**
 - [ ] `18dd:1ff6` FUN_18dd_1ff6 · depth 5 · 87 B · 14 lines · **untouched**
 - [ ] `18dd:2489` FUN_18dd_2489 · depth 5 · 195 B · 37 lines · **untouched**
-- [ ] `18dd:01ac` FUN_18dd_01ac · depth 6 · 72 B · 14 lines · **untouched**
+- [ ] `18dd:01ac` inferred_init_scene_scripts · depth 6 · 72 B · 14 lines · **understood** — DS:2E02 = first word / 2 = actor count; 18dd:00be per actor (script pointers), clears state, runs 18dd:2489(0). Read, not run
 - [ ] `18dd:0c13` FUN_18dd_0c13 · depth 6 · 395 B · 81 lines · **untouched**
 - [ ] `18dd:1ebb` FUN_18dd_1ebb · depth 6 · 58 B · 15 lines · **untouched**
 - [ ] `18dd:254d` FUN_18dd_254d · depth 6 · 37 B · 8 lines · **untouched**
-- [ ] `18dd:01f5` FUN_18dd_01f5 · depth 7 · 52 B · 12 lines · **untouched**
+- [ ] `18dd:01f5` inferred_load_scene_script · depth 7 · 52 B · 12 lines · **understood** — reads record DS:2DF8 (scene) of the R0n.CC4 file (DS:4236) into DS:4216 (3000 B) via 18dd:000b, then 18dd:01ac (init actors from it) or 1dbc:056d when loading a save. Read, not run
 - [ ] `18dd:084e` FUN_18dd_084e · depth 11 · 42 B · 13 lines · **untouched**
 - [ ] `18dd:1f34` FUN_18dd_1f34 · depth 13 · 193 B · 30 lines · **untouched**
 
-### Cluster 1b34: 29 functions, 0 understood or later, 0 compared
+### Cluster 1b34: 29 functions, 11 understood or later, 5 compared
 
 - [ ] `1b34:03ab` FUN_1b34_03ab · depth 0 · 22 B · 11 lines · **untouched**
 - [ ] `1b34:077c` FUN_1b34_077c · depth 0 · 17 B · 7 lines · **untouched**
 - [ ] `1b34:0324` FUN_1b34_0324 · depth 1 · 22 B · 5 lines · **untouched**
-- [ ] `1b34:033b` FUN_1b34_033b · depth 1 · 30 B · 7 lines · **untouched**
+- [x] `1b34:033b` confirmed_set_clip_window · depth 1 · 30 B · 7 lines · **emu-compared** — Step 22: (x1,x2,y1,y2) -> 2000:4960 / 2000:4973; exercised in T3 with actor clips
 - [ ] `1b34:0483` FUN_1b34_0483 · depth 1 · 223 B · 47 lines · **untouched**
 - [ ] `1b34:10b9` FUN_1b34_10b9 · depth 1 · 23 B · 5 lines · **untouched**
-- [ ] `1b34:035a` FUN_1b34_035a · depth 2 · 19 B · 5 lines · **untouched**
+- [x] `1b34:035a` confirmed_reset_clip_full · depth 2 · 19 B · 5 lines · **emu-compared** — Step 22: clip 0..319 x 0..199 via 1b34:033b; exercised in T3
 - [ ] `1b34:0382` FUN_1b34_0382 · depth 2 · 40 B · 8 lines · **untouched**
 - [ ] `1b34:0563` FUN_1b34_0563 · depth 2 · 536 B · 44 lines · **untouched**
-- [ ] `1b34:0d5c` FUN_1b34_0d5c · depth 2 · 24 B · 5 lines · **untouched**
-- [ ] `1b34:0d75` FUN_1b34_0d75 · depth 2 · 424 B · 65 lines · **untouched**
-- [ ] `1b34:1504` FUN_1b34_1504 · depth 2 · 66 B · 10 lines · **untouched**
+- [ ] `1b34:0d5c` inferred_get_section_table · depth 2 · 24 B · 5 lines · **understood** — Step 22: wrapper over 168f:055d(file, section 2.., index) | Step 23: = 168f:055d(sprite, section 2, entry)
+- [x] `1b34:0d75` inferred_draw_animation_record · depth 2 · 424 B · 65 lines · **emu-compared** — Step 23: walks an animation record (section 2): mode 0 plain, 1 morph, 2 scaled, 3 rotated; mode 1 run end to end on all real records (224/224); modes 0/2/3 not run
+- [x] `1b34:1504` confirmed_draw_overlay_element0 · depth 2 · 66 B · 10 lines · **emu-compared** — Step 22: draws element 0 of DS:4212 at 0,0 if command count != 0 (the foreground pieces over the RAW holes); emu_scene.py T1 155/155
 - [ ] `1b34:15f4` FUN_1b34_15f4 · depth 2 · 126 B · 22 lines · **untouched**
 - [ ] `1b34:03c2` FUN_1b34_03c2 · depth 3 · 192 B · 40 lines · **untouched**
 - [ ] `1b34:0ccd` FUN_1b34_0ccd · depth 3 · 121 B · 18 lines · **untouched**
 - [ ] `1b34:0f1e` FUN_1b34_0f1e · depth 3 · 125 B · 26 lines · **untouched**
-- [ ] `1b34:1547` FUN_1b34_1547 · depth 3 · 28 B · 7 lines · **untouched**
-- [ ] `1b34:1564` FUN_1b34_1564 · depth 3 · 53 B · 11 lines · **untouched**
+- [ ] `1b34:1547` inferred_load_background_raw · depth 3 · 28 B · 7 lines · **understood** — pak_load_entry_into(D0n.PAK DS:4232, entry DS:2E14, DS:5E82) = the 64,000-byte RAW into the background buffer. Read, not run
+- [ ] `1b34:1564` inferred_load_background_overlay · depth 3 · 53 B · 11 lines · **understood** — frees DS:4212, loads entry DS:2E14+1 (the Fnn.VA2 of the pair) into DS:4212. Read, not run
 - [ ] `1b34:0b52` FUN_1b34_0b52 · depth 4 · 348 B · 60 lines · **untouched**
 - [ ] `1b34:0d47` FUN_1b34_0d47 · depth 4 · 10 B · 5 lines · **untouched**
 - [ ] `1b34:0d52` FUN_1b34_0d52 · depth 4 · 9 B · 5 lines · **untouched**
-- [ ] `1b34:0f9c` FUN_1b34_0f9c · depth 4 · 284 B · 37 lines · **untouched**
-- [ ] `1b34:159a` FUN_1b34_159a · depth 4 · 89 B · 16 lines · **untouched**
-- [ ] `1b34:0003` FUN_1b34_0003 · depth 5 · 800 B · 91 lines · **untouched**
+- [ ] `1b34:0f9c` inferred_draw_actor · depth 4 · 284 B · 37 lines · **understood** — Step 22: actor record -> element via anim table, own clip, draw_element; run inside T3 (930 frames identical) but the record+6==2 branch (1b34:0d75) and the 0f1e branch were not exercised
+- [ ] `1b34:159a` inferred_load_background · depth 4 · 89 B · 16 lines · **understood** — clear work screen, 1b34:1547 (RAW -> DS:5E82), 1b34:1564 (VA2 -> DS:4212), copy to screen, draw 1b34:1504, redraw. Called by script opcode 0x3A. Read, not run | Step 22: clear, RAW -> DS:5E82, VA2 -> DS:4212, copy to work screen, 1b34:1504 bakes element 0, copy back: the baked buffer is the finished background (contracts/scene_layers.md)
+- [ ] `1b34:0003` inferred_frame_update_palette_fades · depth 5 · 800 B · 91 lines · **understood** — per-frame: swaps palettes at chapter/scene numbers (FLASHBAK/PALI0/CDINTRO/CTU), runs fade-in/out when DS:6084 = 1/2, else present_frame. Read, not run
 - [ ] `1b34:078e` FUN_1b34_078e · depth 5 · 471 B · 58 lines · **untouched**
-- [ ] `1b34:13e5` FUN_1b34_13e5 · depth 5 · 286 B · 53 lines · **untouched**
+- [x] `1b34:13e5` confirmed_draw_layers · depth 5 · 286 B · 53 lines · **emu-compared** — Step 22: walks the depth list: actors via 1b34:0f9c, overlay pieces via draw_element / bitmap blit; whole frame identical 930/930 (emu_scene.py T3); the 1b34:0f1e tail was not run
 - [ ] `1b34:0966` FUN_1b34_0966 · depth 7 · 491 B · 43 lines · **untouched**
 - [ ] `1b34:0caf` FUN_1b34_0caf · depth 8 · 29 B · 10 lines · **untouched**
 - [ ] `1b34:1143` caseD_0 · depth 11 · 673 B · 126 lines · **untouched**
@@ -378,9 +378,9 @@ Current counts: untouched 522, understood 33, emu-compared 41.
 - [ ] `1dbc:08f6` FUN_1dbc_08f6 · depth 10 · 320 B · 42 lines · **untouched**
 - [ ] `1dbc:0490` FUN_1dbc_0490 · depth 11 · 220 B · 24 lines · **untouched**
 
-### Cluster 1e68: 1 functions, 0 understood or later, 0 compared
+### Cluster 1e68: 1 functions, 1 understood or later, 1 compared
 
-- [ ] `1e68:000d` FUN_1e68_000d · depth 0 · 1612 B · 1 lines · **untouched**
+- [x] `1e68:000d` confirmed_build_morph_element · depth 0 · 1612 B · 1 lines · **emu-compared** — Step 23: builds the merged element (two section-0 elements, A/B points) for 207c:06ad; bytes identical to tools/morph.py on 322 real + 58 fuzz cases
 
 ### Cluster 1ecd: 1 functions, 1 understood or later, 1 compared
 
@@ -436,14 +436,14 @@ Current counts: untouched 522, understood 33, emu-compared 41.
 - [ ] `1fc3:03a6` FUN_1fc3_03a6 · depth 0 · 105 B · 59 lines · **untouched**
 - [x] `1fc3:000a` confirmed_poly_fill · depth 1 · 562 B · 197 lines · **emu-compared**
 
-### Cluster 2004: 18 functions, 1 understood or later, 1 compared
+### Cluster 2004: 18 functions, 2 understood or later, 2 compared
 
 - [ ] `2004:0008` FUN_2004_0008 · depth 0 · 18 B · 4 lines · **untouched**
 - [ ] `2004:001b` FUN_2004_001b · depth 0 · 61 B · 28 lines · **untouched**
 - [ ] `2004:0059` FUN_2004_0059 · depth 0 · 60 B · 31 lines · **untouched**
 - [ ] `2004:0096` FUN_2004_0096 · depth 0 · 70 B · 33 lines · **untouched**
 - [ ] `2004:00dd` FUN_2004_00dd · depth 0 · 72 B · 33 lines · **untouched**
-- [ ] `2004:0126` FUN_2004_0126 · depth 0 · 50 B · 33 lines · **untouched**
+- [x] `2004:0126` confirmed_copy_background_to_screen · depth 0 · 50 B · 33 lines · **emu-compared** — Step 22: DS:5E82 -> work screen DS:59F0 (MOVSW path; MOVSD path read only); emu_scene.py T0 155/155
 - [ ] `2004:01d8` FUN_2004_01d8 · depth 0 · 32 B · 20 lines · **untouched**
 - [ ] `2004:01f9` FUN_2004_01f9 · depth 0 · 60 B · 46 lines · **untouched**
 - [ ] `2004:0236` FUN_2004_0236 · depth 0 · 114 B · 58 lines · **untouched**
@@ -464,11 +464,11 @@ Current counts: untouched 522, understood 33, emu-compared 41.
 - [x] `2073:0061` confirmed_shift_palette_unused · depth 0 · 37 B · 24 lines · **emu-compared** — dead code: >>2 in place on 256 colours; emu_palette.py
 - [x] `2073:0087` confirmed_wait_vretrace_2073 · depth 0 · 17 B · 11 lines · **emu-compared** — IN 3DA until bit3 clear then set; used only by fade_group 18dd:0a12; emu_palette.py identical
 
-### Cluster 207c: 14 functions, 8 understood or later, 7 compared
+### Cluster 207c: 14 functions, 8 understood or later, 8 compared
 
 - [x] `207c:0413` confirmed_patch_flip_code_a · depth 0 · 55 B · 17 lines · **emu-compared** — self-modifying flip patcher | Step 19: flips verified: 34,641 draws identical
 - [x] `207c:044b` confirmed_patch_flip_code_b · depth 0 · 55 B · 17 lines · **emu-compared** — self-modifying flip patcher (second routine) | Step 19: flips verified: 34,641 draws identical | second patcher; its sites are in the scaled loop only (rotated ignores flips)
-- [ ] `207c:06ad` inferred_draw_element_interpolated · depth 0 · 146 B · 54 lines · **understood** — interpolation between keys (guess) | Step 19: read: no flip code; interpolation data layout not modelled, not run
+- [x] `207c:06ad` confirmed_draw_element_interpolated · depth 0 · 146 B · 54 lines · **emu-compared** — Step 23: reads the merged buffer from 1e68:000d, not a VA2 section; emu-compared on 23 real morph records + fuzz (contracts/207c_drawing.md)
 - [ ] `207c:08f2` inferred_draw_cmd_skip256 · depth 0 · 12 B · 5 lines · **untouched**
 - [x] `207c:0483` confirmed_draw_element · depth 1 · 135 B · 48 lines · **emu-compared** — vector element draw, contracts/207c_drawing.md; format verified on 20k elements | 12118 draws of the real routine (all 558 non-type-10 CD sprites + puzzle sprite, random positions/clips) identical to our renderer; flip flags and type 10 not covered | Step 19: flip flags 0x8000/0x2000 + element flags 0x10/0x20/0x80 verified: 34,641/34,641 real draws identical (all 615 CD files, 4 flip combos), 2,824 synthetic; mirrored bitmaps >=300 B skipped (work-buffer overrun quirk)
 - [x] `207c:050b` confirmed_draw_element_scaled · depth 1 · 147 B · 47 lines · **emu-compared** — 8.8 scale | Step 19: scaled variant 4,268 draws identical incl. flips; no zero-count test (empty element crashes); handlers read stale CS:[12]
