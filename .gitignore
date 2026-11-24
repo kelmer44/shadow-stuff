@@ -1,6 +1,9 @@
 # RE working output / local environments
 re/export/
 re/export.log
+re/export_after.log
+re/export_before/
+re/ledger_before.json
 re/.venv/
 re/captures/
 

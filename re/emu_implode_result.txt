@@ -1,0 +1,4 @@
+== SHADOWCD/SHADOW
+entries run 778: identical 778, different 0; most instructions for one entry 5,090,327; skipped (too big for the harness memory map) 0
+== SHADOW
+entries run 677: identical 677, different 0; most instructions for one entry 5,090,327; skipped (too big for the harness memory map) 0

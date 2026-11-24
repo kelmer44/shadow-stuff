@@ -10,6 +10,12 @@ Findings so far: [TRIAGE.md](TRIAGE.md). Raw tool output: `triage/`.
 - `contracts/<seg_off>.md`: one note per function. `STRUCTS.md`: recovered layouts with a confidence
   marker per field. `SUBSYSTEMS.md`: plain-language map of how subsystems interact.
 - `tools/triage.py`: container and MZ triage. `export/` (ignored): decompiled `.c`, `.asm`, `.xrefs`.
+- `tools/pakdec.py`: fresh PAK (implode) decoder and whole-archive test (`test <DIR>`, `extract <PAK> <INDEX> <OUT>`).
+- `tools/emu_implode.py`: Unicorn 16-bit harness (loads `SHADOW.EXE` at 0x1000 with relocations, calls a far cdecl routine);
+  runs the game's own PAK decoder `23dc:0318` and compares it with `pakdec.py`. Reusable for other routines.
+- `tools/emu_loader.py`: runs the PAK loader `1ecd:000a` in Unicorn with an emulated `int 21h` over every real entry and checks contents and memory layout
+  (`ONLY=RES.PAK:0` runs one entry). The DOS layer in it is reusable for other routines that touch files or memory.
+- `tools/export_ghidra.py`, `tools/build_ledger.py`: Ghidra export and ledger. `ghidra/FixRealModeSwitches.java`: switch repair.
 
 ## Status ladder (a function only advances with evidence)
 `untouched` -> `decompiled` -> `understood` (contract written) -> `ported` / `compared-with-comet`
@@ -47,6 +53,22 @@ compared after the fresh read.
   DOS `21h` (48 sites), `F0h`/`F1h` (8 each, non-DOS, probably the sound driver API: unconfirmed), EMS `67h`
   (5, module 2238), multiplex `2fh` (2, module 2216), mouse `33h` (1, 223e:0334), video `10h` (2, module 2546),
   `11h`, `1ah`.
-- **Ghidra anomalies to repair before decompiling those:** functions that swallow following code
-  (`spills_into` in the ledger): `112a:38f4` (23 segments), `26e0:0087` (17 segments including DGROUP, likely a tail
-  of `main` falling through a no-return call), `23ce:00d7`, `23dc:0318`, `26b4:01da`, `276c:0006`.
+- **Ghidra anomalies (corrected the same day).** First reading of `spills_into` flagged six functions. Only two are
+  real: `112a:38f4` (a 25-case switch) and `26e0:0087` (Borland's printf engine, 24-case switch). Cause: for
+  `JMP word ptr CS:[BX+table]` Ghidra resolves the table in the wrong segment, reads code bytes as entries and follows
+  them across 23/17 segments. The other four (`23ce:00d7`, `23dc:0318`, `26b4:01da`, `276c:0006`) are **false alarms**:
+  a function's last few bytes legitimately sit in the first paragraph of the next block (block boundaries come from
+  relocation values, not from module ends). So `size_bytes` (same-segment span) underestimates those, and **block
+  boundary != module boundary** exactly: treat the "segment = module" idea as approximate.
+- 20 switch sites exist (`JMP word ptr CS:[BX+x]`, table always right after the jump, bound = preceding
+  `CMP reg,imm` + 1); offline check against the file bytes: all 20 tables sane, all targets inside their block.
+  Repair script: `ghidra/FixRealModeSwitches.java` (report phase first, repairs after confirmation).
+  Also present, not handled: `CALL word ptr CS:[BX+x]` dispatch tables in segments `207c` and `210c`.
+- **Repair applied and verified (24 Nov).** `ghidra/FixRealModeSwitches.java` was run in Ghidra. Result: `112a:38f4` body now
+  `112a:38f4-112a:3a44`, `26e0:0087` body `26e0:0087-26e0:054f`; the four false alarms were left alone (still listed in
+  `spills_into`, correctly). Program now has **559 functions** (+3 found through the real tables: `112a:37bf`, `26e0:004a`,
+  `1000:044d`). **Correction:** call edges are **1,208**, not 1,514: the two wrecked functions had been credited with the
+  calls of ~25 other segments (~300 phantom edges). Still 0 unresolved targets, 9 indirect calls, max depth 16, 211 leaves.
+  Interrupt sites after repair: DOS `21h` 46 (was 48), `F1h` 7 (was 8), `F0h` 8, others unchanged. Pre-repair export and
+  ledger are kept locally (`export_before/`, `ledger_before.json`, ignored) for comparison.
+- Export pitfall: `export_ghidra.py` takes `--out` relative to the current directory; run it from the project root.

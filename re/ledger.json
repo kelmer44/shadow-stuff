@@ -258,7 +258,6 @@
   "spills_into": [],
   "callers": [
    "1062:007f",
-   "112a:38f4",
    "168f:055d",
    "168f:077e"
   ],
@@ -284,7 +283,6 @@
    "1062:007f",
    "1062:00f6",
    "1062:05ef",
-   "112a:38f4",
    "1617:00b7",
    "168f:0528",
    "168f:055d",
@@ -295,7 +293,6 @@
    "2436:000c",
    "25ae:0085",
    "25df:00df",
-   "26e0:0087",
    "2735:00be",
    "2735:021b",
    "2735:02e7"
@@ -338,7 +335,6 @@
   "size_bytes": 14,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1ecd:000a",
    "2436:000c"
   ],
@@ -386,7 +382,6 @@
    "25df:0098",
    "25df:00df",
    "2699:000f",
-   "26e0:0087",
    "2735:001f",
    "2735:00be",
    "2735:0136",
@@ -411,12 +406,31 @@
   "size_bytes": 24,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:09d2",
    "1dbc:06e0",
    "1f04:0799",
-   "26e0:0087",
    "27b5:0011"
+  ],
+  "callees": [],
+  "unresolved_calls": 0,
+  "indirect_calls": 0,
+  "ints": [],
+  "cluster": "seg_1000",
+  "depth": 0,
+  "name": "",
+  "status": "untouched",
+  "engine": "",
+  "notes": ""
+ },
+ {
+  "addr": "1000:044d",
+  "seg": "1000",
+  "off": "044d",
+  "ghidra_name": "FUN_1000_044d",
+  "size_bytes": 0,
+  "spills_into": [],
+  "callers": [
+   "26e0:0087"
   ],
   "callees": [],
   "unresolved_calls": 0,
@@ -439,7 +453,6 @@
   "callers": [
    "112a:0cac",
    "112a:109f",
-   "112a:38f4",
    "1dbc:06e0",
    "1dbc:08f6",
    "1dbc:0a37"
@@ -463,7 +476,6 @@
   "size_bytes": 29,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1f04:0799"
   ],
   "callees": [],
@@ -487,7 +499,6 @@
   "callers": [
    "1062:007f",
    "1062:00f6",
-   "112a:38f4",
    "15ef:0125",
    "168f:0528",
    "168f:055d",
@@ -513,7 +524,7 @@
   "size_bytes": 30,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
+   "1062:01c2",
    "1ecd:000a",
    "1f04:0047",
    "2436:000c"
@@ -540,7 +551,6 @@
    "112a:1527",
    "112a:2184",
    "112a:32e2",
-   "112a:38f4",
    "14ce:0aed",
    "1607:003d",
    "1617:0275",
@@ -566,7 +576,6 @@
   "size_bytes": 176,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "15d7:003f"
   ],
   "callees": [
@@ -729,6 +738,7 @@
    "1062:09d4"
   ],
   "callees": [
+   "1000:0531",
    "1062:005d",
    "1062:012b",
    "15d7:000f",
@@ -922,7 +932,8 @@
    "112a:245b",
    "112a:24bd",
    "112a:2998",
-   "112a:2e01"
+   "112a:2e01",
+   "112a:37bf"
   ],
   "callees": [
    "1f04:000b",
@@ -948,7 +959,6 @@
   "size_bytes": 101,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:23cf"
   ],
   "callees": [
@@ -976,7 +986,6 @@
   "callers": [
    "112a:0cac",
    "112a:109f",
-   "112a:38f4",
    "168f:0332",
    "1f04:0428"
   ],
@@ -1031,7 +1040,6 @@
    "1062:05ef",
    "112a:109f",
    "112a:17d6",
-   "112a:38f4",
    "168f:0ccd"
   ],
   "callees": [
@@ -1081,6 +1089,7 @@
   "size_bytes": 81,
   "spills_into": [],
   "callers": [
+   "112a:0569",
    "112a:1e9e"
   ],
   "callees": [
@@ -1104,6 +1113,7 @@
   "size_bytes": 161,
   "spills_into": [],
   "callers": [
+   "112a:0569",
    "112a:2e01"
   ],
   "callees": [
@@ -1134,15 +1144,19 @@
    "112a:1e9e",
    "112a:24bd",
    "112a:2998",
-   "112a:38f4",
    "1dbc:0174"
   ],
-  "callees": [],
+  "callees": [
+   "112a:0475",
+   "112a:04c7",
+   "1b34:1547",
+   "24cb:000e"
+  ],
   "unresolved_calls": 0,
   "indirect_calls": 0,
   "ints": [],
   "cluster": "seg_112a",
-  "depth": 0,
+  "depth": 4,
   "name": "",
   "status": "untouched",
   "engine": "",
@@ -1372,7 +1386,7 @@
   "indirect_calls": 0,
   "ints": [],
   "cluster": "seg_112a",
-  "depth": 4,
+  "depth": 5,
   "name": "",
   "status": "untouched",
   "engine": "",
@@ -1385,7 +1399,10 @@
   "ghidra_name": "FUN_112a_1e9e",
   "size_bytes": 741,
   "spills_into": [],
-  "callers": [],
+  "callers": [
+   "112a:2e01",
+   "112a:38f4"
+  ],
   "callees": [
    "1062:01a1",
    "112a:0006",
@@ -1501,7 +1518,8 @@
   "size_bytes": 714,
   "spills_into": [],
   "callers": [
-   "112a:3873"
+   "112a:3873",
+   "112a:38f4"
   ],
   "callees": [
    "1062:01a1",
@@ -1538,7 +1556,8 @@
   "size_bytes": 81,
   "spills_into": [],
   "callers": [
-   "112a:2e01"
+   "112a:2e01",
+   "112a:38f4"
   ],
   "callees": [],
   "unresolved_calls": 0,
@@ -1587,7 +1606,8 @@
   "size_bytes": 1128,
   "spills_into": [],
   "callers": [
-   "112a:2e01"
+   "112a:2e01",
+   "112a:38f4"
   ],
   "callees": [
    "1062:01a1",
@@ -1604,7 +1624,7 @@
   "indirect_calls": 0,
   "ints": [],
   "cluster": "seg_112a",
-  "depth": 4,
+  "depth": 5,
   "name": "",
   "status": "untouched",
   "engine": "",
@@ -1617,14 +1637,18 @@
   "ghidra_name": "FUN_112a_2e01",
   "size_bytes": 956,
   "spills_into": [],
-  "callers": [],
+  "callers": [
+   "112a:38f4"
+  ],
   "callees": [
    "1062:01a1",
    "112a:0006",
    "112a:001c",
    "112a:04c7",
+   "112a:1e9e",
    "112a:2788",
    "112a:2998",
+   "112a:37bf",
    "1b34:1547",
    "1f95:000f",
    "2282:041b",
@@ -1635,7 +1659,7 @@
   "indirect_calls": 0,
   "ints": [],
   "cluster": "seg_112a",
-  "depth": 5,
+  "depth": 13,
   "name": "",
   "status": "untouched",
   "engine": "",
@@ -1651,7 +1675,6 @@
   "callers": [
    "112a:005a",
    "112a:32e2",
-   "112a:38f4",
    "14ce:0aed"
   ],
   "callees": [
@@ -1675,7 +1698,9 @@
   "ghidra_name": "FUN_112a_32e2",
   "size_bytes": 1244,
   "spills_into": [],
-  "callers": [],
+  "callers": [
+   "112a:37bf"
+  ],
   "callees": [
    "1000:0550",
    "1062:01a1",
@@ -1693,6 +1718,31 @@
   "ints": [],
   "cluster": "seg_112a",
   "depth": 3,
+  "name": "",
+  "status": "untouched",
+  "engine": "",
+  "notes": ""
+ },
+ {
+  "addr": "112a:37bf",
+  "seg": "112a",
+  "off": "37bf",
+  "ghidra_name": "FUN_112a_37bf",
+  "size_bytes": 179,
+  "spills_into": [],
+  "callers": [
+   "112a:2e01",
+   "112a:38f4"
+  ],
+  "callees": [
+   "112a:001c",
+   "112a:32e2"
+  ],
+  "unresolved_calls": 0,
+  "indirect_calls": 0,
+  "ints": [],
+  "cluster": "seg_112a",
+  "depth": 4,
   "name": "",
   "status": "untouched",
   "engine": "",
@@ -1746,360 +1796,29 @@
   "off": "38f4",
   "ghidra_name": "FUN_112a_38f4",
   "size_bytes": 336,
-  "spills_into": [
-   "14ce",
-   "15d7",
-   "15ef",
-   "1607",
-   "1613",
-   "1617",
-   "168f",
-   "18dd",
-   "1b34",
-   "1c9c",
-   "1cc6",
-   "1d46",
-   "1d54",
-   "1dbc",
-   "1e68",
-   "1ecd",
-   "1f04",
-   "1f8c",
-   "1f95",
-   "1f9e",
-   "1fb1",
-   "1fc3",
-   "2004"
-  ],
+  "spills_into": [],
   "callers": [
    "1062:09d4"
   ],
   "callees": [
-   "1000:0312",
-   "1000:0395",
-   "1000:03c2",
-   "1000:0411",
-   "1000:0451",
-   "1000:04f4",
-   "1000:0512",
-   "1000:0531",
-   "1000:0550",
-   "1000:0570",
    "1062:01a1",
    "112a:0006",
-   "112a:005a",
-   "112a:00c0",
-   "112a:0329",
-   "112a:0569",
-   "112a:31be",
-   "14ce:0005",
-   "14ce:0055",
-   "14ce:0072",
-   "14ce:0295",
-   "14ce:044a",
-   "14ce:04b5",
-   "14ce:0ab7",
-   "14ce:0aed",
-   "15d7:0034",
-   "15d7:003f",
-   "15ef:0054",
-   "1607:0072",
-   "1607:009a",
-   "1613:000e",
-   "1613:0014",
-   "1613:0018",
-   "1613:0021",
-   "1613:002a",
-   "1613:0043",
-   "1617:0037",
-   "1617:00b7",
-   "168f:0000",
-   "168f:001d",
-   "168f:0045",
-   "168f:0089",
-   "168f:00c9",
-   "168f:0106",
-   "168f:0173",
-   "168f:01f2",
-   "168f:0263",
-   "168f:0332",
-   "168f:038b",
-   "168f:03c6",
-   "168f:0410",
-   "168f:0484",
-   "168f:0528",
-   "168f:055d",
+   "112a:1e9e",
+   "112a:24bd",
+   "112a:2788",
+   "112a:2998",
+   "112a:2e01",
+   "112a:37bf",
    "168f:05d4",
-   "168f:0762",
-   "168f:077e",
-   "168f:08c6",
-   "168f:0939",
-   "168f:09a9",
-   "168f:09d2",
-   "168f:0a97",
-   "168f:0c0b",
-   "168f:0c66",
-   "168f:0c7b",
-   "168f:0cb3",
-   "168f:0e85",
-   "168f:0ea1",
-   "168f:0f3a",
-   "168f:0f53",
-   "168f:0f68",
-   "168f:0fd9",
-   "168f:108c",
-   "168f:10b7",
-   "168f:10dc",
-   "168f:113b",
-   "168f:11f2",
-   "168f:120d",
-   "168f:12f1",
-   "168f:1438",
-   "168f:1480",
-   "168f:1559",
-   "168f:16ed",
-   "168f:179a",
-   "168f:1849",
-   "168f:186c",
-   "168f:1953",
-   "168f:19d5",
-   "168f:1bf0",
-   "168f:1cbf",
-   "168f:1d68",
-   "168f:1de3",
-   "168f:1e9e",
-   "168f:1ef4",
-   "168f:1f2e",
    "168f:1f9f",
-   "168f:1fc8",
-   "168f:2031",
-   "168f:2100",
-   "18dd:000b",
-   "18dd:00ac",
-   "18dd:00be",
-   "18dd:0125",
-   "18dd:0154",
-   "18dd:01ac",
-   "18dd:01f5",
-   "18dd:022a",
-   "18dd:0242",
-   "18dd:025e",
-   "18dd:027f",
-   "18dd:0288",
-   "18dd:0323",
-   "18dd:0384",
-   "18dd:0395",
-   "18dd:03bc",
-   "18dd:0418",
-   "18dd:0629",
-   "18dd:0942",
-   "18dd:0a75",
-   "18dd:0f62",
-   "18dd:1568",
-   "18dd:1ce6",
-   "18dd:1d03",
-   "18dd:1d49",
-   "18dd:1e18",
-   "18dd:20c8",
-   "18dd:218b",
-   "18dd:21cc",
-   "18dd:2239",
-   "18dd:2261",
-   "18dd:22f5",
-   "18dd:2489",
-   "18dd:254d",
-   "1b34:0003",
-   "1b34:0324",
-   "1b34:033b",
-   "1b34:035a",
-   "1b34:0382",
-   "1b34:03ab",
-   "1b34:03c2",
-   "1b34:0483",
-   "1b34:0563",
-   "1b34:077c",
-   "1b34:078e",
-   "1b34:0966",
-   "1b34:0b52",
-   "1b34:0caf",
-   "1b34:0ccd",
-   "1b34:0d47",
-   "1b34:0d52",
-   "1b34:0d5c",
-   "1b34:0d75",
-   "1b34:0f1e",
-   "1b34:0f9c",
-   "1b34:10b9",
-   "1b34:13e5",
-   "1b34:1504",
-   "1b34:1547",
-   "1b34:1564",
-   "1b34:159a",
-   "1b34:15f4",
-   "1c9c:000c",
-   "1c9c:004b",
-   "1c9c:0130",
-   "1c9c:01f5",
-   "1c9c:029b",
-   "1cc6:0008",
-   "1cc6:0034",
-   "1cc6:0222",
-   "1cc6:0250",
-   "1cc6:033e",
-   "1cc6:03f4",
-   "1cc6:04b7",
-   "1cc6:0572",
-   "1cc6:05eb",
-   "1cc6:06d0",
-   "1cc6:0766",
-   "1d54:000f",
-   "1d54:002c",
-   "1d54:006e",
-   "1d54:0103",
-   "1d54:01b4",
-   "1d54:0211",
-   "1d54:0243",
-   "1d54:02f1",
-   "1d54:03ee",
-   "1d54:04a4",
-   "1d54:050d",
-   "1d54:05e6",
-   "1d54:0614",
-   "1d54:0645",
-   "1d54:0674",
-   "1dbc:008d",
-   "1dbc:0174",
-   "1dbc:056d",
-   "1dbc:05e8",
-   "1dbc:065e",
-   "1dbc:06ab",
-   "1dbc:06e0",
-   "1e68:000d",
-   "1ecd:000a",
-   "1f04:000b",
-   "1f04:0047",
-   "1f04:00a7",
-   "1f04:01d4",
-   "1f04:0204",
-   "1f04:0428",
-   "1f04:04c5",
-   "1f04:0516",
-   "1f04:0579",
-   "1f04:0799",
-   "1f8c:0063",
-   "1f8c:0078",
-   "1f8c:0085",
-   "1f95:000f",
-   "1fb1:0000",
-   "1fb1:0036",
-   "1fb1:0052",
-   "1fb1:006e",
-   "1fb1:007c",
-   "1fb1:00b5",
-   "2004:0008",
-   "2004:001b",
-   "2004:0059",
-   "2004:0096",
-   "2004:00dd",
-   "2004:0126",
-   "2004:0190",
-   "2004:01f9",
-   "2004:0236",
-   "2004:02a9",
-   "2004:0322",
-   "2004:0415",
-   "2004:047e",
-   "2004:04e8",
-   "2004:06db",
-   "2073:000e",
-   "2073:0087",
-   "207c:0483",
-   "207c:050b",
-   "207c:059f",
-   "207c:06ad",
-   "2216:00e5",
-   "2216:0165",
-   "2216:01b4",
-   "2216:01cb",
-   "2238:004e",
-   "2238:005b",
-   "223e:0365",
    "2282:041b",
-   "2307:0002",
-   "230e:0033",
-   "2315:0006",
-   "2315:0031",
-   "2315:0114",
-   "2315:0191",
-   "2315:022d",
-   "234a:000e",
-   "234f:0005",
-   "234f:0061",
-   "234f:0111",
-   "234f:019a",
-   "238d:0004",
-   "238f:000a",
-   "238f:0067",
-   "238f:007f",
-   "23c7:0001",
-   "23ce:0008",
-   "23dc:0318",
-   "2436:000c",
-   "247b:01b0",
-   "247b:01c3",
-   "247b:01d6",
-   "24cb:000e",
-   "24d0:0008",
-   "24d5:000a",
-   "24ff:002a",
-   "250a:000d",
-   "250a:00c2",
-   "2524:000e",
-   "2529:0014",
-   "2529:011f",
-   "2529:018e",
-   "2546:00f9",
-   "2546:0109",
-   "2546:01ad",
-   "2569:0003",
-   "2569:0045",
-   "256f:0091",
-   "25a8:0006",
-   "25ae:0008",
-   "25f6:003d",
-   "2642:000b",
-   "264b:000c",
-   "2658:0001",
-   "268b:000e",
-   "2690:000b",
-   "2693:0004",
-   "2695:000a",
-   "2699:000f",
-   "26b1:000c",
-   "2735:000d",
-   "2768:0001",
-   "276c:0006",
-   "2781:000f",
-   "2784:0000",
-   "2784:0073",
-   "278c:000c",
-   "278c:001e",
-   "278e:000f",
-   "279c:0031",
-   "27a5:0005",
-   "27af:000a",
-   "27b2:0004",
-   "27b5:0011",
-   "27ba:0006"
+   "256f:0091"
   ],
   "unresolved_calls": 0,
   "indirect_calls": 0,
-  "ints": [
-   "21",
-   "f1"
-  ],
+  "ints": [],
   "cluster": "seg_112a",
-  "depth": 13,
+  "depth": 14,
   "name": "",
   "status": "untouched",
   "engine": "",
@@ -2113,7 +1832,6 @@
   "size_bytes": 79,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "14ce:0072",
    "14ce:0295",
    "14ce:04b5"
@@ -2139,7 +1857,6 @@
   "size_bytes": 28,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "14ce:0072",
    "14ce:0295",
    "14ce:04b5"
@@ -2165,7 +1882,6 @@
   "size_bytes": 546,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "14ce:0524"
   ],
   "callees": [
@@ -2192,7 +1908,6 @@
   "size_bytes": 436,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "14ce:0524"
   ],
   "callees": [
@@ -2219,7 +1934,6 @@
   "size_bytes": 106,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "14ce:0524"
   ],
   "callees": [],
@@ -2241,7 +1955,6 @@
   "size_bytes": 110,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "14ce:0524"
   ],
   "callees": [
@@ -2305,7 +2018,6 @@
   "size_bytes": 53,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "14ce:0d6a"
   ],
   "callees": [
@@ -2330,7 +2042,6 @@
   "size_bytes": 636,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "14ce:0d6a"
   ],
   "callees": [
@@ -2417,7 +2128,6 @@
   "spills_into": [],
   "callers": [
    "1062:005d",
-   "112a:38f4",
    "168f:0263"
   ],
   "callees": [
@@ -2444,7 +2154,6 @@
   "callers": [
    "1062:005d",
    "1062:09d4",
-   "112a:38f4",
    "1607:0072",
    "1607:009a",
    "168f:0263"
@@ -2477,7 +2186,6 @@
   "size_bytes": 97,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "15ef:011b"
   ],
   "callees": [
@@ -2594,7 +2302,6 @@
   "size_bytes": 39,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "15d7:000f"
   ],
   "callees": [
@@ -2618,7 +2325,6 @@
   "size_bytes": 39,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "15d7:000f"
   ],
   "callees": [
@@ -2642,7 +2348,6 @@
   "size_bytes": 5,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1613:0018",
    "1613:002a"
   ],
@@ -2665,7 +2370,6 @@
   "size_bytes": 3,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1613:0021",
    "1613:002a"
   ],
@@ -2688,7 +2392,6 @@
   "size_bytes": 8,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1613:002a",
    "1613:0043"
   ],
@@ -2713,7 +2416,6 @@
   "size_bytes": 8,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1613:002a",
    "1613:0043"
   ],
@@ -2738,7 +2440,6 @@
   "size_bytes": 24,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1617:0103"
   ],
   "callees": [
@@ -2765,7 +2466,6 @@
   "size_bytes": 8,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1617:0103",
    "1617:0275"
   ],
@@ -2791,7 +2491,6 @@
   "size_bytes": 127,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1617:0103",
    "1617:0275"
   ],
@@ -2817,7 +2516,6 @@
   "size_bytes": 75,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1617:0103",
    "1617:0275"
   ],
@@ -2905,7 +2603,6 @@
   "size_bytes": 28,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:12f1",
    "1b34:0003",
    "1b34:1143"
@@ -2929,7 +2626,6 @@
   "size_bytes": 39,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:16ed"
   ],
   "callees": [],
@@ -2951,7 +2647,6 @@
   "size_bytes": 67,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:0484"
   ],
   "callees": [],
@@ -2973,7 +2668,6 @@
   "size_bytes": 63,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:0173",
    "168f:01f2"
   ],
@@ -2996,7 +2690,6 @@
   "size_bytes": 60,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:0106",
    "168f:0173",
    "168f:01f2"
@@ -3020,7 +2713,6 @@
   "size_bytes": 108,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:0c66",
    "168f:0c7b",
    "168f:1849",
@@ -3048,7 +2740,6 @@
   "size_bytes": 126,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "18dd:10cf"
   ],
   "callees": [
@@ -3074,7 +2765,6 @@
   "size_bytes": 112,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:0410",
    "168f:0484",
    "1dbc:0a37"
@@ -3104,7 +2794,6 @@
   "callers": [
    "1062:0587",
    "1062:05ef",
-   "112a:38f4",
    "168f:0332",
    "1d54:006e",
    "1dbc:0174",
@@ -3151,7 +2840,6 @@
   "size_bytes": 88,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:0410"
   ],
   "callees": [
@@ -3178,7 +2866,6 @@
   "size_bytes": 58,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:0484"
   ],
   "callees": [],
@@ -3200,7 +2887,6 @@
   "size_bytes": 73,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:0484",
    "1dbc:05e8"
   ],
@@ -3223,7 +2909,6 @@
   "size_bytes": 115,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:0484",
    "1dbc:05e8"
   ],
@@ -3251,7 +2936,6 @@
   "size_bytes": 163,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:0ccd",
    "18dd:1f34"
   ],
@@ -3280,7 +2964,6 @@
   "size_bytes": 52,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1b34:13e5"
   ],
   "callees": [
@@ -3306,7 +2989,6 @@
   "spills_into": [],
   "callers": [
    "112a:03a1",
-   "112a:38f4",
    "168f:077e",
    "168f:0939",
    "1b34:0d5c",
@@ -3367,9 +3049,9 @@
   "size_bytes": 27,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "14ce:0d6a",
    "168f:12f1",
+   "168f:1cbf",
    "1b34:0f1e",
    "1cc6:0250",
    "1d54:0243",
@@ -3398,7 +3080,6 @@
   "size_bytes": 327,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1b34:159a"
   ],
   "callees": [
@@ -3424,7 +3105,6 @@
   "size_bytes": 114,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:1f2e"
   ],
   "callees": [
@@ -3448,7 +3128,6 @@
   "size_bytes": 111,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:1559",
    "168f:23cf"
   ],
@@ -3473,7 +3152,6 @@
   "size_bytes": 40,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:0ccd"
   ],
   "callees": [
@@ -3497,7 +3175,6 @@
   "size_bytes": 98,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:0a35",
    "168f:0a97"
   ],
@@ -3549,7 +3226,6 @@
    "112a:005a",
    "112a:2184",
    "112a:32e2",
-   "112a:38f4",
    "14ce:0d6a",
    "18dd:0c13",
    "18dd:1d49"
@@ -3580,7 +3256,6 @@
   "size_bytes": 90,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:0cb3"
   ],
   "callees": [],
@@ -3602,7 +3277,6 @@
   "size_bytes": 20,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:0263",
    "168f:1849",
    "1dbc:08f6"
@@ -3629,7 +3303,6 @@
   "size_bytes": 34,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:179a"
   ],
   "callees": [
@@ -3656,7 +3329,6 @@
   "spills_into": [],
   "callers": [
    "1062:05ef",
-   "112a:38f4",
    "168f:1849",
    "1dbc:08f6"
   ],
@@ -3720,7 +3392,6 @@
   "size_bytes": 27,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:0ea1"
   ],
   "callees": [
@@ -3744,7 +3415,6 @@
   "size_bytes": 152,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:0263"
   ],
   "callees": [
@@ -3769,7 +3439,6 @@
   "size_bytes": 24,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:0ccd",
    "18dd:0e93"
   ],
@@ -3794,7 +3463,6 @@
   "size_bytes": 20,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:10dc",
    "168f:113b"
   ],
@@ -3817,7 +3485,6 @@
   "size_bytes": 112,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:0fd9",
    "168f:120d",
    "168f:12f1",
@@ -3848,7 +3515,6 @@
   "size_bytes": 178,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:0ccd",
    "18dd:1f34"
   ],
@@ -3875,7 +3541,6 @@
   "size_bytes": 42,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:113b",
    "168f:2100",
    "18dd:0e30"
@@ -3899,7 +3564,6 @@
   "size_bytes": 36,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:0fd9",
    "168f:11f2",
    "168f:2100",
@@ -3925,7 +3589,6 @@
   "size_bytes": 94,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "18dd:0e30"
   ],
   "callees": [
@@ -3949,7 +3612,6 @@
   "size_bytes": 182,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:1de3",
    "1cc6:0250"
   ],
@@ -3975,7 +3637,6 @@
   "size_bytes": 26,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:179a",
    "168f:1d68",
    "168f:1de3",
@@ -4003,7 +3664,6 @@
   "size_bytes": 227,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:1438",
    "1cc6:0766"
   ],
@@ -4029,7 +3689,6 @@
   "size_bytes": 326,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:1438"
   ],
   "callees": [
@@ -4056,7 +3715,6 @@
   "size_bytes": 71,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:23cf"
   ],
   "callees": [
@@ -4081,7 +3739,6 @@
   "size_bytes": 216,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1cc6:0766"
   ],
   "callees": [
@@ -4106,7 +3763,6 @@
   "size_bytes": 403,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:179a"
   ],
   "callees": [
@@ -4140,7 +3796,6 @@
   "size_bytes": 172,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:1480",
    "168f:1559",
    "1cc6:05eb"
@@ -4166,7 +3821,6 @@
   "size_bytes": 174,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:1849",
    "168f:23cf"
   ],
@@ -4195,7 +3849,6 @@
   "size_bytes": 34,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:23cf"
   ],
   "callees": [
@@ -4222,7 +3875,6 @@
   "size_bytes": 126,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:19d5"
   ],
   "callees": [],
@@ -4263,7 +3915,6 @@
   "size_bytes": 129,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:19d5"
   ],
   "callees": [],
@@ -4285,7 +3936,6 @@
   "size_bytes": 339,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:1e9e"
   ],
   "callees": [
@@ -4312,7 +3962,9 @@
   "ghidra_name": "FUN_168f_1b29",
   "size_bytes": 93,
   "spills_into": [],
-  "callers": [],
+  "callers": [
+   "168f:1bf0"
+  ],
   "callees": [],
   "unresolved_calls": 0,
   "indirect_calls": 0,
@@ -4331,7 +3983,9 @@
   "ghidra_name": "FUN_168f_1b87",
   "size_bytes": 104,
   "spills_into": [],
-  "callers": [],
+  "callers": [
+   "168f:1bf0"
+  ],
   "callees": [],
   "unresolved_calls": 0,
   "indirect_calls": 0,
@@ -4351,10 +4005,11 @@
   "size_bytes": 206,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:1d68"
   ],
   "callees": [
+   "168f:1b29",
+   "168f:1b87",
    "1cc6:0250"
   ],
   "unresolved_calls": 0,
@@ -4375,10 +4030,10 @@
   "size_bytes": 168,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:1d68"
   ],
   "callees": [
+   "168f:0762",
    "1cc6:0250"
   ],
   "unresolved_calls": 0,
@@ -4399,7 +4054,6 @@
   "size_bytes": 122,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:1de3"
   ],
   "callees": [
@@ -4426,7 +4080,6 @@
   "size_bytes": 186,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:1e9e"
   ],
   "callees": [
@@ -4454,7 +4107,6 @@
   "size_bytes": 85,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:23cf"
   ],
   "callees": [
@@ -4479,7 +4131,6 @@
   "size_bytes": 57,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:0ccd",
    "18dd:15dc",
    "18dd:1f34"
@@ -4503,7 +4154,6 @@
   "size_bytes": 68,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:1559",
    "168f:23cf"
   ],
@@ -4553,7 +4203,6 @@
   "size_bytes": 104,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1b34:0966"
   ],
   "callees": [
@@ -4579,7 +4228,6 @@
   "size_bytes": 206,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:2100"
   ],
   "callees": [
@@ -4603,7 +4251,6 @@
   "size_bytes": 718,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:23cf"
   ],
   "callees": [
@@ -4675,7 +4322,6 @@
   "size_bytes": 160,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:0a35",
    "18dd:01f5"
   ],
@@ -4704,7 +4350,6 @@
   "size_bytes": 17,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "18dd:0e30",
    "18dd:10cf",
    "18dd:1116",
@@ -4738,7 +4383,6 @@
   "size_bytes": 102,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "18dd:01ac",
    "18dd:1246"
   ],
@@ -4761,7 +4405,6 @@
   "size_bytes": 46,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:0ccd",
    "18dd:01ac",
    "1dbc:08f6"
@@ -4785,7 +4428,6 @@
   "size_bytes": 87,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:0ccd",
    "18dd:01ac"
   ],
@@ -4810,7 +4452,6 @@
   "size_bytes": 72,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "18dd:01f5"
   ],
   "callees": [
@@ -4837,7 +4478,6 @@
   "size_bytes": 52,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:179a",
    "1dbc:08f6"
   ],
@@ -4864,7 +4504,6 @@
   "size_bytes": 23,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "18dd:0718",
    "18dd:0737",
    "18dd:07c9",
@@ -4913,7 +4552,6 @@
   "size_bytes": 27,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "18dd:0b81",
    "18dd:0c13",
    "18dd:0e93",
@@ -4942,7 +4580,6 @@
   "size_bytes": 32,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "18dd:0384",
    "18dd:0c13",
    "18dd:0f9d",
@@ -4969,7 +4606,6 @@
   "size_bytes": 8,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "18dd:0418",
    "18dd:04ca",
    "18dd:04fe",
@@ -5027,7 +4663,6 @@
   "size_bytes": 19,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "18dd:1597",
    "18dd:22f5"
   ],
@@ -5050,7 +4685,6 @@
   "size_bytes": 96,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "18dd:0395",
    "18dd:04ca",
    "18dd:04fe",
@@ -5077,7 +4711,6 @@
   "size_bytes": 16,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "18dd:0395",
    "18dd:04ca",
    "18dd:04fe",
@@ -5105,7 +4738,6 @@
   "size_bytes": 38,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "18dd:0418"
   ],
   "callees": [
@@ -5130,7 +4762,6 @@
   "size_bytes": 91,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "18dd:0418"
   ],
   "callees": [],
@@ -5152,7 +4783,6 @@
   "size_bytes": 46,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "18dd:04ca",
    "18dd:04fe",
    "18dd:0532",
@@ -5277,7 +4907,6 @@
   "size_bytes": 6,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "18dd:0154"
   ],
   "callees": [],
@@ -5422,7 +5051,6 @@
   "size_bytes": 207,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "14ce:0d6a",
    "1b34:0003"
   ],
@@ -5472,7 +5100,6 @@
   "size_bytes": 134,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1b34:0003"
   ],
   "callees": [
@@ -5642,7 +5269,6 @@
   "size_bytes": 58,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "18dd:0f9d"
   ],
   "callees": [],
@@ -5871,7 +5497,6 @@
   "size_bytes": 4,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "18dd:156d",
    "1d54:0614"
   ],
@@ -6072,7 +5697,6 @@
   "size_bytes": 19,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:0ccd"
   ],
   "callees": [],
@@ -6097,7 +5721,6 @@
    "112a:0cac",
    "112a:109f",
    "112a:27da",
-   "112a:38f4",
    "168f:0263",
    "18dd:0c13",
    "18dd:1d49",
@@ -6126,7 +5749,6 @@
   "size_bytes": 167,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "18dd:1e18",
    "18dd:1ff6"
   ],
@@ -6154,7 +5776,6 @@
   "size_bytes": 126,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:1fc8",
    "18dd:1ebb",
    "18dd:1f34"
@@ -6329,7 +5950,6 @@
   "size_bytes": 92,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "18dd:2489"
   ],
   "callees": [],
@@ -6351,7 +5971,6 @@
   "size_bytes": 64,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "18dd:2489"
   ],
   "callees": [
@@ -6375,7 +5994,6 @@
   "size_bytes": 108,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "18dd:2489"
   ],
   "callees": [
@@ -6401,7 +6019,6 @@
   "size_bytes": 39,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "18dd:2489"
   ],
   "callees": [],
@@ -6423,7 +6040,6 @@
   "size_bytes": 147,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "18dd:2489"
   ],
   "callees": [
@@ -6448,7 +6064,6 @@
   "size_bytes": 66,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "18dd:2489"
   ],
   "callees": [
@@ -6472,7 +6087,6 @@
   "size_bytes": 195,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "18dd:01ac",
    "18dd:254d"
   ],
@@ -6502,7 +6116,6 @@
   "size_bytes": 37,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:23cf"
   ],
   "callees": [
@@ -6526,7 +6139,6 @@
   "size_bytes": 800,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:23cf"
   ],
   "callees": [
@@ -6572,7 +6184,6 @@
    "112a:2184",
    "112a:27da",
    "112a:31be",
-   "112a:38f4",
    "1617:0103",
    "1617:0275",
    "168f:0332",
@@ -6604,7 +6215,6 @@
   "size_bytes": 30,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1b34:035a",
    "1b34:0f9c"
   ],
@@ -6630,7 +6240,6 @@
   "size_bytes": 19,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1b34:0f9c",
    "1b34:13e5"
   ],
@@ -6655,7 +6264,6 @@
   "size_bytes": 40,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1b34:03c2"
   ],
   "callees": [
@@ -6680,7 +6288,6 @@
   "size_bytes": 22,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1b34:03c2",
    "1b34:0483"
   ],
@@ -6703,7 +6310,6 @@
   "size_bytes": 192,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1b34:078e",
    "1b34:0b52"
   ],
@@ -6730,7 +6336,6 @@
   "size_bytes": 223,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "18dd:1d49",
    "1b34:078e",
    "1b34:0b52",
@@ -6758,7 +6363,6 @@
   "size_bytes": 536,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1b34:078e",
    "1b34:0b52"
   ],
@@ -6783,7 +6387,6 @@
   "size_bytes": 17,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:0c7b",
    "18dd:0c13",
    "1b34:0b52",
@@ -6808,7 +6411,6 @@
   "size_bytes": 471,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "18dd:0c13",
    "1b34:0966"
   ],
@@ -6836,7 +6438,6 @@
   "size_bytes": 491,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:23cf",
    "1b34:0caf"
   ],
@@ -6864,7 +6465,6 @@
   "size_bytes": 348,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:23cf",
    "1b34:0caf"
   ],
@@ -6893,7 +6493,6 @@
   "size_bytes": 29,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:23cf",
    "1b34:1143"
   ],
@@ -6919,7 +6518,6 @@
   "size_bytes": 121,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1b34:0d47",
    "1b34:0d52"
   ],
@@ -6950,7 +6548,6 @@
   "size_bytes": 10,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:1559"
   ],
   "callees": [
@@ -6974,7 +6571,6 @@
   "size_bytes": 9,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:1559"
   ],
   "callees": [
@@ -6998,7 +6594,6 @@
   "size_bytes": 24,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:0f68",
    "168f:120d",
    "168f:12f1",
@@ -7027,7 +6622,6 @@
   "size_bytes": 424,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1b34:0f9c",
    "1b34:1143"
   ],
@@ -7056,7 +6650,6 @@
   "size_bytes": 125,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1b34:0f9c",
    "1b34:13e5"
   ],
@@ -7082,7 +6675,6 @@
   "size_bytes": 284,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1b34:13e5"
   ],
   "callees": [
@@ -7111,7 +6703,6 @@
   "size_bytes": 23,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1b34:0003"
   ],
   "callees": [
@@ -7173,7 +6764,6 @@
   "size_bytes": 286,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:1559",
    "168f:23cf"
   ],
@@ -7204,7 +6794,6 @@
   "size_bytes": 66,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1b34:159a"
   ],
   "callees": [
@@ -7230,6 +6819,7 @@
   "spills_into": [],
   "callers": [
    "1062:09d4",
+   "112a:0569",
    "112a:0cac",
    "112a:109f",
    "112a:17d6",
@@ -7237,7 +6827,6 @@
    "112a:24bd",
    "112a:2998",
    "112a:2e01",
-   "112a:38f4",
    "168f:1559",
    "1b34:1143",
    "1b34:159a"
@@ -7263,7 +6852,6 @@
   "size_bytes": 53,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1b34:159a"
   ],
   "callees": [
@@ -7288,7 +6876,6 @@
   "size_bytes": 89,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1dbc:08f6"
   ],
   "callees": [
@@ -7318,7 +6905,6 @@
   "size_bytes": 126,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:23cf"
   ],
   "callees": [
@@ -7343,7 +6929,6 @@
   "size_bytes": 62,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1c9c:0130",
    "1c9c:01f5"
   ],
@@ -7369,7 +6954,6 @@
   "size_bytes": 228,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1c9c:0130",
    "1c9c:01f5"
   ],
@@ -7392,7 +6976,6 @@
   "size_bytes": 196,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:23cf",
    "1c9c:029b"
   ],
@@ -7419,7 +7002,6 @@
   "size_bytes": 165,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:23cf"
   ],
   "callees": [
@@ -7445,7 +7027,6 @@
   "size_bytes": 10,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:23cf"
   ],
   "callees": [
@@ -7469,7 +7050,6 @@
   "size_bytes": 43,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:1de3",
    "1cc6:0250"
   ],
@@ -7492,7 +7072,6 @@
   "size_bytes": 315,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1cc6:0250"
   ],
   "callees": [
@@ -7535,7 +7114,6 @@
   "size_bytes": 45,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1cc6:0250"
   ],
   "callees": [],
@@ -7557,7 +7135,6 @@
   "size_bytes": 237,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:1480",
    "168f:1bf0",
    "168f:1cbf",
@@ -7590,7 +7167,6 @@
   "size_bytes": 181,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1cc6:06d0"
   ],
   "callees": [],
@@ -7612,7 +7188,6 @@
   "size_bytes": 194,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1cc6:06d0"
   ],
   "callees": [
@@ -7636,7 +7211,6 @@
   "size_bytes": 186,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1cc6:06d0"
   ],
   "callees": [
@@ -7660,7 +7234,6 @@
   "size_bytes": 120,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1c9c:0130",
    "1c9c:01f5"
   ],
@@ -7685,7 +7258,6 @@
   "size_bytes": 228,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1cc6:0034",
    "1cc6:06d0"
   ],
@@ -7710,7 +7282,6 @@
   "size_bytes": 149,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:19d5"
   ],
   "callees": [
@@ -7737,7 +7308,6 @@
   "size_bytes": 160,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:19d5"
   ],
   "callees": [
@@ -7824,7 +7394,6 @@
   "size_bytes": 28,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "18dd:0879"
   ],
   "callees": [
@@ -7849,7 +7418,6 @@
   "spills_into": [],
   "callers": [
    "1062:09d4",
-   "112a:38f4",
    "18dd:084e",
    "1d54:006e"
   ],
@@ -7874,7 +7442,6 @@
   "size_bytes": 148,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "18dd:084e"
   ],
   "callees": [
@@ -7902,7 +7469,6 @@
   "size_bytes": 79,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "18dd:0718"
   ],
   "callees": [
@@ -7949,7 +7515,6 @@
   "size_bytes": 92,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "18dd:1f15"
   ],
   "callees": [
@@ -7973,7 +7538,6 @@
   "size_bytes": 49,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "18dd:1ef6",
    "1dbc:08f6"
   ],
@@ -7999,7 +7563,6 @@
   "size_bytes": 93,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1d54:02a1",
    "1d54:02f1"
   ],
@@ -8045,7 +7608,6 @@
   "size_bytes": 252,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1b34:0003"
   ],
   "callees": [
@@ -8073,7 +7635,6 @@
   "size_bytes": 181,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1d54:04a4"
   ],
   "callees": [
@@ -8098,7 +7659,6 @@
   "size_bytes": 104,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1b34:0003"
   ],
   "callees": [
@@ -8122,7 +7682,6 @@
   "size_bytes": 216,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1d54:05e6"
   ],
   "callees": [
@@ -8148,7 +7707,6 @@
   "size_bytes": 29,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1b34:0003"
   ],
   "callees": [
@@ -8172,7 +7730,6 @@
   "size_bytes": 48,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:23cf"
   ],
   "callees": [
@@ -8196,7 +7753,6 @@
   "size_bytes": 46,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:1d68"
   ],
   "callees": [],
@@ -8221,7 +7777,6 @@
    "1062:05ef",
    "1062:09d4",
    "112a:109f",
-   "112a:38f4",
    "168f:1559",
    "18dd:0942",
    "18dd:0a75",
@@ -8252,7 +7807,6 @@
   "size_bytes": 230,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1dbc:0490"
   ],
   "callees": [
@@ -8280,7 +7834,6 @@
    "112a:0cac",
    "112a:109f",
    "112a:1e9e",
-   "112a:38f4",
    "1b34:1143",
    "1dbc:0490"
   ],
@@ -8343,7 +7896,6 @@
   "size_bytes": 122,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "18dd:01f5"
   ],
   "callees": [],
@@ -8365,7 +7917,6 @@
   "size_bytes": 117,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1dbc:065e",
    "1dbc:08f6"
   ],
@@ -8391,7 +7942,6 @@
   "size_bytes": 76,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:0410"
   ],
   "callees": [
@@ -8416,7 +7966,6 @@
   "size_bytes": 52,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1dbc:08f6",
    "1dbc:0a37"
   ],
@@ -8439,7 +7988,6 @@
   "size_bytes": 533,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:0263"
   ],
   "callees": [
@@ -8535,7 +8083,6 @@
   "size_bytes": 1612,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1b34:0d75"
   ],
   "callees": [],
@@ -8558,7 +8105,6 @@
   "spills_into": [],
   "callers": [
    "1062:05ef",
-   "112a:38f4",
    "14ce:0524",
    "14ce:0ab7",
    "14ce:0d6a",
@@ -8583,10 +8129,10 @@
   "ints": [],
   "cluster": "seg_1ecd",
   "depth": 2,
-  "name": "",
-  "status": "untouched",
+  "name": "inferred_pak_load_entry",
+  "status": "emu-compared",
   "engine": "",
-  "notes": ""
+  "notes": "PAK entry loader (name,index)->far ptr; contracts/1ecd_000a.md. Unicorn + emulated int21h: 884/884 CD and 774/774 floppy entries pass (contents, in-place layout, resize); pointer fix-up checked on floppy RES.PAK#0. Not seen in DOSBox-X."
  },
  {
   "addr": "1f04:000b",
@@ -8598,7 +8144,6 @@
   "callers": [
    "1062:05ef",
    "112a:001c",
-   "112a:38f4",
    "14ce:0524",
    "18dd:0737",
    "18dd:07c9",
@@ -8627,7 +8172,6 @@
   "size_bytes": 95,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1f04:0204"
   ],
   "callees": [
@@ -8652,7 +8196,6 @@
   "size_bytes": 49,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:0263",
    "1f04:00d9"
   ],
@@ -8714,7 +8257,6 @@
    "112a:0cac",
    "112a:109f",
    "112a:24bd",
-   "112a:38f4",
    "168f:05d4",
    "168f:1f9f",
    "1f04:0428",
@@ -8741,7 +8283,6 @@
   "size_bytes": 547,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1f04:0428",
    "1f04:04c5"
   ],
@@ -8771,7 +8312,6 @@
   "spills_into": [],
   "callers": [
    "112a:24bd",
-   "112a:38f4",
    "18dd:1d49",
    "1f04:0579"
   ],
@@ -8801,7 +8341,6 @@
   "size_bytes": 80,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1f04:0516"
   ],
   "callees": [
@@ -8828,7 +8367,6 @@
   "spills_into": [],
   "callers": [
    "112a:24bd",
-   "112a:38f4",
    "168f:1fc8",
    "168f:23cf"
   ],
@@ -8857,7 +8395,6 @@
   "size_bytes": 543,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1b34:078e"
   ],
   "callees": [
@@ -8885,7 +8422,6 @@
   "size_bytes": 108,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1f04:0806"
   ],
   "callees": [
@@ -8957,7 +8493,6 @@
   "size_bytes": 20,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:0263"
   ],
   "callees": [
@@ -8981,7 +8516,6 @@
   "size_bytes": 12,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1f04:0204"
   ],
   "callees": [],
@@ -9003,7 +8537,6 @@
   "size_bytes": 25,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1f04:0516"
   ],
   "callees": [],
@@ -9032,7 +8565,6 @@
    "112a:24bd",
    "112a:2998",
    "112a:2e01",
-   "112a:38f4",
    "14ce:0524",
    "1617:0275",
    "1b34:0966",
@@ -9085,7 +8617,6 @@
   "size_bytes": 53,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:0ccd"
   ],
   "callees": [],
@@ -9110,7 +8641,6 @@
   "spills_into": [],
   "callers": [
    "1062:0587",
-   "112a:38f4",
    "14ce:0524",
    "18dd:0737",
    "1b34:1143",
@@ -9137,7 +8667,6 @@
   "size_bytes": 27,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "18dd:07c9"
   ],
   "callees": [],
@@ -9161,7 +8690,6 @@
   "size_bytes": 13,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:0263"
   ],
   "callees": [],
@@ -9187,7 +8715,6 @@
   "callers": [
    "112a:001c",
    "112a:109f",
-   "112a:38f4",
    "14ce:0524",
    "168f:0263",
    "168f:05d4",
@@ -9219,7 +8746,6 @@
   "spills_into": [],
   "callers": [
    "112a:001c",
-   "112a:38f4",
    "168f:1fc8",
    "18dd:0737",
    "18dd:07c9",
@@ -9309,7 +8835,6 @@
   "size_bytes": 18,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:0ccd"
   ],
   "callees": [],
@@ -9331,7 +8856,6 @@
   "size_bytes": 61,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1b34:0ccd"
   ],
   "callees": [],
@@ -9353,7 +8877,6 @@
   "size_bytes": 60,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1b34:0ccd"
   ],
   "callees": [],
@@ -9375,7 +8898,6 @@
   "size_bytes": 70,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1b34:0ccd"
   ],
   "callees": [],
@@ -9397,7 +8919,6 @@
   "size_bytes": 72,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1b34:0ccd"
   ],
   "callees": [],
@@ -9419,7 +8940,6 @@
   "size_bytes": 50,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:23cf"
   ],
   "callees": [],
@@ -9441,7 +8961,6 @@
   "size_bytes": 71,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1b34:0003"
   ],
   "callees": [
@@ -9484,7 +9003,6 @@
   "size_bytes": 60,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1b34:159a"
   ],
   "callees": [],
@@ -9506,7 +9024,6 @@
   "size_bytes": 114,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1b34:0003"
   ],
   "callees": [],
@@ -9528,7 +9045,6 @@
   "size_bytes": 120,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1b34:0003"
   ],
   "callees": [],
@@ -9550,7 +9066,6 @@
   "size_bytes": 95,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1b34:0003"
   ],
   "callees": [],
@@ -9610,7 +9125,6 @@
   "size_bytes": 104,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1d54:0211"
   ],
   "callees": [],
@@ -9632,7 +9146,6 @@
   "size_bytes": 105,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:0f3a"
   ],
   "callees": [],
@@ -9654,7 +9167,6 @@
   "size_bytes": 498,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1b34:0f1e"
   ],
   "callees": [],
@@ -9676,7 +9188,6 @@
   "size_bytes": 34,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:0ccd"
   ],
   "callees": [],
@@ -9700,7 +9211,6 @@
   "size_bytes": 50,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:1559",
    "18dd:0942",
    "18dd:0a12",
@@ -9764,7 +9274,6 @@
   "size_bytes": 17,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "18dd:0a12"
   ],
   "callees": [],
@@ -9838,7 +9347,6 @@
    "112a:2399",
    "112a:27da",
    "112a:32e2",
-   "112a:38f4",
    "14ce:0005",
    "14ce:0055",
    "14ce:04b5",
@@ -9872,7 +9380,6 @@
   "size_bytes": 147,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1b34:0d75"
   ],
   "callees": [
@@ -9896,7 +9403,6 @@
   "size_bytes": 269,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1b34:0d75"
   ],
   "callees": [
@@ -9920,7 +9426,6 @@
   "size_bytes": 146,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1b34:0d75"
   ],
   "callees": [],
@@ -10011,7 +9516,6 @@
   "size_bytes": 48,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:0263"
   ],
   "callees": [
@@ -10058,7 +9562,6 @@
   "size_bytes": 78,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1f04:0806"
   ],
   "callees": [
@@ -10083,7 +9586,6 @@
   "size_bytes": 22,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1dbc:0490",
    "1f04:00d9"
   ],
@@ -10108,7 +9610,6 @@
   "size_bytes": 60,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1f04:0806"
   ],
   "callees": [
@@ -10221,7 +9722,6 @@
   "size_bytes": 12,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:0263"
   ],
   "callees": [],
@@ -10247,7 +9747,6 @@
   "callers": [
    "1062:05ef",
    "112a:109f",
-   "112a:38f4",
    "1f04:000b"
   ],
   "callees": [],
@@ -10344,7 +9843,6 @@
   "size_bytes": 14,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:0263"
   ],
   "callees": [],
@@ -10483,7 +9981,6 @@
   "size_bytes": 109,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "15d7:0034"
   ],
   "callees": [
@@ -10533,7 +10030,6 @@
   "size_bytes": 23,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:0263"
   ],
   "callees": [],
@@ -10557,7 +10053,6 @@
   "size_bytes": 42,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:0a97",
    "18dd:000b",
    "1ecd:000a",
@@ -10574,10 +10069,10 @@
   ],
   "cluster": "seg_2315",
   "depth": 0,
-  "name": "",
-  "status": "untouched",
+  "name": "inferred_file_seek",
+  "status": "understood",
   "engine": "",
-  "notes": ""
+  "notes": "returns 0/-1 not position; contracts/2315_wrappers.md"
  },
  {
   "addr": "2315:0031",
@@ -10592,7 +10087,6 @@
    "112a:0716",
    "112a:0cac",
    "112a:109f",
-   "112a:38f4",
    "168f:0a97",
    "18dd:000b",
    "1ecd:000a",
@@ -10609,10 +10103,10 @@
   ],
   "cluster": "seg_2315",
   "depth": 0,
-  "name": "",
-  "status": "untouched",
+  "name": "inferred_file_open",
+  "status": "understood",
   "engine": "",
-  "notes": ""
+  "notes": "contracts/2315_wrappers.md; exercised via emu_loader"
  },
  {
   "addr": "2315:0114",
@@ -10623,7 +10117,6 @@
   "spills_into": [],
   "callers": [
    "112a:0cac",
-   "112a:38f4",
    "1dbc:0a37"
   ],
   "callees": [],
@@ -10650,7 +10143,6 @@
    "1062:0587",
    "112a:0716",
    "112a:109f",
-   "112a:38f4",
    "168f:0a97",
    "18dd:000b",
    "1dbc:08f6",
@@ -10668,10 +10160,10 @@
   ],
   "cluster": "seg_2315",
   "depth": 0,
-  "name": "",
-  "status": "untouched",
+  "name": "inferred_file_read",
+  "status": "understood",
   "engine": "",
-  "notes": ""
+  "notes": "48000-byte chunks, returns count; contracts/2315_wrappers.md"
  },
  {
   "addr": "2315:020e",
@@ -10730,7 +10222,6 @@
    "112a:0716",
    "112a:0cac",
    "112a:109f",
-   "112a:38f4",
    "168f:0263",
    "168f:0a97",
    "18dd:000b",
@@ -10747,10 +10238,10 @@
   ],
   "cluster": "seg_2315",
   "depth": 0,
-  "name": "",
-  "status": "untouched",
+  "name": "inferred_file_close",
+  "status": "understood",
   "engine": "",
-  "notes": ""
+  "notes": "contracts/2315_wrappers.md"
  },
  {
   "addr": "2315:0247",
@@ -10873,7 +10364,6 @@
   "size_bytes": 65,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "18dd:1722",
    "18dd:1b35",
    "1cc6:03f4",
@@ -10900,7 +10390,6 @@
   "spills_into": [],
   "callers": [
    "112a:17d6",
-   "112a:38f4",
    "1d54:000f",
    "1d54:002c",
    "1d54:006e",
@@ -10950,7 +10439,6 @@
   "size_bytes": 81,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1d54:0103",
    "1d54:0153"
   ],
@@ -11000,7 +10488,6 @@
   "size_bytes": 36,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:0263"
   ],
   "callees": [
@@ -11047,7 +10534,6 @@
   "size_bytes": 35,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1d54:006e"
   ],
   "callees": [],
@@ -11274,7 +10760,6 @@
   "size_bytes": 30,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1d54:03ee"
   ],
   "callees": [],
@@ -11297,7 +10782,6 @@
   "spills_into": [],
   "callers": [
    "1062:05ef",
-   "112a:38f4",
    "14ce:0d6a",
    "168f:0ccd",
    "1ecd:000a",
@@ -11313,10 +10797,10 @@
   ],
   "cluster": "seg_238f",
   "depth": 0,
-  "name": "",
-  "status": "untouched",
+  "name": "inferred_dos_alloc",
+  "status": "understood",
   "engine": "",
-  "notes": ""
+  "notes": "FFFF:FFFF = largest block; contracts/2315_wrappers.md"
  },
  {
   "addr": "238f:0067",
@@ -11327,7 +10811,6 @@
   "spills_into": [],
   "callers": [
    "1062:05ef",
-   "112a:38f4",
    "14ce:0524",
    "14ce:0d6a",
    "168f:0106",
@@ -11352,10 +10835,10 @@
   ],
   "cluster": "seg_238f",
   "depth": 0,
-  "name": "",
-  "status": "untouched",
+  "name": "inferred_dos_free",
+  "status": "understood",
   "engine": "",
-  "notes": ""
+  "notes": "contracts/2315_wrappers.md"
  },
  {
   "addr": "238f:007f",
@@ -11365,7 +10848,6 @@
   "size_bytes": 67,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1ecd:000a"
   ],
   "callees": [],
@@ -11376,10 +10858,10 @@
   ],
   "cluster": "seg_238f",
   "depth": 0,
-  "name": "",
-  "status": "untouched",
+  "name": "inferred_dos_resize",
+  "status": "understood",
   "engine": "",
-  "notes": ""
+  "notes": "contracts/2315_wrappers.md"
  },
  {
   "addr": "239b:0004",
@@ -11410,7 +10892,6 @@
   "size_bytes": 118,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1ecd:000a",
    "2436:000c",
    "2436:032c"
@@ -11421,10 +10902,10 @@
   "ints": [],
   "cluster": "seg_23c7",
   "depth": 0,
-  "name": "",
-  "status": "untouched",
+  "name": "inferred_add_default_extension",
+  "status": "understood",
   "engine": "",
-  "notes": ""
+  "notes": "contracts/2315_wrappers.md"
  },
  {
   "addr": "23ce:0008",
@@ -11435,7 +10916,6 @@
   "spills_into": [],
   "callers": [
    "112a:2184",
-   "112a:38f4",
    "14ce:0aed",
    "1f04:0428"
   ],
@@ -11513,10 +10993,10 @@
   "ints": [],
   "cluster": "seg_23dc",
   "depth": 0,
-  "name": "",
-  "status": "untouched",
+  "name": "confirmed_implode_build_tree",
+  "status": "emu-compared",
   "engine": "",
-  "notes": ""
+  "notes": "tree builder, see contracts/23dc_002d.md"
  },
  {
   "addr": "23dc:02af",
@@ -11534,10 +11014,10 @@
   "ints": [],
   "cluster": "seg_23dc",
   "depth": 0,
-  "name": "",
-  "status": "untouched",
+  "name": "confirmed_implode_decode_symbol",
+  "status": "emu-compared",
   "engine": "",
-  "notes": ""
+  "notes": "symbol decoder, see contracts/23dc_02af.md"
  },
  {
   "addr": "23dc:0318",
@@ -11549,7 +11029,6 @@
    "2436"
   ],
   "callers": [
-   "112a:38f4",
    "1ecd:000a",
    "2436:000c"
   ],
@@ -11562,10 +11041,10 @@
   "ints": [],
   "cluster": "seg_23dc",
   "depth": 1,
-  "name": "",
-  "status": "untouched",
+  "name": "confirmed_pak_implode",
+  "status": "emu-compared",
   "engine": "",
-  "notes": ""
+  "notes": "PAK type-1 implode decoder; contracts/23dc_0318.md; Unicorn: 778/778 CD + 677/677 floppy identical to tools/pakdec.py. Callers 1ecd:000a, 2436:000c."
  },
  {
   "addr": "2436:000c",
@@ -11575,7 +11054,6 @@
   "size_bytes": 799,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "14ce:0524",
    "18dd:0737",
    "18dd:07c9",
@@ -11601,10 +11079,10 @@
   "ints": [],
   "cluster": "seg_2436",
   "depth": 2,
-  "name": "",
-  "status": "untouched",
+  "name": "inferred_pak_load_entry_into",
+  "status": "understood",
   "engine": "",
-  "notes": ""
+  "notes": "same as 1ecd:000a into a caller buffer, temp scratch block; contracts/2436_000c.md. Read only, not emulated."
  },
  {
   "addr": "2436:032c",
@@ -11639,7 +11117,6 @@
   "size_bytes": 18,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "14ce:0295",
    "14ce:0aed",
    "1b34:033b"
@@ -11663,7 +11140,6 @@
   "size_bytes": 18,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "14ce:0072",
    "14ce:0aed",
    "1b34:033b"
@@ -11687,7 +11163,6 @@
   "size_bytes": 822,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1b34:13e5"
   ],
   "callees": [],
@@ -11710,11 +11185,11 @@
   "spills_into": [],
   "callers": [
    "1062:09d4",
+   "112a:0569",
    "112a:1e9e",
    "112a:2998",
    "112a:2e01",
    "112a:32e2",
-   "112a:38f4",
    "14ce:04b5",
    "1617:0103",
    "168f:1559",
@@ -11761,7 +11236,6 @@
   "size_bytes": 81,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1d46:007e",
    "1d46:00b6"
   ],
@@ -11785,7 +11259,6 @@
   "spills_into": [],
   "callers": [
    "112a:00c0",
-   "112a:38f4",
    "1617:0037",
    "1b34:15f4",
    "1d54:02f1",
@@ -11836,7 +11309,6 @@
   "callers": [
    "112a:00c0",
    "112a:0979",
-   "112a:38f4",
    "1617:0037",
    "1b34:10b9",
    "1dbc:008d",
@@ -11861,7 +11333,6 @@
   "size_bytes": 69,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1d54:02f1",
    "1d54:050d"
   ],
@@ -11922,7 +11393,6 @@
   "size_bytes": 11,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1d54:02f1",
    "1d54:050d"
   ],
@@ -11986,7 +11456,6 @@
    "112a:084d",
    "112a:1527",
    "112a:27da",
-   "112a:38f4",
    "14ce:0d6a",
    "1617:0275",
    "1b34:15f4",
@@ -12020,7 +11489,6 @@
    "112a:2184",
    "112a:27da",
    "112a:31be",
-   "112a:38f4",
    "1617:0103",
    "1617:0275",
    "168f:0332",
@@ -12049,7 +11517,6 @@
   "size_bytes": 91,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1b34:0324"
   ],
   "callees": [],
@@ -12096,7 +11563,6 @@
    "112a:0979",
    "112a:2184",
    "112a:32e2",
-   "112a:38f4",
    "14ce:0aed",
    "1617:0103",
    "1617:0275",
@@ -12194,7 +11660,6 @@
   "callers": [
    "1062:09d4",
    "112a:109f",
-   "112a:38f4",
    "1617:0275",
    "1b34:0003",
    "1b34:1143",
@@ -12233,7 +11698,6 @@
    "112a:2998",
    "112a:2e01",
    "112a:32e2",
-   "112a:38f4",
    "14ce:0072",
    "14ce:0295",
    "14ce:0524",
@@ -12287,7 +11751,6 @@
   "size_bytes": 44,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "18dd:0a12",
    "1d54:0674"
   ],
@@ -12348,7 +11811,6 @@
   "size_bytes": 65,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "15d7:000f"
   ],
   "callees": [
@@ -12376,7 +11838,6 @@
   "size_bytes": 25,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "15d7:0034"
   ],
   "callees": [
@@ -12521,7 +11982,6 @@
    "2670:0007",
    "2675:0003",
    "26a1:0003",
-   "26e0:0087",
    "2781:000f",
    "278e:0043",
    "279c:0031"
@@ -12567,7 +12027,6 @@
    "1000:0000",
    "1062:005d",
    "1062:09d4",
-   "112a:38f4",
    "168f:0263"
   ],
   "callees": [
@@ -12611,11 +12070,9 @@
   "spills_into": [],
   "callers": [
    "1000:02ce",
-   "112a:38f4",
    "15d7:003f",
    "1f9e:000b",
    "262e:0009",
-   "26e0:0087",
    "276c:0006"
   ],
   "callees": [
@@ -12640,7 +12097,6 @@
   "spills_into": [],
   "callers": [
    "25ae:0209",
-   "26e0:0087",
    "2735:00be",
    "2735:0136"
   ],
@@ -12786,7 +12242,6 @@
   "size_bytes": 70,
   "spills_into": [],
   "callers": [
-   "26e0:0087",
    "2735:0136"
   ],
   "callees": [
@@ -12910,7 +12365,6 @@
   "size_bytes": 364,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1f9e:000b"
   ],
   "callees": [
@@ -13108,7 +12562,6 @@
   "size_bytes": 48,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1f9e:000b"
   ],
   "callees": [
@@ -13159,7 +12612,6 @@
   "size_bytes": 196,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1f9e:000b"
   ],
   "callees": [
@@ -13184,7 +12636,6 @@
   "size_bytes": 31,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1f9e:000b",
    "264b:000c"
   ],
@@ -13292,7 +12743,8 @@
   "callers": [
    "2678:0084",
    "2678:00b1",
-   "2678:00d1"
+   "2678:00d1",
+   "26e0:0087"
   ],
   "callees": [],
   "unresolved_calls": 0,
@@ -13400,9 +12852,7 @@
    "112a:0716",
    "112a:0cac",
    "112a:109f",
-   "112a:38f4",
    "15d7:003f",
-   "26e0:0087",
    "276c:0006",
    "27ba:0006"
   ],
@@ -13449,7 +12899,6 @@
   "callers": [
    "1062:09d4",
    "112a:109f",
-   "112a:38f4",
    "168f:0263",
    "1f04:00d9"
   ],
@@ -13472,9 +12921,7 @@
   "size_bytes": 37,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1f04:0047",
-   "26e0:0087",
    "27ba:0006"
   ],
   "callees": [],
@@ -13496,7 +12943,6 @@
   "size_bytes": 37,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:09a9",
    "168f:0fd9",
    "2695:0030"
@@ -13545,7 +12991,6 @@
    "1062:09d4",
    "112a:0979",
    "112a:109f",
-   "112a:38f4",
    "14ce:0524",
    "14ce:0ab7",
    "168f:08c6",
@@ -13651,7 +13096,6 @@
    "1062:01c2",
    "1062:09d4",
    "112a:0cac",
-   "112a:38f4",
    "168f:0263"
   ],
   "callees": [
@@ -13772,7 +13216,9 @@
   "ghidra_name": "FUN_26e0_000b",
   "size_bytes": 40,
   "spills_into": [],
-  "callers": [],
+  "callers": [
+   "26e0:0087"
+  ],
   "callees": [],
   "unresolved_calls": 0,
   "indirect_calls": 0,
@@ -13793,6 +13239,27 @@
   "spills_into": [],
   "callers": [
    "26b1:000c"
+  ],
+  "callees": [],
+  "unresolved_calls": 0,
+  "indirect_calls": 0,
+  "ints": [],
+  "cluster": "seg_26e0",
+  "depth": 0,
+  "name": "",
+  "status": "untouched",
+  "engine": "",
+  "notes": ""
+ },
+ {
+  "addr": "26e0:004a",
+  "seg": "26e0",
+  "off": "004a",
+  "ghidra_name": "FUN_26e0_004a",
+  "size_bytes": 12,
+  "spills_into": [],
+  "callers": [
+   "26e0:0087"
   ],
   "callees": [],
   "unresolved_calls": 0,
@@ -13853,55 +13320,21 @@
   "off": "0087",
   "ghidra_name": "FUN_26e0_0087",
   "size_bytes": 1224,
-  "spills_into": [
-   "2735",
-   "2768",
-   "2769",
-   "276c",
-   "2781",
-   "2784",
-   "278c",
-   "278e",
-   "279c",
-   "27a5",
-   "27af",
-   "27b2",
-   "27b5",
-   "27b8",
-   "27ba",
-   "27bd",
-   "27c4"
-  ],
+  "spills_into": [],
   "callers": [],
   "callees": [
-   "1000:0395",
-   "1000:03f0",
-   "1000:0411",
-   "25a4:000a",
-   "25ae:0008",
-   "25ae:001d",
-   "25df:0098",
-   "268b:000e",
-   "2693:0004",
+   "1000:044d",
+   "2678:0000",
+   "26e0:000b",
+   "26e0:004a",
    "26e0:0057",
-   "26e0:0060",
-   "2735:001f",
-   "2735:00be",
-   "2735:0136",
-   "2735:021b",
-   "2735:02e7",
-   "278e:0043",
-   "27a5:004c",
-   "27b8:0009",
-   "27ba:0006"
+   "26e0:0060"
   ],
   "unresolved_calls": 0,
   "indirect_calls": 0,
-  "ints": [
-   "21"
-  ],
+  "ints": [],
   "cluster": "seg_26e0",
-  "depth": 7,
+  "depth": 1,
   "name": "",
   "status": "untouched",
   "engine": "",
@@ -13915,7 +13348,6 @@
   "size_bytes": 17,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "15d7:003f",
    "262e:0009"
   ],
@@ -13940,7 +13372,6 @@
   "size_bytes": 158,
   "spills_into": [],
   "callers": [
-   "26e0:0087",
    "2735:021b"
   ],
   "callees": [
@@ -13964,7 +13395,6 @@
   "size_bytes": 119,
   "spills_into": [],
   "callers": [
-   "26e0:0087",
    "2735:021b"
   ],
   "callees": [
@@ -13990,7 +13420,6 @@
   "size_bytes": 228,
   "spills_into": [],
   "callers": [
-   "26e0:0087",
    "2735:02e7"
   ],
   "callees": [
@@ -14016,7 +13445,6 @@
   "size_bytes": 203,
   "spills_into": [],
   "callers": [
-   "26e0:0087",
    "2735:02e7"
   ],
   "callees": [
@@ -14043,7 +13471,6 @@
   "size_bytes": 73,
   "spills_into": [],
   "callers": [
-   "26e0:0087",
    "2735:000d"
   ],
   "callees": [
@@ -14069,7 +13496,6 @@
   "size_bytes": 15,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1dbc:06e0"
   ],
   "callees": [],
@@ -14139,7 +13565,6 @@
    "2781"
   ],
   "callers": [
-   "112a:38f4",
    "15d7:003f"
   ],
   "callees": [
@@ -14165,7 +13590,6 @@
   "size_bytes": 32,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1f9e:000b"
   ],
   "callees": [
@@ -14191,7 +13615,6 @@
   "size_bytes": 114,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "15d7:003f"
   ],
   "callees": [],
@@ -14213,7 +13636,6 @@
   "size_bytes": 11,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "15d7:003f"
   ],
   "callees": [],
@@ -14237,7 +13659,6 @@
   "size_bytes": 17,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1f8c:003f"
   ],
   "callees": [],
@@ -14261,7 +13682,6 @@
   "size_bytes": 16,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "1f8c:003f",
    "1f8c:0063"
   ],
@@ -14287,7 +13707,6 @@
   "spills_into": [],
   "callers": [
    "1062:012b",
-   "112a:38f4",
    "15ef:0125"
   ],
   "callees": [
@@ -14312,7 +13731,6 @@
   "size_bytes": 156,
   "spills_into": [],
   "callers": [
-   "26e0:0087",
    "278e:000f"
   ],
   "callees": [
@@ -14336,7 +13754,6 @@
   "size_bytes": 99,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "15ef:00b6"
   ],
   "callees": [
@@ -14362,7 +13779,6 @@
   "size_bytes": 164,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "15ef:0054"
   ],
   "callees": [
@@ -14386,7 +13802,6 @@
   "size_bytes": 0,
   "spills_into": [],
   "callers": [
-   "26e0:0087",
    "27a5:0005"
   ],
   "callees": [],
@@ -14408,7 +13823,6 @@
   "size_bytes": 41,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:2031"
   ],
   "callees": [],
@@ -14430,7 +13844,6 @@
   "size_bytes": 43,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "15ef:00b6"
   ],
   "callees": [],
@@ -14452,7 +13865,6 @@
   "size_bytes": 39,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "168f:0762",
    "168f:0ccd"
   ],
@@ -14477,7 +13889,6 @@
   "size_bytes": 28,
   "spills_into": [],
   "callers": [
-   "26e0:0087",
    "278e:000f"
   ],
   "callees": [],
@@ -14499,9 +13910,7 @@
   "size_bytes": 55,
   "spills_into": [],
   "callers": [
-   "112a:38f4",
    "15d7:003f",
-   "26e0:0087",
    "276c:0006"
   ],
   "callees": [

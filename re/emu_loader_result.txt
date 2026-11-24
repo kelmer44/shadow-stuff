@@ -1,0 +1,6 @@
+== SHADOWCD/SHADOW
+entries run 884: all checks passed 884, with a failed check 0
+entries with a non-zero first dword (extension header): []
+== SHADOW
+entries run 774: all checks passed 774, with a failed check 0
+entries with a non-zero first dword (extension header): [('RES.PAK', 0, 4, 93167)]
