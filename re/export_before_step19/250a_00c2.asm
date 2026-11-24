@@ -1,0 +1,6 @@
+250a:00c2: PUSH BP 
+250a:00c3: MOV BP,SP 
+250a:00c5: MOV AX,word ptr [BP + 0x6] 
+250a:00c8: MOV CS:[0xc],AL 
+250a:00cc: POP BP 
+250a:00cd: RETF 

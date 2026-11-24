@@ -1,0 +1,49 @@
+23dc:02af: PUSH DI 
+23dc:02b0: PUSH ES 
+23dc:02b1: XOR DI,DI 
+23dc:02b3: MOV ES,BX 
+23dc:02b5: XOR BX,BX 
+23dc:02b7: TEST DX,0x1 
+23dc:02bb: JZ 0x2000:40a8 
+23dc:02bd: MOV CL,0x1 
+23dc:02bf: SHR DX,CL 
+23dc:02c1: SUB CH,CL 
+23dc:02c3: JNS 0x2000:4091 
+23dc:02c5: ADD CH,0x8 
+23dc:02c8: MOV CL,CH 
+23dc:02ca: XOR AH,AH 
+23dc:02cc: LODSB SI 
+23dc:02cd: SHL AX,CL 
+23dc:02cf: OR DX,AX 
+23dc:02d1: XOR AX,AX 
+23dc:02d3: MOV AL,byte ptr ES:[DI] 
+23dc:02d6: TEST byte ptr ES:[DI + 0x2],0x1 
+23dc:02db: JNZ 0x2000:40d3 
+23dc:02dd: MOV BX,AX 
+23dc:02df: SHL BX,0x1 
+23dc:02e1: ADD AX,BX 
+23dc:02e3: ADD DI,AX 
+23dc:02e5: JMP 0x2000:40d1 
+23dc:02e8: MOV CL,0x1 
+23dc:02ea: SHR DX,CL 
+23dc:02ec: SUB CH,CL 
+23dc:02ee: JNS 0x2000:40bc 
+23dc:02f0: ADD CH,0x8 
+23dc:02f3: MOV CL,CH 
+23dc:02f5: XOR AH,AH 
+23dc:02f7: LODSB SI 
+23dc:02f8: SHL AX,CL 
+23dc:02fa: OR DX,AX 
+23dc:02fc: XOR AX,AX 
+23dc:02fe: MOV AL,byte ptr ES:[DI + 0x1] 
+23dc:0302: TEST byte ptr ES:[DI + 0x2],0x2 
+23dc:0307: JNZ 0x2000:40d3 
+23dc:0309: MOV BX,AX 
+23dc:030b: SHL AX,0x1 
+23dc:030d: ADD AX,BX 
+23dc:030f: ADD DI,AX 
+23dc:0311: JMP 0x2000:4075 
+23dc:0313: XOR AH,AH 
+23dc:0315: POP ES 
+23dc:0316: POP DI 
+23dc:0317: RET 

@@ -1,0 +1,13 @@
+27b8:0009: PUSH BP 
+27b8:000a: MOV BP,SP 
+27b8:000c: PUSH SI 
+27b8:000d: MOV AX,ES 
+27b8:000f: LES SI,[BP + 0x6] 
+27b8:0012: MOV word ptr ES:[SI],AX 
+27b8:0015: MOV word ptr ES:[SI + 0x2],CS 
+27b8:0019: MOV word ptr ES:[SI + 0x4],SS 
+27b8:001d: MOV word ptr ES:[SI + 0x6],DS 
+27b8:0021: MOV ES,AX 
+27b8:0023: POP SI 
+27b8:0024: POP BP 
+27b8:0025: RETF 

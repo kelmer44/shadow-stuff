@@ -1,0 +1,132 @@
+265a:0001: PUSH BP 
+265a:0002: MOV BP,SP 
+265a:0004: SUB SP,0x8e 
+265a:0008: PUSH SI 
+265a:0009: PUSH DI 
+265a:000a: MOV AX,word ptr [BP + 0xc] 
+265a:000d: INC AX 
+265a:000e: CMP AX,0x2 
+265a:0011: JNC 0x2000:65b8 
+265a:0013: XOR AX,AX 
+265a:0015: JMP 0x2000:6701 
+265a:0018: MOV BX,word ptr [BP + 0x6] 
+265a:001b: SHL BX,0x1 
+265a:001d: TEST word ptr [BX + 0x5c8e],0x8000 
+265a:0023: JZ 0x2000:65dc 
+265a:0025: PUSH word ptr [BP + 0xc] 
+265a:0028: PUSH word ptr [BP + 0xa] 
+265a:002b: PUSH word ptr [BP + 0x8] 
+265a:002e: PUSH word ptr [BP + 0x6] 
+265a:0031: CALLF 0x2000:6707 
+265a:0036: ADD SP,0x8 
+265a:0039: JMP 0x2000:6701 
+265a:003c: MOV BX,word ptr [BP + 0x6] 
+265a:003f: SHL BX,0x1 
+265a:0041: AND word ptr [BX + 0x5c8e],0xfdff 
+265a:0047: LES BX,[BP + 0x8] 
+265a:004a: MOV word ptr [BP + 0xff7c],ES 
+265a:004e: MOV word ptr [BP + 0xff7a],BX 
+265a:0052: MOV AX,word ptr [BP + 0xc] 
+265a:0055: MOV word ptr [BP + 0xff76],AX 
+265a:0059: MOV BX,SS 
+265a:005b: MOV ES,BX 
+265a:005d: LEA BX,[BP + 0xff7e] 
+265a:0061: MOV word ptr [BP + 0xff74],ES 
+265a:0065: MOV word ptr [BP + 0xff72],BX 
+265a:0069: JMP 0x2000:66ad 
+265a:006c: DEC word ptr [BP + 0xff76] 
+265a:0070: LES BX,[BP + 0xff7a] 
+265a:0074: INC word ptr [BP + 0xff7a] 
+265a:0078: MOV AL,byte ptr ES:[BX] 
+265a:007b: MOV byte ptr [BP + 0xff79],AL 
+265a:007f: CMP AL,0xa 
+265a:0081: JNZ 0x2000:662f 
+265a:0083: LES BX,[BP + 0xff72] 
+265a:0087: MOV byte ptr ES:[BX],0xd 
+265a:008b: INC word ptr [BP + 0xff72] 
+265a:008f: MOV AL,byte ptr [BP + 0xff79] 
+265a:0093: LES BX,[BP + 0xff72] 
+265a:0097: MOV byte ptr ES:[BX],AL 
+265a:009a: INC word ptr [BP + 0xff72] 
+265a:009e: MOV AX,word ptr [BP + 0xff72] 
+265a:00a2: MOV CX,SS 
+265a:00a4: LEA BX,[BP + 0xff7e] 
+265a:00a8: XOR DX,DX 
+265a:00aa: SUB AX,BX 
+265a:00ac: SBB DX,0x0 
+265a:00af: OR DX,DX 
+265a:00b1: JL 0x2000:66ad 
+265a:00b3: JNZ 0x2000:665a 
+265a:00b5: CMP AX,0x80 
+265a:00b8: JC 0x2000:66ad 
+265a:00ba: MOV AX,word ptr [BP + 0xff72] 
+265a:00be: MOV CX,SS 
+265a:00c0: LEA BX,[BP + 0xff7e] 
+265a:00c4: XOR DX,DX 
+265a:00c6: SUB AX,BX 
+265a:00c8: SBB DX,0x0 
+265a:00cb: MOV SI,AX 
+265a:00cd: PUSH SI 
+265a:00ce: PUSH SS 
+265a:00cf: LEA AX,[BP + 0xff7e] 
+265a:00d3: PUSH AX 
+265a:00d4: PUSH word ptr [BP + 0x6] 
+265a:00d7: CALLF 0x2000:6707 
+265a:00dc: ADD SP,0x8 
+265a:00df: MOV DI,AX 
+265a:00e1: MOV AX,DI 
+265a:00e3: CMP AX,SI 
+265a:00e5: JZ 0x2000:669d 
+265a:00e7: OR DI,DI 
+265a:00e9: JNC 0x2000:6690 
+265a:00eb: MOV AX,0xffff 
+265a:00ee: JMP 0x2000:669b 
+265a:00f0: MOV AX,word ptr [BP + 0xc] 
+265a:00f3: SUB AX,word ptr [BP + 0xff76] 
+265a:00f7: ADD AX,DI 
+265a:00f9: SUB AX,SI 
+265a:00fb: JMP 0x2000:6701 
+265a:00fd: MOV BX,SS 
+265a:00ff: MOV ES,BX 
+265a:0101: LEA BX,[BP + 0xff7e] 
+265a:0105: MOV word ptr [BP + 0xff74],ES 
+265a:0109: MOV word ptr [BP + 0xff72],BX 
+265a:010d: CMP word ptr [BP + 0xff76],0x0 
+265a:0112: JZ 0x2000:66b7 
+265a:0114: JMP 0x2000:660c 
+265a:0117: MOV AX,word ptr [BP + 0xff72] 
+265a:011b: MOV CX,SS 
+265a:011d: LEA BX,[BP + 0xff7e] 
+265a:0121: XOR DX,DX 
+265a:0123: SUB AX,BX 
+265a:0125: SBB DX,0x0 
+265a:0128: MOV SI,AX 
+265a:012a: MOV AX,SI 
+265a:012c: OR AX,AX 
+265a:012e: JBE 0x2000:66fc 
+265a:0130: PUSH SI 
+265a:0131: PUSH SS 
+265a:0132: LEA AX,[BP + 0xff7e] 
+265a:0136: PUSH AX 
+265a:0137: PUSH word ptr [BP + 0x6] 
+265a:013a: CALLF 0x2000:6707 
+265a:013f: ADD SP,0x8 
+265a:0142: MOV DI,AX 
+265a:0144: MOV AX,DI 
+265a:0146: CMP AX,SI 
+265a:0148: JZ 0x2000:66fc 
+265a:014a: OR DI,DI 
+265a:014c: JNC 0x2000:66f3 
+265a:014e: MOV AX,0xffff 
+265a:0151: JMP 0x2000:66fa 
+265a:0153: MOV AX,word ptr [BP + 0xc] 
+265a:0156: ADD AX,DI 
+265a:0158: SUB AX,SI 
+265a:015a: JMP 0x2000:6701 
+265a:015c: MOV AX,word ptr [BP + 0xc] 
+265a:015f: JMP 0x2000:6701 
+265a:0161: POP DI 
+265a:0162: POP SI 
+265a:0163: MOV SP,BP 
+265a:0165: POP BP 
+265a:0166: RETF 

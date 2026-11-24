@@ -1,0 +1,30 @@
+18dd:1246: PUSH BP 
+18dd:1247: MOV BP,SP 
+18dd:1249: SUB SP,0x6 
+18dd:124c: PUSH CS 
+18dd:124d: CALL 0x1000:904f 
+18dd:1250: PUSH CS 
+18dd:1251: CALL 0x1000:8ffa 
+18dd:1254: MOV AH,0x0 
+18dd:1256: MOV word ptr [BP + -0x2],AX 
+18dd:1259: CMP AX,0xff 
+18dd:125c: JZ 0x1000:a054 
+18dd:125e: PUSH AX 
+18dd:125f: PUSH CS 
+18dd:1260: CALL 0x1000:8e8e 
+18dd:1263: INC SP 
+18dd:1264: INC SP 
+18dd:1265: MOV AX,word ptr [BP + -0x2] 
+18dd:1268: MOV DX,0x16 
+18dd:126b: MUL DX 
+18dd:126d: MOV BX,AX 
+18dd:126f: ADD BX,0x3110 
+18dd:1273: MOV AX,DS 
+18dd:1275: MOV ES,AX 
+18dd:1277: MOV word ptr [BP + -0x4],ES 
+18dd:127a: MOV word ptr [BP + -0x6],BX 
+18dd:127d: AND byte ptr ES:[BX + 0x9],0xdf 
+18dd:1282: JMP 0x1000:a020 
+18dd:1284: MOV SP,BP 
+18dd:1286: POP BP 
+18dd:1287: RETF 

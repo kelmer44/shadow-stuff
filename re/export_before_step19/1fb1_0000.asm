@@ -1,0 +1,24 @@
+1fb1:0000: PUSH ES 
+1fb1:0001: PUSH DI 
+1fb1:0002: PUSH SI 
+1fb1:0003: XOR AX,AX 
+1fb1:0005: MOV ES,AX 
+1fb1:0007: MOV SI,0x3c4 
+1fb1:000a: MOV DI,word ptr ES:[SI] 
+1fb1:000d: MOV ES,word ptr ES:[SI + 0x2] 
+1fb1:0011: MOV AX,ES 
+1fb1:0013: OR AX,DI 
+1fb1:0015: JZ 0x1000:fb3f 
+1fb1:0017: XOR AX,AX 
+1fb1:0019: MOV CX,word ptr ES:[DI + 0x2] 
+1fb1:001d: MOV DX,word ptr ES:[DI + 0x4] 
+1fb1:0021: CMP CX,0x4649 
+1fb1:0025: JNZ 0x1000:fb3f 
+1fb1:0027: CMP DX,0x4d47 
+1fb1:002b: JNZ 0x1000:fb3f 
+1fb1:002d: INT 0xf1 
+1fb1:002f: MOV [0x4664],AX 
+1fb1:0032: POP SI 
+1fb1:0033: POP DI 
+1fb1:0034: POP ES 
+1fb1:0035: RETF 

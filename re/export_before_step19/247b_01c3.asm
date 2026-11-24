@@ -1,0 +1,8 @@
+247b:01c3: PUSH BP 
+247b:01c4: MOV BP,SP 
+247b:01c6: MOV AX,word ptr [BP + 0x6] 
+247b:01c9: MOV SS:[0x192],AX 
+247b:01cd: MOV AX,word ptr [BP + 0x8] 
+247b:01d0: MOV SS:[0x194],AX 
+247b:01d4: POP BP 
+247b:01d5: RETF 

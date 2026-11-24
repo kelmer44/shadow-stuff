@@ -1,0 +1,148 @@
+26b4:001f: PUSH BP 
+26b4:0020: MOV BP,SP 
+26b4:0022: SUB SP,0x2 
+26b4:0025: MOV AL,byte ptr [BP + 0x6] 
+26b4:0028: MOV byte ptr [BP + -0x1],AL 
+26b4:002b: LES BX,[BP + 0x8] 
+26b4:002e: INC word ptr ES:[BX] 
+26b4:0031: JGE 0x2000:6bbb 
+26b4:0033: MOV AL,byte ptr [BP + -0x1] 
+26b4:0036: LES BX,[BP + 0x8] 
+26b4:0039: INC word ptr ES:[BX + 0xc] 
+26b4:003d: LES BX,ES:[BX + 0xc] 
+26b4:0041: DEC BX 
+26b4:0042: MOV byte ptr ES:[BX],AL 
+26b4:0045: LES BX,[BP + 0x8] 
+26b4:0048: TEST word ptr ES:[BX + 0x2],0x8 
+26b4:004e: JZ 0x2000:6bb3 
+26b4:0050: CMP byte ptr [BP + -0x1],0xa 
+26b4:0054: JZ 0x2000:6b9c 
+26b4:0056: CMP byte ptr [BP + -0x1],0xd 
+26b4:005a: JNZ 0x2000:6bb3 
+26b4:005c: PUSH word ptr [BP + 0xa] 
+26b4:005f: PUSH word ptr [BP + 0x8] 
+26b4:0062: CALLF 0x2000:6a34 
+26b4:0067: POP CX 
+26b4:0068: POP CX 
+26b4:0069: OR AX,AX 
+26b4:006b: JZ 0x2000:6bb3 
+26b4:006d: MOV AX,0xffff 
+26b4:0070: JMP 0x2000:6cfd 
+26b4:0073: MOV AL,byte ptr [BP + -0x1] 
+26b4:0076: MOV AH,0x0 
+26b4:0078: JMP 0x2000:6cfd 
+26b4:007b: LES BX,[BP + 0x8] 
+26b4:007e: DEC word ptr ES:[BX] 
+26b4:0081: LES BX,[BP + 0x8] 
+26b4:0084: TEST word ptr ES:[BX + 0x2],0x90 
+26b4:008a: JNZ 0x2000:6bd7 
+26b4:008c: LES BX,[BP + 0x8] 
+26b4:008f: TEST word ptr ES:[BX + 0x2],0x2 
+26b4:0095: JNZ 0x2000:6be6 
+26b4:0097: LES BX,[BP + 0x8] 
+26b4:009a: OR word ptr ES:[BX + 0x2],0x10 
+26b4:00a0: MOV AX,0xffff 
+26b4:00a3: JMP 0x2000:6cfd 
+26b4:00a6: LES BX,[BP + 0x8] 
+26b4:00a9: OR word ptr ES:[BX + 0x2],0x100 
+26b4:00af: LES BX,[BP + 0x8] 
+26b4:00b2: CMP word ptr ES:[BX + 0x6],0x0 
+26b4:00b7: JZ 0x2000:6c33 
+26b4:00b9: LES BX,[BP + 0x8] 
+26b4:00bc: CMP word ptr ES:[BX],0x0 
+26b4:00c0: JZ 0x2000:6c1b 
+26b4:00c2: PUSH word ptr [BP + 0xa] 
+26b4:00c5: PUSH word ptr [BP + 0x8] 
+26b4:00c8: CALLF 0x2000:6a34 
+26b4:00cd: POP CX 
+26b4:00ce: POP CX 
+26b4:00cf: OR AX,AX 
+26b4:00d1: JZ 0x2000:6c19 
+26b4:00d3: MOV AX,0xffff 
+26b4:00d6: JMP 0x2000:6cfd 
+26b4:00d9: JMP 0x2000:6c2d 
+26b4:00db: LES BX,[BP + 0x8] 
+26b4:00de: MOV AX,0xffff 
+26b4:00e1: MOV DX,word ptr ES:[BX + 0x6] 
+26b4:00e5: SUB AX,DX 
+26b4:00e7: LES BX,[BP + 0x8] 
+26b4:00ea: MOV word ptr ES:[BX],AX 
+26b4:00ed: JMP 0x2000:6b6b 
+26b4:00f3: CMP word ptr [0x5cbc],0x0 
+26b4:00f8: JNZ 0x2000:6c8e 
+26b4:00fa: MOV AX,word ptr [BP + 0x8] 
+26b4:00fd: MOV BX,0x5b12 
+26b4:0100: MOV CX,DS 
+26b4:0102: CMP AX,BX 
+26b4:0104: JNZ 0x2000:6c8e 
+26b4:0106: LES BX,[BP + 0x8] 
+26b4:0109: MOV AL,byte ptr ES:[BX + 0x4] 
+26b4:010d: CBW 
+26b4:010e: PUSH AX 
+26b4:010f: CALLF 0x2000:62d1 
+26b4:0114: POP CX 
+26b4:0115: OR AX,AX 
+26b4:0117: JNZ 0x2000:6c62 
+26b4:0119: LES BX,[BP + 0x8] 
+26b4:011c: AND word ptr ES:[BX + 0x2],0xfdff 
+26b4:0122: MOV AX,0x200 
+26b4:0125: PUSH AX 
+26b4:0126: LES BX,[BP + 0x8] 
+26b4:0129: TEST word ptr ES:[BX + 0x2],0x200 
+26b4:012f: JZ 0x2000:6c76 
+26b4:0131: MOV AX,0x2 
+26b4:0134: JMP 0x2000:6c78 
+26b4:0136: XOR AX,AX 
+26b4:0138: PUSH AX 
+26b4:0139: XOR AX,AX 
+26b4:013b: PUSH AX 
+26b4:013c: PUSH AX 
+26b4:013d: PUSH word ptr [BP + 0xa] 
+26b4:0140: PUSH word ptr [BP + 0x8] 
+26b4:0143: CALLF 0x2000:62e9 
+26b4:0148: ADD SP,0xc 
+26b4:014b: JMP 0x2000:6be6 
+26b4:014e: CMP byte ptr [BP + -0x1],0xa 
+26b4:0152: JNZ 0x2000:6cbe 
+26b4:0154: LES BX,[BP + 0x8] 
+26b4:0157: TEST word ptr ES:[BX + 0x2],0x40 
+26b4:015d: JNZ 0x2000:6cbe 
+26b4:015f: MOV AX,0x1 
+26b4:0162: PUSH AX 
+26b4:0163: PUSH DS 
+26b4:0164: MOV AX,0x5cf0 
+26b4:0167: PUSH AX 
+26b4:0168: LES BX,[BP + 0x8] 
+26b4:016b: MOV AL,byte ptr ES:[BX + 0x4] 
+26b4:016f: CBW 
+26b4:0170: PUSH AX 
+26b4:0171: CALLF 0x2000:6707 
+26b4:0176: ADD SP,0x8 
+26b4:0179: CMP AX,0x1 
+26b4:017c: JNZ 0x2000:6cdd 
+26b4:017e: MOV AX,0x1 
+26b4:0181: PUSH AX 
+26b4:0182: PUSH SS 
+26b4:0183: LEA AX,[BP + 0x6] 
+26b4:0186: PUSH AX 
+26b4:0187: LES BX,[BP + 0x8] 
+26b4:018a: MOV AL,byte ptr ES:[BX + 0x4] 
+26b4:018e: CBW 
+26b4:018f: PUSH AX 
+26b4:0190: CALLF 0x2000:6707 
+26b4:0195: ADD SP,0x8 
+26b4:0198: CMP AX,0x1 
+26b4:019b: JZ 0x2000:6cf6 
+26b4:019d: LES BX,[BP + 0x8] 
+26b4:01a0: TEST word ptr ES:[BX + 0x2],0x200 
+26b4:01a6: JNZ 0x2000:6cf6 
+26b4:01a8: LES BX,[BP + 0x8] 
+26b4:01ab: OR word ptr ES:[BX + 0x2],0x10 
+26b4:01b1: MOV AX,0xffff 
+26b4:01b4: JMP 0x2000:6cfd 
+26b4:01b6: MOV AL,byte ptr [BP + -0x1] 
+26b4:01b9: MOV AH,0x0 
+26b4:01bb: JMP 0x2000:6cfd 
+26b4:01bd: MOV SP,BP 
+26b4:01bf: POP BP 
+26b4:01c0: RETF 

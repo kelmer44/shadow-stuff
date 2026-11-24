@@ -1,0 +1,16 @@
+1607:009a: PUSH BP 
+1607:009b: MOV BP,SP 
+1607:009d: CMP word ptr [BP + 0x6],-0x1 
+1607:00a1: JZ 0x1000:6130 
+1607:00a3: CMP word ptr [BP + 0x6],0x0 
+1607:00a7: JZ 0x1000:6130 
+1607:00a9: MOV BX,word ptr [BP + 0x6] 
+1607:00ac: DEC BX 
+1607:00ad: SHL BX,0x1 
+1607:00af: SHL BX,0x1 
+1607:00b1: PUSH word ptr [BX + 0x2b6a] 
+1607:00b5: PUSH word ptr [BX + 0x2b68] 
+1607:00b9: CALLF 0x1000:5daf 
+1607:00be: MOV SP,BP 
+1607:00c0: POP BP 
+1607:00c1: RETF 

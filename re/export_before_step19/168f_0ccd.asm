@@ -1,0 +1,155 @@
+168f:0ccd: PUSH BP 
+168f:0cce: MOV BP,SP 
+168f:0cd0: SUB SP,0x6 
+168f:0cd3: CALLF 0x2000:0048 
+168f:0cd8: MOV [0x5e4a],AX 
+168f:0cdb: MOV word ptr [0x2e0c],0x0 
+168f:0ce1: XOR DX,DX 
+168f:0ce3: MOV AX,0x32c8 
+168f:0ce6: PUSH DX 
+168f:0ce7: PUSH AX 
+168f:0ce8: CALLF 0x2000:38fa 
+168f:0ced: ADD SP,0x4 
+168f:0cf0: MOV word ptr [0x4220],DX 
+168f:0cf4: MOV [0x421e],AX 
+168f:0cf7: XOR DX,DX 
+168f:0cf9: MOV AX,0xa 
+168f:0cfc: PUSH DX 
+168f:0cfd: PUSH AX 
+168f:0cfe: CALLF 0x2000:38fa 
+168f:0d03: ADD SP,0x4 
+168f:0d06: MOV word ptr [0x4224],DX 
+168f:0d0a: MOV [0x4222],AX 
+168f:0d0d: CALLF 0x1000:fb10 
+168f:0d12: CALLF 0x2000:071b 
+168f:0d17: MOV AL,[0x5e6a] 
+168f:0d1a: CBW 
+168f:0d1b: PUSH AX 
+168f:0d1c: MOV AL,[0x5e8a] 
+168f:0d1f: CBW 
+168f:0d20: MOV DX,AX 
+168f:0d22: POP AX 
+168f:0d23: ADD AX,DX 
+168f:0d25: PUSH AX 
+168f:0d26: MOV AL,[0x5e72] 
+168f:0d29: CBW 
+168f:0d2a: MOV DX,AX 
+168f:0d2c: POP AX 
+168f:0d2d: ADD AX,DX 
+168f:0d2f: CWD 
+168f:0d30: MOV word ptr [BP + -0x2],DX 
+168f:0d33: MOV word ptr [BP + -0x4],AX 
+168f:0d36: MOV word ptr [BP + -0x6],0x0 
+168f:0d3b: JMP 0x1000:7635 
+168f:0d3d: CALLF 0x2000:7b61 
+168f:0d42: INC word ptr [BP + -0x6] 
+168f:0d45: MOV AX,word ptr [BP + -0x6] 
+168f:0d48: CWD 
+168f:0d49: CMP DX,word ptr [BP + -0x2] 
+168f:0d4c: JC 0x1000:762d 
+168f:0d4e: JNZ 0x1000:7645 
+168f:0d50: CMP AX,word ptr [BP + -0x4] 
+168f:0d53: JC 0x1000:762d 
+168f:0d55: MOV DX,0x1 
+168f:0d58: MOV AX,0x1940 
+168f:0d5b: PUSH DX 
+168f:0d5c: PUSH AX 
+168f:0d5d: CALLF 0x2000:38fa 
+168f:0d62: ADD SP,0x4 
+168f:0d65: MOV word ptr [0x5e84],DX 
+168f:0d69: MOV [0x5e82],AX 
+168f:0d6c: XOR CX,CX 
+168f:0d6e: MOV BX,0xfa00 
+168f:0d71: CALLF 0x1000:0395 
+168f:0d76: MOV word ptr [0x60ce],DX 
+168f:0d7a: MOV [0x60cc],AX 
+168f:0d7d: XOR DX,DX 
+168f:0d7f: MOV AX,0xbb8 
+168f:0d82: PUSH DX 
+168f:0d83: PUSH AX 
+168f:0d84: CALLF 0x2000:38fa 
+168f:0d89: ADD SP,0x4 
+168f:0d8c: MOV word ptr [0x4218],DX 
+168f:0d90: MOV [0x4216],AX 
+168f:0d93: XOR DX,DX 
+168f:0d95: MOV AX,0x3e8 
+168f:0d98: PUSH DX 
+168f:0d99: PUSH AX 
+168f:0d9a: CALLF 0x2000:38fa 
+168f:0d9f: ADD SP,0x4 
+168f:0da2: MOV word ptr [0x60a4],DX 
+168f:0da6: MOV [0x60a2],AX 
+168f:0da9: XOR DX,DX 
+168f:0dab: MOV AX,0x3e8 
+168f:0dae: PUSH DX 
+168f:0daf: PUSH AX 
+168f:0db0: CALLF 0x2000:38fa 
+168f:0db5: ADD SP,0x4 
+168f:0db8: MOV word ptr [0x60d2],DX 
+168f:0dbc: MOV [0x60d0],AX 
+168f:0dbf: XOR DX,DX 
+168f:0dc1: MOV AX,0x300 
+168f:0dc4: PUSH DX 
+168f:0dc5: PUSH AX 
+168f:0dc6: CALLF 0x2000:38fa 
+168f:0dcb: ADD SP,0x4 
+168f:0dce: MOV word ptr [0x5e60],DX 
+168f:0dd2: MOV [0x5e5e],AX 
+168f:0dd5: XOR DX,DX 
+168f:0dd7: MOV AX,0x898 
+168f:0dda: PUSH DX 
+168f:0ddb: PUSH AX 
+168f:0ddc: CALLF 0x2000:38fa 
+168f:0de1: ADD SP,0x4 
+168f:0de4: MOV word ptr [0x60ca],DX 
+168f:0de8: MOV [0x60c8],AX 
+168f:0deb: MOV AX,0x300 
+168f:0dee: PUSH AX 
+168f:0def: PUSH word ptr [0x5e60] 
+168f:0df3: PUSH word ptr [0x5e5e] 
+168f:0df7: PUSH word ptr [0x5e78] 
+168f:0dfb: PUSH word ptr [0x5e76] 
+168f:0dff: CALLF 0x2000:699f 
+168f:0e04: ADD SP,0xa 
+168f:0e07: MOV word ptr [0x59fa],0x1dbc 
+168f:0e0d: MOV word ptr [0x59f8],0x490 
+168f:0e13: CALLF 0x1000:15c9 
+168f:0e18: PUSH CS 
+168f:0e19: CALL 0x1000:7299 
+168f:0e1c: MOV AX,0x13 
+168f:0e1f: PUSH AX 
+168f:0e20: CALLF 0x1000:b664 
+168f:0e25: INC SP 
+168f:0e26: INC SP 
+168f:0e27: CALLF 0x1000:aab6 
+168f:0e2c: MOV word ptr [0x2df2],0x0 
+168f:0e32: MOV word ptr [0x2dfa],0x0 
+168f:0e38: MOV word ptr [0x2df8],0xffff 
+168f:0e3e: CALLF 0x1000:782a 
+168f:0e43: CALLF 0x1000:8f24 
+168f:0e48: CALLF 0x1000:8ef5 
+168f:0e4d: XOR AX,AX 
+168f:0e4f: PUSH AX 
+168f:0e50: MOV AX,0x1 
+168f:0e53: PUSH AX 
+168f:0e54: PUSH CS 
+168f:0e55: CALL 0x1000:6d74 
+168f:0e58: ADD SP,0x4 
+168f:0e5b: CBW 
+168f:0e5c: PUSH AX 
+168f:0e5d: XOR AX,AX 
+168f:0e5f: PUSH AX 
+168f:0e60: CALLF 0x1000:78c9 
+168f:0e65: ADD SP,0x4 
+168f:0e68: MOV AX,0xbe 
+168f:0e6b: PUSH AX 
+168f:0e6c: MOV AX,0xa0 
+168f:0e6f: PUSH AX 
+168f:0e70: XOR AX,AX 
+168f:0e72: PUSH AX 
+168f:0e73: CALLF 0x1000:87e4 
+168f:0e78: ADD SP,0x6 
+168f:0e7b: MOV word ptr [0x2e6e],0x63 
+168f:0e81: MOV SP,BP 
+168f:0e83: POP BP 
+168f:0e84: RETF 

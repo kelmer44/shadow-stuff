@@ -1,0 +1,8 @@
+256f:0060: PUSH BP 
+256f:0061: MOV BP,SP 
+256f:0063: MOV AX,word ptr [BP + 0x8] 
+256f:0066: MOV CS:[0x103],AL 
+256f:006a: MOV AX,word ptr [BP + 0x6] 
+256f:006d: MOV CS:[0x121],AL 
+256f:0071: POP BP 
+256f:0072: RETF 

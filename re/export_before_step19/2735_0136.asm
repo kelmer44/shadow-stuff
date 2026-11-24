@@ -1,0 +1,73 @@
+2735:0136: PUSH BP 
+2735:0137: MOV BP,SP 
+2735:0139: SUB SP,0x4 
+2735:013c: MOV CX,word ptr [0x5af6] 
+2735:0140: MOV BX,word ptr [0x5af4] 
+2735:0144: MOV DX,word ptr [0x5af2] 
+2735:0148: MOV AX,[0x5af0] 
+2735:014b: CALLF 0x1000:03f0 
+2735:0150: JNZ 0x2000:74ce 
+2735:0152: PUSH word ptr [0x5af2] 
+2735:0156: PUSH word ptr [0x5af0] 
+2735:015a: CALLF 0x2000:5e88 
+2735:015f: POP CX 
+2735:0160: POP CX 
+2735:0161: MOV word ptr [0x5af6],0x0 
+2735:0167: MOV word ptr [0x5af4],0x0 
+2735:016d: XOR BX,BX 
+2735:016f: MOV ES,BX 
+2735:0171: XOR BX,BX 
+2735:0173: MOV word ptr [0x5af2],ES 
+2735:0177: MOV word ptr [0x5af0],BX 
+2735:017b: JMP 0x2000:7567 
+2735:017e: LES BX,[0x5af4] 
+2735:0182: LES BX,ES:[BX + 0x4] 
+2735:0186: MOV word ptr [BP + -0x2],ES 
+2735:0189: MOV word ptr [BP + -0x4],BX 
+2735:018c: LES BX,[BP + -0x4] 
+2735:018f: MOV DX,word ptr ES:[BX + 0x2] 
+2735:0193: MOV AX,word ptr ES:[BX] 
+2735:0196: AND AX,0x1 
+2735:0199: AND DX,0x0 
+2735:019d: OR DX,AX 
+2735:019f: JNZ 0x2000:754d 
+2735:01a1: PUSH word ptr [BP + -0x2] 
+2735:01a4: PUSH word ptr [BP + -0x4] 
+2735:01a7: CALLF 0x2000:5afd 
+2735:01ac: POP CX 
+2735:01ad: POP CX 
+2735:01ae: MOV CX,word ptr [0x5af2] 
+2735:01b2: MOV BX,word ptr [0x5af0] 
+2735:01b6: MOV DX,word ptr [BP + -0x2] 
+2735:01b9: MOV AX,word ptr [BP + -0x4] 
+2735:01bc: CALLF 0x1000:03f0 
+2735:01c1: JNZ 0x2000:752f 
+2735:01c3: MOV word ptr [0x5af6],0x0 
+2735:01c9: MOV word ptr [0x5af4],0x0 
+2735:01cf: XOR BX,BX 
+2735:01d1: MOV ES,BX 
+2735:01d3: XOR BX,BX 
+2735:01d5: MOV word ptr [0x5af2],ES 
+2735:01d9: MOV word ptr [0x5af0],BX 
+2735:01dd: JMP 0x2000:753e 
+2735:01df: LES BX,[BP + -0x4] 
+2735:01e2: LES BX,ES:[BX + 0x4] 
+2735:01e6: MOV word ptr [0x5af6],ES 
+2735:01ea: MOV word ptr [0x5af4],BX 
+2735:01ee: PUSH word ptr [BP + -0x2] 
+2735:01f1: PUSH word ptr [BP + -0x4] 
+2735:01f4: CALLF 0x2000:5e88 
+2735:01f9: POP CX 
+2735:01fa: POP CX 
+2735:01fb: JMP 0x2000:7567 
+2735:01fd: PUSH word ptr [0x5af6] 
+2735:0201: PUSH word ptr [0x5af4] 
+2735:0205: CALLF 0x2000:5e88 
+2735:020a: POP CX 
+2735:020b: POP CX 
+2735:020c: LES BX,[BP + -0x4] 
+2735:020f: MOV word ptr [0x5af6],ES 
+2735:0213: MOV word ptr [0x5af4],BX 
+2735:0217: MOV SP,BP 
+2735:0219: POP BP 
+2735:021a: RETF 

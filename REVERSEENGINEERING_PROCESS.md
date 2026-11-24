@@ -321,6 +321,243 @@ real game under DOSBox-X. We read the second loader but did not run it. The "ins
 **What is next.** The game now has a way to load resources, but we do not know *what* it loads. The callers say which file and which entry number; the next step is to follow them
 up to the code that decides (for example the startup code that loads entries 0, 1, 2... of one file), which leads from the loader toward the game's real structure.
 
+## Step 12: Follow the callers up to `main` (24 Nov)
+
+**Question.** We know *how* the game loads a resource. *What* does it load, when, and what is the program's overall shape?
+
+**What we did.**
+- Listed every place that calls either loader, and worked out what each passes: a file name, an entry number, and sometimes a destination. A short script did
+  the sorting, but names and numbers were checked by hand against the program's data.
+- Walked the call tree **upwards** from each of those places. This is the opposite direction from Steps 10 and 11 (down into the details); going up shows
+  *context*. Every path ended at the same function, called directly by the compiler's startup code. That is `main`.
+- Read the first function `main` calls (it loads the ten always-needed resources) and then `main` itself. Both turned out to decompile cleanly, which
+  is not guaranteed in this kind of code, so we took the chance to read them whole.
+
+**What we learned.**
+- **The file names are built, not stored.** The program keeps templates such as `A00.PAK` and patches the digit (or the language letter in `T.CC4`) at run time.
+  That is why searching the program for "A05.PAK" finds so little.
+- **What stays in memory.** Ten resources from one archive: a font, a speech bubble, the walking animation, icons, objects, four colour palettes and the mouse
+  cursor. We got their real names from the headers inside the archive, which made this much easier than guessing from sizes. It also explained the floppy puzzle from Step 11:
+  its single bundle holds only the first seven; the CD adds three more.
+- **A hard requirement.** The game needs expanded (EMS) memory and gives up with an error if there is not enough. That is a fact about the original, not about ScummVM,
+  but it matters because a port has to supply the same resources some other way.
+- **The shape of the game.** `main` first checks the environment, loads those resources, runs a first loop (likely the intro), then a loop that never ends: each
+  pass loads a chapter's data when needed, calls one function per frame (the one we repaired in Step 8), and draws. Two variables look like "which chapter" and "which scene".
+  This is the first real map of the whole program, and it is already enough to choose what to read next.
+- **An observation worth distrusting.** The check that stops the game when there is no CD drive looks like it can never trigger, because the function it relies on cannot return the
+  value it is compared to. We say "looks like": it is read from code, not tested, and a wrong reading of 16-bit code is easy to make.
+
+**Not certain.** Every meaning given to a variable (chapter, scene, key, mouse) is a guess from how it is used, listed as such in `re/names/globals.md`. The biggest
+function that uses both loaders (`14ce:0524`) could not be decompiled by Ghidra, so we have not read it. The "insert disc" routine is still unread.
+
+**What is next.** Read `14ce:0524` from its assembly (it loads the chapter's data), since it explains which entries of which files make up a scene; then the per-frame update
+and drawing functions `main` calls.
+
+## Step 13: Keep score: the checklist (24 Nov)
+
+**Question.** After a dozen steps, how do we see at a glance what is done, what is only read, and what is proven? (The earlier project had a checklist for this; we had not built one yet.)
+
+**What we did.** Built the same thing here: one line per function, grouped by code segment, with an overall progress table, generated from the ledger by a small
+script. A second script records every change ("this function is now understood", "this one is part of the C library") and regenerates the list. We also added a
+rule to the project instructions so it is never edited by hand and never left stale.
+
+**What we learned.**
+- A progress ladder only works if it is cheap to climb and hard to fake. Ours is: untouched, decompiled, understood, ported, compared in the emulator, compared in the
+  running original. A box is ticked only when something has been *compared* with the original code, not when we merely believe we understand it.
+- Functions that belong to the compiler's own library (for instance the program's `exit`) are set aside in their own list. We do not port those one by one; the ScummVM
+  already provides them.
+- The first honest numbers: 555 functions of game code, 22 read, 7 compared with the original. That is about 1% compared, which is the right scale for where we are.
+
+**Not certain.** The "library" label is tentative; only four functions are marked so far, all read in detail. The checklist counts functions, not their importance:
+seven compared functions include the loader and the decompressor, which matter a lot, and not one of the 550 others yet.
+
+---
+
+## Step 14: Read the biggest loader caller: it is a puzzle (24 Nov)
+
+**Question.** The largest function that calls the loaders (`14ce:0524`) could not be decompiled. What is it?
+
+**What we did.**
+- Read it from its assembly, after labelling every call and string so the 400 lines became readable. Its data told the story before its code did: a table of 21 rectangles,
+  a 6-by-6 grid of numbers that is a shuffle of 0 to 15, and a jump table with 21 cases.
+- Worked out each helper (check, draw, slide a row, slide a column).
+- Tested what we could *run*: the "is it solved?" check and both slide routines, in the emulator with only the drawing calls switched off, against a small model of our own. Then
+  read the old `comet` engine's version of the same minigame and compared.
+
+**What we learned.**
+- **It is a sliding-tile puzzle**: a 4-by-4 picture inside a ring of arrow buttons; each arrow slides its row or column one step and tiles wrap around. The game calls it from the main loop when
+  a flag is set, and it answers "solved" or "gave up".
+- **Our first model was wrong, and the emulator told us how.** We expected a plain wrap-around shift. The real code also leaves *copies* of the end tiles in the border cells (used, we think,
+  to draw the tile that slides off one side and appears on the other). After we added that, the model matched the original on thousands of random boards. This is the whole point of
+  running the original instead of trusting our reading.
+- **The old engine got the logic exactly right** (same rectangles, same numbers, same wrap behaviour, even the starting board), which is a good sign for building on it. It differs in the
+  details a player would notice: it ends the instant you solve it, whereas the original waits for your next click or key; it has no slide sound; its animation speed is a guess; and a "cheat" switch
+  that starts the puzzle nearly solved was left on.
+- **A correction to Step 12.** We had guessed this function "loads a chapter's data"; it does not. Guesses about big unread functions deserve a question mark until they are read.
+- **Left and right buttons.** In the game's own convention the right mouse button acts like Escape and the left like Enter. The old engine agrees.
+
+**Not certain.** We have not seen the puzzle run in the real game, only its logic in the emulator. Drawing, the animation speed, and the sound are unread. The helper that draws a tile and the
+one that draws the pointer are only known from how they are called.
+
+**What is next.** The pieces every screen needs: the frame flip that puts the picture on the screen (`2546:0109`), and the drawing routine behind both the puzzle and the main loop, which is where most of the game's look comes from.
+
+## Step 15: How a picture reaches the screen: the frame flip and the vector renderer (24 Nov)
+
+**Question.** Every screen, including the puzzle, ends with "draw, then flip". What do those two operations actually do, and in what format are the pictures stored?
+
+**What we did.**
+- Read the **frame flip** first: it is tiny, used 24 times, and everything else depends on it. Then followed what it calls (a wait routine, two hooks) and the video start-up code.
+- Read the **drawing routine** the puzzle used, and its three siblings. Its data format showed up as we went: a sprite is a list of "elements", an element a list of commands, a command a
+  shape type plus points.
+- Found that **Ghidra had missed eight functions**: the code for each shape type is reached through a table of addresses, which Ghidra cannot follow (the same family of problem as the switch tables in
+  Step 8). We read them straight from the file with a second tool (a disassembler library), and wrote a script so Ghidra can create them as well.
+- Tested the format reading on the real data: write a parser from what we think the format is, and require it to consume *every byte* of *every element* of *every sprite file*. Also ran the rectangle hit-test routine
+  in the emulator against a model.
+
+**What we learned.**
+- **The frame flip is as simple as possible.** Wait for the start of the monitor's vertical retrace, copy the whole 320-by-200 picture (64,000 bytes) to the screen in one instruction, and count a frame.
+  There is no clever partial update. That also tells us **how fast the game runs**: one flip per loop means the display's refresh, about 70 times a second. This answers a question left open in Step 14 (the old engine had guessed 40 ms).
+- **The mouse pointer is drawn by hooks.** Just before the copy a routine draws the cursor into the picture, just after it another removes it. That is a classic software cursor.
+- **Pictures are vectors, not pixels.** The game's animations are lists of polygons, lines, rectangles, pixels and a few bitmaps, drawn at run time. One routine draws plainly; others scale, rotate, or blend between two
+  frames. The program even **rewrites its own instructions** in the inner loop to flip a picture left-to-right: a trick from the days when saving a few cycles mattered, and something a port should not copy, only mimic.
+- **The format check is the strongest evidence of the day.** After one correction (each element ends with a 2-byte word that no drawing routine reads, except on the last element of a file) the parser accounted for
+  every byte of 10,110 elements on the CD and 9,459 on the floppy. A wrong reading would not do that. It also showed what is *not* used: three of the shape types never appear in the data.
+- **Where a tool is blind, use a second tool.** Ghidra could not see the shape handlers; reading the file with another disassembler found them in minutes. No single tool is the source of truth.
+- **The hit test matches on all 3,336 test points,** including every rectangle edge.
+
+**Not certain.** The routines that actually put pixels down (polygon filling, lines, rectangles, bitmap copying, clipping) are not read, so we cannot yet draw anything ourselves. The "interpolate" routine's meaning is a guess from
+its arithmetic. The tail word of each element and the other sections of the file are unexplained. We did not compare with the old engine's renderer yet, and nothing was seen running in the real game.
+
+**What is next.** Read the pixel-level routines (polygon fill and line first), then write a small renderer of our own that draws a real sprite, such as the puzzle's, to an image we can look at. That would be the first visual confirmation of everything in
+Steps 14 and 15, and the first piece of code we could hand to the ScummVM engine.
+
+## Step 16: The pixel-level drawing routines, proved by running them (24 Nov)
+
+**Question.** The renderer decides *what* to draw; the rasterisers decide *which pixels change*. Can we reproduce them exactly, so that a port draws the same picture, pixel for pixel?
+
+**What we did.**
+- Read the small routines first (one pixel, a horizontal line, a rectangle, a rectangle outline), then the line routine, then the polygon routine, which is the biggest at about a kilobyte and was one of the code
+  blocks Ghidra had never turned into a function.
+- For each, **wrote our own version in Python from what the instructions say, then ran the original instructions in the emulator on thousands of random inputs and compared the whole
+  screen** after every call. The random inputs included shapes far outside the screen and random clipping windows, because clipping is where such code is subtle.
+- Read the bitmap routine, and checked the bitmap *format* against all the sprite files the same way as the vector format.
+
+**What we learned.**
+- **Everything we modelled matched, with almost no revision.** Pixel, lines, horizontal lines, rectangles, outlines: 4,000 of 4,000 random cases each. Polygons: 3,995 of 3,995 convex and
+  3,897 of 3,897 arbitrary shapes, with clipping. About 8 million pixels were compared in all.
+- **One mistake, in the test, not the model.** Our first run failed even for a single pixel. The cause: the original assumes its stack lives inside the same memory block as its data and reads settings through the *stack* segment.
+  Our test had given it a separate stack. The fix was to build the test environment as the original program builds it. Lesson: when a *simple* case fails, suspect the test setup before the theory.
+- **Quirks worth keeping** (the kind a port would otherwise "fix"): a rectangle one pixel wide or tall draws nothing; a line that shrinks to a single point after clipping draws nothing; polygons are cut against each window edge only if their box
+  crosses it, and the top and bottom cuts round differently from the left and right ones. A polygon with a self-crossing outline can leave a row covered by only one of its two edge tables, and the original then reads leftover numbers from the previous polygon.
+  We left that case out rather than guess.
+- **Bitmaps come in two encodings.** The common one is run-coded (skip, copy, skip, copy, per row) and its layout fits all 5,424 bitmaps in the 406 sprite files that use it. The 57 sprite files that use the other command type
+  (type 10) fit none of it: a second encoding, read by a routine we have not opened. A clean split like that, 406 and 57 and nothing in between, is what a correct reading looks like.
+- **We now have the rendering recipe.** Between the vector format (Step 15) and these routines, everything needed to draw most of the game's sprites is known and checked, except type-10 bitmaps, the colour palette and scaled bitmaps.
+
+**Not certain.** The bitmap drawing itself (the clipped and mirrored variants) was read but not run. Type-10 bitmaps are unread. We have not compared with the old engine's renderer and nothing has been seen running in the real game.
+
+**What is next.** Write a small renderer of our own that draws a real sprite, for instance the puzzle's, to an image we can look at. The primitives are proven, so any visible mistake would point at the format reading or the palette, which is exactly what a
+first picture should tell us. After that, the type-10 bitmaps.
+
+## Step 17: Draw the puzzle ourselves, and check it against the original (24 Nov)
+
+**Question.** We now know the sprite format, the shape routines and the pixel routines, each checked on its own. Put together, do they actually produce the picture? A bug in how the pieces fit would not show up in any single test.
+
+**What we did.**
+- Wrote our own small renderer from only the verified pieces: the sprite reader (Step 15), the pixel routines we had modelled (Step 16), the bitmap format, and the palette from the game's resource file. Then read the two tiny routines
+  that place the puzzle tiles and the pointing hand, so positions came from the original rather than from the old engine.
+- Rendered the puzzle twice: in its starting (scrambled) state and in its solved state. Then **looked at the pictures.**
+- Then ran the original drawing routine in the emulator, on the same sprite, and compared its output with ours pixel for pixel. First for every part of the puzzle sprite, then for hundreds of other sprites picked at random.
+
+**What we learned.**
+- **The solved picture is one continuous image**: a face carved in grey stone, with red studs at the four corners. The scrambled picture is the same tiles in the wrong places, with a hand on the top arrow. That confirms, in a way no
+  number could, that we have the right tile numbering (the "solved" rule from Step 14 was only ever a calculation before), the right bitmap format, the right layout and the right palette.
+- **One real gap showed up only in the wide test.** On the first big comparison, about 5% of draws differed, every one in sprites with a bitmap. The cause: a bit in each bitmap's number that means "draw this mirrored". We had treated it as part of the number. In the original,
+  that bit is compared with a flag stored in the bitmap, and the routine **reverses the stored picture in memory** if they differ. After we modelled that, **all 12,118 comparisons were identical**, 8,227 of which put pixels on the screen.
+  A single sprite would never have found it, because the puzzle sprite does not use mirroring. This is why wide tests matter.
+- **The tools now work together**: a reader, a renderer and a checker that always uses the original's own code as the answer.
+- **What a port gets from this.** Every sprite that does not use bitmap type 10 or flipped drawing can be drawn exactly as the original does. That is most of the game's graphics.
+
+**Not certain.** Two features are not covered by any test: the second bitmap type (57 of 615 sprite files) and the flip flags (the code that negates coordinates, using self-modifying instructions). Scaled, rotated and blended drawing are untested. We looked at two pictures
+but nothing yet has been compared with the real game running.
+
+**What is next.** Cover what the renderer cannot yet draw: the second bitmap type, then the flip flags. After that, the colour palette handling (fades and palette swaps) and the first full-screen background.
+
+## Step 18: The second bitmap format, and proving it with random inputs (24 Nov)
+
+**Question.** Fifty-seven sprite files draw their pictures with a different kind of bitmap that we could not parse. What is that format, and can we be sure we have all of it right, not just the part the real files happen to use?
+
+**What we did.**
+- Read the routine from the file itself (Ghidra has no function there) and found that it is a **tiny virtual machine**. A table of 128 entries chooses one of 26 code fragments, depending on bits of a header byte and of each command byte. Each fragment writes a few rows of a picture, with every row's length
+  given as a small change from the previous row's length.
+- Wrote a decoder in Python from the fragments, 13 families that each exist in two copies. In one copy a run is *drawn*, in the other it only moves a cursor along, which is how the format makes holes. Then ran the original routine on every such bitmap in the game and compared the
+  64 KB of screen memory with ours: **763 of 763 identical.**
+- Real data only shows what the artists happened to produce, so we also made up **random commands** and ran both versions. That reaches every one of the 26 fragments: **2,680 of 2,680 identical** (320 random streams that run off the end of the screen were set aside).
+- Added the format to our renderer and repeated the wide comparison over all 615 sprite files: **13,038 of 13,038 draws identical.** Rendered a character portrait to look at.
+
+**What we learned.**
+- **It works, and it is beautiful.** The portrait is a woman with a purple hat, dark hair and a red dress, built from several overlapping bitmaps. Three of the pieces are the same mouth in three shapes: closed, slightly open and wide open. That is how the game animates speech, and we can now see it.
+- **Real data is not a test of the code.** The 763 real bitmaps did not need all 26 fragments; random commands did. Where a format has many unused corners, test the corners too.
+- **We broke our own test twice, and each time the symptom pointed at the test.** First, 1,956 of the random cases "failed", yet re-running the first one alone passed: the test was not clearing the last 1,536 bytes of screen memory, so overflow from one run leaked into the next. Second, a wrong file path was hidden by a catch-all that quietly skipped
+  affected draws, so the wide test looked fine while testing nothing new. Fix: clear everything between runs, and make skipped cases visible and counted. A skipped case that you cannot see is a test that is not testing.
+- **A quirk to keep:** these bitmaps are never clipped. The original writes wherever the numbers say. A port must either clip, or only draw them where the original would be safe, and it should know the difference.
+- **A good result for the whole renderer.** Between the two bitmap formats, the vector shapes and the pixel routines, we can now draw every sprite in the game except those that use the flip flags, with the original's own code as the judge.
+
+*Correction (24 Nov, asked by the user):* in the portrait above the mouths looked misplaced. That was our test sheet, not the game: the mouth is a **separate layer** that shares one origin with the face, and I had drawn the mouth-only pieces on their own, 38 pixels apart. Drawing the game's own composed elements (a face element plus a mouth element, nested) puts the mouth correctly in all five shapes. Lesson: when a picture looks wrong, ask first whether we are drawing the same thing the game draws.
+
+**Not certain.** The flip flags (mirroring a whole sprite) are untested, as are the scaled, rotated and blended drawing routines. Which palette goes with which sprite is a guess that happens to look right. The routine sits outside any Ghidra function until the script from earlier is run.
+
+**What is next.** The flip flags, which is the only way left that a sprite can be drawn that we cannot yet reproduce. After that, the palette handling, and the first full-screen background picture.
+
+---
+
+## Step 19: Mirroring a whole sprite, and the code that rewrites itself (24 Nov)
+
+**Question.** Our own renderer drew every sprite except those the game asks to flip (mirror left-right or top-bottom). Flipping is the last drawing feature we could not reproduce. How does the original do it, and can we match it exactly?
+
+**What we did.**
+- Read the two tiny routines that **rewrite the drawing loop while the game runs** (self-modifying code). The point loop that copies each corner of a shape into a buffer has two spare "do nothing" slots; to mirror, the game swaps them for "negate this number". Another swap makes the loop read one-byte instead of two-byte coordinates. A small memory byte remembers which version of the loop is currently in place, so the next sprite only fixes the difference.
+- Read how flips travel: a sprite inside a sprite inherits the parent's flips (they are *combined*, not cancelled), and the bitmap handler shifts the picture by its own width or height so a flipped bitmap lands in the right place. Two small helper routines just report a bitmap's width and height.
+- Taught our renderer the same rules, then ran the **original routine** against it on every sprite in the game, each drawn four ways (not flipped, mirrored sideways, upside down, both) and compared the whole screen: **34,641 of 34,641 identical** (about 17,000 more draws were set aside, see below). Scaled and rotated variants, same method: 4,268 of 4,268.
+- Made up sprites with the element-level flags no real sprite uses (byte coordinates, nested flips): 2,824 of 2,824 identical. 
+
+**What we learned.**
+- **Mirroring negates the shape's own coordinates around the spot where it is placed.** It is not a mirror of the finished picture.
+- **A flipped bitmap is not flipped vertically at all**: a vertical flip only moves it to hang below its anchor point. Only the left-right flip changes the pixels.
+- **The rotated drawing routine ignores flips completely.** Its code has no swap slots; the flip routine edits the scaled routine instead. Reading the code predicted this and running it confirmed it. The scaled and rotated routines also read a "current flips" byte they never set, so nested pieces inside them depend on what the last ordinary draw left behind.
+- **Real bug-like quirk 1:** the scaled and rotated routines crash on a sprite element with no commands (they have no "nothing to draw" check). The game must never do that.
+- **Real bug-like quirk 2:** mirroring a bitmap sideways rewrites it in place through a work area of only about 400 bytes inside the program's own code. A bigger bitmap overruns it and tramples other code. A working game never mirrors those; a port should refuse or handle them.
+- **Test mistakes, again our own.** The first big run showed about 2,000 "differences" that disappeared when each case was run alone. The cause was exactly quirk 2: my random flipping asked the original to mirror a huge bitmap, it wrecked its own memory, and every later draw was garbage. Fix: do not ask the original to mirror bitmaps of 300 bytes or more (counted as skipped, about 17,000 draws), and keep a guard that restores memory if damage still shows up. A second slip: the test harness packs numbers as signed, so a frame value with the top bit set had to be converted first. A third: the scaled run "crashed" until I understood it was quirk 1, not a harness bug.
+
+**Not certain.** The fourth drawing routine (blending between two key frames) has no flip code and its data layout is not modelled. Element flag bits other than the three used (never in the data) are untested. The skipped cases (polygons where the original reads left-over data, bitmaps drawn off-screen) are counted but not proven.
+
+**What is next.** The palette handling and the first full-screen background picture; then the interpolated routine if the game turns out to use it.
+
+---
+
+## Step 20: Colours, and the first full background (24 Nov)
+
+**Question.** Our pictures were drawn with a palette (the table that says which number is which colour) that we only guessed was right. How does the real game turn the palette files into screen colours, which palette goes with which picture, and does a full background plus a sprite look right when we use it?
+
+**What we did.**
+- Followed the palette from the files to the screen. Palettes are loaded at start-up; one tiny routine writes them to the video card's colour registers, and every other palette routine (fades, tints) prepares a copy and then calls it. We read all of them, plus a handful that nobody calls.
+- Ran the original routines in the emulator with a **hook on the port instructions** (the CPU commands that talk to the video card), wrote down every value they sent, and compared with small Python models of what we thought the routines do. Thousands of random palettes and levels, all identical. As a sanity check we broke a model on purpose and the test failed loudly, so the test really looks.
+- Rendered the first picture of every chapter under all four palettes in one contact sheet, then put a real background and the walking sprite together.
+
+**What we learned.**
+- The palette files hold 8-bit values but the video card only keeps 6 bits, and the game simply **drops the lowest two bits** (shifts right by two). Our earlier guess (use the file values as they are) was off by a few steps at most, so the earlier pictures were fine.
+- Fades are done by multiplying the palette by a level and rewriting it, step by step. They never wait for the screen refresh, so on a fast machine they would be quicker; a port must time them itself. The red tint (purpose not yet known) and the white flash are similar tricks. The white flash has a small quirk: at full strength some colours wrap round to black.
+- Four palettes exist: the normal one, a sepia one for flashbacks, and two for the CD intro. The main loop swaps them at fixed chapter and scene numbers. The contact sheet confirms it: ordinary scenes look right in the normal palette, the flashback palette gives sepia, and the lighthouse picture only looks like a photograph in the intro palettes.
+- **Sprites carry no palette.** They are just numbers, coloured by whichever palette is active. The "four palette files in the other archives" noted earlier were a miscount: they all live in the one resource archive.
+- The beach background with the walking sprite looks right, and so does the sky, the grass and the character's jacket.
+- Five palette routines are never called (one even writes to the wrong port): leftovers from an earlier version.
+
+**Dead ends and slips.** The first section check of the sprite files read the wrong header slot and said "no data"; I fixed the indexing before trusting it. The renderer script imports the emulator package, so it needs the project's own Python, not the plain one.
+
+**Not certain.** Which of the two intro palettes belongs to which picture inside chapter 9. Who asks for the fades and sets the fade speed (other than the puzzle). The brightness level used per scene. Nothing here was watched in the running original, only in the emulator. The old engine's screen code was not available to compare the maths.
+
+**What is next.** Find the code that loads each background and decides when to fade (the scene loader), then the animation tables inside the sprite files.
+
 ---
 
 ## Template for the next steps

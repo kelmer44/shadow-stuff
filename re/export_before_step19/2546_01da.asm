@@ -1,0 +1,14 @@
+2546:01da: PUSH BP 
+2546:01db: MOV BP,SP 
+2546:01dd: MOV DX,0x3c8 
+2546:01e0: MOV AX,word ptr [BP + 0x6] 
+2546:01e3: OUT DX,AL 
+2546:01e4: MOV DX,0x2c9 
+2546:01e7: MOV AX,word ptr [BP + 0x8] 
+2546:01ea: OUT DX,AL 
+2546:01eb: MOV AX,word ptr [BP + 0xa] 
+2546:01ee: OUT DX,AL 
+2546:01ef: MOV AX,word ptr [BP + 0xc] 
+2546:01f2: OUT DX,AL 
+2546:01f3: POP BP 
+2546:01f4: RETF 

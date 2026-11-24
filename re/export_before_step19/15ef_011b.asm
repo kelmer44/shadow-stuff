@@ -1,0 +1,5 @@
+15ef:011b: PUSH CS 
+15ef:011c: CALL 0x1000:5f44 
+15ef:011f: MOV AX,[0x5e0c] 
+15ef:0122: XOR DX,DX 
+15ef:0124: RETF 

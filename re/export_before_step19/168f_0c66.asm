@@ -1,0 +1,7 @@
+168f:0c66: PUSH CS 
+168f:0c67: CALL 0x1000:69f6 
+168f:0c6a: PUSH word ptr [0x4214] 
+168f:0c6e: PUSH word ptr [0x4212] 
+168f:0c72: CALLF 0x2000:3957 
+168f:0c77: ADD SP,0x4 
+168f:0c7a: RETF 

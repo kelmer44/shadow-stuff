@@ -1,0 +1,36 @@
+168f:1fc8: CMP byte ptr [0x5a06],0x1c 
+168f:1fcd: JZ 0x1000:88c7 
+168f:1fcf: TEST word ptr [0x5a0c],0x2 
+168f:1fd5: JZ 0x1000:8920 
+168f:1fd7: CMP word ptr [0x3d56],-0x1 
+168f:1fdc: JZ 0x1000:8920 
+168f:1fde: CMP byte ptr [0x568],0x1 
+168f:1fe3: JNZ 0x1000:890c 
+168f:1fe5: MOV AX,0xffff 
+168f:1fe8: PUSH AX 
+168f:1fe9: MOV AX,[0x3d56] 
+168f:1fec: MOV DX,0xa 
+168f:1fef: MUL DX 
+168f:1ff1: MOV BX,AX 
+168f:1ff3: ADD BX,0x5e9a 
+168f:1ff7: MOV AX,DS 
+168f:1ff9: MOV ES,AX 
+168f:1ffb: MOV AX,word ptr ES:[BX] 
+168f:1ffe: CWD 
+168f:1fff: PUSH DX 
+168f:2000: PUSH AX 
+168f:2001: XOR AX,AX 
+168f:2003: PUSH AX 
+168f:2004: CALLF 0x1000:abe8 
+168f:2009: ADD SP,0x8 
+168f:200c: JMP 0x1000:8903 
+168f:200e: CALLF 0x1000:f556 
+168f:2013: CALLF 0x1000:fbc5 
+168f:2018: OR AX,AX 
+168f:201a: JNZ 0x1000:88fe 
+168f:201c: MOV word ptr [0x3d54],0x0 
+168f:2022: CMP byte ptr [0x5a06],0x0 
+168f:2027: JNZ 0x1000:8912 
+168f:2029: CMP word ptr [0x5a0c],0x0 
+168f:202e: JNZ 0x1000:8919 
+168f:2030: RETF 

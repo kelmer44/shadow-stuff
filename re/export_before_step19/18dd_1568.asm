@@ -1,0 +1,4 @@
+18dd:1568: PUSH BP 
+18dd:1569: MOV BP,SP 
+18dd:156b: POP BP 
+18dd:156c: RETF 

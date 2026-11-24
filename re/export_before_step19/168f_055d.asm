@@ -1,0 +1,43 @@
+168f:055d: PUSH BP 
+168f:055e: MOV BP,SP 
+168f:0560: SUB SP,0x4 
+168f:0563: LES BX,[BP + 0xa] 
+168f:0566: MOV word ptr [BP + -0x2],ES 
+168f:0569: MOV word ptr [BP + -0x4],BX 
+168f:056c: MOV AX,word ptr [BP + 0x6] 
+168f:056f: CWD 
+168f:0570: MOV CL,0x2 
+168f:0572: CALLF 0x1000:0512 
+168f:0577: MOV BX,AX 
+168f:0579: MOV CX,DX 
+168f:057b: MOV DX,word ptr [BP + -0x2] 
+168f:057e: MOV AX,word ptr [BP + -0x4] 
+168f:0581: CALLF 0x1000:0395 
+168f:0586: MOV BX,AX 
+168f:0588: MOV ES,DX 
+168f:058a: MOV CX,word ptr ES:[BX + 0x2] 
+168f:058e: MOV BX,word ptr ES:[BX] 
+168f:0591: MOV DX,SS 
+168f:0593: LEA AX,[BP + -0x4] 
+168f:0596: CALLF 0x1000:0312 
+168f:059b: MOV AX,word ptr [BP + 0x8] 
+168f:059e: CWD 
+168f:059f: MOV CL,0x2 
+168f:05a1: CALLF 0x1000:0512 
+168f:05a6: MOV BX,AX 
+168f:05a8: MOV CX,DX 
+168f:05aa: MOV DX,word ptr [BP + -0x2] 
+168f:05ad: MOV AX,word ptr [BP + -0x4] 
+168f:05b0: CALLF 0x1000:0395 
+168f:05b5: MOV BX,AX 
+168f:05b7: MOV ES,DX 
+168f:05b9: MOV CX,word ptr ES:[BX + 0x2] 
+168f:05bd: MOV BX,word ptr ES:[BX] 
+168f:05c0: MOV DX,SS 
+168f:05c2: LEA AX,[BP + -0x4] 
+168f:05c5: CALLF 0x1000:0312 
+168f:05ca: MOV DX,word ptr [BP + -0x2] 
+168f:05cd: MOV AX,word ptr [BP + -0x4] 
+168f:05d0: MOV SP,BP 
+168f:05d2: POP BP 
+168f:05d3: RETF 

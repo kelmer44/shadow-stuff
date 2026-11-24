@@ -1,0 +1,21 @@
+250a:0098: PUSH BP 
+250a:0099: MOV BP,SP 
+250a:009b: PUSH DS 
+250a:009c: PUSH ES 
+250a:009d: PUSH DI 
+250a:009e: MOV AX,0x27c4 
+250a:00a1: MOV DS,AX 
+250a:00a3: MOV AX,word ptr [BP + 0x6] 
+250a:00a6: MOV BX,word ptr [BP + 0x8] 
+250a:00a9: LES DI,[0x59f0] 
+250a:00ad: SHL BX,0x1 
+250a:00af: MOV BX,word ptr SS:[BX] 
+250a:00b2: ADD AX,BX 
+250a:00b4: ADD DI,AX 
+250a:00b6: MOV AL,CS:[0xc] 
+250a:00ba: MOV byte ptr ES:[DI],AL 
+250a:00bd: POP DI 
+250a:00be: POP ES 
+250a:00bf: POP DS 
+250a:00c0: POP BP 
+250a:00c1: RETF 

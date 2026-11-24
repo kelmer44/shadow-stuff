@@ -1,0 +1,19 @@
+18dd:156d: PUSH BP 
+18dd:156e: MOV BP,SP 
+18dd:1570: SUB SP,0x2 
+18dd:1573: PUSH CS 
+18dd:1574: CALL 0x1000:904f 
+18dd:1577: PUSH CS 
+18dd:1578: CALL 0x1000:8ffa 
+18dd:157b: MOV AH,0x0 
+18dd:157d: MOV word ptr [BP + -0x2],AX 
+18dd:1580: PUSH AX 
+18dd:1581: PUSH CS 
+18dd:1582: CALL 0x1000:a338 
+18dd:1585: INC SP 
+18dd:1586: INC SP 
+18dd:1587: MOV word ptr [0x3d3e],0x1 
+18dd:158d: MOV word ptr [0x60c6],0x1 
+18dd:1593: MOV SP,BP 
+18dd:1595: POP BP 
+18dd:1596: RETF 

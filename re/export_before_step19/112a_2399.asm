@@ -1,0 +1,69 @@
+112a:2399: PUSH BP 
+112a:239a: MOV BP,SP 
+112a:239c: SUB SP,0x4 
+112a:239f: PUSH CS 
+112a:23a0: CALL 0x1000:12bc 
+112a:23a3: CMP word ptr [BP + 0x6],0x0 
+112a:23a7: JZ 0x1000:369f 
+112a:23a9: MOV word ptr [BP + -0x4],0x26 
+112a:23ae: JMP 0x1000:3697 
+112a:23b0: PUSH word ptr [0x5db6] 
+112a:23b4: PUSH word ptr [0x5db4] 
+112a:23b8: XOR AX,AX 
+112a:23ba: PUSH AX 
+112a:23bb: PUSH AX 
+112a:23bc: MOV AX,0x1e 
+112a:23bf: PUSH AX 
+112a:23c0: CALLF 0x2000:0c43 
+112a:23c5: ADD SP,0xa 
+112a:23c8: PUSH word ptr [0x5db6] 
+112a:23cc: PUSH word ptr [0x5db4] 
+112a:23d0: XOR AX,AX 
+112a:23d2: PUSH AX 
+112a:23d3: PUSH AX 
+112a:23d4: PUSH word ptr [BP + -0x4] 
+112a:23d7: CALLF 0x2000:0c43 
+112a:23dc: ADD SP,0xa 
+112a:23df: CALLF 0x2000:5569 
+112a:23e4: MOV word ptr [BP + -0x2],0x0 
+112a:23e9: JMP 0x1000:368e 
+112a:23eb: INC word ptr [BP + -0x2] 
+112a:23ee: CMP word ptr [BP + -0x2],0x32 
+112a:23f2: JL 0x1000:368b 
+112a:23f4: INC word ptr [BP + -0x4] 
+112a:23f7: CMP word ptr [BP + -0x4],0x31 
+112a:23fb: JL 0x1000:3650 
+112a:23fd: JMP 0x1000:36f3 
+112a:23ff: MOV word ptr [BP + -0x4],0x31 
+112a:2404: JMP 0x1000:36ed 
+112a:2406: PUSH word ptr [0x5db6] 
+112a:240a: PUSH word ptr [0x5db4] 
+112a:240e: XOR AX,AX 
+112a:2410: PUSH AX 
+112a:2411: PUSH AX 
+112a:2412: MOV AX,0x1e 
+112a:2415: PUSH AX 
+112a:2416: CALLF 0x2000:0c43 
+112a:241b: ADD SP,0xa 
+112a:241e: PUSH word ptr [0x5db6] 
+112a:2422: PUSH word ptr [0x5db4] 
+112a:2426: XOR AX,AX 
+112a:2428: PUSH AX 
+112a:2429: PUSH AX 
+112a:242a: PUSH word ptr [BP + -0x4] 
+112a:242d: CALLF 0x2000:0c43 
+112a:2432: ADD SP,0xa 
+112a:2435: CALLF 0x2000:5569 
+112a:243a: MOV word ptr [BP + -0x2],0x0 
+112a:243f: JMP 0x1000:36e4 
+112a:2441: INC word ptr [BP + -0x2] 
+112a:2444: CMP word ptr [BP + -0x2],0x32 
+112a:2448: JL 0x1000:36e1 
+112a:244a: DEC word ptr [BP + -0x4] 
+112a:244d: CMP word ptr [BP + -0x4],0x26 
+112a:2451: JG 0x1000:36a6 
+112a:2453: PUSH CS 
+112a:2454: CALL 0x1000:12bc 
+112a:2457: MOV SP,BP 
+112a:2459: POP BP 
+112a:245a: RETF 

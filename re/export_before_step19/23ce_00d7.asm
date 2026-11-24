@@ -1,0 +1,11 @@
+23ce:00d7: MOV AX,DX 
+23ce:00d9: XOR DX,DX 
+23ce:00db: DIV CX 
+23ce:00dd: OR AL,AL 
+23ce:00df: JNZ 0x2000:3dc5 
+23dc:0001: OR BP,BP 
+23dc:0003: JZ 0x2000:3dcb 
+23dc:0005: MOV BP,0x1 
+23dc:0008: ADD AL,0x30 
+23dc:000a: STOSB ES:DI 
+23dc:000b: RET 

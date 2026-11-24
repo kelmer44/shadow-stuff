@@ -1,0 +1,27 @@
+18dd:204e: PUSH BP 
+18dd:204f: MOV BP,SP 
+18dd:2051: SUB SP,0x4 
+18dd:2054: PUSH CS 
+18dd:2055: CALL 0x1000:904f 
+18dd:2058: LES BX,[0x5e86] 
+18dd:205c: MOV AL,byte ptr ES:[BX + 0x8] 
+18dd:2060: CBW 
+18dd:2061: PUSH AX 
+18dd:2062: PUSH CS 
+18dd:2063: CALL 0x1000:8e7c 
+18dd:2066: INC SP 
+18dd:2067: INC SP 
+18dd:2068: MOV word ptr [BP + -0x2],DX 
+18dd:206b: MOV word ptr [BP + -0x4],AX 
+18dd:206e: PUSH CS 
+18dd:206f: CALL 0x1000:9012 
+18dd:2072: LES BX,[BP + -0x4] 
+18dd:2075: MOV word ptr ES:[BX + 0x1e],AX 
+18dd:2079: PUSH CS 
+18dd:207a: CALL 0x1000:8ffa 
+18dd:207d: MOV AH,0x0 
+18dd:207f: LES BX,[BP + -0x4] 
+18dd:2082: MOV word ptr ES:[BX + 0x20],AX 
+18dd:2086: MOV SP,BP 
+18dd:2088: POP BP 
+18dd:2089: RETF 

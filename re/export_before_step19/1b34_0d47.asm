@@ -1,0 +1,7 @@
+1b34:0d47: MOV AX,0xffff 
+1b34:0d4a: PUSH AX 
+1b34:0d4b: PUSH CS 
+1b34:0d4c: CALL 0x1000:c00d 
+1b34:0d4f: INC SP 
+1b34:0d50: INC SP 
+1b34:0d51: RETF 

@@ -1,0 +1,14 @@
+207c:0413: MOV DL,byte ptr CS:[0x12] 
+207c:0418: XOR DL,DH 
+207c:041a: TEST DL,0x10 
+207c:041d: JZ 0x2000:0bed 
+207c:041f: XOR word ptr CS:[0x4e8],0x801 
+207c:0426: XOR word ptr CS:[0x4e0],0x801 
+207c:042d: TEST DL,0x80 
+207c:0430: JZ 0x2000:0bf9 
+207c:0432: XOR word ptr CS:[0x4e2],0x4867 
+207c:0439: TEST DL,0x20 
+207c:043c: JZ 0x2000:0c05 
+207c:043e: XOR word ptr CS:[0x4ea],0x4867 
+207c:0445: MOV byte ptr CS:[0x12],DH 
+207c:044a: RETF 

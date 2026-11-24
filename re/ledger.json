@@ -25,7 +25,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 262
  },
  {
   "addr": "1000:010d",
@@ -48,10 +50,12 @@
   ],
   "cluster": "seg_1000",
   "depth": 1,
-  "name": "",
-  "status": "untouched",
+  "name": "inferred_c_exit",
+  "status": "understood",
   "engine": "",
-  "notes": ""
+  "notes": "Borland C exit(): flushes, then AH=4Ch int 21h (read from asm)",
+  "tier": "runtime",
+  "lines": 136
  },
  {
   "addr": "1000:012f",
@@ -74,7 +78,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 26
  },
  {
   "addr": "1000:0172",
@@ -97,7 +103,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 13
  },
  {
   "addr": "1000:019f",
@@ -116,7 +124,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 5
  },
  {
   "addr": "1000:01a6",
@@ -135,7 +145,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 4
  },
  {
   "addr": "1000:01a7",
@@ -158,7 +170,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 7
  },
  {
   "addr": "1000:01af",
@@ -180,7 +194,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 131
  },
  {
   "addr": "1000:01d0",
@@ -203,7 +219,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 109
  },
  {
   "addr": "1000:025e",
@@ -224,7 +242,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 25
  },
  {
   "addr": "1000:02ce",
@@ -247,7 +267,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 37
  },
  {
   "addr": "1000:0312",
@@ -270,7 +292,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 30
  },
  {
   "addr": "1000:0395",
@@ -303,10 +327,12 @@
   "ints": [],
   "cluster": "seg_1000",
   "depth": 0,
-  "name": "",
-  "status": "untouched",
+  "name": "inferred_far_ptr_add_long",
+  "status": "understood",
   "engine": "",
-  "notes": ""
+  "notes": "Borland runtime helper: far pointer DX:AX += long CX:BX, result normalised (read from asm, exercised by the loader emulation)",
+  "tier": "runtime",
+  "lines": 17
  },
  {
   "addr": "1000:03a6",
@@ -325,7 +351,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 6
  },
  {
   "addr": "1000:03c2",
@@ -344,10 +372,12 @@
   "ints": [],
   "cluster": "seg_1000",
   "depth": 0,
-  "name": "",
-  "status": "untouched",
+  "name": "inferred_far_ptr_sub_long",
+  "status": "understood",
   "engine": "",
-  "notes": ""
+  "notes": "far pointer minus long, shares code with 0395",
+  "tier": "runtime",
+  "lines": 17
  },
  {
   "addr": "1000:03d2",
@@ -366,7 +396,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 6
  },
  {
   "addr": "1000:03f0",
@@ -396,7 +428,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 5
  },
  {
   "addr": "1000:0411",
@@ -420,7 +454,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 6
  },
  {
   "addr": "1000:044d",
@@ -441,7 +477,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 7
  },
  {
   "addr": "1000:0451",
@@ -466,7 +504,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 54
  },
  {
   "addr": "1000:04f4",
@@ -487,7 +527,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 10
  },
  {
   "addr": "1000:0512",
@@ -514,7 +556,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 9
  },
  {
   "addr": "1000:0531",
@@ -535,10 +579,12 @@
   "ints": [],
   "cluster": "seg_1000",
   "depth": 0,
-  "name": "",
-  "status": "untouched",
+  "name": "inferred_long_shr",
+  "status": "understood",
   "engine": "",
-  "notes": ""
+  "notes": "unsigned 32-bit shift right by CL (DX:AX)",
+  "tier": "runtime",
+  "lines": 10
  },
  {
   "addr": "1000:0550",
@@ -566,7 +612,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 30
  },
  {
   "addr": "1000:0570",
@@ -591,7 +639,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 71
  },
  {
   "addr": "1062:005d",
@@ -616,7 +666,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 7
  },
  {
   "addr": "1062:007f",
@@ -641,7 +693,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 12
  },
  {
   "addr": "1062:00f6",
@@ -663,7 +717,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 7
  },
  {
   "addr": "1062:012b",
@@ -689,7 +745,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 24
  },
  {
   "addr": "1062:01a1",
@@ -725,7 +783,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 7
  },
  {
   "addr": "1062:01c2",
@@ -763,7 +823,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 1
  },
  {
   "addr": "1062:0587",
@@ -788,13 +850,15 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 13
  },
  {
   "addr": "1062:05ef",
   "seg": "1062",
   "off": "05ef",
-  "ghidra_name": "FUN_1062_05ef",
+  "ghidra_name": "inferred_init_resident_resources",
   "size_bytes": 996,
   "spills_into": [],
   "callers": [
@@ -829,16 +893,18 @@
   "ints": [],
   "cluster": "seg_1062",
   "depth": 14,
-  "name": "",
-  "status": "untouched",
+  "name": "inferred_init_resident_resources",
+  "status": "understood",
   "engine": "",
-  "notes": ""
+  "notes": "contracts/1062_05ef.md; loads RES.PAK 0-9, needs EMS",
+  "tier": "game",
+  "lines": 105
  },
  {
   "addr": "1062:09d4",
   "seg": "1062",
   "off": "09d4",
-  "ghidra_name": "FUN_1062_09d4",
+  "ghidra_name": "inferred_main",
   "size_bytes": 683,
   "spills_into": [],
   "callers": [
@@ -876,10 +942,12 @@
   "ints": [],
   "cluster": "seg_1062",
   "depth": 15,
-  "name": "",
-  "status": "untouched",
+  "name": "inferred_main",
+  "status": "understood",
   "engine": "",
-  "notes": ""
+  "notes": "outline only: contracts/1062_09d4.md",
+  "tier": "game",
+  "lines": 90
  },
  {
   "addr": "112a:0006",
@@ -915,7 +983,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 10
  },
  {
   "addr": "112a:001c",
@@ -949,7 +1019,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 14
  },
  {
   "addr": "112a:005a",
@@ -974,7 +1046,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 15
  },
  {
   "addr": "112a:00c0",
@@ -1006,7 +1080,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 28
  },
  {
   "addr": "112a:01f5",
@@ -1027,7 +1103,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 25
  },
  {
   "addr": "112a:0329",
@@ -1053,7 +1131,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 16
  },
  {
   "addr": "112a:03a1",
@@ -1079,7 +1159,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 38
  },
  {
   "addr": "112a:0475",
@@ -1103,7 +1185,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 12
  },
  {
   "addr": "112a:04c7",
@@ -1128,7 +1212,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 21
  },
  {
   "addr": "112a:0569",
@@ -1160,7 +1246,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 384
  },
  {
   "addr": "112a:0716",
@@ -1188,7 +1276,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 45
  },
  {
   "addr": "112a:084d",
@@ -1216,7 +1306,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 31
  },
  {
   "addr": "112a:0979",
@@ -1242,7 +1334,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 84
  },
  {
   "addr": "112a:0cac",
@@ -1284,7 +1378,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 137
  },
  {
   "addr": "112a:109f",
@@ -1334,7 +1430,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 157
  },
  {
   "addr": "112a:1527",
@@ -1360,7 +1458,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 1
  },
  {
   "addr": "112a:17d6",
@@ -1390,7 +1490,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 1
  },
  {
   "addr": "112a:1e9e",
@@ -1426,7 +1528,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 1
  },
  {
   "addr": "112a:2184",
@@ -1458,7 +1562,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 77
  },
  {
   "addr": "112a:2399",
@@ -1483,7 +1589,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 26
  },
  {
   "addr": "112a:245b",
@@ -1508,7 +1616,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 18
  },
  {
   "addr": "112a:24bd",
@@ -1546,7 +1656,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 124
  },
  {
   "addr": "112a:2788",
@@ -1568,7 +1680,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 13
  },
  {
   "addr": "112a:27da",
@@ -1596,7 +1710,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 49
  },
  {
   "addr": "112a:2998",
@@ -1628,7 +1744,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 189
  },
  {
   "addr": "112a:2e01",
@@ -1663,7 +1781,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 1
  },
  {
   "addr": "112a:31be",
@@ -1689,7 +1809,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 21
  },
  {
   "addr": "112a:32e2",
@@ -1721,7 +1843,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 147
  },
  {
   "addr": "112a:37bf",
@@ -1746,7 +1870,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 21
  },
  {
   "addr": "112a:3873",
@@ -1769,7 +1895,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 21
  },
  {
   "addr": "112a:38ce",
@@ -1788,7 +1916,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 8
  },
  {
   "addr": "112a:38f4",
@@ -1822,13 +1952,15 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 1000
  },
  {
   "addr": "14ce:0005",
   "seg": "14ce",
   "off": "0005",
-  "ghidra_name": "FUN_14ce_0005",
+  "ghidra_name": "inferred_puzzle_draw_tile",
   "size_bytes": 79,
   "spills_into": [],
   "callers": [
@@ -1844,16 +1976,18 @@
   "ints": [],
   "cluster": "seg_14ce",
   "depth": 2,
-  "name": "",
-  "status": "untouched",
+  "name": "inferred_puzzle_draw_tile",
+  "status": "understood",
   "engine": "",
-  "notes": ""
+  "notes": "draw_element(board[a][b], (a-1)*24+119+c, (b-1)*24+60+d, sprite)",
+  "tier": "game",
+  "lines": 8
  },
  {
   "addr": "14ce:0055",
   "seg": "14ce",
   "off": "0055",
-  "ghidra_name": "FUN_14ce_0055",
+  "ghidra_name": "inferred_puzzle_draw_finger",
   "size_bytes": 28,
   "spills_into": [],
   "callers": [
@@ -1869,16 +2003,18 @@
   "ints": [],
   "cluster": "seg_14ce",
   "depth": 2,
-  "name": "",
-  "status": "untouched",
+  "name": "inferred_puzzle_draw_finger",
+  "status": "understood",
   "engine": "",
-  "notes": ""
+  "notes": "draw_element(0x12, mouse x, mouse y)",
+  "tier": "game",
+  "lines": 5
  },
  {
   "addr": "14ce:0072",
   "seg": "14ce",
   "off": "0072",
-  "ghidra_name": "FUN_14ce_0072",
+  "ghidra_name": "confirmed_puzzle_slide_column",
   "size_bytes": 546,
   "spills_into": [],
   "callers": [
@@ -1895,16 +2031,18 @@
   "ints": [],
   "cluster": "seg_14ce",
   "depth": 3,
-  "name": "",
-  "status": "untouched",
+  "name": "confirmed_puzzle_slide_column",
+  "status": "emu-compared",
   "engine": "",
-  "notes": ""
+  "notes": "Unicorn 3200/3200 vs model; wrap slots mirrored",
+  "tier": "game",
+  "lines": 40
  },
  {
   "addr": "14ce:0295",
   "seg": "14ce",
   "off": "0295",
-  "ghidra_name": "FUN_14ce_0295",
+  "ghidra_name": "confirmed_puzzle_slide_row",
   "size_bytes": 436,
   "spills_into": [],
   "callers": [
@@ -1921,16 +2059,18 @@
   "ints": [],
   "cluster": "seg_14ce",
   "depth": 3,
-  "name": "",
-  "status": "untouched",
+  "name": "confirmed_puzzle_slide_row",
+  "status": "emu-compared",
   "engine": "",
-  "notes": ""
+  "notes": "Unicorn 3200/3200 vs model; wrap slots mirrored",
+  "tier": "game",
+  "lines": 40
  },
  {
   "addr": "14ce:044a",
   "seg": "14ce",
   "off": "044a",
-  "ghidra_name": "FUN_14ce_044a",
+  "ghidra_name": "confirmed_puzzle_is_solved",
   "size_bytes": 106,
   "spills_into": [],
   "callers": [
@@ -1942,16 +2082,18 @@
   "ints": [],
   "cluster": "seg_14ce",
   "depth": 0,
-  "name": "",
-  "status": "untouched",
+  "name": "confirmed_puzzle_is_solved",
+  "status": "emu-compared",
   "engine": "",
-  "notes": ""
+  "notes": "Unicorn 400/400; contracts/14ce_puzzle.md",
+  "tier": "game",
+  "lines": 15
  },
  {
   "addr": "14ce:04b5",
   "seg": "14ce",
   "off": "04b5",
-  "ghidra_name": "FUN_14ce_04b5",
+  "ghidra_name": "inferred_puzzle_draw_field",
   "size_bytes": 110,
   "spills_into": [],
   "callers": [
@@ -1968,16 +2110,18 @@
   "ints": [],
   "cluster": "seg_14ce",
   "depth": 3,
-  "name": "",
-  "status": "untouched",
+  "name": "inferred_puzzle_draw_field",
+  "status": "understood",
   "engine": "",
-  "notes": ""
+  "notes": "redraw: bg, frame 0x11, 16 tiles, finger",
+  "tier": "game",
+  "lines": 14
  },
  {
   "addr": "14ce:0524",
   "seg": "14ce",
   "off": "0524",
-  "ghidra_name": "FUN_14ce_0524",
+  "ghidra_name": "inferred_puzzle_screen",
   "size_bytes": 1426,
   "spills_into": [],
   "callers": [
@@ -2005,10 +2149,12 @@
   "ints": [],
   "cluster": "seg_14ce",
   "depth": 4,
-  "name": "",
-  "status": "untouched",
+  "name": "inferred_puzzle_screen",
+  "status": "understood",
   "engine": "",
-  "notes": ""
+  "notes": "sliding-tile puzzle screen; contracts/14ce_puzzle.md",
+  "tier": "game",
+  "lines": 1
  },
  {
   "addr": "14ce:0ab7",
@@ -2032,7 +2178,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 8
  },
  {
   "addr": "14ce:0aed",
@@ -2061,7 +2209,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 44
  },
  {
   "addr": "14ce:0d6a",
@@ -2092,7 +2242,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 115
  },
  {
   "addr": "15d7:000f",
@@ -2117,7 +2269,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 8
  },
  {
   "addr": "15d7:0034",
@@ -2142,7 +2296,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 6
  },
  {
   "addr": "15d7:003f",
@@ -2176,7 +2332,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 63
  },
  {
   "addr": "15ef:0054",
@@ -2199,7 +2357,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 15
  },
  {
   "addr": "15ef:00b6",
@@ -2223,7 +2383,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 20
  },
  {
   "addr": "15ef:011b",
@@ -2247,7 +2409,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 5
  },
  {
   "addr": "15ef:0125",
@@ -2271,7 +2435,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 19
  },
  {
   "addr": "1607:003d",
@@ -2292,7 +2458,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 14
  },
  {
   "addr": "1607:0072",
@@ -2315,7 +2483,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 9
  },
  {
   "addr": "1607:009a",
@@ -2338,7 +2508,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 9
  },
  {
   "addr": "1613:000e",
@@ -2360,7 +2532,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 4
  },
  {
   "addr": "1613:0014",
@@ -2382,7 +2556,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 4
  },
  {
   "addr": "1613:0018",
@@ -2406,7 +2582,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 8
  },
  {
   "addr": "1613:0021",
@@ -2430,7 +2608,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 8
  },
  {
   "addr": "1613:002a",
@@ -2456,7 +2636,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 12
  },
  {
   "addr": "1613:0043",
@@ -2481,7 +2663,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 6
  },
  {
   "addr": "1617:0037",
@@ -2506,7 +2690,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 9
  },
  {
   "addr": "1617:00b7",
@@ -2530,7 +2716,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 12
  },
  {
   "addr": "1617:0103",
@@ -2561,7 +2749,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 49
  },
  {
   "addr": "1617:0275",
@@ -2593,7 +2783,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 206
  },
  {
   "addr": "168f:0000",
@@ -2616,7 +2808,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 8
  },
  {
   "addr": "168f:001d",
@@ -2637,7 +2831,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 8
  },
  {
   "addr": "168f:0045",
@@ -2658,7 +2854,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 18
  },
  {
   "addr": "168f:0089",
@@ -2680,7 +2878,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 16
  },
  {
   "addr": "168f:00c9",
@@ -2703,7 +2903,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 14
  },
  {
   "addr": "168f:0106",
@@ -2730,7 +2932,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 23
  },
  {
   "addr": "168f:0173",
@@ -2755,7 +2959,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 21
  },
  {
   "addr": "168f:01f2",
@@ -2782,7 +2988,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 26
  },
  {
   "addr": "168f:0263",
@@ -2830,7 +3038,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 27
  },
  {
   "addr": "168f:0332",
@@ -2856,7 +3066,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 15
  },
  {
   "addr": "168f:038b",
@@ -2877,7 +3089,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 16
  },
  {
   "addr": "168f:03c6",
@@ -2899,7 +3113,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 16
  },
  {
   "addr": "168f:0410",
@@ -2926,7 +3142,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 18
  },
  {
   "addr": "168f:0484",
@@ -2954,7 +3172,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 32
  },
  {
   "addr": "168f:0528",
@@ -2978,7 +3198,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 7
  },
  {
   "addr": "168f:055d",
@@ -3008,7 +3230,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 12
  },
  {
   "addr": "168f:05d4",
@@ -3039,7 +3263,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 15
  },
  {
   "addr": "168f:0762",
@@ -3070,7 +3296,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 12
  },
  {
   "addr": "168f:077e",
@@ -3095,7 +3323,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 60
  },
  {
   "addr": "168f:08c6",
@@ -3118,7 +3348,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 18
  },
  {
   "addr": "168f:0939",
@@ -3142,7 +3374,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 21
  },
  {
   "addr": "168f:09a9",
@@ -3165,7 +3399,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 6
  },
  {
   "addr": "168f:09d2",
@@ -3189,7 +3425,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 21
  },
  {
   "addr": "168f:0a35",
@@ -3213,7 +3451,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 10
  },
  {
   "addr": "168f:0a97",
@@ -3246,7 +3486,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 41
  },
  {
   "addr": "168f:0c0b",
@@ -3267,7 +3509,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 23
  },
  {
   "addr": "168f:0c66",
@@ -3293,7 +3537,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 6
  },
  {
   "addr": "168f:0c7b",
@@ -3318,7 +3564,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 9
  },
  {
   "addr": "168f:0cb3",
@@ -3343,7 +3591,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 7
  },
  {
   "addr": "168f:0ccd",
@@ -3382,7 +3632,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 65
  },
  {
   "addr": "168f:0e85",
@@ -3405,7 +3657,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 5
  },
  {
   "addr": "168f:0ea1",
@@ -3429,7 +3683,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 14
  },
  {
   "addr": "168f:0f3a",
@@ -3453,7 +3709,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 6
  },
  {
   "addr": "168f:0f53",
@@ -3475,7 +3733,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 7
  },
  {
   "addr": "168f:0f68",
@@ -3505,7 +3765,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 24
  },
  {
   "addr": "168f:0fd9",
@@ -3531,7 +3793,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 29
  },
  {
   "addr": "168f:108c",
@@ -3554,7 +3818,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 12
  },
  {
   "addr": "168f:10b7",
@@ -3579,7 +3845,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 12
  },
  {
   "addr": "168f:10dc",
@@ -3602,7 +3870,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 24
  },
  {
   "addr": "168f:113b",
@@ -3627,7 +3897,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 46
  },
  {
   "addr": "168f:11f2",
@@ -3654,7 +3926,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 8
  },
  {
   "addr": "168f:120d",
@@ -3679,7 +3953,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 42
  },
  {
   "addr": "168f:12f1",
@@ -3705,7 +3981,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 67
  },
  {
   "addr": "168f:1438",
@@ -3729,7 +4007,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 14
  },
  {
   "addr": "168f:1480",
@@ -3753,7 +4033,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 37
  },
  {
   "addr": "168f:1559",
@@ -3786,7 +4068,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 58
  },
  {
   "addr": "168f:16ed",
@@ -3811,7 +4095,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 23
  },
  {
   "addr": "168f:179a",
@@ -3839,7 +4125,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 29
  },
  {
   "addr": "168f:1849",
@@ -3865,7 +4153,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 10
  },
  {
   "addr": "168f:186c",
@@ -3886,7 +4176,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 1
  },
  {
   "addr": "168f:18eb",
@@ -3905,7 +4197,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 25
  },
  {
   "addr": "168f:1953",
@@ -3926,7 +4220,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 29
  },
  {
   "addr": "168f:19d5",
@@ -3953,7 +4249,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 63
  },
  {
   "addr": "168f:1b29",
@@ -3974,7 +4272,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 20
  },
  {
   "addr": "168f:1b87",
@@ -3995,7 +4295,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 20
  },
  {
   "addr": "168f:1bf0",
@@ -4020,7 +4322,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 1
  },
  {
   "addr": "168f:1cbf",
@@ -4044,7 +4348,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 267
  },
  {
   "addr": "168f:1d68",
@@ -4070,7 +4376,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 24
  },
  {
   "addr": "168f:1de3",
@@ -4097,7 +4405,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 24
  },
  {
   "addr": "168f:1e9e",
@@ -4121,7 +4431,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 17
  },
  {
   "addr": "168f:1ef4",
@@ -4144,7 +4456,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 8
  },
  {
   "addr": "168f:1f2e",
@@ -4168,7 +4482,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 13
  },
  {
   "addr": "168f:1f9f",
@@ -4193,7 +4509,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 15
  },
  {
   "addr": "168f:1fc8",
@@ -4218,7 +4536,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 21
  },
  {
   "addr": "168f:2031",
@@ -4241,7 +4561,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 27
  },
  {
   "addr": "168f:2100",
@@ -4269,7 +4591,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 1
  },
  {
   "addr": "168f:23cf",
@@ -4312,7 +4636,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 67
  },
  {
   "addr": "18dd:000b",
@@ -4340,7 +4666,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 21
  },
  {
   "addr": "18dd:00ac",
@@ -4373,7 +4701,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 4
  },
  {
   "addr": "18dd:00be",
@@ -4395,7 +4725,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 18
  },
  {
   "addr": "18dd:0125",
@@ -4418,7 +4750,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 11
  },
  {
   "addr": "18dd:0154",
@@ -4442,7 +4776,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 19
  },
  {
   "addr": "18dd:01ac",
@@ -4468,7 +4804,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 14
  },
  {
   "addr": "18dd:01f5",
@@ -4494,7 +4832,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 12
  },
  {
   "addr": "18dd:022a",
@@ -4542,7 +4882,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 13
  },
  {
   "addr": "18dd:0242",
@@ -4570,7 +4912,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 13
  },
  {
   "addr": "18dd:025e",
@@ -4596,7 +4940,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 7
  },
  {
   "addr": "18dd:027f",
@@ -4653,7 +4999,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 7
  },
  {
   "addr": "18dd:0288",
@@ -4675,7 +5023,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 9
  },
  {
   "addr": "18dd:0323",
@@ -4701,7 +5051,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 14
  },
  {
   "addr": "18dd:0384",
@@ -4728,7 +5080,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 5
  },
  {
   "addr": "18dd:0395",
@@ -4752,7 +5106,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 7
  },
  {
   "addr": "18dd:03bc",
@@ -4773,7 +5129,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 27
  },
  {
   "addr": "18dd:0418",
@@ -4801,7 +5159,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 12
  },
  {
   "addr": "18dd:04ca",
@@ -4825,7 +5185,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 15
  },
  {
   "addr": "18dd:04fe",
@@ -4849,7 +5211,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 15
  },
  {
   "addr": "18dd:0532",
@@ -4873,7 +5237,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 15
  },
  {
   "addr": "18dd:0566",
@@ -4897,7 +5263,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 15
  },
  {
   "addr": "18dd:0629",
@@ -4918,7 +5286,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 5
  },
  {
   "addr": "18dd:0718",
@@ -4941,7 +5311,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 8
  },
  {
   "addr": "18dd:0737",
@@ -4968,7 +5340,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 28
  },
  {
   "addr": "18dd:07c9",
@@ -4994,7 +5368,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 25
  },
  {
   "addr": "18dd:084e",
@@ -5018,7 +5394,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 13
  },
  {
   "addr": "18dd:0879",
@@ -5041,7 +5419,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 8
  },
  {
   "addr": "18dd:0942",
@@ -5064,10 +5444,12 @@
   "ints": [],
   "cluster": "seg_18dd",
   "depth": 2,
-  "name": "",
-  "status": "untouched",
+  "name": "confirmed_palette_fade_in",
+  "status": "emu-compared",
   "engine": "",
-  "notes": ""
+  "notes": "levels 0, 0..255 step DS:6096, 255; no retrace wait; DS:6084=0, DS:3D2E=0; emu_palette.py identical",
+  "tier": "game",
+  "lines": 16
  },
  {
   "addr": "18dd:0a12",
@@ -5087,10 +5469,12 @@
   "ints": [],
   "cluster": "seg_18dd",
   "depth": 1,
-  "name": "",
-  "status": "untouched",
+  "name": "confirmed_fade_palette_group",
+  "status": "emu-compared",
   "engine": "",
-  "notes": ""
+  "notes": "scale 16 colours at group*16, wait retrace, DAC 16 colours; emu_palette.py identical",
+  "tier": "game",
+  "lines": 11
  },
  {
   "addr": "18dd:0a75",
@@ -5111,10 +5495,12 @@
   "ints": [],
   "cluster": "seg_18dd",
   "depth": 2,
-  "name": "",
-  "status": "untouched",
+  "name": "confirmed_palette_fade_out",
+  "status": "emu-compared",
   "engine": "",
-  "notes": ""
+  "notes": "levels 255 down by DS:6096, then 0; DS:6084=0, DS:3D2E=1; emu_palette.py identical",
+  "tier": "game",
+  "lines": 13
  },
  {
   "addr": "18dd:0b81",
@@ -5137,7 +5523,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 16
  },
  {
   "addr": "18dd:0bbe",
@@ -5159,7 +5547,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 16
  },
  {
   "addr": "18dd:0c13",
@@ -5188,7 +5578,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 81
  },
  {
   "addr": "18dd:0e30",
@@ -5212,7 +5604,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 1
  },
  {
   "addr": "18dd:0e93",
@@ -5236,7 +5630,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 1
  },
  {
   "addr": "18dd:0ef1",
@@ -5259,7 +5655,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 30
  },
  {
   "addr": "18dd:0f62",
@@ -5280,7 +5678,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 16
  },
  {
   "addr": "18dd:0f9d",
@@ -5305,7 +5705,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 27
  },
  {
   "addr": "18dd:1000",
@@ -5327,7 +5729,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 20
  },
  {
   "addr": "18dd:10cf",
@@ -5350,7 +5754,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 16
  },
  {
   "addr": "18dd:1116",
@@ -5373,7 +5779,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 13
  },
  {
   "addr": "18dd:1150",
@@ -5396,7 +5804,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 13
  },
  {
   "addr": "18dd:118a",
@@ -5418,7 +5828,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 13
  },
  {
   "addr": "18dd:121b",
@@ -5440,7 +5852,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 9
  },
  {
   "addr": "18dd:1246",
@@ -5463,7 +5877,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 15
  },
  {
   "addr": "18dd:1308",
@@ -5487,7 +5903,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 33
  },
  {
   "addr": "18dd:1568",
@@ -5509,7 +5927,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 4
  },
  {
   "addr": "18dd:156d",
@@ -5532,7 +5952,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 10
  },
  {
   "addr": "18dd:1597",
@@ -5554,7 +5976,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 23
  },
  {
   "addr": "18dd:15dc",
@@ -5578,7 +6002,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 10
  },
  {
   "addr": "18dd:1722",
@@ -5599,7 +6025,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 42
  },
  {
   "addr": "18dd:1a5e",
@@ -5621,7 +6049,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 24
  },
  {
   "addr": "18dd:1ac4",
@@ -5643,7 +6073,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 22
  },
  {
   "addr": "18dd:1b35",
@@ -5664,7 +6096,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 1
  },
  {
   "addr": "18dd:1c9f",
@@ -5687,7 +6121,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 15
  },
  {
   "addr": "18dd:1ce6",
@@ -5708,7 +6144,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 8
  },
  {
   "addr": "18dd:1d03",
@@ -5739,7 +6177,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 10
  },
  {
   "addr": "18dd:1d49",
@@ -5766,7 +6206,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 31
  },
  {
   "addr": "18dd:1e18",
@@ -5793,7 +6235,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 22
  },
  {
   "addr": "18dd:1ebb",
@@ -5817,7 +6261,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 15
  },
  {
   "addr": "18dd:1ef6",
@@ -5837,10 +6283,12 @@
   "ints": [],
   "cluster": "seg_18dd",
   "depth": 3,
-  "name": "",
-  "status": "untouched",
+  "name": "inferred_op_set_red_palette",
+  "status": "understood",
   "engine": "",
-  "notes": ""
+  "notes": "script opcode wrapper: reads one script value, calls 1d54:0211 (comet opcode o1_setRedPalette)",
+  "tier": "game",
+  "lines": 8
  },
  {
   "addr": "18dd:1f15",
@@ -5860,10 +6308,12 @@
   "ints": [],
   "cluster": "seg_18dd",
   "depth": 3,
-  "name": "",
-  "status": "untouched",
+  "name": "inferred_op_set_white_palette",
+  "status": "understood",
   "engine": "",
-  "notes": ""
+  "notes": "script opcode wrapper: reads one script value, calls 1d54:01b4 (comet opcode o1_setWhitePalette)",
+  "tier": "game",
+  "lines": 8
  },
  {
   "addr": "18dd:1f34",
@@ -5891,7 +6341,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 30
  },
  {
   "addr": "18dd:1ff6",
@@ -5916,7 +6368,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 14
  },
  {
   "addr": "18dd:204e",
@@ -5940,7 +6394,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 14
  },
  {
   "addr": "18dd:20c8",
@@ -5961,7 +6417,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 21
  },
  {
   "addr": "18dd:218b",
@@ -5984,7 +6442,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 15
  },
  {
   "addr": "18dd:21cc",
@@ -6009,7 +6469,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 19
  },
  {
   "addr": "18dd:2239",
@@ -6030,7 +6492,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 20
  },
  {
   "addr": "18dd:2261",
@@ -6054,7 +6518,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 28
  },
  {
   "addr": "18dd:22f5",
@@ -6077,7 +6543,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 21
  },
  {
   "addr": "18dd:2489",
@@ -6106,7 +6574,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 37
  },
  {
   "addr": "18dd:254d",
@@ -6129,7 +6599,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 8
  },
  {
   "addr": "1b34:0003",
@@ -6167,7 +6639,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 91
  },
  {
   "addr": "1b34:0324",
@@ -6205,7 +6679,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 5
  },
  {
   "addr": "1b34:033b",
@@ -6230,7 +6706,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 7
  },
  {
   "addr": "1b34:035a",
@@ -6254,7 +6732,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 5
  },
  {
   "addr": "1b34:0382",
@@ -6278,7 +6758,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 8
  },
  {
   "addr": "1b34:03ab",
@@ -6300,7 +6782,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 11
  },
  {
   "addr": "1b34:03c2",
@@ -6326,7 +6810,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 40
  },
  {
   "addr": "1b34:0483",
@@ -6353,7 +6839,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 47
  },
  {
   "addr": "1b34:0563",
@@ -6377,7 +6865,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 44
  },
  {
   "addr": "1b34:077c",
@@ -6401,7 +6891,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 7
  },
  {
   "addr": "1b34:078e",
@@ -6428,7 +6920,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 58
  },
  {
   "addr": "1b34:0966",
@@ -6455,7 +6949,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 43
  },
  {
   "addr": "1b34:0b52",
@@ -6483,7 +6979,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 60
  },
  {
   "addr": "1b34:0caf",
@@ -6508,7 +7006,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 10
  },
  {
   "addr": "1b34:0ccd",
@@ -6538,7 +7038,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 18
  },
  {
   "addr": "1b34:0d47",
@@ -6561,7 +7063,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 5
  },
  {
   "addr": "1b34:0d52",
@@ -6584,7 +7088,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 5
  },
  {
   "addr": "1b34:0d5c",
@@ -6612,7 +7118,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 5
  },
  {
   "addr": "1b34:0d75",
@@ -6640,7 +7148,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 65
  },
  {
   "addr": "1b34:0f1e",
@@ -6665,7 +7175,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 26
  },
  {
   "addr": "1b34:0f9c",
@@ -6693,7 +7205,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 37
  },
  {
   "addr": "1b34:10b9",
@@ -6716,7 +7230,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 5
  },
  {
   "addr": "1b34:1143",
@@ -6754,7 +7270,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 126
  },
  {
   "addr": "1b34:13e5",
@@ -6784,7 +7302,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 53
  },
  {
   "addr": "1b34:1504",
@@ -6808,7 +7328,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 10
  },
  {
   "addr": "1b34:1547",
@@ -6842,7 +7364,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 7
  },
  {
   "addr": "1b34:1564",
@@ -6866,7 +7390,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 11
  },
  {
   "addr": "1b34:159a",
@@ -6895,7 +7421,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 16
  },
  {
   "addr": "1b34:15f4",
@@ -6919,7 +7447,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 22
  },
  {
   "addr": "1c9c:000c",
@@ -6944,7 +7474,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 15
  },
  {
   "addr": "1c9c:004b",
@@ -6966,7 +7498,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 52
  },
  {
   "addr": "1c9c:0130",
@@ -6992,7 +7526,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 35
  },
  {
   "addr": "1c9c:01f5",
@@ -7017,7 +7553,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 24
  },
  {
   "addr": "1c9c:029b",
@@ -7040,7 +7578,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 5
  },
  {
   "addr": "1cc6:0008",
@@ -7062,7 +7602,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 9
  },
  {
   "addr": "1cc6:0034",
@@ -7085,7 +7627,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 33
  },
  {
   "addr": "1cc6:0170",
@@ -7104,7 +7648,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 25
  },
  {
   "addr": "1cc6:0222",
@@ -7125,7 +7671,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 13
  },
  {
   "addr": "1cc6:0250",
@@ -7157,7 +7705,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 43
  },
  {
   "addr": "1cc6:033e",
@@ -7178,7 +7728,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 37
  },
  {
   "addr": "1cc6:03f4",
@@ -7201,7 +7753,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 1
  },
  {
   "addr": "1cc6:04b7",
@@ -7224,7 +7778,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 1
  },
  {
   "addr": "1cc6:0572",
@@ -7248,7 +7804,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 29
  },
  {
   "addr": "1cc6:05eb",
@@ -7272,7 +7830,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 50
  },
  {
   "addr": "1cc6:06d0",
@@ -7298,7 +7858,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 27
  },
  {
   "addr": "1cc6:0766",
@@ -7323,7 +7885,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 20
  },
  {
   "addr": "1d46:0036",
@@ -7342,7 +7906,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 14
  },
  {
   "addr": "1d46:007e",
@@ -7363,7 +7929,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 7
  },
  {
   "addr": "1d46:00b6",
@@ -7384,7 +7952,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 6
  },
  {
   "addr": "1d54:000f",
@@ -7407,7 +7977,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 6
  },
  {
   "addr": "1d54:002c",
@@ -7432,7 +8004,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 5
  },
  {
   "addr": "1d54:006e",
@@ -7459,7 +8033,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 24
  },
  {
   "addr": "1d54:0103",
@@ -7483,7 +8059,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 10
  },
  {
   "addr": "1d54:0153",
@@ -7505,7 +8083,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 10
  },
  {
   "addr": "1d54:01b4",
@@ -7525,10 +8105,12 @@
   "ints": [],
   "cluster": "seg_1d54",
   "depth": 2,
-  "name": "",
-  "status": "untouched",
+  "name": "confirmed_set_white_palette",
+  "status": "emu-compared",
   "engine": "",
-  "notes": ""
+  "notes": "b + ((256-b)/16)*level into DS:5E5E, set_palette; multiples of 16 wrap to 0 at level 16; emu_palette.py identical",
+  "tier": "game",
+  "lines": 14
  },
  {
   "addr": "1d54:0211",
@@ -7550,10 +8132,12 @@
   "ints": [],
   "cluster": "seg_1d54",
   "depth": 2,
-  "name": "",
-  "status": "untouched",
+  "name": "confirmed_set_red_palette",
+  "status": "emu-compared",
   "engine": "",
-  "notes": ""
+  "notes": "stores level in DS:2E2C, tint of DS:5E76 into DS:5E5E, set_palette; script op 'set red palette' (name from comet opcode, code read here)",
+  "tier": "game",
+  "lines": 7
  },
  {
   "addr": "1d54:0243",
@@ -7577,7 +8161,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 17
  },
  {
   "addr": "1d54:02a1",
@@ -7598,7 +8184,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 16
  },
  {
   "addr": "1d54:02f1",
@@ -7625,7 +8213,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 42
  },
  {
   "addr": "1d54:03ee",
@@ -7649,7 +8239,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 24
  },
  {
   "addr": "1d54:04a4",
@@ -7672,7 +8264,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 23
  },
  {
   "addr": "1d54:050d",
@@ -7697,7 +8291,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 26
  },
  {
   "addr": "1d54:05e6",
@@ -7720,7 +8316,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 6
  },
  {
   "addr": "1d54:0614",
@@ -7743,7 +8341,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 10
  },
  {
   "addr": "1d54:0645",
@@ -7764,7 +8364,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 12
  },
  {
   "addr": "1d54:0674",
@@ -7794,10 +8396,12 @@
   "ints": [],
   "cluster": "seg_1d54",
   "depth": 1,
-  "name": "",
-  "status": "untouched",
+  "name": "confirmed_set_palette",
+  "status": "emu-compared",
   "engine": "",
-  "notes": ""
+  "notes": "set_dac(p,0,256): the only palette setter the game calls; emu_palette.py identical (also on the 4 real PALs)",
+  "tier": "game",
+  "lines": 5
  },
  {
   "addr": "1dbc:008d",
@@ -7821,7 +8425,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 12
  },
  {
   "addr": "1dbc:0174",
@@ -7860,7 +8466,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 497
  },
  {
   "addr": "1dbc:0490",
@@ -7886,7 +8494,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 24
  },
  {
   "addr": "1dbc:056d",
@@ -7907,7 +8517,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 27
  },
  {
   "addr": "1dbc:05e8",
@@ -7932,7 +8544,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 26
  },
  {
   "addr": "1dbc:065e",
@@ -7956,7 +8570,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 18
  },
  {
   "addr": "1dbc:06ab",
@@ -7978,7 +8594,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 12
  },
  {
   "addr": "1dbc:06e0",
@@ -8005,7 +8623,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 70
  },
  {
   "addr": "1dbc:08f6",
@@ -8046,7 +8666,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 42
  },
  {
   "addr": "1dbc:0a37",
@@ -8073,7 +8695,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 26
  },
  {
   "addr": "1e68:000d",
@@ -8094,13 +8718,15 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 1
  },
  {
   "addr": "1ecd:000a",
   "seg": "1ecd",
   "off": "000a",
-  "ghidra_name": "FUN_1ecd_000a",
+  "ghidra_name": "inferred_pak_load_entry",
   "size_bytes": 880,
   "spills_into": [],
   "callers": [
@@ -8132,7 +8758,9 @@
   "name": "inferred_pak_load_entry",
   "status": "emu-compared",
   "engine": "",
-  "notes": "PAK entry loader (name,index)->far ptr; contracts/1ecd_000a.md. Unicorn + emulated int21h: 884/884 CD and 774/774 floppy entries pass (contents, in-place layout, resize); pointer fix-up checked on floppy RES.PAK#0. Not seen in DOSBox-X."
+  "notes": "PAK entry loader (name,index)->far ptr; contracts/1ecd_000a.md. Unicorn + emulated int21h: 884/884 CD and 774/774 floppy entries pass (contents, in-place layout, resize); pointer fix-up checked on floppy RES.PAK#0. Not seen in DOSBox-X.",
+  "tier": "game",
+  "lines": 99
  },
  {
   "addr": "1f04:000b",
@@ -8162,7 +8790,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 9
  },
  {
   "addr": "1f04:0047",
@@ -8186,7 +8816,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 18
  },
  {
   "addr": "1f04:00a7",
@@ -8211,7 +8843,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 9
  },
  {
   "addr": "1f04:00d9",
@@ -8243,7 +8877,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 36
  },
  {
   "addr": "1f04:01d4",
@@ -8273,7 +8909,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 14
  },
  {
   "addr": "1f04:0204",
@@ -8301,7 +8939,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 88
  },
  {
   "addr": "1f04:0428",
@@ -8331,7 +8971,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 29
  },
  {
   "addr": "1f04:04c5",
@@ -8356,7 +8998,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 10
  },
  {
   "addr": "1f04:0516",
@@ -8385,7 +9029,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 19
  },
  {
   "addr": "1f04:0579",
@@ -8412,7 +9058,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 48
  },
  {
   "addr": "1f04:0799",
@@ -8436,7 +9084,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 14
  },
  {
   "addr": "1f04:0806",
@@ -8459,7 +9109,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 26
  },
  {
   "addr": "1f8c:003f",
@@ -8483,7 +9135,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 8
  },
  {
   "addr": "1f8c:0063",
@@ -8506,7 +9160,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 5
  },
  {
   "addr": "1f8c:0078",
@@ -8527,7 +9183,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 6
  },
  {
   "addr": "1f8c:0085",
@@ -8548,13 +9206,15 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 4
  },
  {
   "addr": "1f95:000f",
   "seg": "1f95",
   "off": "000f",
-  "ghidra_name": "FUN_1f95_000f",
+  "ghidra_name": "confirmed_hit_test_rects",
   "size_bytes": 139,
   "spills_into": [],
   "callers": [
@@ -8576,10 +9236,12 @@
   "ints": [],
   "cluster": "seg_1f95",
   "depth": 0,
-  "name": "",
-  "status": "untouched",
+  "name": "confirmed_hit_test_rects",
+  "status": "emu-compared",
   "engine": "",
-  "notes": ""
+  "notes": "Unicorn: 3336/3336 points incl. edges vs model",
+  "tier": "game",
+  "lines": 21
  },
  {
   "addr": "1f9e:000b",
@@ -8607,7 +9269,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 41
  },
  {
   "addr": "1fb1:0000",
@@ -8630,7 +9294,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 17
  },
  {
   "addr": "1fb1:0036",
@@ -8657,7 +9323,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 11
  },
  {
   "addr": "1fb1:0052",
@@ -8680,7 +9348,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 11
  },
  {
   "addr": "1fb1:006e",
@@ -8703,7 +9373,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 11
  },
  {
   "addr": "1fb1:007c",
@@ -8735,7 +9407,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 11
  },
  {
   "addr": "1fb1:00b5",
@@ -8762,7 +9436,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 11
  },
  {
   "addr": "1fb1:00e3",
@@ -8783,7 +9459,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 7
  },
  {
   "addr": "1fb1:00f9",
@@ -8804,7 +9482,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 7
  },
  {
   "addr": "1fb1:010f",
@@ -8825,7 +9505,131 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 8
+ },
+ {
+  "addr": "1fc3:000a",
+  "seg": "1fc3",
+  "off": "000a",
+  "ghidra_name": "confirmed_poly_fill",
+  "size_bytes": 562,
+  "spills_into": [],
+  "callers": [
+   "207c:0740"
+  ],
+  "callees": [
+   "1fc3:023d",
+   "1fc3:02b8",
+   "1fc3:0334",
+   "1fc3:03a6"
+  ],
+  "unresolved_calls": 0,
+  "indirect_calls": 0,
+  "ints": [],
+  "cluster": "seg_1fc3",
+  "depth": 1,
+  "name": "confirmed_poly_fill",
+  "status": "emu-compared",
+  "engine": "",
+  "notes": "",
+  "tier": "game",
+  "lines": 197
+ },
+ {
+  "addr": "1fc3:023d",
+  "seg": "1fc3",
+  "off": "023d",
+  "ghidra_name": "FUN_1fc3_023d",
+  "size_bytes": 122,
+  "spills_into": [],
+  "callers": [
+   "1fc3:000a"
+  ],
+  "callees": [],
+  "unresolved_calls": 0,
+  "indirect_calls": 0,
+  "ints": [],
+  "cluster": "seg_1fc3",
+  "depth": 0,
+  "name": "",
+  "status": "untouched",
+  "engine": "",
+  "notes": "",
+  "tier": "game",
+  "lines": 69
+ },
+ {
+  "addr": "1fc3:02b8",
+  "seg": "1fc3",
+  "off": "02b8",
+  "ghidra_name": "FUN_1fc3_02b8",
+  "size_bytes": 123,
+  "spills_into": [],
+  "callers": [
+   "1fc3:000a"
+  ],
+  "callees": [],
+  "unresolved_calls": 0,
+  "indirect_calls": 0,
+  "ints": [],
+  "cluster": "seg_1fc3",
+  "depth": 0,
+  "name": "",
+  "status": "untouched",
+  "engine": "",
+  "notes": "",
+  "tier": "game",
+  "lines": 69
+ },
+ {
+  "addr": "1fc3:0334",
+  "seg": "1fc3",
+  "off": "0334",
+  "ghidra_name": "FUN_1fc3_0334",
+  "size_bytes": 113,
+  "spills_into": [],
+  "callers": [
+   "1fc3:000a"
+  ],
+  "callees": [],
+  "unresolved_calls": 0,
+  "indirect_calls": 0,
+  "ints": [],
+  "cluster": "seg_1fc3",
+  "depth": 0,
+  "name": "",
+  "status": "untouched",
+  "engine": "",
+  "notes": "",
+  "tier": "game",
+  "lines": 59
+ },
+ {
+  "addr": "1fc3:03a6",
+  "seg": "1fc3",
+  "off": "03a6",
+  "ghidra_name": "FUN_1fc3_03a6",
+  "size_bytes": 105,
+  "spills_into": [
+   "2004"
+  ],
+  "callers": [
+   "1fc3:000a"
+  ],
+  "callees": [],
+  "unresolved_calls": 0,
+  "indirect_calls": 0,
+  "ints": [],
+  "cluster": "seg_1fc3",
+  "depth": 0,
+  "name": "",
+  "status": "untouched",
+  "engine": "",
+  "notes": "",
+  "tier": "game",
+  "lines": 59
  },
  {
   "addr": "2004:0008",
@@ -8846,7 +9650,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 4
  },
  {
   "addr": "2004:001b",
@@ -8867,7 +9673,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 28
  },
  {
   "addr": "2004:0059",
@@ -8888,7 +9696,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 31
  },
  {
   "addr": "2004:0096",
@@ -8909,7 +9719,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 33
  },
  {
   "addr": "2004:00dd",
@@ -8930,7 +9742,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 33
  },
  {
   "addr": "2004:0126",
@@ -8951,7 +9765,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 33
  },
  {
   "addr": "2004:0190",
@@ -8974,7 +9790,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 30
  },
  {
   "addr": "2004:01d8",
@@ -8993,7 +9811,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 20
  },
  {
   "addr": "2004:01f9",
@@ -9014,7 +9834,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 46
  },
  {
   "addr": "2004:0236",
@@ -9035,7 +9857,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 58
  },
  {
   "addr": "2004:02a9",
@@ -9056,7 +9880,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 85
  },
  {
   "addr": "2004:0322",
@@ -9077,7 +9903,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 56
  },
  {
   "addr": "2004:0382",
@@ -9096,7 +9924,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 20
  },
  {
   "addr": "2004:03ab",
@@ -9115,7 +9945,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 21
  },
  {
   "addr": "2004:0415",
@@ -9133,10 +9965,12 @@
   "ints": [],
   "cluster": "seg_2004",
   "depth": 0,
-  "name": "",
-  "status": "untouched",
+  "name": "confirmed_palette_tint_red",
+  "status": "emu-compared",
   "engine": "",
-  "notes": ""
+  "notes": "red -> (R+G+B+100)/4 by level/16, green/blue * (16-level)/16; emu_palette.py identical",
+  "tier": "game",
+  "lines": 30
  },
  {
   "addr": "2004:047e",
@@ -9157,7 +9991,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 74
  },
  {
   "addr": "2004:04e8",
@@ -9178,7 +10014,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 155
  },
  {
   "addr": "2004:06db",
@@ -9201,7 +10039,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 13
  },
  {
   "addr": "2073:000e",
@@ -9223,10 +10063,12 @@
   "ints": [],
   "cluster": "seg_2073",
   "depth": 0,
-  "name": "",
-  "status": "untouched",
+  "name": "confirmed_scale_palette",
+  "status": "emu-compared",
   "engine": "",
-  "notes": ""
+  "notes": "dst = (src*level)>>8 per byte; level 255 -> 254 not exact copy; emu_palette.py identical",
+  "tier": "game",
+  "lines": 24
  },
  {
   "addr": "2073:0041",
@@ -9242,10 +10084,12 @@
   "ints": [],
   "cluster": "seg_2073",
   "depth": 0,
-  "name": "",
-  "status": "untouched",
+  "name": "confirmed_set_dac_outsb_unused",
+  "status": "emu-compared",
   "engine": "",
-  "notes": ""
+  "notes": "dead code: REP OUTSB of a 6-bit table; emu_palette.py",
+  "tier": "game",
+  "lines": 15
  },
  {
   "addr": "2073:0061",
@@ -9261,10 +10105,12 @@
   "ints": [],
   "cluster": "seg_2073",
   "depth": 0,
-  "name": "",
-  "status": "untouched",
+  "name": "confirmed_shift_palette_unused",
+  "status": "emu-compared",
   "engine": "",
-  "notes": ""
+  "notes": "dead code: >>2 in place on 256 colours; emu_palette.py",
+  "tier": "game",
+  "lines": 24
  },
  {
   "addr": "2073:0087",
@@ -9282,20 +10128,23 @@
   "ints": [],
   "cluster": "seg_2073",
   "depth": 0,
-  "name": "",
-  "status": "untouched",
+  "name": "confirmed_wait_vretrace_2073",
+  "status": "emu-compared",
   "engine": "",
-  "notes": ""
+  "notes": "IN 3DA until bit3 clear then set; used only by fade_group 18dd:0a12; emu_palette.py identical",
+  "tier": "game",
+  "lines": 11
  },
  {
   "addr": "207c:0413",
   "seg": "207c",
   "off": "0413",
-  "ghidra_name": "FUN_207c_0413",
+  "ghidra_name": "confirmed_patch_flip_code_a",
   "size_bytes": 55,
   "spills_into": [],
   "callers": [
-   "207c:0483"
+   "207c:0483",
+   "207c:0819"
   ],
   "callees": [],
   "unresolved_calls": 0,
@@ -9303,16 +10152,18 @@
   "ints": [],
   "cluster": "seg_207c",
   "depth": 0,
-  "name": "",
-  "status": "untouched",
+  "name": "confirmed_patch_flip_code_a",
+  "status": "emu-compared",
   "engine": "",
-  "notes": ""
+  "notes": "self-modifying flip patcher | Step 19: flips verified: 34,641 draws identical",
+  "tier": "game",
+  "lines": 17
  },
  {
   "addr": "207c:044b",
   "seg": "207c",
   "off": "044b",
-  "ghidra_name": "FUN_207c_044b",
+  "ghidra_name": "confirmed_patch_flip_code_b",
   "size_bytes": 55,
   "spills_into": [],
   "callers": [
@@ -9325,16 +10176,18 @@
   "ints": [],
   "cluster": "seg_207c",
   "depth": 0,
-  "name": "",
-  "status": "untouched",
+  "name": "confirmed_patch_flip_code_b",
+  "status": "emu-compared",
   "engine": "",
-  "notes": ""
+  "notes": "self-modifying flip patcher (second routine) | Step 19: flips verified: 34,641 draws identical | second patcher; its sites are in the scaled loop only (rotated ignores flips)",
+  "tier": "game",
+  "lines": 17
  },
  {
   "addr": "207c:0483",
   "seg": "207c",
   "off": "0483",
-  "ghidra_name": "FUN_207c_0483",
+  "ghidra_name": "confirmed_draw_element",
   "size_bytes": 135,
   "spills_into": [],
   "callers": [
@@ -9357,7 +10210,8 @@
    "1b34:1143",
    "1b34:13e5",
    "1b34:1504",
-   "1dbc:0174"
+   "1dbc:0174",
+   "207c:0819"
   ],
   "callees": [
    "207c:0413"
@@ -9367,16 +10221,18 @@
   "ints": [],
   "cluster": "seg_207c",
   "depth": 1,
-  "name": "",
-  "status": "untouched",
+  "name": "confirmed_draw_element",
+  "status": "emu-compared",
   "engine": "",
-  "notes": ""
+  "notes": "vector element draw, contracts/207c_drawing.md; format verified on 20k elements | 12118 draws of the real routine (all 558 non-type-10 CD sprites + puzzle sprite, random positions/clips) identical to our renderer; flip flags and type 10 not covered | Step 19: flip flags 0x8000/0x2000 + element flags 0x10/0x20/0x80 verified: 34,641/34,641 real draws identical (all 615 CD files, 4 flip combos), 2,824 synthetic; mirrored bitmaps >=300 B skipped (work-buffer overrun quirk)",
+  "tier": "game",
+  "lines": 48
  },
  {
   "addr": "207c:050b",
   "seg": "207c",
   "off": "050b",
-  "ghidra_name": "FUN_207c_050b",
+  "ghidra_name": "confirmed_draw_element_scaled",
   "size_bytes": 147,
   "spills_into": [],
   "callers": [
@@ -9390,16 +10246,18 @@
   "ints": [],
   "cluster": "seg_207c",
   "depth": 1,
-  "name": "",
-  "status": "untouched",
+  "name": "confirmed_draw_element_scaled",
+  "status": "emu-compared",
   "engine": "",
-  "notes": ""
+  "notes": "8.8 scale | Step 19: scaled variant 4,268 draws identical incl. flips; no zero-count test (empty element crashes); handlers read stale CS:[12]",
+  "tier": "game",
+  "lines": 47
  },
  {
   "addr": "207c:059f",
   "seg": "207c",
   "off": "059f",
-  "ghidra_name": "FUN_207c_059f",
+  "ghidra_name": "confirmed_draw_element_rotated",
   "size_bytes": 269,
   "spills_into": [],
   "callers": [
@@ -9413,16 +10271,18 @@
   "ints": [],
   "cluster": "seg_207c",
   "depth": 1,
-  "name": "",
-  "status": "untouched",
+  "name": "confirmed_draw_element_rotated",
+  "status": "emu-compared",
   "engine": "",
-  "notes": ""
+  "notes": "rotation via sine table DS:4B34 | Step 19: rotated variant identical; flip flags have no effect (no patch sites); same quirks as scaled",
+  "tier": "game",
+  "lines": 61
  },
  {
   "addr": "207c:06ad",
   "seg": "207c",
   "off": "06ad",
-  "ghidra_name": "FUN_207c_06ad",
+  "ghidra_name": "inferred_draw_element_interpolated",
   "size_bytes": 146,
   "spills_into": [],
   "callers": [
@@ -9434,16 +10294,231 @@
   "ints": [],
   "cluster": "seg_207c",
   "depth": 0,
+  "name": "inferred_draw_element_interpolated",
+  "status": "understood",
+  "engine": "",
+  "notes": "interpolation between keys (guess) | Step 19: read: no flip code; interpolation data layout not modelled, not run",
+  "tier": "game",
+  "lines": 54
+ },
+ {
+  "addr": "207c:0740",
+  "seg": "207c",
+  "off": "0740",
+  "ghidra_name": "inferred_draw_cmd_polygon",
+  "size_bytes": 63,
+  "spills_into": [],
+  "callers": [],
+  "callees": [
+   "1fc3:000a",
+   "207c:07c4"
+  ],
+  "unresolved_calls": 0,
+  "indirect_calls": 0,
+  "ints": [],
+  "cluster": "seg_207c",
+  "depth": 2,
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 16
+ },
+ {
+  "addr": "207c:0780",
+  "seg": "207c",
+  "off": "0780",
+  "ghidra_name": "inferred_draw_cmd_rect",
+  "size_bytes": 67,
+  "spills_into": [],
+  "callers": [],
+  "callees": [
+   "24ff:002a",
+   "2524:000e"
+  ],
+  "unresolved_calls": 0,
+  "indirect_calls": 0,
+  "ints": [],
+  "cluster": "seg_207c",
+  "depth": 2,
+  "name": "",
+  "status": "untouched",
+  "engine": "",
+  "notes": "",
+  "tier": "game",
+  "lines": 29
+ },
+ {
+  "addr": "207c:07c4",
+  "seg": "207c",
+  "off": "07c4",
+  "ghidra_name": "inferred_draw_cmd_polyline",
+  "size_bytes": 42,
+  "spills_into": [],
+  "callers": [
+   "207c:0740"
+  ],
+  "callees": [
+   "24d5:000a"
+  ],
+  "unresolved_calls": 0,
+  "indirect_calls": 0,
+  "ints": [],
+  "cluster": "seg_207c",
+  "depth": 1,
+  "name": "",
+  "status": "untouched",
+  "engine": "",
+  "notes": "",
+  "tier": "game",
+  "lines": 17
+ },
+ {
+  "addr": "207c:07ef",
+  "seg": "207c",
+  "off": "07ef",
+  "ghidra_name": "inferred_draw_cmd_pixels",
+  "size_bytes": 41,
+  "spills_into": [],
+  "callers": [],
+  "callees": [
+   "250a:000d",
+   "250a:00c2"
+  ],
+  "unresolved_calls": 0,
+  "indirect_calls": 0,
+  "ints": [],
+  "cluster": "seg_207c",
+  "depth": 1,
+  "name": "",
+  "status": "untouched",
+  "engine": "",
+  "notes": "",
+  "tier": "game",
+  "lines": 19
+ },
+ {
+  "addr": "207c:0819",
+  "seg": "207c",
+  "off": "0819",
+  "ghidra_name": "confirmed_draw_cmd_subelement",
+  "size_bytes": 60,
+  "spills_into": [],
+  "callers": [],
+  "callees": [
+   "207c:0413",
+   "207c:0483"
+  ],
+  "unresolved_calls": 0,
+  "indirect_calls": 0,
+  "ints": [],
+  "cluster": "seg_207c",
+  "depth": 2,
+  "name": "confirmed_draw_cmd_subelement",
+  "status": "emu-compared",
+  "engine": "",
+  "notes": "Step 19: nested flip propagation verified (flags ORed, state restored)",
+  "tier": "game",
+  "lines": 19
+ },
+ {
+  "addr": "207c:0856",
+  "seg": "207c",
+  "off": "0856",
+  "ghidra_name": "confirmed_draw_cmd_bitmap",
+  "size_bytes": 93,
+  "spills_into": [],
+  "callers": [],
+  "callees": [
+   "247b:01d6",
+   "2516:000e",
+   "2516:0056"
+  ],
+  "unresolved_calls": 0,
+  "indirect_calls": 0,
+  "ints": [],
+  "cluster": "seg_207c",
+  "depth": 1,
+  "name": "confirmed_draw_cmd_bitmap",
+  "status": "emu-compared",
+  "engine": "",
+  "notes": "Step 19: type-1 flips verified (x -= width, y += height, index ^= flags)",
+  "tier": "game",
+  "lines": 29
+ },
+ {
+  "addr": "207c:08b4",
+  "seg": "207c",
+  "off": "08b4",
+  "ghidra_name": "inferred_draw_cmd_bitmap2",
+  "size_bytes": 61,
+  "spills_into": [],
+  "callers": [],
+  "callees": [
+   "210c:0678"
+  ],
+  "unresolved_calls": 0,
+  "indirect_calls": 0,
+  "ints": [],
+  "cluster": "seg_207c",
+  "depth": 1,
+  "name": "",
+  "status": "untouched",
+  "engine": "",
+  "notes": "",
+  "tier": "game",
+  "lines": 21
+ },
+ {
+  "addr": "207c:08f2",
+  "seg": "207c",
+  "off": "08f2",
+  "ghidra_name": "inferred_draw_cmd_skip256",
+  "size_bytes": 12,
+  "spills_into": [],
+  "callers": [],
+  "callees": [],
+  "unresolved_calls": 0,
+  "indirect_calls": 0,
+  "ints": [],
+  "cluster": "seg_207c",
+  "depth": 0,
+  "name": "",
+  "status": "untouched",
+  "engine": "",
+  "notes": "",
+  "tier": "game",
+  "lines": 5
+ },
+ {
+  "addr": "210c:0678",
+  "seg": "210c",
+  "off": "0678",
+  "ghidra_name": "confirmed_blit_bitmap_type10",
+  "size_bytes": 106,
+  "spills_into": [],
+  "callers": [
+   "207c:08b4"
+  ],
+  "callees": [],
+  "unresolved_calls": 0,
+  "indirect_calls": 1,
+  "ints": [],
+  "cluster": "seg_210c",
+  "depth": 0,
+  "name": "confirmed_blit_bitmap_type10",
+  "status": "emu-compared",
+  "engine": "",
+  "notes": "",
+  "tier": "game",
+  "lines": 44
  },
  {
   "addr": "210c:06e3",
   "seg": "210c",
   "off": "06e3",
-  "ghidra_name": "FUN_210c_06e3",
+  "ghidra_name": "inferred_blit_bitmap_type10_draw_only",
   "size_bytes": 106,
   "spills_into": [],
   "callers": [],
@@ -9453,10 +10528,560 @@
   "ints": [],
   "cluster": "seg_210c",
   "depth": 0,
+  "name": "inferred_blit_bitmap_type10_draw_only",
+  "status": "understood",
+  "engine": "",
+  "notes": "sibling of 210c:0678 that always draws (mask 0x3C instead of 0x3E); no callers found",
+  "tier": "game",
+  "lines": 42
+ },
+ {
+  "addr": "210c:074e",
+  "seg": "210c",
+  "off": "074e",
+  "ghidra_name": "inferred_type10_fragment_00_draw",
+  "size_bytes": 113,
+  "spills_into": [],
+  "callers": [],
+  "callees": [],
+  "unresolved_calls": 0,
+  "indirect_calls": 0,
+  "ints": [],
+  "cluster": "seg_210c",
+  "depth": 0,
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 58
+ },
+ {
+  "addr": "210c:07c0",
+  "seg": "210c",
+  "off": "07c0",
+  "ghidra_name": "inferred_type10_fragment_01_draw",
+  "size_bytes": 113,
+  "spills_into": [],
+  "callers": [],
+  "callees": [],
+  "unresolved_calls": 0,
+  "indirect_calls": 0,
+  "ints": [],
+  "cluster": "seg_210c",
+  "depth": 0,
+  "name": "",
+  "status": "untouched",
+  "engine": "",
+  "notes": "",
+  "tier": "game",
+  "lines": 58
+ },
+ {
+  "addr": "210c:0832",
+  "seg": "210c",
+  "off": "0832",
+  "ghidra_name": "inferred_type10_fragment_02_draw",
+  "size_bytes": 123,
+  "spills_into": [],
+  "callers": [],
+  "callees": [],
+  "unresolved_calls": 0,
+  "indirect_calls": 0,
+  "ints": [],
+  "cluster": "seg_210c",
+  "depth": 0,
+  "name": "",
+  "status": "untouched",
+  "engine": "",
+  "notes": "",
+  "tier": "game",
+  "lines": 65
+ },
+ {
+  "addr": "210c:08ae",
+  "seg": "210c",
+  "off": "08ae",
+  "ghidra_name": "inferred_type10_fragment_03_draw",
+  "size_bytes": 123,
+  "spills_into": [],
+  "callers": [],
+  "callees": [],
+  "unresolved_calls": 0,
+  "indirect_calls": 0,
+  "ints": [],
+  "cluster": "seg_210c",
+  "depth": 0,
+  "name": "",
+  "status": "untouched",
+  "engine": "",
+  "notes": "",
+  "tier": "game",
+  "lines": 65
+ },
+ {
+  "addr": "210c:092a",
+  "seg": "210c",
+  "off": "092a",
+  "ghidra_name": "inferred_type10_fragment_04_draw",
+  "size_bytes": 78,
+  "spills_into": [],
+  "callers": [],
+  "callees": [],
+  "unresolved_calls": 0,
+  "indirect_calls": 0,
+  "ints": [],
+  "cluster": "seg_210c",
+  "depth": 0,
+  "name": "",
+  "status": "untouched",
+  "engine": "",
+  "notes": "",
+  "tier": "game",
+  "lines": 39
+ },
+ {
+  "addr": "210c:0979",
+  "seg": "210c",
+  "off": "0979",
+  "ghidra_name": "inferred_type10_fragment_05_draw",
+  "size_bytes": 78,
+  "spills_into": [],
+  "callers": [],
+  "callees": [],
+  "unresolved_calls": 0,
+  "indirect_calls": 0,
+  "ints": [],
+  "cluster": "seg_210c",
+  "depth": 0,
+  "name": "",
+  "status": "untouched",
+  "engine": "",
+  "notes": "",
+  "tier": "game",
+  "lines": 39
+ },
+ {
+  "addr": "210c:09c8",
+  "seg": "210c",
+  "off": "09c8",
+  "ghidra_name": "inferred_type10_fragment_06_draw",
+  "size_bytes": 84,
+  "spills_into": [],
+  "callers": [],
+  "callees": [],
+  "unresolved_calls": 0,
+  "indirect_calls": 0,
+  "ints": [],
+  "cluster": "seg_210c",
+  "depth": 0,
+  "name": "",
+  "status": "untouched",
+  "engine": "",
+  "notes": "",
+  "tier": "game",
+  "lines": 39
+ },
+ {
+  "addr": "210c:0a1d",
+  "seg": "210c",
+  "off": "0a1d",
+  "ghidra_name": "inferred_type10_fragment_07_draw",
+  "size_bytes": 53,
+  "spills_into": [],
+  "callers": [],
+  "callees": [],
+  "unresolved_calls": 0,
+  "indirect_calls": 0,
+  "ints": [],
+  "cluster": "seg_210c",
+  "depth": 0,
+  "name": "",
+  "status": "untouched",
+  "engine": "",
+  "notes": "",
+  "tier": "game",
+  "lines": 30
+ },
+ {
+  "addr": "210c:0a53",
+  "seg": "210c",
+  "off": "0a53",
+  "ghidra_name": "inferred_type10_fragment_08_draw",
+  "size_bytes": 53,
+  "spills_into": [],
+  "callers": [],
+  "callees": [],
+  "unresolved_calls": 0,
+  "indirect_calls": 0,
+  "ints": [],
+  "cluster": "seg_210c",
+  "depth": 0,
+  "name": "",
+  "status": "untouched",
+  "engine": "",
+  "notes": "",
+  "tier": "game",
+  "lines": 30
+ },
+ {
+  "addr": "210c:0a89",
+  "seg": "210c",
+  "off": "0a89",
+  "ghidra_name": "inferred_type10_fragment_09_draw",
+  "size_bytes": 70,
+  "spills_into": [],
+  "callers": [],
+  "callees": [],
+  "unresolved_calls": 0,
+  "indirect_calls": 0,
+  "ints": [],
+  "cluster": "seg_210c",
+  "depth": 0,
+  "name": "",
+  "status": "untouched",
+  "engine": "",
+  "notes": "",
+  "tier": "game",
+  "lines": 45
+ },
+ {
+  "addr": "210c:0ad0",
+  "seg": "210c",
+  "off": "0ad0",
+  "ghidra_name": "inferred_type10_fragment_10_draw",
+  "size_bytes": 70,
+  "spills_into": [],
+  "callers": [],
+  "callees": [],
+  "unresolved_calls": 0,
+  "indirect_calls": 0,
+  "ints": [],
+  "cluster": "seg_210c",
+  "depth": 0,
+  "name": "",
+  "status": "untouched",
+  "engine": "",
+  "notes": "",
+  "tier": "game",
+  "lines": 45
+ },
+ {
+  "addr": "210c:0b17",
+  "seg": "210c",
+  "off": "0b17",
+  "ghidra_name": "inferred_type10_fragment_11_draw",
+  "size_bytes": 78,
+  "spills_into": [],
+  "callers": [],
+  "callees": [],
+  "unresolved_calls": 0,
+  "indirect_calls": 0,
+  "ints": [],
+  "cluster": "seg_210c",
+  "depth": 0,
+  "name": "",
+  "status": "untouched",
+  "engine": "",
+  "notes": "",
+  "tier": "game",
+  "lines": 39
+ },
+ {
+  "addr": "210c:0b66",
+  "seg": "210c",
+  "off": "0b66",
+  "ghidra_name": "inferred_type10_fragment_12_draw",
+  "size_bytes": 21,
+  "spills_into": [],
+  "callers": [],
+  "callees": [],
+  "unresolved_calls": 0,
+  "indirect_calls": 0,
+  "ints": [],
+  "cluster": "seg_210c",
+  "depth": 0,
+  "name": "",
+  "status": "untouched",
+  "engine": "",
+  "notes": "",
+  "tier": "game",
+  "lines": 19
+ },
+ {
+  "addr": "210c:0b7c",
+  "seg": "210c",
+  "off": "0b7c",
+  "ghidra_name": "inferred_type10_fragment_00_skip",
+  "size_bytes": 113,
+  "spills_into": [],
+  "callers": [],
+  "callees": [],
+  "unresolved_calls": 0,
+  "indirect_calls": 0,
+  "ints": [],
+  "cluster": "seg_210c",
+  "depth": 0,
+  "name": "",
+  "status": "untouched",
+  "engine": "",
+  "notes": "",
+  "tier": "game",
+  "lines": 22
+ },
+ {
+  "addr": "210c:0bee",
+  "seg": "210c",
+  "off": "0bee",
+  "ghidra_name": "inferred_type10_fragment_01_skip",
+  "size_bytes": 113,
+  "spills_into": [],
+  "callers": [],
+  "callees": [],
+  "unresolved_calls": 0,
+  "indirect_calls": 0,
+  "ints": [],
+  "cluster": "seg_210c",
+  "depth": 0,
+  "name": "",
+  "status": "untouched",
+  "engine": "",
+  "notes": "",
+  "tier": "game",
+  "lines": 22
+ },
+ {
+  "addr": "210c:0c60",
+  "seg": "210c",
+  "off": "0c60",
+  "ghidra_name": "inferred_type10_fragment_02_skip",
+  "size_bytes": 123,
+  "spills_into": [],
+  "callers": [],
+  "callees": [],
+  "unresolved_calls": 0,
+  "indirect_calls": 0,
+  "ints": [],
+  "cluster": "seg_210c",
+  "depth": 0,
+  "name": "",
+  "status": "untouched",
+  "engine": "",
+  "notes": "",
+  "tier": "game",
+  "lines": 23
+ },
+ {
+  "addr": "210c:0cdc",
+  "seg": "210c",
+  "off": "0cdc",
+  "ghidra_name": "inferred_type10_fragment_03_skip",
+  "size_bytes": 123,
+  "spills_into": [],
+  "callers": [],
+  "callees": [],
+  "unresolved_calls": 0,
+  "indirect_calls": 0,
+  "ints": [],
+  "cluster": "seg_210c",
+  "depth": 0,
+  "name": "",
+  "status": "untouched",
+  "engine": "",
+  "notes": "",
+  "tier": "game",
+  "lines": 23
+ },
+ {
+  "addr": "210c:0d58",
+  "seg": "210c",
+  "off": "0d58",
+  "ghidra_name": "inferred_type10_fragment_04_skip",
+  "size_bytes": 78,
+  "spills_into": [],
+  "callers": [],
+  "callees": [],
+  "unresolved_calls": 0,
+  "indirect_calls": 0,
+  "ints": [],
+  "cluster": "seg_210c",
+  "depth": 0,
+  "name": "",
+  "status": "untouched",
+  "engine": "",
+  "notes": "",
+  "tier": "game",
+  "lines": 17
+ },
+ {
+  "addr": "210c:0da7",
+  "seg": "210c",
+  "off": "0da7",
+  "ghidra_name": "inferred_type10_fragment_05_skip",
+  "size_bytes": 78,
+  "spills_into": [],
+  "callers": [],
+  "callees": [],
+  "unresolved_calls": 0,
+  "indirect_calls": 0,
+  "ints": [],
+  "cluster": "seg_210c",
+  "depth": 0,
+  "name": "",
+  "status": "untouched",
+  "engine": "",
+  "notes": "",
+  "tier": "game",
+  "lines": 17
+ },
+ {
+  "addr": "210c:0df6",
+  "seg": "210c",
+  "off": "0df6",
+  "ghidra_name": "inferred_type10_fragment_06_skip",
+  "size_bytes": 49,
+  "spills_into": [],
+  "callers": [],
+  "callees": [],
+  "unresolved_calls": 0,
+  "indirect_calls": 0,
+  "ints": [],
+  "cluster": "seg_210c",
+  "depth": 0,
+  "name": "",
+  "status": "untouched",
+  "engine": "",
+  "notes": "",
+  "tier": "game",
+  "lines": 17
+ },
+ {
+  "addr": "210c:0e4b",
+  "seg": "210c",
+  "off": "0e4b",
+  "ghidra_name": "inferred_type10_fragment_07_skip",
+  "size_bytes": 53,
+  "spills_into": [],
+  "callers": [],
+  "callees": [],
+  "unresolved_calls": 0,
+  "indirect_calls": 0,
+  "ints": [],
+  "cluster": "seg_210c",
+  "depth": 0,
+  "name": "",
+  "status": "untouched",
+  "engine": "",
+  "notes": "",
+  "tier": "game",
+  "lines": 15
+ },
+ {
+  "addr": "210c:0e81",
+  "seg": "210c",
+  "off": "0e81",
+  "ghidra_name": "inferred_type10_fragment_08_skip",
+  "size_bytes": 53,
+  "spills_into": [],
+  "callers": [],
+  "callees": [],
+  "unresolved_calls": 0,
+  "indirect_calls": 0,
+  "ints": [],
+  "cluster": "seg_210c",
+  "depth": 0,
+  "name": "",
+  "status": "untouched",
+  "engine": "",
+  "notes": "",
+  "tier": "game",
+  "lines": 15
+ },
+ {
+  "addr": "210c:0eb7",
+  "seg": "210c",
+  "off": "0eb7",
+  "ghidra_name": "inferred_type10_fragment_09_skip",
+  "size_bytes": 70,
+  "spills_into": [],
+  "callers": [],
+  "callees": [],
+  "unresolved_calls": 0,
+  "indirect_calls": 0,
+  "ints": [],
+  "cluster": "seg_210c",
+  "depth": 0,
+  "name": "",
+  "status": "untouched",
+  "engine": "",
+  "notes": "",
+  "tier": "game",
+  "lines": 24
+ },
+ {
+  "addr": "210c:0efe",
+  "seg": "210c",
+  "off": "0efe",
+  "ghidra_name": "inferred_type10_fragment_10_skip",
+  "size_bytes": 70,
+  "spills_into": [],
+  "callers": [],
+  "callees": [],
+  "unresolved_calls": 0,
+  "indirect_calls": 0,
+  "ints": [],
+  "cluster": "seg_210c",
+  "depth": 0,
+  "name": "",
+  "status": "untouched",
+  "engine": "",
+  "notes": "",
+  "tier": "game",
+  "lines": 24
+ },
+ {
+  "addr": "210c:0f45",
+  "seg": "210c",
+  "off": "0f45",
+  "ghidra_name": "inferred_type10_fragment_11_skip",
+  "size_bytes": 78,
+  "spills_into": [],
+  "callers": [],
+  "callees": [],
+  "unresolved_calls": 0,
+  "indirect_calls": 0,
+  "ints": [],
+  "cluster": "seg_210c",
+  "depth": 0,
+  "name": "",
+  "status": "untouched",
+  "engine": "",
+  "notes": "",
+  "tier": "game",
+  "lines": 18
+ },
+ {
+  "addr": "210c:0f94",
+  "seg": "210c",
+  "off": "0f94",
+  "ghidra_name": "inferred_type10_fragment_12_skip",
+  "size_bytes": 10,
+  "spills_into": [
+   "2206"
+  ],
+  "callers": [],
+  "callees": [],
+  "unresolved_calls": 0,
+  "indirect_calls": 0,
+  "ints": [],
+  "cluster": "seg_210c",
+  "depth": 0,
+  "name": "",
+  "status": "untouched",
+  "engine": "",
+  "notes": "",
+  "tier": "game",
+  "lines": 9
  },
  {
   "addr": "2216:0008",
@@ -9483,13 +11108,15 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 8
  },
  {
   "addr": "2216:006f",
   "seg": "2216",
   "off": "006f",
-  "ghidra_name": "FUN_2216_006f",
+  "ghidra_name": "inferred_mscdex_first_cd_drive",
   "size_bytes": 24,
   "spills_into": [],
   "callers": [
@@ -9503,10 +11130,12 @@
   ],
   "cluster": "seg_2216",
   "depth": 0,
-  "name": "",
-  "status": "untouched",
+  "name": "inferred_mscdex_first_cd_drive",
+  "status": "understood",
   "engine": "",
-  "notes": ""
+  "notes": "int 2Fh AX=1500h; returns first CD drive letter or 0xFFFF",
+  "tier": "game",
+  "lines": 14
  },
  {
   "addr": "2216:00e5",
@@ -9529,7 +11158,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 15
  },
  {
   "addr": "2216:0116",
@@ -9552,7 +11183,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 21
  },
  {
   "addr": "2216:0165",
@@ -9576,7 +11209,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 16
  },
  {
   "addr": "2216:01b4",
@@ -9600,7 +11235,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 10
  },
  {
   "addr": "2216:01cb",
@@ -9623,7 +11260,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 15
  },
  {
   "addr": "2216:0208",
@@ -9642,7 +11281,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 7
  },
  {
   "addr": "2238:0030",
@@ -9665,7 +11306,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 7
  },
  {
   "addr": "2238:0039",
@@ -9689,7 +11332,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 8
  },
  {
   "addr": "2238:0040",
@@ -9712,7 +11357,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 8
  },
  {
   "addr": "2238:004e",
@@ -9735,7 +11382,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 8
  },
  {
   "addr": "2238:005b",
@@ -9760,7 +11409,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 7
  },
  {
   "addr": "223e:02d3",
@@ -9781,7 +11432,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 17
  },
  {
   "addr": "223e:0303",
@@ -9807,7 +11460,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 14
  },
  {
   "addr": "223e:0334",
@@ -9833,7 +11488,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 12
  },
  {
   "addr": "223e:0365",
@@ -9856,7 +11513,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 7
  },
  {
   "addr": "223e:0427",
@@ -9877,7 +11536,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 13
  },
  {
   "addr": "2282:041b",
@@ -9903,13 +11564,15 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 42
  },
  {
   "addr": "2282:0485",
   "seg": "2282",
   "off": "0485",
-  "ghidra_name": "FUN_2282_0485",
+  "ghidra_name": "inferred_cursor_show_hide",
   "size_bytes": 103,
   "spills_into": [],
   "callers": [
@@ -9924,16 +11587,18 @@
   "ints": [],
   "cluster": "seg_2282",
   "depth": 1,
-  "name": "",
-  "status": "untouched",
+  "name": "inferred_cursor_show_hide",
+  "status": "understood",
   "engine": "",
-  "notes": ""
+  "notes": "b==0 show at mouse pos, else hide",
+  "tier": "game",
+  "lines": 18
  },
  {
   "addr": "2282:04ed",
   "seg": "2282",
   "off": "04ed",
-  "ghidra_name": "FUN_2282_04ed",
+  "ghidra_name": "inferred_cursor_install_hooks",
   "size_bytes": 66,
   "spills_into": [],
   "callers": [
@@ -9947,10 +11612,12 @@
   "ints": [],
   "cluster": "seg_2282",
   "depth": 2,
-  "name": "",
-  "status": "untouched",
+  "name": "inferred_cursor_install_hooks",
+  "status": "understood",
   "engine": "",
-  "notes": ""
+  "notes": "software cursor: pre/post flip hooks 2282:0530/0543",
+  "tier": "game",
+  "lines": 12
  },
  {
   "addr": "2282:0650",
@@ -9971,7 +11638,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 32
  },
  {
   "addr": "2307:0002",
@@ -9997,7 +11666,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 16
  },
  {
   "addr": "230e:0004",
@@ -10020,7 +11691,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 15
  },
  {
   "addr": "230e:0033",
@@ -10043,13 +11716,15 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 7
  },
  {
   "addr": "2315:0006",
   "seg": "2315",
   "off": "0006",
-  "ghidra_name": "FUN_2315_0006",
+  "ghidra_name": "inferred_file_seek",
   "size_bytes": 42,
   "spills_into": [],
   "callers": [
@@ -10072,13 +11747,15 @@
   "name": "inferred_file_seek",
   "status": "understood",
   "engine": "",
-  "notes": "returns 0/-1 not position; contracts/2315_wrappers.md"
+  "notes": "returns 0/-1 not position; contracts/2315_wrappers.md",
+  "tier": "game",
+  "lines": 15
  },
  {
   "addr": "2315:0031",
   "seg": "2315",
   "off": "0031",
-  "ghidra_name": "FUN_2315_0031",
+  "ghidra_name": "inferred_file_open",
   "size_bytes": 222,
   "spills_into": [],
   "callers": [
@@ -10106,7 +11783,9 @@
   "name": "inferred_file_open",
   "status": "understood",
   "engine": "",
-  "notes": "contracts/2315_wrappers.md; exercised via emu_loader"
+  "notes": "contracts/2315_wrappers.md; exercised via emu_loader",
+  "tier": "game",
+  "lines": 78
  },
  {
   "addr": "2315:0114",
@@ -10130,13 +11809,15 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 39
  },
  {
   "addr": "2315:0191",
   "seg": "2315",
   "off": "0191",
-  "ghidra_name": "FUN_2315_0191",
+  "ghidra_name": "inferred_file_read",
   "size_bytes": 124,
   "spills_into": [],
   "callers": [
@@ -10163,7 +11844,9 @@
   "name": "inferred_file_read",
   "status": "understood",
   "engine": "",
-  "notes": "48000-byte chunks, returns count; contracts/2315_wrappers.md"
+  "notes": "48000-byte chunks, returns count; contracts/2315_wrappers.md",
+  "tier": "game",
+  "lines": 39
  },
  {
   "addr": "2315:020e",
@@ -10185,7 +11868,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 11
  },
  {
   "addr": "2315:0219",
@@ -10207,13 +11892,15 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 14
  },
  {
   "addr": "2315:022d",
   "seg": "2315",
   "off": "022d",
-  "ghidra_name": "FUN_2315_022d",
+  "ghidra_name": "inferred_file_close",
   "size_bytes": 25,
   "spills_into": [],
   "callers": [
@@ -10241,7 +11928,9 @@
   "name": "inferred_file_close",
   "status": "understood",
   "engine": "",
-  "notes": "contracts/2315_wrappers.md"
+  "notes": "contracts/2315_wrappers.md",
+  "tier": "game",
+  "lines": 12
  },
  {
   "addr": "2315:0247",
@@ -10264,7 +11953,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 17
  },
  {
   "addr": "2315:027a",
@@ -10287,7 +11978,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 17
  },
  {
   "addr": "2315:02af",
@@ -10310,7 +12003,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 19
  },
  {
   "addr": "2315:02f8",
@@ -10333,7 +12028,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 19
  },
  {
   "addr": "2315:0345",
@@ -10354,7 +12051,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 12
  },
  {
   "addr": "234a:000e",
@@ -10379,7 +12078,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 16
  },
  {
   "addr": "234f:0005",
@@ -10408,7 +12109,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 11
  },
  {
   "addr": "234f:0033",
@@ -10429,7 +12132,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 11
  },
  {
   "addr": "234f:0061",
@@ -10453,7 +12158,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 26
  },
  {
   "addr": "234f:00b3",
@@ -10478,7 +12185,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 18
  },
  {
   "addr": "234f:0111",
@@ -10503,7 +12212,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 10
  },
  {
   "addr": "234f:0170",
@@ -10524,7 +12235,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 11
  },
  {
   "addr": "234f:019a",
@@ -10547,7 +12260,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 11
  },
  {
   "addr": "236a:0031",
@@ -10568,7 +12283,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 9
  },
  {
   "addr": "236a:004b",
@@ -10593,7 +12310,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 47
  },
  {
   "addr": "236a:0158",
@@ -10618,7 +12337,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 5
  },
  {
   "addr": "236a:016f",
@@ -10641,7 +12362,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 5
  },
  {
   "addr": "236a:0186",
@@ -10663,7 +12386,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 19
  },
  {
   "addr": "236a:01ab",
@@ -10684,7 +12409,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 5
  },
  {
   "addr": "236a:01c0",
@@ -10707,7 +12434,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 5
  },
  {
   "addr": "236a:01d5",
@@ -10729,7 +12458,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 19
  },
  {
   "addr": "236a:0202",
@@ -10750,7 +12481,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 11
  },
  {
   "addr": "238d:0004",
@@ -10771,13 +12504,15 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 14
  },
  {
   "addr": "238f:000a",
   "seg": "238f",
   "off": "000a",
-  "ghidra_name": "FUN_238f_000a",
+  "ghidra_name": "inferred_dos_alloc",
   "size_bytes": 92,
   "spills_into": [],
   "callers": [
@@ -10800,13 +12535,15 @@
   "name": "inferred_dos_alloc",
   "status": "understood",
   "engine": "",
-  "notes": "FFFF:FFFF = largest block; contracts/2315_wrappers.md"
+  "notes": "FFFF:FFFF = largest block; contracts/2315_wrappers.md",
+  "tier": "game",
+  "lines": 19
  },
  {
   "addr": "238f:0067",
   "seg": "238f",
   "off": "0067",
-  "ghidra_name": "FUN_238f_0067",
+  "ghidra_name": "inferred_dos_free",
   "size_bytes": 23,
   "spills_into": [],
   "callers": [
@@ -10838,13 +12575,15 @@
   "name": "inferred_dos_free",
   "status": "understood",
   "engine": "",
-  "notes": "contracts/2315_wrappers.md"
+  "notes": "contracts/2315_wrappers.md",
+  "tier": "game",
+  "lines": 11
  },
  {
   "addr": "238f:007f",
   "seg": "238f",
   "off": "007f",
-  "ghidra_name": "FUN_238f_007f",
+  "ghidra_name": "inferred_dos_resize",
   "size_bytes": 67,
   "spills_into": [],
   "callers": [
@@ -10861,7 +12600,9 @@
   "name": "inferred_dos_resize",
   "status": "understood",
   "engine": "",
-  "notes": "contracts/2315_wrappers.md"
+  "notes": "contracts/2315_wrappers.md",
+  "tier": "game",
+  "lines": 15
  },
  {
   "addr": "239b:0004",
@@ -10882,13 +12623,15 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 8
  },
  {
   "addr": "23c7:0001",
   "seg": "23c7",
   "off": "0001",
-  "ghidra_name": "FUN_23c7_0001",
+  "ghidra_name": "inferred_add_default_extension",
   "size_bytes": 118,
   "spills_into": [],
   "callers": [
@@ -10905,7 +12648,9 @@
   "name": "inferred_add_default_extension",
   "status": "understood",
   "engine": "",
-  "notes": "contracts/2315_wrappers.md"
+  "notes": "contracts/2315_wrappers.md",
+  "tier": "game",
+  "lines": 36
  },
  {
   "addr": "23ce:0008",
@@ -10930,7 +12675,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 17
  },
  {
   "addr": "23ce:0056",
@@ -10951,7 +12698,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 36
  },
  {
   "addr": "23ce:00d7",
@@ -10975,13 +12724,15 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 14
  },
  {
   "addr": "23dc:002d",
   "seg": "23dc",
   "off": "002d",
-  "ghidra_name": "FUN_23dc_002d",
+  "ghidra_name": "confirmed_implode_build_tree",
   "size_bytes": 641,
   "spills_into": [],
   "callers": [
@@ -10996,13 +12747,15 @@
   "name": "confirmed_implode_build_tree",
   "status": "emu-compared",
   "engine": "",
-  "notes": "tree builder, see contracts/23dc_002d.md"
+  "notes": "tree builder, see contracts/23dc_002d.md",
+  "tier": "game",
+  "lines": 149
  },
  {
   "addr": "23dc:02af",
   "seg": "23dc",
   "off": "02af",
-  "ghidra_name": "FUN_23dc_02af",
+  "ghidra_name": "confirmed_implode_decode_symbol",
   "size_bytes": 104,
   "spills_into": [],
   "callers": [
@@ -11017,13 +12770,15 @@
   "name": "confirmed_implode_decode_symbol",
   "status": "emu-compared",
   "engine": "",
-  "notes": "symbol decoder, see contracts/23dc_02af.md"
+  "notes": "symbol decoder, see contracts/23dc_02af.md",
+  "tier": "game",
+  "lines": 44
  },
  {
   "addr": "23dc:0318",
   "seg": "23dc",
   "off": "0318",
-  "ghidra_name": "FUN_23dc_0318",
+  "ghidra_name": "confirmed_pak_implode",
   "size_bytes": 656,
   "spills_into": [
    "2436"
@@ -11044,13 +12799,15 @@
   "name": "confirmed_pak_implode",
   "status": "emu-compared",
   "engine": "",
-  "notes": "PAK type-1 implode decoder; contracts/23dc_0318.md; Unicorn: 778/778 CD + 677/677 floppy identical to tools/pakdec.py. Callers 1ecd:000a, 2436:000c."
+  "notes": "PAK type-1 implode decoder; contracts/23dc_0318.md; Unicorn: 778/778 CD + 677/677 floppy identical to tools/pakdec.py. Callers 1ecd:000a, 2436:000c.",
+  "tier": "game",
+  "lines": 185
  },
  {
   "addr": "2436:000c",
   "seg": "2436",
   "off": "000c",
-  "ghidra_name": "FUN_2436_000c",
+  "ghidra_name": "inferred_pak_load_entry_into",
   "size_bytes": 799,
   "spills_into": [],
   "callers": [
@@ -11082,7 +12839,9 @@
   "name": "inferred_pak_load_entry_into",
   "status": "understood",
   "engine": "",
-  "notes": "same as 1ecd:000a into a caller buffer, temp scratch block; contracts/2436_000c.md. Read only, not emulated."
+  "notes": "same as 1ecd:000a into a caller buffer, temp scratch block; contracts/2436_000c.md. Read only, not emulated.",
+  "tier": "game",
+  "lines": 85
  },
  {
   "addr": "2436:032c",
@@ -11107,13 +12866,15 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 32
  },
  {
   "addr": "247b:01b0",
   "seg": "247b",
   "off": "01b0",
-  "ghidra_name": "FUN_247b_01b0",
+  "ghidra_name": "inferred_set_clip_x",
   "size_bytes": 18,
   "spills_into": [],
   "callers": [
@@ -11127,16 +12888,18 @@
   "ints": [],
   "cluster": "seg_247b",
   "depth": 0,
-  "name": "",
-  "status": "untouched",
+  "name": "inferred_set_clip_x",
+  "status": "understood",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 7
  },
  {
   "addr": "247b:01c3",
   "seg": "247b",
   "off": "01c3",
-  "ghidra_name": "FUN_247b_01c3",
+  "ghidra_name": "inferred_set_clip_y",
   "size_bytes": 18,
   "spills_into": [],
   "callers": [
@@ -11150,20 +12913,23 @@
   "ints": [],
   "cluster": "seg_247b",
   "depth": 0,
-  "name": "",
-  "status": "untouched",
+  "name": "inferred_set_clip_y",
+  "status": "understood",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 7
  },
  {
   "addr": "247b:01d6",
   "seg": "247b",
   "off": "01d6",
-  "ghidra_name": "FUN_247b_01d6",
+  "ghidra_name": "inferred_blit_runcoded_bitmap",
   "size_bytes": 822,
   "spills_into": [],
   "callers": [
-   "1b34:13e5"
+   "1b34:13e5",
+   "207c:0856"
   ],
   "callees": [],
   "unresolved_calls": 0,
@@ -11171,16 +12937,18 @@
   "ints": [],
   "cluster": "seg_247b",
   "depth": 0,
-  "name": "",
-  "status": "untouched",
+  "name": "inferred_blit_runcoded_bitmap",
+  "status": "emu-compared",
   "engine": "",
-  "notes": ""
+  "notes": "run-coded bitmap blit; format verified on 5424 records; draw not emulated; contracts/rasterisers.md | run-coded bitmap blit incl. mirror and clipping, exercised through 207c:0483 (12118 draws identical)",
+  "tier": "game",
+  "lines": 342
  },
  {
   "addr": "24cb:000e",
   "seg": "24cb",
   "off": "000e",
-  "ghidra_name": "FUN_24cb_000e",
+  "ghidra_name": "inferred_copy_screen",
   "size_bytes": 23,
   "spills_into": [],
   "callers": [
@@ -11204,10 +12972,12 @@
   "ints": [],
   "cluster": "seg_24cb",
   "depth": 0,
-  "name": "",
-  "status": "untouched",
+  "name": "inferred_copy_screen",
+  "status": "understood",
   "engine": "",
-  "notes": ""
+  "notes": "copy 64000 bytes far->far",
+  "tier": "game",
+  "lines": 18
  },
  {
   "addr": "24cb:0026",
@@ -11226,7 +12996,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 20
  },
  {
   "addr": "24d0:0008",
@@ -11248,13 +13020,15 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 37
  },
  {
   "addr": "24d5:000a",
   "seg": "24d5",
   "off": "000a",
-  "ghidra_name": "FUN_24d5_000a",
+  "ghidra_name": "confirmed_draw_line",
   "size_bytes": 563,
   "spills_into": [],
   "callers": [
@@ -11265,6 +13039,7 @@
    "1d54:03ee",
    "1dbc:008d",
    "1dbc:06e0",
+   "207c:07c4",
    "2524:000e"
   ],
   "callees": [],
@@ -11273,16 +13048,18 @@
   "ints": [],
   "cluster": "seg_24d5",
   "depth": 0,
-  "name": "",
-  "status": "untouched",
+  "name": "confirmed_draw_line",
+  "status": "emu-compared",
   "engine": "",
-  "notes": ""
+  "notes": "Unicorn 4000/4000; Cohen-Sutherland + Bresenham",
+  "tier": "game",
+  "lines": 170
  },
  {
   "addr": "24d5:023e",
   "seg": "24d5",
   "off": "023e",
-  "ghidra_name": "FUN_24d5_023e",
+  "ghidra_name": "confirmed_draw_hline",
   "size_bytes": 104,
   "spills_into": [],
   "callers": [
@@ -11294,16 +13071,18 @@
   "ints": [],
   "cluster": "seg_24d5",
   "depth": 0,
-  "name": "",
-  "status": "untouched",
+  "name": "confirmed_draw_hline",
+  "status": "emu-compared",
   "engine": "",
-  "notes": ""
+  "notes": "Unicorn 4000/4000",
+  "tier": "game",
+  "lines": 35
  },
  {
   "addr": "24ff:002a",
   "seg": "24ff",
   "off": "002a",
-  "ghidra_name": "FUN_24ff_002a",
+  "ghidra_name": "confirmed_fill_rect",
   "size_bytes": 144,
   "spills_into": [],
   "callers": [
@@ -11312,7 +13091,8 @@
    "1617:0037",
    "1b34:10b9",
    "1dbc:008d",
-   "1f04:0579"
+   "1f04:0579",
+   "207c:0780"
   ],
   "callees": [],
   "unresolved_calls": 0,
@@ -11320,21 +13100,24 @@
   "ints": [],
   "cluster": "seg_24ff",
   "depth": 0,
-  "name": "",
-  "status": "untouched",
+  "name": "confirmed_fill_rect",
+  "status": "emu-compared",
   "engine": "",
-  "notes": ""
+  "notes": "Unicorn 4000/4000; strict x2>x1,y2>y1 quirk",
+  "tier": "game",
+  "lines": 47
  },
  {
   "addr": "250a:000d",
   "seg": "250a",
   "off": "000d",
-  "ghidra_name": "FUN_250a_000d",
+  "ghidra_name": "confirmed_plot_pixel",
   "size_bytes": 69,
   "spills_into": [],
   "callers": [
    "1d54:02f1",
-   "1d54:050d"
+   "1d54:050d",
+   "207c:07ef"
   ],
   "callees": [],
   "unresolved_calls": 0,
@@ -11342,10 +13125,12 @@
   "ints": [],
   "cluster": "seg_250a",
   "depth": 0,
-  "name": "",
-  "status": "untouched",
+  "name": "confirmed_plot_pixel",
+  "status": "emu-compared",
   "engine": "",
-  "notes": ""
+  "notes": "Unicorn 4000/4000, clip window",
+  "tier": "game",
+  "lines": 11
  },
  {
   "addr": "250a:0053",
@@ -11364,7 +13149,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 11
  },
  {
   "addr": "250a:0098",
@@ -11383,18 +13170,21 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 6
  },
  {
   "addr": "250a:00c2",
   "seg": "250a",
   "off": "00c2",
-  "ghidra_name": "FUN_250a_00c2",
+  "ghidra_name": "confirmed_set_draw_colour",
   "size_bytes": 11,
   "spills_into": [],
   "callers": [
    "1d54:02f1",
-   "1d54:050d"
+   "1d54:050d",
+   "207c:07ef"
   ],
   "callees": [],
   "unresolved_calls": 0,
@@ -11402,35 +13192,64 @@
   "ints": [],
   "cluster": "seg_250a",
   "depth": 0,
-  "name": "",
-  "status": "untouched",
+  "name": "confirmed_set_draw_colour",
+  "status": "emu-compared",
   "engine": "",
-  "notes": ""
+  "notes": "Unicorn 4000/4000 (with plot)",
+  "tier": "game",
+  "lines": 5
  },
  {
-  "addr": "2516:0056",
+  "addr": "2516:000e",
   "seg": "2516",
-  "off": "0056",
-  "ghidra_name": "FUN_2516_0056",
-  "size_bytes": 64,
+  "off": "000e",
+  "ghidra_name": "confirmed_bitmap_width_pixels",
+  "size_bytes": 71,
   "spills_into": [],
-  "callers": [],
+  "callers": [
+   "207c:0856"
+  ],
   "callees": [],
   "unresolved_calls": 0,
   "indirect_calls": 0,
   "ints": [],
   "cluster": "seg_2516",
   "depth": 0,
-  "name": "",
-  "status": "untouched",
+  "name": "confirmed_bitmap_width_pixels",
+  "status": "emu-compared",
   "engine": "",
-  "notes": ""
+  "notes": "bitmap width in pixels; verified through draws",
+  "tier": "game",
+  "lines": 17
+ },
+ {
+  "addr": "2516:0056",
+  "seg": "2516",
+  "off": "0056",
+  "ghidra_name": "confirmed_bitmap_height",
+  "size_bytes": 64,
+  "spills_into": [],
+  "callers": [
+   "207c:0856"
+  ],
+  "callees": [],
+  "unresolved_calls": 0,
+  "indirect_calls": 0,
+  "ints": [],
+  "cluster": "seg_2516",
+  "depth": 0,
+  "name": "confirmed_bitmap_height",
+  "status": "emu-compared",
+  "engine": "",
+  "notes": "bitmap record height; used by mirror-Y of type 1, verified through draws",
+  "tier": "game",
+  "lines": 15
  },
  {
   "addr": "2516:0097",
   "seg": "2516",
   "off": "0097",
-  "ghidra_name": "FUN_2516_0097",
+  "ghidra_name": "inferred_bitmap_size",
   "size_bytes": 85,
   "spills_into": [],
   "callers": [],
@@ -11440,16 +13259,18 @@
   "ints": [],
   "cluster": "seg_2516",
   "depth": 0,
-  "name": "",
-  "status": "untouched",
+  "name": "inferred_bitmap_size",
+  "status": "understood",
   "engine": "",
-  "notes": ""
+  "notes": "width and height via pointers; read only, no caller in the draw path",
+  "tier": "game",
+  "lines": 25
  },
  {
   "addr": "2524:000e",
   "seg": "2524",
   "off": "000e",
-  "ghidra_name": "FUN_2524_000e",
+  "ghidra_name": "confirmed_rect_outline",
   "size_bytes": 69,
   "spills_into": [],
   "callers": [
@@ -11460,7 +13281,8 @@
    "1617:0275",
    "1b34:15f4",
    "1dbc:0174",
-   "1f04:0579"
+   "1f04:0579",
+   "207c:0780"
   ],
   "callees": [
    "24d5:000a",
@@ -11471,10 +13293,12 @@
   "ints": [],
   "cluster": "seg_2524",
   "depth": 1,
-  "name": "",
-  "status": "untouched",
+  "name": "confirmed_rect_outline",
+  "status": "emu-compared",
   "engine": "",
-  "notes": ""
+  "notes": "Unicorn 4000/4000",
+  "tier": "game",
+  "lines": 13
  },
  {
   "addr": "2529:0014",
@@ -11507,7 +13331,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 69
  },
  {
   "addr": "2529:011f",
@@ -11528,7 +13354,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 19
  },
  {
   "addr": "2529:017b",
@@ -11547,7 +13375,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 6
  },
  {
   "addr": "2529:018e",
@@ -11580,13 +13410,15 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 32
  },
  {
   "addr": "2546:0006",
   "seg": "2546",
   "off": "0006",
-  "ghidra_name": "FUN_2546_0006",
+  "ghidra_name": "inferred_video_init",
   "size_bytes": 176,
   "spills_into": [],
   "callers": [
@@ -11600,16 +13432,18 @@
   ],
   "cluster": "seg_2546",
   "depth": 0,
-  "name": "",
-  "status": "untouched",
+  "name": "inferred_video_init",
+  "status": "understood",
   "engine": "",
-  "notes": ""
+  "notes": "mode 13h, clip window, row-offset table; also INT24h and sound-driver detection (partly read)",
+  "tier": "game",
+  "lines": 44
  },
  {
   "addr": "2546:00cf",
   "seg": "2546",
   "off": "00cf",
-  "ghidra_name": "FUN_2546_00cf",
+  "ghidra_name": "inferred_video_restore_mode",
   "size_bytes": 16,
   "spills_into": [],
   "callers": [
@@ -11623,16 +13457,18 @@
   ],
   "cluster": "seg_2546",
   "depth": 0,
-  "name": "",
-  "status": "untouched",
+  "name": "inferred_video_restore_mode",
+  "status": "understood",
   "engine": "",
-  "notes": ""
+  "notes": "restores saved video mode",
+  "tier": "game",
+  "lines": 7
  },
  {
   "addr": "2546:00e0",
   "seg": "2546",
   "off": "00e0",
-  "ghidra_name": "FUN_2546_00e0",
+  "ghidra_name": "inferred_wait_vretrace",
   "size_bytes": 24,
   "spills_into": [],
   "callers": [
@@ -11645,16 +13481,18 @@
   "ints": [],
   "cluster": "seg_2546",
   "depth": 0,
-  "name": "",
-  "status": "untouched",
+  "name": "inferred_wait_vretrace",
+  "status": "understood",
   "engine": "",
-  "notes": ""
+  "notes": "waits for start of vertical retrace (port 3DAh bit 3)",
+  "tier": "game",
+  "lines": 12
  },
  {
   "addr": "2546:00f9",
   "seg": "2546",
   "off": "00f9",
-  "ghidra_name": "FUN_2546_00f9",
+  "ghidra_name": "inferred_clear_work_screen",
   "size_bytes": 15,
   "spills_into": [],
   "callers": [
@@ -11673,16 +13511,18 @@
   "ints": [],
   "cluster": "seg_2546",
   "depth": 0,
-  "name": "",
-  "status": "untouched",
+  "name": "inferred_clear_work_screen",
+  "status": "understood",
   "engine": "",
-  "notes": ""
+  "notes": "zero 64000 B at DS:59F0",
+  "tier": "game",
+  "lines": 15
  },
  {
   "addr": "2546:0109",
   "seg": "2546",
   "off": "0109",
-  "ghidra_name": "FUN_2546_0109",
+  "ghidra_name": "inferred_present_frame",
   "size_bytes": 49,
   "spills_into": [],
   "callers": [
@@ -11719,10 +13559,12 @@
   "ints": [],
   "cluster": "seg_2546",
   "depth": 1,
-  "name": "",
-  "status": "untouched",
+  "name": "inferred_present_frame",
+  "status": "understood",
   "engine": "",
-  "notes": ""
+  "notes": "frame flip: hook, wait vretrace, copy 64000 B to VGA, hook, frame counter; contracts/2546_video.md",
+  "tier": "game",
+  "lines": 28
  },
  {
   "addr": "2546:0186",
@@ -11738,10 +13580,12 @@
   "ints": [],
   "cluster": "seg_2546",
   "depth": 0,
-  "name": "",
-  "status": "untouched",
+  "name": "confirmed_set_dac_rgb6_unused",
+  "status": "emu-compared",
   "engine": "",
-  "notes": ""
+  "notes": "dead code (no caller): 6-bit table, AND 3F; emu_palette.py",
+  "tier": "game",
+  "lines": 22
  },
  {
   "addr": "2546:01ad",
@@ -11760,10 +13604,12 @@
   "ints": [],
   "cluster": "seg_2546",
   "depth": 0,
-  "name": "",
-  "status": "untouched",
+  "name": "confirmed_set_dac_from_rgb8",
+  "status": "emu-compared",
   "engine": "",
-  "notes": ""
+  "notes": "DAC writer: OUT 3C8=start, 3 x OUT 3C9 per colour = file byte >> 2; tools/emu_palette.py identical",
+  "tier": "game",
+  "lines": 18
  },
  {
   "addr": "2546:01da",
@@ -11779,10 +13625,12 @@
   "ints": [],
   "cluster": "seg_2546",
   "depth": 0,
-  "name": "",
-  "status": "untouched",
+  "name": "confirmed_set_dac_single_buggy_unused",
+  "status": "emu-compared",
   "engine": "",
-  "notes": ""
+  "notes": "dead code: writes colour data to port 0x2C9 (typo for 0x3C9); emu_palette.py",
+  "tier": "game",
+  "lines": 9
  },
  {
   "addr": "2546:01f5",
@@ -11798,10 +13646,12 @@
   "ints": [],
   "cluster": "seg_2546",
   "depth": 0,
-  "name": "",
-  "status": "untouched",
+  "name": "confirmed_set_dac_rgb444_unused",
+  "status": "emu-compared",
   "engine": "",
-  "notes": ""
+  "notes": "dead code: 12-bit 0x0RGB words; emu_palette.py",
+  "tier": "game",
+  "lines": 22
  },
  {
   "addr": "2569:0003",
@@ -11828,7 +13678,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 16
  },
  {
   "addr": "2569:0045",
@@ -11853,7 +13705,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 7
  },
  {
   "addr": "256f:000f",
@@ -11874,7 +13728,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 30
  },
  {
   "addr": "256f:0060",
@@ -11893,7 +13749,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 6
  },
  {
   "addr": "256f:0073",
@@ -11914,7 +13772,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 5
  },
  {
   "addr": "256f:0091",
@@ -11938,7 +13798,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 48
  },
  {
   "addr": "256f:00f4",
@@ -11960,7 +13822,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 41
  },
  {
   "addr": "25a4:000a",
@@ -11995,7 +13859,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 16
  },
  {
   "addr": "25a4:0045",
@@ -12014,7 +13880,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 4
  },
  {
   "addr": "25a8:0006",
@@ -12040,7 +13908,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 16
  },
  {
   "addr": "25a8:0039",
@@ -12059,7 +13929,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 13
  },
  {
   "addr": "25ae:0008",
@@ -12086,7 +13958,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 5
  },
  {
   "addr": "25ae:001d",
@@ -12111,7 +13985,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 32
  },
  {
   "addr": "25ae:0085",
@@ -12135,7 +14011,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 37
  },
  {
   "addr": "25ae:0135",
@@ -12158,7 +14036,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 22
  },
  {
   "addr": "25ae:01a3",
@@ -12181,7 +14061,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 21
  },
  {
   "addr": "25ae:0209",
@@ -12208,7 +14090,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 51
  },
  {
   "addr": "25df:0008",
@@ -12232,7 +14116,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 31
  },
  {
   "addr": "25df:0098",
@@ -12256,7 +14142,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 12
  },
  {
   "addr": "25df:00df",
@@ -12282,7 +14170,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 21
  },
  {
   "addr": "25f4:000a",
@@ -12307,7 +14197,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 15
  },
  {
   "addr": "25f6:000a",
@@ -12332,7 +14224,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 11
  },
  {
   "addr": "25f6:0029",
@@ -12355,7 +14249,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 7
  },
  {
   "addr": "25f6:003d",
@@ -12384,7 +14280,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 72
  },
  {
   "addr": "2610:000a",
@@ -12409,7 +14307,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 17
  },
  {
   "addr": "2615:0007",
@@ -12431,7 +14331,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 23
  },
  {
   "addr": "2615:0055",
@@ -12456,7 +14358,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 34
  },
  {
   "addr": "2615:00e3",
@@ -12479,7 +14383,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 17
  },
  {
   "addr": "262a:0004",
@@ -12504,7 +14410,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 17
  },
  {
   "addr": "262d:0001",
@@ -12527,7 +14435,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 9
  },
  {
   "addr": "262e:0009",
@@ -12552,7 +14462,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 53
  },
  {
   "addr": "2642:000b",
@@ -12576,7 +14488,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 11
  },
  {
   "addr": "2645:000c",
@@ -12602,7 +14516,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 16
  },
  {
   "addr": "264b:000c",
@@ -12626,7 +14542,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 58
  },
  {
   "addr": "2658:0001",
@@ -12652,7 +14570,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 11
  },
  {
   "addr": "265a:0001",
@@ -12675,7 +14595,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 58
  },
  {
   "addr": "2670:0007",
@@ -12703,7 +14625,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 23
  },
  {
   "addr": "2675:0003",
@@ -12731,7 +14655,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 15
  },
  {
   "addr": "2678:0000",
@@ -12755,7 +14681,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 59
  },
  {
   "addr": "2678:0084",
@@ -12776,7 +14704,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 12
  },
  {
   "addr": "2678:00b1",
@@ -12797,7 +14727,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 8
  },
  {
   "addr": "2678:00d1",
@@ -12818,7 +14750,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 7
  },
  {
   "addr": "2687:000c",
@@ -12839,7 +14773,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 52
  },
  {
   "addr": "268b:000e",
@@ -12865,7 +14801,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 15
  },
  {
   "addr": "268d:0009",
@@ -12887,7 +14825,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 32
  },
  {
   "addr": "2690:000b",
@@ -12911,7 +14851,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 28
  },
  {
   "addr": "2693:0004",
@@ -12933,7 +14875,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 25
  },
  {
   "addr": "2695:000a",
@@ -12956,7 +14900,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 26
  },
  {
   "addr": "2695:0030",
@@ -12977,13 +14923,15 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 6
  },
  {
   "addr": "2699:000f",
   "seg": "2699",
   "off": "000f",
-  "ghidra_name": "FUN_2699_000f",
+  "ghidra_name": "inferred_memmove_far",
   "size_bytes": 83,
   "spills_into": [],
   "callers": [
@@ -13008,10 +14956,12 @@
   "ints": [],
   "cluster": "seg_2699",
   "depth": 1,
-  "name": "",
-  "status": "untouched",
+  "name": "inferred_memmove_far",
+  "status": "understood",
   "engine": "",
-  "notes": ""
+  "notes": "overlap-safe far memmove",
+  "tier": "game",
+  "lines": 50
  },
  {
   "addr": "2699:0063",
@@ -13032,7 +14982,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 7
  },
  {
   "addr": "26a1:0003",
@@ -13057,7 +15009,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 12
  },
  {
   "addr": "26a3:0004",
@@ -13083,7 +15037,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 42
  },
  {
   "addr": "26b1:000c",
@@ -13109,7 +15065,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 5
  },
  {
   "addr": "26b4:0000",
@@ -13132,7 +15090,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 6
  },
  {
   "addr": "26b4:001f",
@@ -13160,7 +15120,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 68
  },
  {
   "addr": "26b4:01c1",
@@ -13181,7 +15143,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 5
  },
  {
   "addr": "26b4:01da",
@@ -13207,7 +15171,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 54
  },
  {
   "addr": "26e0:000b",
@@ -13228,7 +15194,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 13
  },
  {
   "addr": "26e0:0036",
@@ -13249,7 +15217,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 5
  },
  {
   "addr": "26e0:004a",
@@ -13270,7 +15240,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 17
  },
  {
   "addr": "26e0:0057",
@@ -13291,7 +15263,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 22
  },
  {
   "addr": "26e0:0060",
@@ -13312,7 +15286,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 14
  },
  {
   "addr": "26e0:0087",
@@ -13338,7 +15314,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 12931
  },
  {
   "addr": "2735:000d",
@@ -13362,7 +15340,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 5
  },
  {
   "addr": "2735:001f",
@@ -13385,7 +15365,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 34
  },
  {
   "addr": "2735:00be",
@@ -13410,7 +15392,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 36
  },
  {
   "addr": "2735:0136",
@@ -13435,7 +15419,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 43
  },
  {
   "addr": "2735:021b",
@@ -13461,7 +15447,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 45
  },
  {
   "addr": "2735:02e7",
@@ -13486,7 +15474,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 14
  },
  {
   "addr": "2768:0001",
@@ -13507,7 +15497,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 7
  },
  {
   "addr": "2769:001d",
@@ -13530,13 +15522,15 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 7
  },
  {
   "addr": "2769:0026",
   "seg": "2769",
   "off": "0026",
-  "ghidra_name": "FUN_2769_0026",
+  "ghidra_name": "inferred_dos_select_drive",
   "size_bytes": 15,
   "spills_into": [],
   "callers": [
@@ -13550,10 +15544,12 @@
   ],
   "cluster": "seg_2769",
   "depth": 0,
-  "name": "",
-  "status": "untouched",
+  "name": "inferred_dos_select_drive",
+  "status": "understood",
   "engine": "",
-  "notes": ""
+  "notes": "AH=0Eh; returns AL with AH cleared",
+  "tier": "game",
+  "lines": 7
  },
  {
   "addr": "276c:0006",
@@ -13580,7 +15576,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 79
  },
  {
   "addr": "2781:000f",
@@ -13605,7 +15603,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 15
  },
  {
   "addr": "2784:0000",
@@ -13626,7 +15626,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 57
  },
  {
   "addr": "2784:0073",
@@ -13649,7 +15651,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 8
  },
  {
   "addr": "278c:000c",
@@ -13672,7 +15676,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 8
  },
  {
   "addr": "278c:001e",
@@ -13696,7 +15702,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 7
  },
  {
   "addr": "278e:000f",
@@ -13721,7 +15729,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 9
  },
  {
   "addr": "278e:0043",
@@ -13744,7 +15754,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 90
  },
  {
   "addr": "279c:0031",
@@ -13769,7 +15781,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 65
  },
  {
   "addr": "27a5:0005",
@@ -13792,7 +15806,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 100
  },
  {
   "addr": "27a5:004c",
@@ -13813,7 +15829,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 4
  },
  {
   "addr": "27af:000a",
@@ -13834,7 +15852,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 7
  },
  {
   "addr": "27b2:0004",
@@ -13855,7 +15875,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 29
  },
  {
   "addr": "27b5:0011",
@@ -13879,7 +15901,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 8
  },
  {
   "addr": "27b8:0009",
@@ -13900,7 +15924,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 14
  },
  {
   "addr": "27ba:0006",
@@ -13925,7 +15951,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 7
  },
  {
   "addr": "27bd:000e",
@@ -13946,7 +15974,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 35
  },
  {
   "addr": "27c4:6f91",
@@ -13967,7 +15997,9 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 564
  },
  {
   "addr": "27c4:7109",
@@ -13988,6 +16020,8 @@
   "name": "",
   "status": "untouched",
   "engine": "",
-  "notes": ""
+  "notes": "",
+  "tier": "game",
+  "lines": 304
  }
 ]

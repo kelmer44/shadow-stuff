@@ -1,0 +1,35 @@
+15ef:0054: MOV word ptr [0x5e1a],0x4000 
+15ef:005a: PUSH DS 
+15ef:005b: MOV AX,0x5e1a 
+15ef:005e: PUSH AX 
+15ef:005f: MOV AX,0x67 
+15ef:0062: PUSH AX 
+15ef:0063: CALLF 0x2000:7a55 
+15ef:0068: ADD SP,0x6 
+15ef:006b: TEST word ptr [0x5e1a],0xff00 
+15ef:0071: JNZ 0x1000:5fa5 
+15ef:0073: MOV byte ptr [0x5e2e],0x1 
+15ef:0078: MOV word ptr [0x5e1a],0x4200 
+15ef:007e: PUSH DS 
+15ef:007f: MOV AX,0x5e1a 
+15ef:0082: PUSH AX 
+15ef:0083: MOV AX,0x67 
+15ef:0086: PUSH AX 
+15ef:0087: CALLF 0x2000:7a55 
+15ef:008c: ADD SP,0x6 
+15ef:008f: CMP word ptr [0x5e1a],0x0 
+15ef:0094: JZ 0x1000:5f8b 
+15ef:0096: MOV AX,0x1 
+15ef:0099: JMP 0x1000:5f8d 
+15ef:009b: XOR AX,AX 
+15ef:009d: OR AX,AX 
+15ef:009f: JNZ 0x1000:5fa5 
+15ef:00a1: MOV AX,[0x5e20] 
+15ef:00a4: MOV CL,0x4 
+15ef:00a6: SHL AX,CL 
+15ef:00a8: MOV [0x5e0e],AX 
+15ef:00ab: MOV AX,[0x5e1c] 
+15ef:00ae: MOV CL,0x4 
+15ef:00b0: SHL AX,CL 
+15ef:00b2: MOV [0x5e0c],AX 
+15ef:00b5: RETF 

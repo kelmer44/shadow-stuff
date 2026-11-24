@@ -1,0 +1,55 @@
+168f:179a: MOV DX,0x40 
+168f:179d: XOR AX,AX 
+168f:179f: PUSH DX 
+168f:17a0: PUSH AX 
+168f:17a1: CALLF 0x1000:07c1 
+168f:17a6: ADD SP,0x4 
+168f:17a9: CMP word ptr [0x2e76],0x0 
+168f:17ae: JZ 0x1000:80c5 
+168f:17b0: CMP word ptr [0x2e5c],0x2 
+168f:17b5: JNZ 0x1000:80af 
+168f:17b7: CMP word ptr [0x2e54],0x13f 
+168f:17bd: JL 0x1000:80bd 
+168f:17bf: CMP word ptr [0x2e5c],0x4 
+168f:17c4: JNZ 0x1000:80c5 
+168f:17c6: CMP word ptr [0x2e54],0x0 
+168f:17cb: JLE 0x1000:80c5 
+168f:17cd: MOV AX,[0x2e7a] 
+168f:17d0: MOV [0x2e56],AX 
+168f:17d3: JMP 0x1000:8138 
+168f:17d5: PUSH CS 
+168f:17d6: CALL 0x1000:756b 
+168f:17d9: MOV AX,[0x2df8] 
+168f:17dc: MOV [0x2df6],AX 
+168f:17df: MOV AX,[0x2dfa] 
+168f:17e2: MOV [0x2df8],AX 
+168f:17e5: MOV AX,[0x2df2] 
+168f:17e8: MOV [0x2df0],AX 
+168f:17eb: MOV AX,[0x2df4] 
+168f:17ee: MOV [0x2df2],AX 
+168f:17f1: PUSH DS 
+168f:17f2: MOV AX,0x2e54 
+168f:17f5: PUSH AX 
+168f:17f6: PUSH CS 
+168f:17f7: CALL 0x1000:7ae2 
+168f:17fa: ADD SP,0x4 
+168f:17fd: MOV byte ptr [0x2e86],0x1 
+168f:1802: MOV byte ptr [0x2e6b],0x0 
+168f:1807: MOV byte ptr [0x2e6d],0x0 
+168f:180c: MOV word ptr [0x2e80],0x0 
+168f:1812: MOV byte ptr [0x2e84],0x0 
+168f:1817: MOV word ptr [0x2e82],0x13f 
+168f:181d: MOV byte ptr [0x2e85],0xc7 
+168f:1822: MOV word ptr [0x3d2e],0x0 
+168f:1828: CALLF 0x1000:8fc5 
+168f:182d: PUSH word ptr [0x2df0] 
+168f:1831: PUSH word ptr [0x2df6] 
+168f:1835: PUSH CS 
+168f:1836: CALL 0x1000:7e49 
+168f:1839: ADD SP,0x4 
+168f:183c: XOR AX,AX 
+168f:183e: PUSH AX 
+168f:183f: PUSH AX 
+168f:1840: CALLF 0x1000:07c1 
+168f:1845: ADD SP,0x4 
+168f:1848: RETF 

@@ -1,0 +1,12 @@
+1b34:033b: PUSH BP 
+1b34:033c: MOV BP,SP 
+1b34:033e: PUSH word ptr [BP + 0xa] 
+1b34:0341: PUSH word ptr [BP + 0x6] 
+1b34:0344: CALLF 0x2000:4960 
+1b34:0349: MOV SP,BP 
+1b34:034b: PUSH word ptr [BP + 0xc] 
+1b34:034e: PUSH word ptr [BP + 0x8] 
+1b34:0351: CALLF 0x2000:4973 
+1b34:0356: MOV SP,BP 
+1b34:0358: POP BP 
+1b34:0359: RETF 

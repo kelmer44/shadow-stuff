@@ -1,0 +1,270 @@
+112a:24bd: PUSH BP 
+112a:24be: MOV BP,SP 
+112a:24c0: SUB SP,0xe 
+112a:24c3: MOV word ptr [BP + -0xe],0x0 
+112a:24c8: MOV word ptr [BP + -0x6],0xffff 
+112a:24cd: PUSH CS 
+112a:24ce: CALL 0x1000:12bc 
+112a:24d1: MOV BX,word ptr [0x4264] 
+112a:24d5: SHL BX,0x1 
+112a:24d7: MOV AX,word ptr [BX + 0x3b2a] 
+112a:24db: MOV word ptr [BP + -0xc],AX 
+112a:24de: MOV word ptr [BP + -0xa],AX 
+112a:24e1: INC word ptr [0x5dae] 
+112a:24e5: PUSH word ptr [BP + -0xc] 
+112a:24e8: PUSH AX 
+112a:24e9: XOR AX,AX 
+112a:24eb: PUSH AX 
+112a:24ec: PUSH CS 
+112a:24ed: CALL 0x1000:36fb 
+112a:24f0: ADD SP,0x6 
+112a:24f3: MOV AX,[0x2e16] 
+112a:24f6: MOV word ptr [BP + -0x8],AX 
+112a:24f9: MOV word ptr [0x2e16],0x7 
+112a:24ff: CALLF 0x1000:f119 
+112a:2504: JMP 0x1000:39dc 
+112a:2507: MOV AX,0x40 
+112a:250a: PUSH AX 
+112a:250b: PUSH word ptr [BP + -0xc] 
+112a:250e: PUSH word ptr [BP + -0xa] 
+112a:2511: PUSH CS 
+112a:2512: CALL 0x1000:3424 
+112a:2515: ADD SP,0x6 
+112a:2518: CALLF 0x2000:5569 
+112a:251d: CMP byte ptr [0x568],0x1 
+112a:2522: JZ 0x1000:37cb 
+112a:2524: CMP byte ptr [0x568],0x2 
+112a:2529: JNZ 0x1000:37f5 
+112a:252b: MOV AX,word ptr [BP + -0xa] 
+112a:252e: CMP AX,word ptr [BP + -0x6] 
+112a:2531: JZ 0x1000:37ea 
+112a:2533: OR AX,AX 
+112a:2535: JZ 0x1000:37e1 
+112a:2537: PUSH AX 
+112a:2538: CALLF 0x1000:f468 
+112a:253d: INC SP 
+112a:253e: INC SP 
+112a:253f: JMP 0x1000:37ea 
+112a:2541: CALLF 0x1000:f214 
+112a:2546: PUSH CS 
+112a:2547: CALL 0x1000:12bc 
+112a:254a: MOV AX,word ptr [BP + -0xa] 
+112a:254d: MOV word ptr [BP + -0x6],AX 
+112a:2550: CALLF 0x1000:f556 
+112a:2555: MOV AX,0xffff 
+112a:2558: PUSH AX 
+112a:2559: MOV AX,0x2 
+112a:255c: PUSH AX 
+112a:255d: PUSH DS 
+112a:255e: MOV AX,0x848 
+112a:2561: PUSH AX 
+112a:2562: PUSH word ptr [0x5a16] 
+112a:2566: PUSH word ptr [0x5a14] 
+112a:256a: CALLF 0x1000:f95f 
+112a:256f: ADD SP,0xc 
+112a:2572: MOV word ptr [BP + -0x2],AX 
+112a:2575: CMP AX,0xffff 
+112a:2578: JZ 0x1000:384f 
+112a:257a: OR AX,AX 
+112a:257c: JZ 0x1000:3825 
+112a:257e: CMP AX,0x1 
+112a:2581: JZ 0x1000:383a 
+112a:2583: JMP 0x1000:385f 
+112a:2585: PUSH word ptr [0xa2] 
+112a:2589: PUSH word ptr [0xa0] 
+112a:258d: XOR AX,AX 
+112a:258f: PUSH AX 
+112a:2590: CALLF 0x2000:2c3b 
+112a:2595: ADD SP,0x6 
+112a:2598: JMP 0x1000:385f 
+112a:259a: PUSH word ptr [0x9e] 
+112a:259e: PUSH word ptr [0x9c] 
+112a:25a2: XOR AX,AX 
+112a:25a4: PUSH AX 
+112a:25a5: CALLF 0x2000:2c3b 
+112a:25aa: ADD SP,0x6 
+112a:25ad: JMP 0x1000:385f 
+112a:25af: XOR AX,AX 
+112a:25b1: PUSH AX 
+112a:25b2: PUSH AX 
+112a:25b3: MOV AX,0x1 
+112a:25b6: PUSH AX 
+112a:25b7: CALLF 0x2000:2c3b 
+112a:25bc: ADD SP,0x6 
+112a:25bf: XOR AX,AX 
+112a:25c1: PUSH AX 
+112a:25c2: PUSH AX 
+112a:25c3: CALLF 0x1000:07c1 
+112a:25c8: ADD SP,0x4 
+112a:25cb: CMP word ptr [0x5a0c],0x0 
+112a:25d0: JNZ 0x1000:3883 
+112a:25d2: CMP byte ptr [0x5a06],0x0 
+112a:25d7: JNZ 0x1000:3883 
+112a:25d9: CMP byte ptr [0x5a04],0x0 
+112a:25de: JNZ 0x1000:3883 
+112a:25e0: JMP 0x1000:37bd 
+112a:25e3: MOV word ptr [BP + -0x4],0x0 
+112a:25e8: TEST word ptr [0x5a0c],0x1 
+112a:25ee: JZ 0x1000:3898 
+112a:25f0: MOV word ptr [BP + -0x4],0x1 
+112a:25f5: JMP 0x1000:391f 
+112a:25f8: TEST word ptr [0x5a0c],0x2 
+112a:25fe: JNZ 0x1000:38a3 
+112a:2600: JMP 0x1000:391f 
+112a:2603: CMP word ptr [BP + -0x2],-0x1 
+112a:2607: JNZ 0x1000:38ac 
+112a:2609: JMP 0x1000:391f 
+112a:260c: MOV AX,word ptr [BP + -0x2] 
+112a:260f: OR AX,AX 
+112a:2611: JZ 0x1000:38ba 
+112a:2613: CMP AX,0x1 
+112a:2616: JZ 0x1000:38f3 
+112a:2618: JMP 0x1000:391f 
+112a:261a: CMP word ptr [BP + -0xa],0x0 
+112a:261e: JLE 0x1000:391f 
+112a:2620: PUSH CS 
+112a:2621: CALL 0x1000:12bc 
+112a:2624: PUSH word ptr [BP + -0xc] 
+112a:2627: PUSH word ptr [BP + -0xa] 
+112a:262a: MOV AX,0x1 
+112a:262d: PUSH AX 
+112a:262e: PUSH CS 
+112a:262f: CALL 0x1000:36fb 
+112a:2632: ADD SP,0x6 
+112a:2635: XOR AX,AX 
+112a:2637: PUSH AX 
+112a:2638: PUSH CS 
+112a:2639: CALL 0x1000:3639 
+112a:263c: INC SP 
+112a:263d: INC SP 
+112a:263e: DEC word ptr [BP + -0xa] 
+112a:2641: PUSH word ptr [BP + -0xc] 
+112a:2644: PUSH word ptr [BP + -0xa] 
+112a:2647: XOR AX,AX 
+112a:2649: PUSH AX 
+112a:264a: PUSH CS 
+112a:264b: CALL 0x1000:36fb 
+112a:264e: ADD SP,0x6 
+112a:2651: JMP 0x1000:391f 
+112a:2653: MOV AX,word ptr [BP + -0xa] 
+112a:2656: CMP AX,word ptr [BP + -0xc] 
+112a:2659: JGE 0x1000:391f 
+112a:265b: PUSH CS 
+112a:265c: CALL 0x1000:12bc 
+112a:265f: PUSH word ptr [BP + -0xc] 
+112a:2662: PUSH word ptr [BP + -0xa] 
+112a:2665: MOV AX,0x1 
+112a:2668: PUSH AX 
+112a:2669: PUSH CS 
+112a:266a: CALL 0x1000:36fb 
+112a:266d: ADD SP,0x6 
+112a:2670: MOV AX,0x1 
+112a:2673: PUSH AX 
+112a:2674: PUSH CS 
+112a:2675: CALL 0x1000:3639 
+112a:2678: INC SP 
+112a:2679: INC SP 
+112a:267a: INC word ptr [BP + -0xa] 
+112a:267d: JMP 0x1000:38e1 
+112a:267f: CMP word ptr [BP + -0x4],0x0 
+112a:2683: JNZ 0x1000:392d 
+112a:2685: MOV AL,[0x5a06] 
+112a:2688: MOV AH,0x0 
+112a:268a: MOV word ptr [BP + -0x4],AX 
+112a:268d: CMP word ptr [BP + -0x4],0x1c 
+112a:2691: JNZ 0x1000:3938 
+112a:2693: MOV word ptr [BP + -0xe],0x1 
+112a:2698: CMP word ptr [BP + -0x4],0x1 
+112a:269c: JNZ 0x1000:3943 
+112a:269e: MOV word ptr [BP + -0xe],0x2 
+112a:26a3: TEST byte ptr [0x5a04],0x8 
+112a:26a8: JZ 0x1000:398f 
+112a:26aa: CMP word ptr [BP + -0x2],0x0 
+112a:26ae: JNZ 0x1000:3955 
+112a:26b0: ADD word ptr [0x5a14],0x72 
+112a:26b5: MOV AX,word ptr [BP + -0xa] 
+112a:26b8: CMP AX,word ptr [BP + -0xc] 
+112a:26bb: JGE 0x1000:398f 
+112a:26bd: PUSH CS 
+112a:26be: CALL 0x1000:12bc 
+112a:26c1: PUSH word ptr [BP + -0xc] 
+112a:26c4: PUSH word ptr [BP + -0xa] 
+112a:26c7: MOV AX,0x1 
+112a:26ca: PUSH AX 
+112a:26cb: PUSH CS 
+112a:26cc: CALL 0x1000:36fb 
+112a:26cf: ADD SP,0x6 
+112a:26d2: MOV AX,0x1 
+112a:26d5: PUSH AX 
+112a:26d6: PUSH CS 
+112a:26d7: CALL 0x1000:3639 
+112a:26da: INC SP 
+112a:26db: INC SP 
+112a:26dc: INC word ptr [BP + -0xa] 
+112a:26df: PUSH word ptr [BP + -0xc] 
+112a:26e2: PUSH word ptr [BP + -0xa] 
+112a:26e5: XOR AX,AX 
+112a:26e7: PUSH AX 
+112a:26e8: PUSH CS 
+112a:26e9: CALL 0x1000:36fb 
+112a:26ec: ADD SP,0x6 
+112a:26ef: TEST byte ptr [0x5a04],0x4 
+112a:26f4: JZ 0x1000:39d8 
+112a:26f6: CMP word ptr [BP + -0x2],0x1 
+112a:26fa: JNZ 0x1000:39a1 
+112a:26fc: SUB word ptr [0x5a14],0x72 
+112a:2701: CMP word ptr [BP + -0xa],0x0 
+112a:2705: JLE 0x1000:39d8 
+112a:2707: PUSH CS 
+112a:2708: CALL 0x1000:12bc 
+112a:270b: PUSH word ptr [BP + -0xc] 
+112a:270e: PUSH word ptr [BP + -0xa] 
+112a:2711: MOV AX,0x1 
+112a:2714: PUSH AX 
+112a:2715: PUSH CS 
+112a:2716: CALL 0x1000:36fb 
+112a:2719: ADD SP,0x6 
+112a:271c: XOR AX,AX 
+112a:271e: PUSH AX 
+112a:271f: PUSH CS 
+112a:2720: CALL 0x1000:3639 
+112a:2723: INC SP 
+112a:2724: INC SP 
+112a:2725: DEC word ptr [BP + -0xa] 
+112a:2728: PUSH word ptr [BP + -0xc] 
+112a:272b: PUSH word ptr [BP + -0xa] 
+112a:272e: XOR AX,AX 
+112a:2730: PUSH AX 
+112a:2731: PUSH CS 
+112a:2732: CALL 0x1000:36fb 
+112a:2735: ADD SP,0x6 
+112a:2738: PUSH CS 
+112a:2739: CALL 0x1000:12a6 
+112a:273c: CMP word ptr [BP + -0xe],0x0 
+112a:2740: JNZ 0x1000:39e5 
+112a:2742: JMP 0x1000:37a7 
+112a:2745: PUSH CS 
+112a:2746: CALL 0x1000:12a6 
+112a:2749: CALLF 0x1000:f214 
+112a:274e: MOV word ptr [0x3d50],0x0 
+112a:2754: MOV AX,word ptr [BP + -0x8] 
+112a:2757: MOV [0x2e16],AX 
+112a:275a: CALLF 0x1000:f119 
+112a:275f: MOV AX,0x2 
+112a:2762: SUB AX,word ptr [BP + -0xe] 
+112a:2765: MOV word ptr [BP + -0xe],AX 
+112a:2768: OR AX,AX 
+112a:276a: JNZ 0x1000:3a18 
+112a:276c: MOV AX,0xb 
+112a:276f: PUSH AX 
+112a:2770: PUSH CS 
+112a:2771: CALL 0x1000:1809 
+112a:2774: INC SP 
+112a:2775: INC SP 
+112a:2776: JMP 0x1000:3a1d 
+112a:2778: CALLF 0x1000:c887 
+112a:277d: DEC word ptr [0x5dae] 
+112a:2781: MOV AX,word ptr [BP + -0xe] 
+112a:2784: MOV SP,BP 
+112a:2786: POP BP 
+112a:2787: RETF 

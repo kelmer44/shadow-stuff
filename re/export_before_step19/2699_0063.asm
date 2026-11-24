@@ -1,0 +1,14 @@
+2699:0063: PUSH BP 
+2699:0064: MOV BP,SP 
+2699:0066: PUSH word ptr [BP + 0xe] 
+2699:0069: PUSH word ptr [BP + 0x8] 
+2699:006c: PUSH word ptr [BP + 0x6] 
+2699:006f: PUSH word ptr [BP + 0xc] 
+2699:0072: PUSH word ptr [BP + 0xa] 
+2699:0075: PUSH CS 
+2699:0076: CALL 0x2000:699f 
+2699:0079: MOV SP,BP 
+2699:007b: MOV DX,word ptr [BP + 0x8] 
+2699:007e: MOV AX,word ptr [BP + 0x6] 
+2699:0081: POP BP 
+2699:0082: RETF 

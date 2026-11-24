@@ -1,0 +1,16 @@
+1fb1:00e3: PUSH BP 
+1fb1:00e4: MOV BP,SP 
+1fb1:00e6: PUSH DS 
+1fb1:00e7: PUSH ES 
+1fb1:00e8: PUSH SI 
+1fb1:00e9: PUSH DI 
+1fb1:00ea: MOV AH,0xe 
+1fb1:00ec: MOV DL,byte ptr [BP + 0x6] 
+1fb1:00ef: INT 0x21 
+1fb1:00f1: XOR AH,AH 
+1fb1:00f3: POP DI 
+1fb1:00f4: POP SI 
+1fb1:00f5: POP ES 
+1fb1:00f6: POP DS 
+1fb1:00f7: POP BP 
+1fb1:00f8: RETF 

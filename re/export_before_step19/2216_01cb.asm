@@ -1,0 +1,19 @@
+2216:01cb: PUSH BP 
+2216:01cc: MOV BP,SP 
+2216:01ce: MOV byte ptr [0x512a],0xd 
+2216:01d3: MOV byte ptr [0x512c],0x3 
+2216:01d8: MOV word ptr [0x513c],0x7 
+2216:01de: MOV AX,0x4d40 
+2216:01e1: MOV [0x5138],AX 
+2216:01e4: MOV word ptr [0x513a],DS 
+2216:01e8: MOV byte ptr [0x4d40],0xb 
+2216:01ed: MOV AX,word ptr [BP + 0x6] 
+2216:01f0: MOV [0x4d41],AL 
+2216:01f3: CALLF 0x2000:2168 
+2216:01f8: TEST AX,0x8000 
+2216:01fb: JZ 0x2000:235f 
+2216:01fd: JMP 0x2000:2353 
+2216:01ff: MOV AX,[0x4d42] 
+2216:0202: MOV DX,word ptr [0x4d44] 
+2216:0206: POP BP 
+2216:0207: RETF 

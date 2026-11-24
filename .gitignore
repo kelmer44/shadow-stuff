@@ -24,3 +24,5 @@ __pycache__/
 .idea/
 .vscode/
 *.swp
+re/annotated/
+re/renders/

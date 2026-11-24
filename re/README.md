@@ -5,6 +5,7 @@ Target: `SHADOWCD/SHADOW.EXE`, MS-DOS MZ, real mode, Turbo C 1988 runtime, 134,8
 Findings so far: [TRIAGE.md](TRIAGE.md). Raw tool output: `triage/`.
 
 ## Files
+- `CHECKLIST.md`: generated from `ledger.json` (`tools/make_checklist.py`); update through `tools/mark.py`, never by hand.
 - `ledger.json`: one row per function (to be generated once the Ghidra program exists). Hand-edited
   fields: `name`, `status`, `engine`, `notes`. Key = Ghidra `seg:off` for the recorded load base.
 - `contracts/<seg_off>.md`: one note per function. `STRUCTS.md`: recovered layouts with a confidence
@@ -15,7 +16,13 @@ Findings so far: [TRIAGE.md](TRIAGE.md). Raw tool output: `triage/`.
   runs the game's own PAK decoder `23dc:0318` and compares it with `pakdec.py`. Reusable for other routines.
 - `tools/emu_loader.py`: runs the PAK loader `1ecd:000a` in Unicorn with an emulated `int 21h` over every real entry and checks contents and memory layout
   (`ONLY=RES.PAK:0` runs one entry). The DOS layer in it is reusable for other routines that touch files or memory.
-- `tools/export_ghidra.py`, `tools/build_ledger.py`: Ghidra export and ledger. `ghidra/FixRealModeSwitches.java`: switch repair.
+- `tools/annotate.py`: annotated disassembly (resolved calls and strings) into `annotated/`; `tools/va2.py`: vector-sprite parser/format check; `tools/emu_puzzle.py`, `tools/emu_hittest.py`: Unicorn checks of the puzzle logic and the hit test; `ghidra/DefineDrawHandlers.java`: creates the shape handlers Ghidra missed.
+- `tools/type10.py` (decoder of the type-10 bitmaps, from 210c:0678 and its fragments), `tools/emu_type10.py` (real routine vs decoder: all records + fuzzing).
+- `tools/render_va2.py`: our own sprite renderer (`re/renders/` output, ignored: game art); `tools/emu_draw.py`: real `207c:0483` vs our renderer (`--all` for every CD sprite).
+- `tools/disasm.py` (Capstone straight from the file, for code Ghidra has no function for), `tools/emu_raster.py` (primitives vs models in Unicorn), `tools/va2bitmaps.py` (bitmap record format check).
+- `tools/emu_palette.py` (palette/DAC routines in Unicorn with OUT/IN hooks vs models), `tools/render_scene.py` (RAW backgrounds under the four palettes, background + sprite composite).
+- `tools/mark.py`, `tools/make_checklist.py`: record a status/name/tier/note change and regenerate the checklist.
+- `tools/export_ghidra.py`, `tools/build_ledger.py`: Ghidra export and ledger (`build_ledger.py` keeps the hand-edited fields `name status engine notes tier`). `ghidra/FixRealModeSwitches.java`: switch repair.
 
 ## Status ladder (a function only advances with evidence)
 `untouched` -> `decompiled` -> `understood` (contract written) -> `ported` / `compared-with-comet`

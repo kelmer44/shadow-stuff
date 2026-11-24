@@ -1,0 +1,35 @@
+112a:245b: PUSH BP 
+112a:245c: MOV BP,SP 
+112a:245e: SUB SP,0x2 
+112a:2461: PUSH CS 
+112a:2462: CALL 0x1000:12bc 
+112a:2465: CMP word ptr [BP + 0x6],0x0 
+112a:2469: JZ 0x1000:3733 
+112a:246b: MOV word ptr [BP + -0x2],0x40 
+112a:2470: JMP 0x1000:372b 
+112a:2472: PUSH word ptr [BP + -0x2] 
+112a:2475: PUSH word ptr [BP + 0xa] 
+112a:2478: PUSH word ptr [BP + 0x8] 
+112a:247b: PUSH CS 
+112a:247c: CALL 0x1000:3424 
+112a:247f: ADD SP,0x6 
+112a:2482: CALLF 0x2000:5569 
+112a:2487: ADD word ptr [BP + -0x2],0x2 
+112a:248b: CMP word ptr [BP + -0x2],0x48 
+112a:248f: JL 0x1000:3712 
+112a:2491: JMP 0x1000:3759 
+112a:2493: MOV word ptr [BP + -0x2],0x48 
+112a:2498: JMP 0x1000:3753 
+112a:249a: PUSH word ptr [BP + -0x2] 
+112a:249d: PUSH word ptr [BP + 0xa] 
+112a:24a0: PUSH word ptr [BP + 0x8] 
+112a:24a3: PUSH CS 
+112a:24a4: CALL 0x1000:3424 
+112a:24a7: ADD SP,0x6 
+112a:24aa: CALLF 0x2000:5569 
+112a:24af: SUB word ptr [BP + -0x2],0x2 
+112a:24b3: CMP word ptr [BP + -0x2],0x40 
+112a:24b7: JG 0x1000:373a 
+112a:24b9: MOV SP,BP 
+112a:24bb: POP BP 
+112a:24bc: RETF 

@@ -1,0 +1,132 @@
+1617:0103: PUSH BP 
+1617:0104: MOV BP,SP 
+1617:0106: SUB SP,0x14 
+1617:0109: MOV word ptr [BP + -0x10],0x0 
+1617:010e: MOV word ptr [BP + -0xc],0x0 
+1617:0113: CALLF 0x1000:6173 
+1617:0118: PUSH word ptr [BP + 0xa] 
+1617:011b: PUSH word ptr [BP + 0x8] 
+1617:011e: PUSH word ptr [BP + 0x6] 
+1617:0121: PUSH CS 
+1617:0122: CALL 0x1000:6227 
+1617:0125: ADD SP,0x6 
+1617:0128: MOV word ptr [BP + -0x12],DX 
+1617:012b: MOV word ptr [BP + -0x14],AX 
+1617:012e: PUSH word ptr [BP + -0x12] 
+1617:0131: PUSH word ptr [BP + -0x14] 
+1617:0134: CALLF 0x2000:541e 
+1617:0139: ADD SP,0x4 
+1617:013c: MOV word ptr [BP + -0xe],AX 
+1617:013f: CMP AX,word ptr [BP + -0x10] 
+1617:0142: JLE 0x1000:62bc 
+1617:0144: MOV word ptr [BP + -0x10],AX 
+1617:0147: JMP 0x1000:62bc 
+1617:0149: INC word ptr [BP + -0x14] 
+1617:014c: LES BX,[BP + -0x14] 
+1617:014f: CMP byte ptr ES:[BX],0x0 
+1617:0153: JNZ 0x1000:62b9 
+1617:0155: INC word ptr [BP + -0x14] 
+1617:0158: INC word ptr [BP + -0xc] 
+1617:015b: MOV BX,word ptr [BP + -0x14] 
+1617:015e: CMP byte ptr ES:[BX],0x2a 
+1617:0162: JNZ 0x1000:629e 
+1617:0164: MOV AX,word ptr [BP + -0x10] 
+1617:0167: ADD AX,0xa 
+1617:016a: PUSH AX 
+1617:016b: MOV AX,0x140 
+1617:016e: POP DX 
+1617:016f: SUB AX,DX 
+1617:0171: MOV BX,0x2 
+1617:0174: CWD 
+1617:0175: IDIV BX 
+1617:0177: MOV word ptr [BP + -0x8],AX 
+1617:017a: MOV AX,word ptr [BP + -0xc] 
+1617:017d: MOV DX,0xa 
+1617:0180: MUL DX 
+1617:0182: ADD AX,0xa 
+1617:0185: PUSH AX 
+1617:0186: MOV AX,0xc8 
+1617:0189: POP DX 
+1617:018a: SUB AX,DX 
+1617:018c: CWD 
+1617:018d: IDIV BX 
+1617:018f: MOV word ptr [BP + -0x6],AX 
+1617:0192: MOV AX,word ptr [BP + -0x8] 
+1617:0195: ADD AX,word ptr [BP + -0x10] 
+1617:0198: ADD AX,0xa 
+1617:019b: MOV word ptr [BP + -0x4],AX 
+1617:019e: MOV AX,word ptr [BP + -0xc] 
+1617:01a1: MOV DX,0xa 
+1617:01a4: MUL DX 
+1617:01a6: ADD AX,word ptr [BP + -0x6] 
+1617:01a9: ADD AX,0xa 
+1617:01ac: MOV word ptr [BP + -0x2],AX 
+1617:01af: PUSH word ptr [0x59f2] 
+1617:01b3: PUSH word ptr [0x59f0] 
+1617:01b7: PUSH word ptr [0x59f6] 
+1617:01bb: PUSH word ptr [0x59f4] 
+1617:01bf: CALLF 0x2000:4cbe 
+1617:01c4: ADD SP,0x8 
+1617:01c7: PUSH word ptr [BP + -0x2] 
+1617:01ca: MOV AX,word ptr [BP + -0x4] 
+1617:01cd: ADD AX,0x5 
+1617:01d0: PUSH AX 
+1617:01d1: PUSH word ptr [BP + -0x6] 
+1617:01d4: PUSH word ptr [BP + -0x8] 
+1617:01d7: PUSH CS 
+1617:01d8: CALL 0x1000:61a7 
+1617:01db: ADD SP,0x8 
+1617:01de: PUSH word ptr [BP + 0xa] 
+1617:01e1: PUSH word ptr [BP + 0x8] 
+1617:01e4: PUSH word ptr [BP + 0x6] 
+1617:01e7: PUSH CS 
+1617:01e8: CALL 0x1000:6227 
+1617:01eb: ADD SP,0x6 
+1617:01ee: MOV word ptr [BP + -0x12],DX 
+1617:01f1: MOV word ptr [BP + -0x14],AX 
+1617:01f4: MOV word ptr [BP + -0xa],0x1 
+1617:01f9: JMP 0x1000:63cf 
+1617:01fb: MOV AX,0xf0 
+1617:01fe: PUSH AX 
+1617:01ff: CALLF 0x1000:b664 
+1617:0204: INC SP 
+1617:0205: INC SP 
+1617:0206: PUSH word ptr [BP + -0x12] 
+1617:0209: PUSH word ptr [BP + -0x14] 
+1617:020c: CALLF 0x2000:541e 
+1617:0211: ADD SP,0x4 
+1617:0214: MOV DX,0x140 
+1617:0217: SUB DX,AX 
+1617:0219: SHR DX,0x1 
+1617:021b: MOV word ptr [BP + -0x8],DX 
+1617:021e: PUSH word ptr [BP + -0x12] 
+1617:0221: PUSH word ptr [BP + -0x14] 
+1617:0224: PUSH word ptr [0x59f2] 
+1617:0228: PUSH word ptr [0x59f0] 
+1617:022c: MOV AX,word ptr [BP + -0xa] 
+1617:022f: DEC AX 
+1617:0230: MOV DX,0xa 
+1617:0233: MUL DX 
+1617:0235: ADD AX,word ptr [BP + -0x6] 
+1617:0238: ADD AX,0x5 
+1617:023b: PUSH AX 
+1617:023c: MOV AX,word ptr [BP + -0x8] 
+1617:023f: ADD AX,0x5 
+1617:0242: PUSH AX 
+1617:0243: CALLF 0x2000:52a4 
+1617:0248: ADD SP,0xc 
+1617:024b: JMP 0x1000:63c0 
+1617:024d: INC word ptr [BP + -0x14] 
+1617:0250: LES BX,[BP + -0x14] 
+1617:0253: CMP byte ptr ES:[BX],0x0 
+1617:0257: JNZ 0x1000:63bd 
+1617:0259: INC word ptr [BP + -0x14] 
+1617:025c: INC word ptr [BP + -0xa] 
+1617:025f: MOV AX,word ptr [BP + -0xa] 
+1617:0262: CMP AX,word ptr [BP + -0xc] 
+1617:0265: JLE 0x1000:636b 
+1617:0267: CALLF 0x2000:5569 
+1617:026c: CALLF 0x1000:615a 
+1617:0271: MOV SP,BP 
+1617:0273: POP BP 
+1617:0274: RETF 

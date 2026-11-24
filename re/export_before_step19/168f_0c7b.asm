@@ -1,0 +1,11 @@
+168f:0c7b: CALLF 0x1000:babc 
+168f:0c80: PUSH CS 
+168f:0c81: CALL 0x1000:69f6 
+168f:0c84: MOV AX,[0x4212] 
+168f:0c87: OR AX,word ptr [0x4214] 
+168f:0c8b: JZ 0x1000:758d 
+168f:0c8d: PUSH word ptr [0x4214] 
+168f:0c91: PUSH word ptr [0x4212] 
+168f:0c95: CALLF 0x2000:3957 
+168f:0c9a: ADD SP,0x4 
+168f:0c9d: RETF 

@@ -1,0 +1,10 @@
+168f:0000: MOV AX,0x23 
+168f:0003: MOV BX,word ptr [0x2e12] 
+168f:0007: ADD BX,0x8 
+168f:000a: XOR DX,DX 
+168f:000c: DIV BX 
+168f:000e: MOV BX,word ptr [0x4320] 
+168f:0012: CMP AX,word ptr SS:[BX] 
+168f:0015: JA 0x1000:68f0 
+168f:0017: MOV word ptr SS:[BX],0x0 
+168f:001c: RETF 

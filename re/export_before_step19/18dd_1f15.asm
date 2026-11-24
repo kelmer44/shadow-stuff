@@ -1,0 +1,16 @@
+18dd:1f15: PUSH BP 
+18dd:1f16: MOV BP,SP 
+18dd:1f18: SUB SP,0x2 
+18dd:1f1b: PUSH CS 
+18dd:1f1c: CALL 0x1000:904f 
+18dd:1f1f: PUSH CS 
+18dd:1f20: CALL 0x1000:8ffa 
+18dd:1f23: MOV AH,0x0 
+18dd:1f25: MOV word ptr [BP + -0x2],AX 
+18dd:1f28: PUSH AX 
+18dd:1f29: CALLF 0x1000:d6f4 
+18dd:1f2e: INC SP 
+18dd:1f2f: INC SP 
+18dd:1f30: MOV SP,BP 
+18dd:1f32: POP BP 
+18dd:1f33: RETF 

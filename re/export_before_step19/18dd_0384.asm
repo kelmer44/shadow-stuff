@@ -1,0 +1,9 @@
+18dd:0384: PUSH BP 
+18dd:0385: MOV BP,SP 
+18dd:0387: SUB SP,0x2 
+18dd:038a: PUSH CS 
+18dd:038b: CALL 0x1000:902e 
+18dd:038e: MOV word ptr [BP + -0x2],AX 
+18dd:0391: MOV SP,BP 
+18dd:0393: POP BP 
+18dd:0394: RETF 

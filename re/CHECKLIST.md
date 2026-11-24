@@ -1,0 +1,943 @@
+# Function checklist
+
+Generated from `ledger.json` by `tools/make_checklist.py`. Update with `tools/mark.py` (see its docstring); never edit by hand.
+`[x]` means a reference implementation exists (so far the Python tools in `re/tools/`; later the engine C++) **and** it was compared with the original code. The status says how far a function got: untouched < decompiled < understood < ported < emu-compared < original-compared (`replaced` = a ScummVM service covers it). Names: `confirmed_` = two independent proofs, `inferred_` = read from code.
+
+## Overall (game code: 596 functions)
+
+| Stage | Count | Share |
+|---|---|---|
+| untouched or later | 596 | 100% |
+| decompiled or later | 74 | 12% |
+| understood or later | 74 | 12% |
+| ported or later | 41 | 6% |
+| emu-compared or later | 41 | 6% |
+| original-compared or later | 0 | 0% |
+| replaced by a ScummVM service | 0 | |
+
+Current counts: untouched 522, understood 33, emu-compared 41.
+
+## Game code by cluster (one cluster = one code segment)
+
+### Cluster 1000: 21 functions, 0 understood or later, 0 compared
+
+- [ ] `1000:012f` FUN_1000_012f · depth 0 · 66 B · 26 lines · int 21 · **untouched**
+- [ ] `1000:0172` FUN_1000_0172 · depth 0 · 44 B · 13 lines · int 21 · **untouched**
+- [ ] `1000:019f` FUN_1000_019f · depth 0 · 6 B · 5 lines · **untouched**
+- [ ] `1000:01a6` FUN_1000_01a6 · depth 0 · 0 B · 4 lines · **untouched**
+- [ ] `1000:01a7` FUN_1000_01a7 · depth 0 · 7 B · 7 lines · int 21 · **untouched**
+- [ ] `1000:025e` FUN_1000_025e · depth 0 · 39 B · 25 lines · **untouched**
+- [ ] `1000:0312` FUN_1000_0312 · depth 0 · 130 B · 30 lines · **untouched**
+- [ ] `1000:03a6` FUN_1000_03a6 · depth 0 · 27 B · 6 lines · **untouched**
+- [ ] `1000:03d2` FUN_1000_03d2 · depth 0 · 29 B · 6 lines · **untouched**
+- [ ] `1000:03f0` FUN_1000_03f0 · depth 0 · 32 B · 5 lines · **untouched**
+- [ ] `1000:0411` FUN_1000_0411 · depth 0 · 24 B · 6 lines · **untouched**
+- [ ] `1000:044d` FUN_1000_044d · depth 0 · 0 B · 7 lines · **untouched**
+- [ ] `1000:0451` FUN_1000_0451 · depth 0 · 161 B · 54 lines · **untouched**
+- [ ] `1000:04f4` FUN_1000_04f4 · depth 0 · 29 B · 10 lines · **untouched**
+- [ ] `1000:0512` FUN_1000_0512 · depth 0 · 30 B · 9 lines · **untouched**
+- [ ] `1000:0550` FUN_1000_0550 · depth 0 · 25 B · 30 lines · **untouched**
+- [ ] `1000:01d0` FUN_1000_01d0 · depth 1 · 249 B · 109 lines · **untouched**
+- [ ] `1000:0570` FUN_1000_0570 · depth 1 · 176 B · 71 lines · int 21 · **untouched**
+- [ ] `1000:01af` FUN_1000_01af · depth 2 · 31 B · 131 lines · **untouched**
+- [ ] `1000:02ce` FUN_1000_02ce · depth 7 · 67 B · 37 lines · **untouched**
+- [ ] `1000:0000` entry · depth 16 · 264 B · 262 lines · int 1a,21 · **untouched**
+
+### Cluster 1062: 9 functions, 2 understood or later, 0 compared
+
+- [ ] `1062:007f` FUN_1062_007f · depth 1 · 118 B · 12 lines · **untouched**
+- [ ] `1062:00f6` FUN_1062_00f6 · depth 1 · 52 B · 7 lines · **untouched**
+- [ ] `1062:01a1` FUN_1062_01a1 · depth 2 · 32 B · 7 lines · **untouched**
+- [ ] `1062:012b` FUN_1062_012b · depth 4 · 117 B · 24 lines · **untouched**
+- [ ] `1062:005d` FUN_1062_005d · depth 9 · 33 B · 7 lines · **untouched**
+- [ ] `1062:0587` FUN_1062_0587 · depth 10 · 103 B · 13 lines · **untouched**
+- [ ] `1062:01c2` FUN_1062_01c2 · depth 11 · 964 B · 1 lines · **untouched**
+- [ ] `1062:05ef` inferred_init_resident_resources · depth 14 · 996 B · 105 lines · **understood** — contracts/1062_05ef.md; loads RES.PAK 0-9, needs EMS
+- [ ] `1062:09d4` inferred_main · depth 15 · 683 B · 90 lines · **understood** — outline only: contracts/1062_09d4.md
+
+### Cluster 112a: 32 functions, 0 understood or later, 0 compared
+
+- [ ] `112a:0006` FUN_112a_0006 · depth 0 · 21 B · 10 lines · **untouched**
+- [ ] `112a:01f5` FUN_112a_01f5 · depth 0 · 1 B · 25 lines · **untouched**
+- [ ] `112a:2788` FUN_112a_2788 · depth 0 · 81 B · 13 lines · **untouched**
+- [ ] `112a:38ce` FUN_112a_38ce · depth 0 · 37 B · 8 lines · **untouched**
+- [ ] `112a:0716` FUN_112a_0716 · depth 1 · 310 B · 45 lines · **untouched**
+- [ ] `112a:001c` FUN_112a_001c · depth 2 · 61 B · 14 lines · **untouched**
+- [ ] `112a:00c0` FUN_112a_00c0 · depth 2 · 308 B · 28 lines · **untouched**
+- [ ] `112a:03a1` FUN_112a_03a1 · depth 2 · 211 B · 38 lines · **untouched**
+- [ ] `112a:0475` FUN_112a_0475 · depth 2 · 81 B · 12 lines · **untouched**
+- [ ] `112a:084d` FUN_112a_084d · depth 2 · 299 B · 31 lines · **untouched**
+- [ ] `112a:0979` FUN_112a_0979 · depth 2 · 204 B · 84 lines · **untouched**
+- [ ] `112a:31be` FUN_112a_31be · depth 2 · 291 B · 21 lines · **untouched**
+- [ ] `112a:005a` FUN_112a_005a · depth 3 · 101 B · 15 lines · **untouched**
+- [ ] `112a:0329` FUN_112a_0329 · depth 3 · 119 B · 16 lines · **untouched**
+- [ ] `112a:04c7` FUN_112a_04c7 · depth 3 · 161 B · 21 lines · **untouched**
+- [ ] `112a:1527` FUN_112a_1527 · depth 3 · 686 B · 1 lines · **untouched**
+- [ ] `112a:2184` FUN_112a_2184 · depth 3 · 532 B · 77 lines · **untouched**
+- [ ] `112a:2399` FUN_112a_2399 · depth 3 · 193 B · 26 lines · **untouched**
+- [ ] `112a:27da` FUN_112a_27da · depth 3 · 445 B · 49 lines · **untouched**
+- [ ] `112a:32e2` FUN_112a_32e2 · depth 3 · 1244 B · 147 lines · **untouched**
+- [ ] `112a:0569` FUN_112a_0569 · depth 4 · 428 B · 384 lines · **untouched**
+- [ ] `112a:245b` FUN_112a_245b · depth 4 · 97 B · 18 lines · **untouched**
+- [ ] `112a:37bf` FUN_112a_37bf · depth 4 · 179 B · 21 lines · **untouched**
+- [ ] `112a:17d6` FUN_112a_17d6 · depth 5 · 1735 B · 1 lines · **untouched**
+- [ ] `112a:2998` FUN_112a_2998 · depth 5 · 1128 B · 189 lines · **untouched**
+- [ ] `112a:0cac` FUN_112a_0cac · depth 11 · 1010 B · 137 lines · **untouched**
+- [ ] `112a:109f` FUN_112a_109f · depth 11 · 1159 B · 157 lines · **untouched**
+- [ ] `112a:24bd` FUN_112a_24bd · depth 11 · 714 B · 124 lines · **untouched**
+- [ ] `112a:1e9e` FUN_112a_1e9e · depth 12 · 741 B · 1 lines · **untouched**
+- [ ] `112a:3873` FUN_112a_3873 · depth 12 · 90 B · 21 lines · **untouched**
+- [ ] `112a:2e01` FUN_112a_2e01 · depth 13 · 956 B · 1 lines · **untouched**
+- [ ] `112a:38f4` FUN_112a_38f4 · depth 14 · 336 B · 1000 lines · **untouched**
+
+### Cluster 14ce: 10 functions, 7 understood or later, 3 compared
+
+- [x] `14ce:044a` confirmed_puzzle_is_solved · depth 0 · 106 B · 15 lines · **emu-compared** — Unicorn 400/400; contracts/14ce_puzzle.md
+- [ ] `14ce:0005` inferred_puzzle_draw_tile · depth 2 · 79 B · 8 lines · **understood** — draw_element(board[a][b], (a-1)*24+119+c, (b-1)*24+60+d, sprite)
+- [ ] `14ce:0055` inferred_puzzle_draw_finger · depth 2 · 28 B · 5 lines · **understood** — draw_element(0x12, mouse x, mouse y)
+- [x] `14ce:0072` confirmed_puzzle_slide_column · depth 3 · 546 B · 40 lines · **emu-compared** — Unicorn 3200/3200 vs model; wrap slots mirrored
+- [x] `14ce:0295` confirmed_puzzle_slide_row · depth 3 · 436 B · 40 lines · **emu-compared** — Unicorn 3200/3200 vs model; wrap slots mirrored
+- [ ] `14ce:04b5` inferred_puzzle_draw_field · depth 3 · 110 B · 14 lines · **understood** — redraw: bg, frame 0x11, 16 tiles, finger
+- [ ] `14ce:0ab7` FUN_14ce_0ab7 · depth 3 · 53 B · 8 lines · **untouched**
+- [ ] `14ce:0aed` FUN_14ce_0aed · depth 3 · 636 B · 44 lines · **untouched**
+- [ ] `14ce:0524` inferred_puzzle_screen · depth 4 · 1426 B · 1 lines · **understood** — sliding-tile puzzle screen; contracts/14ce_puzzle.md
+- [ ] `14ce:0d6a` FUN_14ce_0d6a · depth 4 · 820 B · 115 lines · **untouched**
+
+### Cluster 15d7: 3 functions, 0 understood or later, 0 compared
+
+- [ ] `15d7:0034` FUN_15d7_0034 · depth 2 · 10 B · 6 lines · **untouched**
+- [ ] `15d7:003f` FUN_15d7_003f · depth 8 · 329 B · 63 lines · **untouched**
+- [ ] `15d7:000f` FUN_15d7_000f · depth 10 · 36 B · 8 lines · **untouched**
+
+### Cluster 15ef: 4 functions, 0 understood or later, 0 compared
+
+- [ ] `15ef:0054` FUN_15ef_0054 · depth 2 · 97 B · 15 lines · **untouched**
+- [ ] `15ef:00b6` FUN_15ef_00b6 · depth 2 · 90 B · 20 lines · **untouched**
+- [ ] `15ef:011b` FUN_15ef_011b · depth 3 · 9 B · 5 lines · **untouched**
+- [ ] `15ef:0125` FUN_15ef_0125 · depth 3 · 98 B · 19 lines · **untouched**
+
+### Cluster 1607: 3 functions, 0 understood or later, 0 compared
+
+- [ ] `1607:003d` FUN_1607_003d · depth 1 · 52 B · 14 lines · **untouched**
+- [ ] `1607:0072` FUN_1607_0072 · depth 9 · 39 B · 9 lines · **untouched**
+- [ ] `1607:009a` FUN_1607_009a · depth 9 · 39 B · 9 lines · **untouched**
+
+### Cluster 1613: 6 functions, 0 understood or later, 0 compared
+
+- [ ] `1613:000e` FUN_1613_000e · depth 0 · 5 B · 4 lines · **untouched**
+- [ ] `1613:0014` FUN_1613_0014 · depth 0 · 3 B · 4 lines · **untouched**
+- [ ] `1613:0018` FUN_1613_0018 · depth 1 · 8 B · 8 lines · **untouched**
+- [ ] `1613:0021` FUN_1613_0021 · depth 1 · 8 B · 8 lines · **untouched**
+- [ ] `1613:002a` FUN_1613_002a · depth 2 · 24 B · 12 lines · **untouched**
+- [ ] `1613:0043` FUN_1613_0043 · depth 2 · 8 B · 6 lines · **untouched**
+
+### Cluster 1617: 4 functions, 0 understood or later, 0 compared
+
+- [ ] `1617:0037` FUN_1617_0037 · depth 1 · 127 B · 9 lines · **untouched**
+- [ ] `1617:00b7` FUN_1617_00b7 · depth 1 · 75 B · 12 lines · **untouched**
+- [ ] `1617:0103` FUN_1617_0103 · depth 3 · 369 B · 49 lines · **untouched**
+- [ ] `1617:0275` FUN_1617_0275 · depth 3 · 1290 B · 206 lines · **untouched**
+
+### Cluster 168f: 67 functions, 0 understood or later, 0 compared
+
+- [ ] `168f:0000` FUN_168f_0000 · depth 0 · 28 B · 8 lines · **untouched**
+- [ ] `168f:001d` FUN_168f_001d · depth 0 · 39 B · 8 lines · **untouched**
+- [ ] `168f:0045` FUN_168f_0045 · depth 0 · 67 B · 18 lines · **untouched**
+- [ ] `168f:0089` FUN_168f_0089 · depth 0 · 63 B · 16 lines · **untouched**
+- [ ] `168f:00c9` FUN_168f_00c9 · depth 0 · 60 B · 14 lines · **untouched**
+- [ ] `168f:038b` FUN_168f_038b · depth 0 · 58 B · 16 lines · **untouched**
+- [ ] `168f:03c6` FUN_168f_03c6 · depth 0 · 73 B · 16 lines · **untouched**
+- [ ] `168f:0c0b` FUN_168f_0c0b · depth 0 · 90 B · 23 lines · **untouched**
+- [ ] `168f:0f53` FUN_168f_0f53 · depth 0 · 20 B · 7 lines · **untouched**
+- [ ] `168f:108c` FUN_168f_108c · depth 0 · 42 B · 12 lines · **untouched**
+- [ ] `168f:10b7` FUN_168f_10b7 · depth 0 · 36 B · 12 lines · **untouched**
+- [ ] `168f:186c` FUN_168f_186c · depth 0 · 126 B · 1 lines · **untouched**
+- [ ] `168f:18eb` FUN_168f_18eb · depth 0 · 103 B · 25 lines · **untouched**
+- [ ] `168f:1953` FUN_168f_1953 · depth 0 · 129 B · 29 lines · **untouched**
+- [ ] `168f:1b29` FUN_168f_1b29 · depth 0 · 93 B · 20 lines · **untouched**
+- [ ] `168f:1b87` FUN_168f_1b87 · depth 0 · 104 B · 20 lines · **untouched**
+- [ ] `168f:1ef4` FUN_168f_1ef4 · depth 0 · 57 B · 8 lines · **untouched**
+- [ ] `168f:0106` FUN_168f_0106 · depth 1 · 108 B · 23 lines · **untouched**
+- [ ] `168f:0173` FUN_168f_0173 · depth 1 · 126 B · 21 lines · **untouched**
+- [ ] `168f:01f2` FUN_168f_01f2 · depth 1 · 112 B · 26 lines · **untouched**
+- [ ] `168f:0528` FUN_168f_0528 · depth 1 · 52 B · 7 lines · **untouched**
+- [ ] `168f:055d` FUN_168f_055d · depth 1 · 118 B · 12 lines · **untouched**
+- [ ] `168f:09a9` FUN_168f_09a9 · depth 1 · 40 B · 6 lines · **untouched**
+- [ ] `168f:09d2` FUN_168f_09d2 · depth 1 · 98 B · 21 lines · **untouched**
+- [ ] `168f:0cb3` FUN_168f_0cb3 · depth 1 · 25 B · 7 lines · **untouched**
+- [ ] `168f:0e85` FUN_168f_0e85 · depth 1 · 27 B · 5 lines · **untouched**
+- [ ] `168f:0f3a` FUN_168f_0f3a · depth 1 · 24 B · 6 lines · **untouched**
+- [ ] `168f:10dc` FUN_168f_10dc · depth 1 · 94 B · 24 lines · **untouched**
+- [ ] `168f:113b` FUN_168f_113b · depth 1 · 182 B · 46 lines · **untouched**
+- [ ] `168f:11f2` FUN_168f_11f2 · depth 1 · 26 B · 8 lines · **untouched**
+- [ ] `168f:16ed` FUN_168f_16ed · depth 1 · 172 B · 23 lines · **untouched**
+- [ ] `168f:2031` FUN_168f_2031 · depth 1 · 206 B · 27 lines · **untouched**
+- [ ] `168f:05d4` FUN_168f_05d4 · depth 2 · 397 B · 15 lines · **untouched**
+- [ ] `168f:0762` FUN_168f_0762 · depth 2 · 27 B · 12 lines · **untouched**
+- [ ] `168f:077e` FUN_168f_077e · depth 2 · 327 B · 60 lines · **untouched**
+- [ ] `168f:08c6` FUN_168f_08c6 · depth 2 · 114 B · 18 lines · **untouched**
+- [ ] `168f:0939` FUN_168f_0939 · depth 2 · 111 B · 21 lines · **untouched**
+- [ ] `168f:0a35` FUN_168f_0a35 · depth 2 · 97 B · 10 lines · **untouched**
+- [ ] `168f:0a97` FUN_168f_0a97 · depth 2 · 371 B · 41 lines · **untouched**
+- [ ] `168f:0c66` FUN_168f_0c66 · depth 2 · 20 B · 6 lines · **untouched**
+- [ ] `168f:0c7b` FUN_168f_0c7b · depth 2 · 34 B · 9 lines · **untouched**
+- [ ] `168f:0ea1` FUN_168f_0ea1 · depth 2 · 152 B · 14 lines · **untouched**
+- [ ] `168f:1f9f` FUN_168f_1f9f · depth 2 · 40 B · 15 lines · **untouched**
+- [ ] `168f:0f68` FUN_168f_0f68 · depth 3 · 112 B · 24 lines · **untouched**
+- [ ] `168f:1f2e` FUN_168f_1f2e · depth 3 · 68 B · 13 lines · **untouched**
+- [ ] `168f:2100` FUN_168f_2100 · depth 3 · 718 B · 1 lines · **untouched**
+- [ ] `168f:0fd9` FUN_168f_0fd9 · depth 4 · 178 B · 29 lines · **untouched**
+- [ ] `168f:120d` FUN_168f_120d · depth 4 · 227 B · 42 lines · **untouched**
+- [ ] `168f:12f1` FUN_168f_12f1 · depth 4 · 326 B · 67 lines · **untouched**
+- [ ] `168f:1438` FUN_168f_1438 · depth 5 · 71 B · 14 lines · **untouched**
+- [ ] `168f:1480` FUN_168f_1480 · depth 5 · 216 B · 37 lines · **untouched**
+- [ ] `168f:1bf0` FUN_168f_1bf0 · depth 5 · 206 B · 1 lines · **untouched**
+- [ ] `168f:1cbf` FUN_168f_1cbf · depth 5 · 168 B · 267 lines · **untouched**
+- [ ] `168f:1559` FUN_168f_1559 · depth 6 · 403 B · 58 lines · **untouched**
+- [ ] `168f:1d68` FUN_168f_1d68 · depth 6 · 122 B · 24 lines · **untouched**
+- [ ] `168f:1fc8` FUN_168f_1fc8 · depth 6 · 104 B · 21 lines · **untouched**
+- [ ] `168f:19d5` FUN_168f_19d5 · depth 7 · 339 B · 63 lines · **untouched**
+- [ ] `168f:1de3` FUN_168f_1de3 · depth 7 · 186 B · 24 lines · **untouched**
+- [ ] `168f:179a` FUN_168f_179a · depth 8 · 174 B · 29 lines · **untouched**
+- [ ] `168f:1e9e` FUN_168f_1e9e · depth 8 · 85 B · 17 lines · **untouched**
+- [ ] `168f:0263` FUN_168f_0263 · depth 9 · 206 B · 27 lines · **untouched**
+- [ ] `168f:1849` FUN_168f_1849 · depth 9 · 34 B · 10 lines · **untouched**
+- [ ] `168f:0332` FUN_168f_0332 · depth 10 · 88 B · 15 lines · **untouched**
+- [ ] `168f:23cf` FUN_168f_23cf · depth 10 · 283 B · 67 lines · **untouched**
+- [ ] `168f:0410` FUN_168f_0410 · depth 11 · 115 B · 18 lines · **untouched**
+- [ ] `168f:0484` FUN_168f_0484 · depth 12 · 163 B · 32 lines · **untouched**
+- [ ] `168f:0ccd` FUN_168f_0ccd · depth 13 · 439 B · 65 lines · **untouched**
+
+### Cluster 18dd: 73 functions, 5 understood or later, 3 compared
+
+- [ ] `18dd:00ac` FUN_18dd_00ac · depth 0 · 17 B · 4 lines · **untouched**
+- [ ] `18dd:00be` FUN_18dd_00be · depth 0 · 102 B · 18 lines · **untouched**
+- [ ] `18dd:0125` FUN_18dd_0125 · depth 0 · 46 B · 11 lines · **untouched**
+- [ ] `18dd:022a` FUN_18dd_022a · depth 0 · 23 B · 13 lines · **untouched**
+- [ ] `18dd:0242` FUN_18dd_0242 · depth 0 · 27 B · 13 lines · **untouched**
+- [ ] `18dd:025e` FUN_18dd_025e · depth 0 · 32 B · 7 lines · **untouched**
+- [ ] `18dd:027f` FUN_18dd_027f · depth 0 · 8 B · 7 lines · **untouched**
+- [ ] `18dd:0288` FUN_18dd_0288 · depth 0 · 19 B · 9 lines · **untouched**
+- [ ] `18dd:0323` FUN_18dd_0323 · depth 0 · 96 B · 14 lines · **untouched**
+- [ ] `18dd:03bc` FUN_18dd_03bc · depth 0 · 91 B · 27 lines · **untouched**
+- [ ] `18dd:0629` FUN_18dd_0629 · depth 0 · 6 B · 5 lines · **untouched**
+- [ ] `18dd:0f62` FUN_18dd_0f62 · depth 0 · 58 B · 16 lines · **untouched**
+- [ ] `18dd:1568` FUN_18dd_1568 · depth 0 · 4 B · 4 lines · **untouched**
+- [ ] `18dd:1ce6` FUN_18dd_1ce6 · depth 0 · 19 B · 8 lines · **untouched**
+- [ ] `18dd:20c8` FUN_18dd_20c8 · depth 0 · 92 B · 21 lines · **untouched**
+- [ ] `18dd:2239` FUN_18dd_2239 · depth 0 · 39 B · 20 lines · **untouched**
+- [ ] `18dd:000b` FUN_18dd_000b · depth 1 · 160 B · 21 lines · **untouched**
+- [ ] `18dd:0154` FUN_18dd_0154 · depth 1 · 87 B · 19 lines · **untouched**
+- [ ] `18dd:0384` FUN_18dd_0384 · depth 1 · 16 B · 5 lines · **untouched**
+- [x] `18dd:0a12` confirmed_fade_palette_group · depth 1 · 98 B · 11 lines · **emu-compared** — scale 16 colours at group*16, wait retrace, DAC 16 colours; emu_palette.py identical
+- [ ] `18dd:0b81` FUN_18dd_0b81 · depth 1 · 60 B · 16 lines · **untouched**
+- [ ] `18dd:0bbe` FUN_18dd_0bbe · depth 1 · 84 B · 16 lines · **untouched**
+- [ ] `18dd:0ef1` FUN_18dd_0ef1 · depth 1 · 112 B · 30 lines · **untouched**
+- [ ] `18dd:0f9d` FUN_18dd_0f9d · depth 1 · 98 B · 27 lines · **untouched**
+- [ ] `18dd:1000` FUN_18dd_1000 · depth 1 · 73 B · 20 lines · **untouched**
+- [ ] `18dd:1116` FUN_18dd_1116 · depth 1 · 57 B · 13 lines · **untouched**
+- [ ] `18dd:1150` FUN_18dd_1150 · depth 1 · 57 B · 13 lines · **untouched**
+- [ ] `18dd:118a` FUN_18dd_118a · depth 1 · 38 B · 13 lines · **untouched**
+- [ ] `18dd:121b` FUN_18dd_121b · depth 1 · 42 B · 9 lines · **untouched**
+- [ ] `18dd:1246` FUN_18dd_1246 · depth 1 · 65 B · 15 lines · **untouched**
+- [ ] `18dd:156d` FUN_18dd_156d · depth 1 · 41 B · 10 lines · **untouched**
+- [ ] `18dd:1597` FUN_18dd_1597 · depth 1 · 68 B · 23 lines · **untouched**
+- [ ] `18dd:15dc` FUN_18dd_15dc · depth 1 · 51 B · 10 lines · **untouched**
+- [ ] `18dd:1722` FUN_18dd_1722 · depth 1 · 283 B · 42 lines · **untouched**
+- [ ] `18dd:1a5e` FUN_18dd_1a5e · depth 1 · 101 B · 24 lines · **untouched**
+- [ ] `18dd:1ac4` FUN_18dd_1ac4 · depth 1 · 112 B · 22 lines · **untouched**
+- [ ] `18dd:1b35` FUN_18dd_1b35 · depth 1 · 203 B · 1 lines · **untouched**
+- [ ] `18dd:1d03` FUN_18dd_1d03 · depth 1 · 69 B · 10 lines · **untouched**
+- [ ] `18dd:204e` FUN_18dd_204e · depth 1 · 59 B · 14 lines · **untouched**
+- [ ] `18dd:218b` FUN_18dd_218b · depth 1 · 64 B · 15 lines · **untouched**
+- [ ] `18dd:22f5` FUN_18dd_22f5 · depth 1 · 66 B · 21 lines · **untouched**
+- [ ] `18dd:0395` FUN_18dd_0395 · depth 2 · 38 B · 7 lines · **untouched**
+- [ ] `18dd:0718` FUN_18dd_0718 · depth 2 · 30 B · 8 lines · **untouched**
+- [ ] `18dd:0879` FUN_18dd_0879 · depth 2 · 30 B · 8 lines · **untouched**
+- [x] `18dd:0942` confirmed_palette_fade_in · depth 2 · 207 B · 16 lines · **emu-compared** — levels 0, 0..255 step DS:6096, 255; no retrace wait; DS:6084=0, DS:3D2E=0; emu_palette.py identical
+- [x] `18dd:0a75` confirmed_palette_fade_out · depth 2 · 134 B · 13 lines · **emu-compared** — levels 255 down by DS:6096, then 0; DS:6084=0, DS:3D2E=1; emu_palette.py identical
+- [ ] `18dd:0e30` FUN_18dd_0e30 · depth 2 · 98 B · 1 lines · **untouched**
+- [ ] `18dd:0e93` FUN_18dd_0e93 · depth 2 · 93 B · 1 lines · **untouched**
+- [ ] `18dd:10cf` FUN_18dd_10cf · depth 2 · 70 B · 16 lines · **untouched**
+- [ ] `18dd:1c9f` FUN_18dd_1c9f · depth 2 · 70 B · 15 lines · **untouched**
+- [ ] `18dd:0418` FUN_18dd_0418 · depth 3 · 46 B · 12 lines · **untouched**
+- [ ] `18dd:0737` FUN_18dd_0737 · depth 3 · 145 B · 28 lines · **untouched**
+- [ ] `18dd:07c9` FUN_18dd_07c9 · depth 3 · 132 B · 25 lines · **untouched**
+- [ ] `18dd:1ef6` inferred_op_set_red_palette · depth 3 · 30 B · 8 lines · **understood** — script opcode wrapper: reads one script value, calls 1d54:0211 (comet opcode o1_setRedPalette)
+- [ ] `18dd:1f15` inferred_op_set_white_palette · depth 3 · 30 B · 8 lines · **understood** — script opcode wrapper: reads one script value, calls 1d54:01b4 (comet opcode o1_setWhitePalette)
+- [ ] `18dd:04ca` FUN_18dd_04ca · depth 4 · 51 B · 15 lines · **untouched**
+- [ ] `18dd:04fe` FUN_18dd_04fe · depth 4 · 51 B · 15 lines · **untouched**
+- [ ] `18dd:0532` FUN_18dd_0532 · depth 4 · 51 B · 15 lines · **untouched**
+- [ ] `18dd:0566` FUN_18dd_0566 · depth 4 · 51 B · 15 lines · **untouched**
+- [ ] `18dd:1d49` FUN_18dd_1d49 · depth 4 · 167 B · 31 lines · **untouched**
+- [ ] `18dd:21cc` FUN_18dd_21cc · depth 4 · 108 B · 19 lines · **untouched**
+- [ ] `18dd:2261` FUN_18dd_2261 · depth 4 · 147 B · 28 lines · **untouched**
+- [ ] `18dd:1308` FUN_18dd_1308 · depth 5 · 162 B · 33 lines · **untouched**
+- [ ] `18dd:1e18` FUN_18dd_1e18 · depth 5 · 126 B · 22 lines · **untouched**
+- [ ] `18dd:1ff6` FUN_18dd_1ff6 · depth 5 · 87 B · 14 lines · **untouched**
+- [ ] `18dd:2489` FUN_18dd_2489 · depth 5 · 195 B · 37 lines · **untouched**
+- [ ] `18dd:01ac` FUN_18dd_01ac · depth 6 · 72 B · 14 lines · **untouched**
+- [ ] `18dd:0c13` FUN_18dd_0c13 · depth 6 · 395 B · 81 lines · **untouched**
+- [ ] `18dd:1ebb` FUN_18dd_1ebb · depth 6 · 58 B · 15 lines · **untouched**
+- [ ] `18dd:254d` FUN_18dd_254d · depth 6 · 37 B · 8 lines · **untouched**
+- [ ] `18dd:01f5` FUN_18dd_01f5 · depth 7 · 52 B · 12 lines · **untouched**
+- [ ] `18dd:084e` FUN_18dd_084e · depth 11 · 42 B · 13 lines · **untouched**
+- [ ] `18dd:1f34` FUN_18dd_1f34 · depth 13 · 193 B · 30 lines · **untouched**
+
+### Cluster 1b34: 29 functions, 0 understood or later, 0 compared
+
+- [ ] `1b34:03ab` FUN_1b34_03ab · depth 0 · 22 B · 11 lines · **untouched**
+- [ ] `1b34:077c` FUN_1b34_077c · depth 0 · 17 B · 7 lines · **untouched**
+- [ ] `1b34:0324` FUN_1b34_0324 · depth 1 · 22 B · 5 lines · **untouched**
+- [ ] `1b34:033b` FUN_1b34_033b · depth 1 · 30 B · 7 lines · **untouched**
+- [ ] `1b34:0483` FUN_1b34_0483 · depth 1 · 223 B · 47 lines · **untouched**
+- [ ] `1b34:10b9` FUN_1b34_10b9 · depth 1 · 23 B · 5 lines · **untouched**
+- [ ] `1b34:035a` FUN_1b34_035a · depth 2 · 19 B · 5 lines · **untouched**
+- [ ] `1b34:0382` FUN_1b34_0382 · depth 2 · 40 B · 8 lines · **untouched**
+- [ ] `1b34:0563` FUN_1b34_0563 · depth 2 · 536 B · 44 lines · **untouched**
+- [ ] `1b34:0d5c` FUN_1b34_0d5c · depth 2 · 24 B · 5 lines · **untouched**
+- [ ] `1b34:0d75` FUN_1b34_0d75 · depth 2 · 424 B · 65 lines · **untouched**
+- [ ] `1b34:1504` FUN_1b34_1504 · depth 2 · 66 B · 10 lines · **untouched**
+- [ ] `1b34:15f4` FUN_1b34_15f4 · depth 2 · 126 B · 22 lines · **untouched**
+- [ ] `1b34:03c2` FUN_1b34_03c2 · depth 3 · 192 B · 40 lines · **untouched**
+- [ ] `1b34:0ccd` FUN_1b34_0ccd · depth 3 · 121 B · 18 lines · **untouched**
+- [ ] `1b34:0f1e` FUN_1b34_0f1e · depth 3 · 125 B · 26 lines · **untouched**
+- [ ] `1b34:1547` FUN_1b34_1547 · depth 3 · 28 B · 7 lines · **untouched**
+- [ ] `1b34:1564` FUN_1b34_1564 · depth 3 · 53 B · 11 lines · **untouched**
+- [ ] `1b34:0b52` FUN_1b34_0b52 · depth 4 · 348 B · 60 lines · **untouched**
+- [ ] `1b34:0d47` FUN_1b34_0d47 · depth 4 · 10 B · 5 lines · **untouched**
+- [ ] `1b34:0d52` FUN_1b34_0d52 · depth 4 · 9 B · 5 lines · **untouched**
+- [ ] `1b34:0f9c` FUN_1b34_0f9c · depth 4 · 284 B · 37 lines · **untouched**
+- [ ] `1b34:159a` FUN_1b34_159a · depth 4 · 89 B · 16 lines · **untouched**
+- [ ] `1b34:0003` FUN_1b34_0003 · depth 5 · 800 B · 91 lines · **untouched**
+- [ ] `1b34:078e` FUN_1b34_078e · depth 5 · 471 B · 58 lines · **untouched**
+- [ ] `1b34:13e5` FUN_1b34_13e5 · depth 5 · 286 B · 53 lines · **untouched**
+- [ ] `1b34:0966` FUN_1b34_0966 · depth 7 · 491 B · 43 lines · **untouched**
+- [ ] `1b34:0caf` FUN_1b34_0caf · depth 8 · 29 B · 10 lines · **untouched**
+- [ ] `1b34:1143` caseD_0 · depth 11 · 673 B · 126 lines · **untouched**
+
+### Cluster 1c9c: 5 functions, 0 understood or later, 0 compared
+
+- [ ] `1c9c:004b` FUN_1c9c_004b · depth 0 · 228 B · 52 lines · **untouched**
+- [ ] `1c9c:000c` FUN_1c9c_000c · depth 2 · 62 B · 15 lines · **untouched**
+- [ ] `1c9c:0130` FUN_1c9c_0130 · depth 3 · 196 B · 35 lines · **untouched**
+- [ ] `1c9c:01f5` FUN_1c9c_01f5 · depth 3 · 165 B · 24 lines · **untouched**
+- [ ] `1c9c:029b` FUN_1c9c_029b · depth 4 · 10 B · 5 lines · **untouched**
+
+### Cluster 1cc6: 12 functions, 0 understood or later, 0 compared
+
+- [ ] `1cc6:0008` FUN_1cc6_0008 · depth 0 · 43 B · 9 lines · **untouched**
+- [ ] `1cc6:0170` FUN_1cc6_0170 · depth 0 · 177 B · 25 lines · **untouched**
+- [ ] `1cc6:0222` FUN_1cc6_0222 · depth 0 · 45 B · 13 lines · **untouched**
+- [ ] `1cc6:033e` FUN_1cc6_033e · depth 0 · 181 B · 37 lines · **untouched**
+- [ ] `1cc6:03f4` FUN_1cc6_03f4 · depth 1 · 194 B · 1 lines · **untouched**
+- [ ] `1cc6:04b7` FUN_1cc6_04b7 · depth 1 · 186 B · 1 lines · **untouched**
+- [ ] `1cc6:0572` FUN_1cc6_0572 · depth 1 · 120 B · 29 lines · **untouched**
+- [ ] `1cc6:05eb` FUN_1cc6_05eb · depth 2 · 228 B · 50 lines · **untouched**
+- [ ] `1cc6:0034` FUN_1cc6_0034 · depth 3 · 315 B · 33 lines · **untouched**
+- [ ] `1cc6:06d0` FUN_1cc6_06d0 · depth 3 · 149 B · 27 lines · **untouched**
+- [ ] `1cc6:0250` FUN_1cc6_0250 · depth 4 · 237 B · 43 lines · **untouched**
+- [ ] `1cc6:0766` FUN_1cc6_0766 · depth 6 · 160 B · 20 lines · **untouched**
+
+### Cluster 1d46: 3 functions, 0 understood or later, 0 compared
+
+- [ ] `1d46:0036` FUN_1d46_0036 · depth 0 · 71 B · 14 lines · **untouched**
+- [ ] `1d46:007e` FUN_1d46_007e · depth 1 · 55 B · 7 lines · **untouched**
+- [ ] `1d46:00b6` FUN_1d46_00b6 · depth 1 · 56 B · 6 lines · **untouched**
+
+### Cluster 1d54: 17 functions, 3 understood or later, 3 compared
+
+- [ ] `1d54:0645` FUN_1d54_0645 · depth 0 · 46 B · 12 lines · **untouched**
+- [ ] `1d54:000f` FUN_1d54_000f · depth 1 · 28 B · 6 lines · **untouched**
+- [ ] `1d54:002c` FUN_1d54_002c · depth 1 · 16 B · 5 lines · **untouched**
+- [ ] `1d54:0103` FUN_1d54_0103 · depth 1 · 79 B · 10 lines · **untouched**
+- [ ] `1d54:0153` FUN_1d54_0153 · depth 1 · 79 B · 10 lines · **untouched**
+- [ ] `1d54:03ee` FUN_1d54_03ee · depth 1 · 181 B · 24 lines · **untouched**
+- [ ] `1d54:0614` FUN_1d54_0614 · depth 1 · 48 B · 10 lines · **untouched**
+- [x] `1d54:0674` confirmed_set_palette · depth 1 · 24 B · 5 lines · **emu-compared** — set_dac(p,0,256): the only palette setter the game calls; emu_palette.py identical (also on the 4 real PALs)
+- [x] `1d54:01b4` confirmed_set_white_palette · depth 2 · 92 B · 14 lines · **emu-compared** — b + ((256-b)/16)*level into DS:5E5E, set_palette; multiples of 16 wrap to 0 at level 16; emu_palette.py identical
+- [x] `1d54:0211` confirmed_set_red_palette · depth 2 · 49 B · 7 lines · **emu-compared** — stores level in DS:2E2C, tint of DS:5E76 into DS:5E5E, set_palette; script op 'set red palette' (name from comet opcode, code read here)
+- [ ] `1d54:04a4` FUN_1d54_04a4 · depth 2 · 104 B · 23 lines · **untouched**
+- [ ] `1d54:0243` FUN_1d54_0243 · depth 3 · 93 B · 17 lines · **untouched**
+- [ ] `1d54:050d` FUN_1d54_050d · depth 3 · 216 B · 26 lines · **untouched**
+- [ ] `1d54:02a1` FUN_1d54_02a1 · depth 4 · 79 B · 16 lines · **untouched**
+- [ ] `1d54:02f1` FUN_1d54_02f1 · depth 4 · 252 B · 42 lines · **untouched**
+- [ ] `1d54:05e6` FUN_1d54_05e6 · depth 4 · 29 B · 6 lines · **untouched**
+- [ ] `1d54:006e` FUN_1d54_006e · depth 10 · 148 B · 24 lines · **untouched**
+
+### Cluster 1dbc: 10 functions, 0 understood or later, 0 compared
+
+- [ ] `1dbc:056d` FUN_1dbc_056d · depth 0 · 122 B · 27 lines · **untouched**
+- [ ] `1dbc:06ab` FUN_1dbc_06ab · depth 0 · 52 B · 12 lines · **untouched**
+- [ ] `1dbc:008d` FUN_1dbc_008d · depth 1 · 230 B · 12 lines · **untouched**
+- [ ] `1dbc:05e8` FUN_1dbc_05e8 · depth 1 · 117 B · 26 lines · **untouched**
+- [ ] `1dbc:065e` FUN_1dbc_065e · depth 2 · 76 B · 18 lines · **untouched**
+- [ ] `1dbc:0a37` FUN_1dbc_0a37 · depth 2 · 149 B · 26 lines · **untouched**
+- [ ] `1dbc:06e0` FUN_1dbc_06e0 · depth 3 · 533 B · 70 lines · **untouched**
+- [ ] `1dbc:0174` FUN_1dbc_0174 · depth 10 · 795 B · 497 lines · **untouched**
+- [ ] `1dbc:08f6` FUN_1dbc_08f6 · depth 10 · 320 B · 42 lines · **untouched**
+- [ ] `1dbc:0490` FUN_1dbc_0490 · depth 11 · 220 B · 24 lines · **untouched**
+
+### Cluster 1e68: 1 functions, 0 understood or later, 0 compared
+
+- [ ] `1e68:000d` FUN_1e68_000d · depth 0 · 1612 B · 1 lines · **untouched**
+
+### Cluster 1ecd: 1 functions, 1 understood or later, 1 compared
+
+- [x] `1ecd:000a` inferred_pak_load_entry · depth 2 · 880 B · 99 lines · **emu-compared** — PAK entry loader (name,index)->far ptr; contracts/1ecd_000a.md. Unicorn + emulated int21h: 884/884 CD and 774/774 floppy entries pass (contents, in-place layout, resize); pointer fix-up checked on floppy RES.PAK#0. Not seen in DOSBox-X.
+
+### Cluster 1f04: 12 functions, 0 understood or later, 0 compared
+
+- [ ] `1f04:000b` FUN_1f04_000b · depth 1 · 59 B · 9 lines · **untouched**
+- [ ] `1f04:0047` FUN_1f04_0047 · depth 1 · 95 B · 18 lines · **untouched**
+- [ ] `1f04:00a7` FUN_1f04_00a7 · depth 1 · 49 B · 9 lines · **untouched**
+- [ ] `1f04:01d4` FUN_1f04_01d4 · depth 1 · 47 B · 14 lines · **untouched**
+- [ ] `1f04:0799` FUN_1f04_0799 · depth 1 · 108 B · 14 lines · **untouched**
+- [ ] `1f04:0204` FUN_1f04_0204 · depth 2 · 547 B · 88 lines · **untouched**
+- [ ] `1f04:0428` FUN_1f04_0428 · depth 3 · 156 B · 29 lines · **untouched**
+- [ ] `1f04:04c5` FUN_1f04_04c5 · depth 3 · 80 B · 10 lines · **untouched**
+- [ ] `1f04:0806` FUN_1f04_0806 · depth 3 · 121 B · 26 lines · **untouched**
+- [ ] `1f04:0516` FUN_1f04_0516 · depth 4 · 98 B · 19 lines · **untouched**
+- [ ] `1f04:0579` FUN_1f04_0579 · depth 4 · 543 B · 48 lines · **untouched**
+- [ ] `1f04:00d9` FUN_1f04_00d9 · depth 10 · 250 B · 36 lines · **untouched**
+
+### Cluster 1f8c: 4 functions, 0 understood or later, 0 compared
+
+- [ ] `1f8c:0078` FUN_1f8c_0078 · depth 0 · 12 B · 6 lines · **untouched**
+- [ ] `1f8c:0085` FUN_1f8c_0085 · depth 0 · 25 B · 4 lines · **untouched**
+- [ ] `1f8c:003f` FUN_1f8c_003f · depth 1 · 35 B · 8 lines · **untouched**
+- [ ] `1f8c:0063` FUN_1f8c_0063 · depth 1 · 20 B · 5 lines · **untouched**
+
+### Cluster 1f95: 1 functions, 1 understood or later, 1 compared
+
+- [x] `1f95:000f` confirmed_hit_test_rects · depth 0 · 139 B · 21 lines · **emu-compared** — Unicorn: 3336/3336 points incl. edges vs model
+
+### Cluster 1f9e: 1 functions, 0 understood or later, 0 compared
+
+- [ ] `1f9e:000b` FUN_1f9e_000b · depth 7 · 291 B · 41 lines · **untouched**
+
+### Cluster 1fb1: 9 functions, 0 understood or later, 0 compared
+
+- [ ] `1fb1:0000` FUN_1fb1_0000 · depth 0 · 53 B · 17 lines · int f1 · **untouched**
+- [ ] `1fb1:0036` FUN_1fb1_0036 · depth 0 · 27 B · 11 lines · int f1 · **untouched**
+- [ ] `1fb1:0052` FUN_1fb1_0052 · depth 0 · 27 B · 11 lines · int f1 · **untouched**
+- [ ] `1fb1:006e` FUN_1fb1_006e · depth 0 · 13 B · 11 lines · int f1 · **untouched**
+- [ ] `1fb1:007c` FUN_1fb1_007c · depth 0 · 13 B · 11 lines · int f1 · **untouched**
+- [ ] `1fb1:00b5` FUN_1fb1_00b5 · depth 0 · 13 B · 11 lines · int f1 · **untouched**
+- [ ] `1fb1:00e3` FUN_1fb1_00e3 · depth 0 · 21 B · 7 lines · int 21 · **untouched**
+- [ ] `1fb1:00f9` FUN_1fb1_00f9 · depth 0 · 21 B · 7 lines · int 21 · **untouched**
+- [ ] `1fb1:010f` FUN_1fb1_010f · depth 0 · 26 B · 8 lines · int 21 · **untouched**
+
+### Cluster 1fc3: 5 functions, 1 understood or later, 1 compared
+
+- [ ] `1fc3:023d` FUN_1fc3_023d · depth 0 · 122 B · 69 lines · **untouched**
+- [ ] `1fc3:02b8` FUN_1fc3_02b8 · depth 0 · 123 B · 69 lines · **untouched**
+- [ ] `1fc3:0334` FUN_1fc3_0334 · depth 0 · 113 B · 59 lines · **untouched**
+- [ ] `1fc3:03a6` FUN_1fc3_03a6 · depth 0 · 105 B · 59 lines · **untouched**
+- [x] `1fc3:000a` confirmed_poly_fill · depth 1 · 562 B · 197 lines · **emu-compared**
+
+### Cluster 2004: 18 functions, 1 understood or later, 1 compared
+
+- [ ] `2004:0008` FUN_2004_0008 · depth 0 · 18 B · 4 lines · **untouched**
+- [ ] `2004:001b` FUN_2004_001b · depth 0 · 61 B · 28 lines · **untouched**
+- [ ] `2004:0059` FUN_2004_0059 · depth 0 · 60 B · 31 lines · **untouched**
+- [ ] `2004:0096` FUN_2004_0096 · depth 0 · 70 B · 33 lines · **untouched**
+- [ ] `2004:00dd` FUN_2004_00dd · depth 0 · 72 B · 33 lines · **untouched**
+- [ ] `2004:0126` FUN_2004_0126 · depth 0 · 50 B · 33 lines · **untouched**
+- [ ] `2004:01d8` FUN_2004_01d8 · depth 0 · 32 B · 20 lines · **untouched**
+- [ ] `2004:01f9` FUN_2004_01f9 · depth 0 · 60 B · 46 lines · **untouched**
+- [ ] `2004:0236` FUN_2004_0236 · depth 0 · 114 B · 58 lines · **untouched**
+- [ ] `2004:02a9` FUN_2004_02a9 · depth 0 · 120 B · 85 lines · **untouched**
+- [ ] `2004:0322` FUN_2004_0322 · depth 0 · 95 B · 56 lines · **untouched**
+- [ ] `2004:0382` FUN_2004_0382 · depth 0 · 40 B · 20 lines · **untouched**
+- [ ] `2004:03ab` FUN_2004_03ab · depth 0 · 105 B · 21 lines · **untouched**
+- [x] `2004:0415` confirmed_palette_tint_red · depth 0 · 104 B · 30 lines · **emu-compared** — red -> (R+G+B+100)/4 by level/16, green/blue * (16-level)/16; emu_palette.py identical
+- [ ] `2004:047e` FUN_2004_047e · depth 0 · 105 B · 74 lines · **untouched**
+- [ ] `2004:04e8` FUN_2004_04e8 · depth 0 · 498 B · 155 lines · **untouched**
+- [ ] `2004:06db` FUN_2004_06db · depth 0 · 34 B · 13 lines · int 21 · **untouched**
+- [ ] `2004:0190` FUN_2004_0190 · depth 1 · 71 B · 30 lines · **untouched**
+
+### Cluster 2073: 4 functions, 4 understood or later, 4 compared
+
+- [x] `2073:000e` confirmed_scale_palette · depth 0 · 50 B · 24 lines · **emu-compared** — dst = (src*level)>>8 per byte; level 255 -> 254 not exact copy; emu_palette.py identical
+- [x] `2073:0041` confirmed_set_dac_outsb_unused · depth 0 · 31 B · 15 lines · **emu-compared** — dead code: REP OUTSB of a 6-bit table; emu_palette.py
+- [x] `2073:0061` confirmed_shift_palette_unused · depth 0 · 37 B · 24 lines · **emu-compared** — dead code: >>2 in place on 256 colours; emu_palette.py
+- [x] `2073:0087` confirmed_wait_vretrace_2073 · depth 0 · 17 B · 11 lines · **emu-compared** — IN 3DA until bit3 clear then set; used only by fade_group 18dd:0a12; emu_palette.py identical
+
+### Cluster 207c: 14 functions, 8 understood or later, 7 compared
+
+- [x] `207c:0413` confirmed_patch_flip_code_a · depth 0 · 55 B · 17 lines · **emu-compared** — self-modifying flip patcher | Step 19: flips verified: 34,641 draws identical
+- [x] `207c:044b` confirmed_patch_flip_code_b · depth 0 · 55 B · 17 lines · **emu-compared** — self-modifying flip patcher (second routine) | Step 19: flips verified: 34,641 draws identical | second patcher; its sites are in the scaled loop only (rotated ignores flips)
+- [ ] `207c:06ad` inferred_draw_element_interpolated · depth 0 · 146 B · 54 lines · **understood** — interpolation between keys (guess) | Step 19: read: no flip code; interpolation data layout not modelled, not run
+- [ ] `207c:08f2` inferred_draw_cmd_skip256 · depth 0 · 12 B · 5 lines · **untouched**
+- [x] `207c:0483` confirmed_draw_element · depth 1 · 135 B · 48 lines · **emu-compared** — vector element draw, contracts/207c_drawing.md; format verified on 20k elements | 12118 draws of the real routine (all 558 non-type-10 CD sprites + puzzle sprite, random positions/clips) identical to our renderer; flip flags and type 10 not covered | Step 19: flip flags 0x8000/0x2000 + element flags 0x10/0x20/0x80 verified: 34,641/34,641 real draws identical (all 615 CD files, 4 flip combos), 2,824 synthetic; mirrored bitmaps >=300 B skipped (work-buffer overrun quirk)
+- [x] `207c:050b` confirmed_draw_element_scaled · depth 1 · 147 B · 47 lines · **emu-compared** — 8.8 scale | Step 19: scaled variant 4,268 draws identical incl. flips; no zero-count test (empty element crashes); handlers read stale CS:[12]
+- [x] `207c:059f` confirmed_draw_element_rotated · depth 1 · 269 B · 61 lines · **emu-compared** — rotation via sine table DS:4B34 | Step 19: rotated variant identical; flip flags have no effect (no patch sites); same quirks as scaled
+- [ ] `207c:07c4` inferred_draw_cmd_polyline · depth 1 · 42 B · 17 lines · **untouched**
+- [ ] `207c:07ef` inferred_draw_cmd_pixels · depth 1 · 41 B · 19 lines · **untouched**
+- [x] `207c:0856` confirmed_draw_cmd_bitmap · depth 1 · 93 B · 29 lines · **emu-compared** — Step 19: type-1 flips verified (x -= width, y += height, index ^= flags)
+- [ ] `207c:08b4` inferred_draw_cmd_bitmap2 · depth 1 · 61 B · 21 lines · **untouched**
+- [ ] `207c:0740` inferred_draw_cmd_polygon · depth 2 · 63 B · 16 lines · **untouched**
+- [ ] `207c:0780` inferred_draw_cmd_rect · depth 2 · 67 B · 29 lines · **untouched**
+- [x] `207c:0819` confirmed_draw_cmd_subelement · depth 2 · 60 B · 19 lines · **emu-compared** — Step 19: nested flip propagation verified (flags ORed, state restored)
+
+### Cluster 210c: 28 functions, 2 understood or later, 1 compared
+
+- [x] `210c:0678` confirmed_blit_bitmap_type10 · depth 0 · 106 B · 44 lines · **emu-compared**
+- [ ] `210c:06e3` inferred_blit_bitmap_type10_draw_only · depth 0 · 106 B · 42 lines · **understood** — sibling of 210c:0678 that always draws (mask 0x3C instead of 0x3E); no callers found
+- [ ] `210c:074e` inferred_type10_fragment_00_draw · depth 0 · 113 B · 58 lines · **untouched**
+- [ ] `210c:07c0` inferred_type10_fragment_01_draw · depth 0 · 113 B · 58 lines · **untouched**
+- [ ] `210c:0832` inferred_type10_fragment_02_draw · depth 0 · 123 B · 65 lines · **untouched**
+- [ ] `210c:08ae` inferred_type10_fragment_03_draw · depth 0 · 123 B · 65 lines · **untouched**
+- [ ] `210c:092a` inferred_type10_fragment_04_draw · depth 0 · 78 B · 39 lines · **untouched**
+- [ ] `210c:0979` inferred_type10_fragment_05_draw · depth 0 · 78 B · 39 lines · **untouched**
+- [ ] `210c:09c8` inferred_type10_fragment_06_draw · depth 0 · 84 B · 39 lines · **untouched**
+- [ ] `210c:0a1d` inferred_type10_fragment_07_draw · depth 0 · 53 B · 30 lines · **untouched**
+- [ ] `210c:0a53` inferred_type10_fragment_08_draw · depth 0 · 53 B · 30 lines · **untouched**
+- [ ] `210c:0a89` inferred_type10_fragment_09_draw · depth 0 · 70 B · 45 lines · **untouched**
+- [ ] `210c:0ad0` inferred_type10_fragment_10_draw · depth 0 · 70 B · 45 lines · **untouched**
+- [ ] `210c:0b17` inferred_type10_fragment_11_draw · depth 0 · 78 B · 39 lines · **untouched**
+- [ ] `210c:0b66` inferred_type10_fragment_12_draw · depth 0 · 21 B · 19 lines · **untouched**
+- [ ] `210c:0b7c` inferred_type10_fragment_00_skip · depth 0 · 113 B · 22 lines · **untouched**
+- [ ] `210c:0bee` inferred_type10_fragment_01_skip · depth 0 · 113 B · 22 lines · **untouched**
+- [ ] `210c:0c60` inferred_type10_fragment_02_skip · depth 0 · 123 B · 23 lines · **untouched**
+- [ ] `210c:0cdc` inferred_type10_fragment_03_skip · depth 0 · 123 B · 23 lines · **untouched**
+- [ ] `210c:0d58` inferred_type10_fragment_04_skip · depth 0 · 78 B · 17 lines · **untouched**
+- [ ] `210c:0da7` inferred_type10_fragment_05_skip · depth 0 · 78 B · 17 lines · **untouched**
+- [ ] `210c:0df6` inferred_type10_fragment_06_skip · depth 0 · 49 B · 17 lines · **untouched**
+- [ ] `210c:0e4b` inferred_type10_fragment_07_skip · depth 0 · 53 B · 15 lines · **untouched**
+- [ ] `210c:0e81` inferred_type10_fragment_08_skip · depth 0 · 53 B · 15 lines · **untouched**
+- [ ] `210c:0eb7` inferred_type10_fragment_09_skip · depth 0 · 70 B · 24 lines · **untouched**
+- [ ] `210c:0efe` inferred_type10_fragment_10_skip · depth 0 · 70 B · 24 lines · **untouched**
+- [ ] `210c:0f45` inferred_type10_fragment_11_skip · depth 0 · 78 B · 18 lines · **untouched**
+- [ ] `210c:0f94` inferred_type10_fragment_12_skip · depth 0 · 10 B · 9 lines · **untouched**
+
+### Cluster 2216: 8 functions, 1 understood or later, 0 compared
+
+- [ ] `2216:0008` FUN_2216_0008 · depth 0 · 28 B · 8 lines · int 2f · **untouched**
+- [ ] `2216:006f` inferred_mscdex_first_cd_drive · depth 0 · 24 B · 14 lines · int 2f · **understood** — int 2Fh AX=1500h; returns first CD drive letter or 0xFFFF
+- [ ] `2216:0208` FUN_2216_0208 · depth 0 · 23 B · 7 lines · **untouched**
+- [ ] `2216:00e5` FUN_2216_00e5 · depth 1 · 48 B · 15 lines · **untouched**
+- [ ] `2216:0116` FUN_2216_0116 · depth 1 · 78 B · 21 lines · **untouched**
+- [ ] `2216:01b4` FUN_2216_01b4 · depth 1 · 22 B · 10 lines · **untouched**
+- [ ] `2216:01cb` FUN_2216_01cb · depth 1 · 60 B · 15 lines · **untouched**
+- [ ] `2216:0165` FUN_2216_0165 · depth 2 · 78 B · 16 lines · **untouched**
+
+### Cluster 2238: 5 functions, 0 understood or later, 0 compared
+
+- [ ] `2238:0030` FUN_2238_0030 · depth 0 · 8 B · 7 lines · int 67 · **untouched**
+- [ ] `2238:0039` FUN_2238_0039 · depth 0 · 6 B · 8 lines · int 67 · **untouched**
+- [ ] `2238:0040` FUN_2238_0040 · depth 0 · 13 B · 8 lines · int 67 · **untouched**
+- [ ] `2238:004e` FUN_2238_004e · depth 0 · 12 B · 8 lines · int 67 · **untouched**
+- [ ] `2238:005b` FUN_2238_005b · depth 0 · 18 B · 7 lines · int 67 · **untouched**
+
+### Cluster 223e: 5 functions, 0 understood or later, 0 compared
+
+- [ ] `223e:02d3` FUN_223e_02d3 · depth 0 · 41 B · 17 lines · **untouched**
+- [ ] `223e:0365` FUN_223e_0365 · depth 0 · 14 B · 7 lines · int 21 · **untouched**
+- [ ] `223e:0427` FUN_223e_0427 · depth 0 · 24 B · 13 lines · **untouched**
+- [ ] `223e:0303` FUN_223e_0303 · depth 2 · 48 B · 14 lines · int 21 · **untouched**
+- [ ] `223e:0334` FUN_223e_0334 · depth 3 · 48 B · 12 lines · int 33 · **untouched**
+
+### Cluster 2282: 4 functions, 2 understood or later, 0 compared
+
+- [ ] `2282:041b` FUN_2282_041b · depth 0 · 104 B · 42 lines · **untouched**
+- [ ] `2282:0650` FUN_2282_0650 · depth 0 · 56 B · 32 lines · **untouched**
+- [ ] `2282:0485` inferred_cursor_show_hide · depth 1 · 103 B · 18 lines · **understood** — b==0 show at mouse pos, else hide
+- [ ] `2282:04ed` inferred_cursor_install_hooks · depth 2 · 66 B · 12 lines · **understood** — software cursor: pre/post flip hooks 2282:0530/0543
+
+### Cluster 2307: 1 functions, 0 understood or later, 0 compared
+
+- [ ] `2307:0002` FUN_2307_0002 · depth 1 · 109 B · 16 lines · int f0,f1 · **untouched**
+
+### Cluster 230e: 2 functions, 0 understood or later, 0 compared
+
+- [ ] `230e:0004` FUN_230e_0004 · depth 0 · 46 B · 15 lines · int 21 · **untouched**
+- [ ] `230e:0033` FUN_230e_0033 · depth 0 · 23 B · 7 lines · int 21 · **untouched**
+
+### Cluster 2315: 12 functions, 4 understood or later, 0 compared
+
+- [ ] `2315:0006` inferred_file_seek · depth 0 · 42 B · 15 lines · int 21 · **understood** — returns 0/-1 not position; contracts/2315_wrappers.md
+- [ ] `2315:0031` inferred_file_open · depth 0 · 222 B · 78 lines · int 11,21 · **understood** — contracts/2315_wrappers.md; exercised via emu_loader
+- [ ] `2315:0114` FUN_2315_0114 · depth 0 · 124 B · 39 lines · int 21 · **untouched**
+- [ ] `2315:0191` inferred_file_read · depth 0 · 124 B · 39 lines · int 21 · **understood** — 48000-byte chunks, returns count; contracts/2315_wrappers.md
+- [ ] `2315:020e` FUN_2315_020e · depth 0 · 10 B · 11 lines · **untouched**
+- [ ] `2315:0219` FUN_2315_0219 · depth 0 · 19 B · 14 lines · **untouched**
+- [ ] `2315:022d` inferred_file_close · depth 0 · 25 B · 12 lines · int 21 · **understood** — contracts/2315_wrappers.md
+- [ ] `2315:0345` FUN_2315_0345 · depth 0 · 24 B · 12 lines · int 21 · **untouched**
+- [ ] `2315:0247` FUN_2315_0247 · depth 1 · 50 B · 17 lines · int 21 · **untouched**
+- [ ] `2315:027a` FUN_2315_027a · depth 1 · 52 B · 17 lines · int 21 · **untouched**
+- [ ] `2315:02af` FUN_2315_02af · depth 1 · 72 B · 19 lines · int 21 · **untouched**
+- [ ] `2315:02f8` FUN_2315_02f8 · depth 1 · 76 B · 19 lines · int 21 · **untouched**
+
+### Cluster 234a: 1 functions, 0 understood or later, 0 compared
+
+- [ ] `234a:000e` FUN_234a_000e · depth 0 · 65 B · 16 lines · **untouched**
+
+### Cluster 234f: 7 functions, 0 understood or later, 0 compared
+
+- [ ] `234f:0005` FUN_234f_0005 · depth 0 · 45 B · 11 lines · int f0 · **untouched**
+- [ ] `234f:0033` FUN_234f_0033 · depth 0 · 45 B · 11 lines · int f0 · **untouched**
+- [ ] `234f:0061` FUN_234f_0061 · depth 0 · 81 B · 26 lines · int f0 · **untouched**
+- [ ] `234f:0170` FUN_234f_0170 · depth 0 · 41 B · 11 lines · int f0 · **untouched**
+- [ ] `234f:019a` FUN_234f_019a · depth 0 · 35 B · 11 lines · int f0 · **untouched**
+- [ ] `234f:00b3` FUN_234f_00b3 · depth 2 · 84 B · 18 lines · int f0 · **untouched**
+- [ ] `234f:0111` FUN_234f_0111 · depth 2 · 36 B · 10 lines · int f0 · **untouched**
+
+### Cluster 236a: 9 functions, 0 understood or later, 0 compared
+
+- [ ] `236a:0031` FUN_236a_0031 · depth 0 · 25 B · 9 lines · **untouched**
+- [ ] `236a:0186` FUN_236a_0186 · depth 0 · 36 B · 19 lines · **untouched**
+- [ ] `236a:01d5` FUN_236a_01d5 · depth 0 · 44 B · 19 lines · **untouched**
+- [ ] `236a:0202` FUN_236a_0202 · depth 0 · 48 B · 11 lines · **untouched**
+- [ ] `236a:004b` FUN_236a_004b · depth 1 · 145 B · 47 lines · int 21 · **untouched**
+- [ ] `236a:0158` FUN_236a_0158 · depth 1 · 22 B · 5 lines · **untouched**
+- [ ] `236a:016f` FUN_236a_016f · depth 1 · 22 B · 5 lines · **untouched**
+- [ ] `236a:01ab` FUN_236a_01ab · depth 1 · 20 B · 5 lines · **untouched**
+- [ ] `236a:01c0` FUN_236a_01c0 · depth 1 · 20 B · 5 lines · **untouched**
+
+### Cluster 238d: 1 functions, 0 understood or later, 0 compared
+
+- [ ] `238d:0004` FUN_238d_0004 · depth 0 · 30 B · 14 lines · **untouched**
+
+### Cluster 238f: 3 functions, 3 understood or later, 0 compared
+
+- [ ] `238f:000a` inferred_dos_alloc · depth 0 · 92 B · 19 lines · int 21 · **understood** — FFFF:FFFF = largest block; contracts/2315_wrappers.md
+- [ ] `238f:0067` inferred_dos_free · depth 0 · 23 B · 11 lines · int 21 · **understood** — contracts/2315_wrappers.md
+- [ ] `238f:007f` inferred_dos_resize · depth 0 · 67 B · 15 lines · int 21 · **understood** — contracts/2315_wrappers.md
+
+### Cluster 239b: 1 functions, 0 understood or later, 0 compared
+
+- [ ] `239b:0004` FUN_239b_0004 · depth 0 · 29 B · 8 lines · **untouched**
+
+### Cluster 23c7: 1 functions, 1 understood or later, 0 compared
+
+- [ ] `23c7:0001` inferred_add_default_extension · depth 0 · 118 B · 36 lines · **understood** — contracts/2315_wrappers.md
+
+### Cluster 23ce: 3 functions, 0 understood or later, 0 compared
+
+- [ ] `23ce:00d7` FUN_23ce_00d7 · depth 0 · 8 B · 14 lines · **untouched**
+- [ ] `23ce:0008` FUN_23ce_0008 · depth 1 · 77 B · 17 lines · **untouched**
+- [ ] `23ce:0056` FUN_23ce_0056 · depth 1 · 128 B · 36 lines · **untouched**
+
+### Cluster 23dc: 3 functions, 3 understood or later, 3 compared
+
+- [x] `23dc:002d` confirmed_implode_build_tree · depth 0 · 641 B · 149 lines · **emu-compared** — tree builder, see contracts/23dc_002d.md
+- [x] `23dc:02af` confirmed_implode_decode_symbol · depth 0 · 104 B · 44 lines · **emu-compared** — symbol decoder, see contracts/23dc_02af.md
+- [x] `23dc:0318` confirmed_pak_implode · depth 1 · 656 B · 185 lines · **emu-compared** — PAK type-1 implode decoder; contracts/23dc_0318.md; Unicorn: 778/778 CD + 677/677 floppy identical to tools/pakdec.py. Callers 1ecd:000a, 2436:000c.
+
+### Cluster 2436: 2 functions, 1 understood or later, 0 compared
+
+- [ ] `2436:032c` FUN_2436_032c · depth 1 · 304 B · 32 lines · **untouched**
+- [ ] `2436:000c` inferred_pak_load_entry_into · depth 2 · 799 B · 85 lines · **understood** — same as 1ecd:000a into a caller buffer, temp scratch block; contracts/2436_000c.md. Read only, not emulated.
+
+### Cluster 247b: 3 functions, 3 understood or later, 1 compared
+
+- [ ] `247b:01b0` inferred_set_clip_x · depth 0 · 18 B · 7 lines · **understood**
+- [ ] `247b:01c3` inferred_set_clip_y · depth 0 · 18 B · 7 lines · **understood**
+- [x] `247b:01d6` inferred_blit_runcoded_bitmap · depth 0 · 822 B · 342 lines · **emu-compared** — run-coded bitmap blit; format verified on 5424 records; draw not emulated; contracts/rasterisers.md | run-coded bitmap blit incl. mirror and clipping, exercised through 207c:0483 (12118 draws identical)
+
+### Cluster 24cb: 2 functions, 1 understood or later, 0 compared
+
+- [ ] `24cb:000e` inferred_copy_screen · depth 0 · 23 B · 18 lines · **understood** — copy 64000 bytes far->far
+- [ ] `24cb:0026` FUN_24cb_0026 · depth 0 · 48 B · 20 lines · **untouched**
+
+### Cluster 24d0: 1 functions, 0 understood or later, 0 compared
+
+- [ ] `24d0:0008` FUN_24d0_0008 · depth 0 · 81 B · 37 lines · **untouched**
+
+### Cluster 24d5: 2 functions, 2 understood or later, 2 compared
+
+- [x] `24d5:000a` confirmed_draw_line · depth 0 · 563 B · 170 lines · **emu-compared** — Unicorn 4000/4000; Cohen-Sutherland + Bresenham
+- [x] `24d5:023e` confirmed_draw_hline · depth 0 · 104 B · 35 lines · **emu-compared** — Unicorn 4000/4000
+
+### Cluster 24ff: 1 functions, 1 understood or later, 1 compared
+
+- [x] `24ff:002a` confirmed_fill_rect · depth 0 · 144 B · 47 lines · **emu-compared** — Unicorn 4000/4000; strict x2>x1,y2>y1 quirk
+
+### Cluster 250a: 4 functions, 2 understood or later, 2 compared
+
+- [x] `250a:000d` confirmed_plot_pixel · depth 0 · 69 B · 11 lines · **emu-compared** — Unicorn 4000/4000, clip window
+- [ ] `250a:0053` FUN_250a_0053 · depth 0 · 68 B · 11 lines · **untouched**
+- [ ] `250a:0098` FUN_250a_0098 · depth 0 · 41 B · 6 lines · **untouched**
+- [x] `250a:00c2` confirmed_set_draw_colour · depth 0 · 11 B · 5 lines · **emu-compared** — Unicorn 4000/4000 (with plot)
+
+### Cluster 2516: 3 functions, 3 understood or later, 2 compared
+
+- [x] `2516:000e` confirmed_bitmap_width_pixels · depth 0 · 71 B · 17 lines · **emu-compared** — bitmap width in pixels; verified through draws
+- [x] `2516:0056` confirmed_bitmap_height · depth 0 · 64 B · 15 lines · **emu-compared** — bitmap record height; used by mirror-Y of type 1, verified through draws
+- [ ] `2516:0097` inferred_bitmap_size · depth 0 · 85 B · 25 lines · **understood** — width and height via pointers; read only, no caller in the draw path
+
+### Cluster 2524: 1 functions, 1 understood or later, 1 compared
+
+- [x] `2524:000e` confirmed_rect_outline · depth 1 · 69 B · 13 lines · **emu-compared** — Unicorn 4000/4000
+
+### Cluster 2529: 4 functions, 0 understood or later, 0 compared
+
+- [ ] `2529:0014` FUN_2529_0014 · depth 0 · 195 B · 69 lines · **untouched**
+- [ ] `2529:011f` FUN_2529_011f · depth 0 · 91 B · 19 lines · **untouched**
+- [ ] `2529:017b` FUN_2529_017b · depth 0 · 18 B · 6 lines · **untouched**
+- [ ] `2529:018e` FUN_2529_018e · depth 0 · 67 B · 32 lines · **untouched**
+
+### Cluster 2546: 9 functions, 9 understood or later, 4 compared
+
+- [ ] `2546:0006` inferred_video_init · depth 0 · 176 B · 44 lines · int 10 · **understood** — mode 13h, clip window, row-offset table; also INT24h and sound-driver detection (partly read)
+- [ ] `2546:00cf` inferred_video_restore_mode · depth 0 · 16 B · 7 lines · int 10 · **understood** — restores saved video mode
+- [ ] `2546:00e0` inferred_wait_vretrace · depth 0 · 24 B · 12 lines · **understood** — waits for start of vertical retrace (port 3DAh bit 3)
+- [ ] `2546:00f9` inferred_clear_work_screen · depth 0 · 15 B · 15 lines · **understood** — zero 64000 B at DS:59F0
+- [x] `2546:0186` confirmed_set_dac_rgb6_unused · depth 0 · 38 B · 22 lines · **emu-compared** — dead code (no caller): 6-bit table, AND 3F; emu_palette.py
+- [x] `2546:01ad` confirmed_set_dac_from_rgb8 · depth 0 · 44 B · 18 lines · **emu-compared** — DAC writer: OUT 3C8=start, 3 x OUT 3C9 per colour = file byte >> 2; tools/emu_palette.py identical
+- [x] `2546:01da` confirmed_set_dac_single_buggy_unused · depth 0 · 26 B · 9 lines · **emu-compared** — dead code: writes colour data to port 0x2C9 (typo for 0x3C9); emu_palette.py
+- [x] `2546:01f5` confirmed_set_dac_rgb444_unused · depth 0 · 61 B · 22 lines · **emu-compared** — dead code: 12-bit 0x0RGB words; emu_palette.py
+- [ ] `2546:0109` inferred_present_frame · depth 1 · 49 B · 28 lines · **understood** — frame flip: hook, wait vretrace, copy 64000 B to VGA, hook, frame counter; contracts/2546_video.md
+
+### Cluster 2569: 2 functions, 0 understood or later, 0 compared
+
+- [ ] `2569:0045` FUN_2569_0045 · depth 1 · 25 B · 7 lines · **untouched**
+- [ ] `2569:0003` FUN_2569_0003 · depth 2 · 65 B · 16 lines · **untouched**
+
+### Cluster 256f: 5 functions, 0 understood or later, 0 compared
+
+- [ ] `256f:000f` FUN_256f_000f · depth 0 · 64 B · 30 lines · **untouched**
+- [ ] `256f:0060` FUN_256f_0060 · depth 0 · 18 B · 6 lines · **untouched**
+- [ ] `256f:00f4` FUN_256f_00f4 · depth 0 · 83 B · 41 lines · **untouched**
+- [ ] `256f:0073` FUN_256f_0073 · depth 1 · 29 B · 5 lines · **untouched**
+- [ ] `256f:0091` FUN_256f_0091 · depth 1 · 98 B · 48 lines · **untouched**
+
+### Cluster 25a4: 2 functions, 0 understood or later, 0 compared
+
+- [ ] `25a4:000a` FUN_25a4_000a · depth 0 · 56 B · 16 lines · **untouched**
+- [ ] `25a4:0045` FUN_25a4_0045 · depth 0 · 0 B · 4 lines · **untouched**
+
+### Cluster 25a8: 2 functions, 0 understood or later, 0 compared
+
+- [ ] `25a8:0039` FUN_25a8_0039 · depth 0 · 46 B · 13 lines · **untouched**
+- [ ] `25a8:0006` FUN_25a8_0006 · depth 2 · 50 B · 16 lines · **untouched**
+
+### Cluster 25ae: 6 functions, 0 understood or later, 0 compared
+
+- [ ] `25ae:001d` FUN_25ae_001d · depth 1 · 103 B · 32 lines · **untouched**
+- [ ] `25ae:0085` FUN_25ae_0085 · depth 1 · 175 B · 37 lines · **untouched**
+- [ ] `25ae:0135` FUN_25ae_0135 · depth 4 · 109 B · 22 lines · **untouched**
+- [ ] `25ae:01a3` FUN_25ae_01a3 · depth 4 · 101 B · 21 lines · **untouched**
+- [ ] `25ae:0209` FUN_25ae_0209 · depth 5 · 270 B · 51 lines · **untouched**
+- [ ] `25ae:0008` FUN_25ae_0008 · depth 6 · 20 B · 5 lines · **untouched**
+
+### Cluster 25df: 3 functions, 0 understood or later, 0 compared
+
+- [ ] `25df:0008` FUN_25df_0008 · depth 2 · 141 B · 31 lines · **untouched**
+- [ ] `25df:0098` FUN_25df_0098 · depth 3 · 70 B · 12 lines · **untouched**
+- [ ] `25df:00df` FUN_25df_00df · depth 3 · 122 B · 21 lines · **untouched**
+
+### Cluster 25f4: 1 functions, 0 understood or later, 0 compared
+
+- [ ] `25f4:000a` FUN_25f4_000a · depth 1 · 31 B · 15 lines · int 21 · **untouched**
+
+### Cluster 25f6: 3 functions, 0 understood or later, 0 compared
+
+- [ ] `25f6:0029` FUN_25f6_0029 · depth 0 · 17 B · 7 lines · int 21 · **untouched**
+- [ ] `25f6:000a` FUN_25f6_000a · depth 1 · 28 B · 11 lines · int 21 · **untouched**
+- [ ] `25f6:003d` FUN_25f6_003d · depth 2 · 364 B · 72 lines · **untouched**
+
+### Cluster 2610: 1 functions, 0 understood or later, 0 compared
+
+- [ ] `2610:000a` FUN_2610_000a · depth 1 · 76 B · 17 lines · int 21 · **untouched**
+
+### Cluster 2615: 3 functions, 0 understood or later, 0 compared
+
+- [ ] `2615:0007` FUN_2615_0007 · depth 0 · 75 B · 23 lines · **untouched**
+- [ ] `2615:0055` FUN_2615_0055 · depth 5 · 141 B · 34 lines · **untouched**
+- [ ] `2615:00e3` FUN_2615_00e3 · depth 5 · 112 B · 17 lines · **untouched**
+
+### Cluster 262a: 1 functions, 0 understood or later, 0 compared
+
+- [ ] `262a:0004` FUN_262a_0004 · depth 1 · 44 B · 17 lines · int 21 · **untouched**
+
+### Cluster 262d: 1 functions, 0 understood or later, 0 compared
+
+- [ ] `262d:0001` FUN_262d_0001 · depth 0 · 23 B · 9 lines · int 21 · **untouched**
+
+### Cluster 262e: 1 functions, 0 understood or later, 0 compared
+
+- [ ] `262e:0009` FUN_262e_0009 · depth 7 · 321 B · 53 lines · **untouched**
+
+### Cluster 2642: 1 functions, 0 understood or later, 0 compared
+
+- [ ] `2642:000b` FUN_2642_000b · depth 2 · 48 B · 11 lines · **untouched**
+
+### Cluster 2645: 1 functions, 0 understood or later, 0 compared
+
+- [ ] `2645:000c` FUN_2645_000c · depth 1 · 37 B · 16 lines · int 21 · **untouched**
+
+### Cluster 264b: 1 functions, 0 understood or later, 0 compared
+
+- [ ] `264b:000c` FUN_264b_000c · depth 2 · 196 B · 58 lines · **untouched**
+
+### Cluster 2658: 1 functions, 0 understood or later, 0 compared
+
+- [ ] `2658:0001` FUN_2658_0001 · depth 1 · 31 B · 11 lines · int 21 · **untouched**
+
+### Cluster 265a: 1 functions, 0 understood or later, 0 compared
+
+- [ ] `265a:0001` FUN_265a_0001 · depth 3 · 357 B · 58 lines · **untouched**
+
+### Cluster 2670: 1 functions, 0 understood or later, 0 compared
+
+- [ ] `2670:0007` FUN_2670_0007 · depth 2 · 75 B · 23 lines · int 21 · **untouched**
+
+### Cluster 2675: 1 functions, 0 understood or later, 0 compared
+
+- [ ] `2675:0003` FUN_2675_0003 · depth 1 · 44 B · 15 lines · int 21 · **untouched**
+
+### Cluster 2678: 4 functions, 0 understood or later, 0 compared
+
+- [ ] `2678:0000` FUN_2678_0000 · depth 0 · 129 B · 59 lines · **untouched**
+- [ ] `2678:0084` FUN_2678_0084 · depth 1 · 44 B · 12 lines · **untouched**
+- [ ] `2678:00b1` FUN_2678_00b1 · depth 1 · 31 B · 8 lines · **untouched**
+- [ ] `2678:00d1` FUN_2678_00d1 · depth 1 · 42 B · 7 lines · **untouched**
+
+### Cluster 2687: 1 functions, 0 understood or later, 0 compared
+
+- [ ] `2687:000c` FUN_2687_000c · depth 0 · 65 B · 52 lines · **untouched**
+
+### Cluster 268b: 1 functions, 0 understood or later, 0 compared
+
+- [ ] `268b:000e` FUN_268b_000e · depth 0 · 26 B · 15 lines · **untouched**
+
+### Cluster 268d: 1 functions, 0 understood or later, 0 compared
+
+- [ ] `268d:0009` FUN_268d_0009 · depth 0 · 49 B · 32 lines · **untouched**
+
+### Cluster 2690: 1 functions, 0 understood or later, 0 compared
+
+- [ ] `2690:000b` FUN_2690_000b · depth 0 · 40 B · 28 lines · **untouched**
+
+### Cluster 2693: 1 functions, 0 understood or later, 0 compared
+
+- [ ] `2693:0004` FUN_2693_0004 · depth 0 · 37 B · 25 lines · **untouched**
+
+### Cluster 2695: 2 functions, 0 understood or later, 0 compared
+
+- [ ] `2695:000a` FUN_2695_000a · depth 0 · 37 B · 26 lines · **untouched**
+- [ ] `2695:0030` FUN_2695_0030 · depth 1 · 30 B · 6 lines · **untouched**
+
+### Cluster 2699: 2 functions, 1 understood or later, 0 compared
+
+- [ ] `2699:000f` inferred_memmove_far · depth 1 · 83 B · 50 lines · **understood** — overlap-safe far memmove
+- [ ] `2699:0063` FUN_2699_0063 · depth 2 · 31 B · 7 lines · **untouched**
+
+### Cluster 26a1: 1 functions, 0 understood or later, 0 compared
+
+- [ ] `26a1:0003` FUN_26a1_0003 · depth 1 · 32 B · 12 lines · int 21 · **untouched**
+
+### Cluster 26a3: 1 functions, 0 understood or later, 0 compared
+
+- [ ] `26a3:0004` FUN_26a3_0004 · depth 4 · 231 B · 42 lines · **untouched**
+
+### Cluster 26b1: 1 functions, 0 understood or later, 0 compared
+
+- [ ] `26b1:000c` FUN_26b1_000c · depth 1 · 35 B · 5 lines · **untouched**
+
+### Cluster 26b4: 4 functions, 0 understood or later, 0 compared
+
+- [ ] `26b4:001f` FUN_26b4_001f · depth 8 · 417 B · 68 lines · **untouched**
+- [ ] `26b4:0000` FUN_26b4_0000 · depth 9 · 30 B · 6 lines · **untouched**
+- [ ] `26b4:01c1` FUN_26b4_01c1 · depth 9 · 24 B · 5 lines · **untouched**
+- [ ] `26b4:01da` FUN_26b4_01da · depth 10 · 229 B · 54 lines · **untouched**
+
+### Cluster 26e0: 6 functions, 0 understood or later, 0 compared
+
+- [ ] `26e0:000b` FUN_26e0_000b · depth 0 · 40 B · 13 lines · **untouched**
+- [ ] `26e0:0036` FUN_26e0_0036 · depth 0 · 18 B · 5 lines · **untouched**
+- [ ] `26e0:004a` FUN_26e0_004a · depth 0 · 12 B · 17 lines · **untouched**
+- [ ] `26e0:0057` FUN_26e0_0057 · depth 0 · 7 B · 22 lines · **untouched**
+- [ ] `26e0:0060` FUN_26e0_0060 · depth 0 · 38 B · 14 lines · **untouched**
+- [ ] `26e0:0087` FUN_26e0_0087 · depth 1 · 1224 B · 12931 lines · **untouched**
+
+### Cluster 2735: 6 functions, 0 understood or later, 0 compared
+
+- [ ] `2735:001f` FUN_2735_001f · depth 1 · 158 B · 34 lines · **untouched**
+- [ ] `2735:00be` FUN_2735_00be · depth 2 · 119 B · 36 lines · **untouched**
+- [ ] `2735:021b` FUN_2735_021b · depth 3 · 203 B · 45 lines · **untouched**
+- [ ] `2735:0136` FUN_2735_0136 · depth 4 · 228 B · 43 lines · **untouched**
+- [ ] `2735:02e7` FUN_2735_02e7 · depth 5 · 73 B · 14 lines · **untouched**
+- [ ] `2735:000d` FUN_2735_000d · depth 6 · 17 B · 5 lines · **untouched**
+
+### Cluster 2768: 1 functions, 0 understood or later, 0 compared
+
+- [ ] `2768:0001` FUN_2768_0001 · depth 0 · 15 B · 7 lines · **untouched**
+
+### Cluster 2769: 2 functions, 1 understood or later, 0 compared
+
+- [ ] `2769:001d` FUN_2769_001d · depth 0 · 8 B · 7 lines · int 21 · **untouched**
+- [ ] `2769:0026` inferred_dos_select_drive · depth 0 · 15 B · 7 lines · int 21 · **understood** — AH=0Eh; returns AL with AH cleared
+
+### Cluster 276c: 1 functions, 0 understood or later, 0 compared
+
+- [ ] `276c:0006` FUN_276c_0006 · depth 7 · 328 B · 79 lines · **untouched**
+
+### Cluster 2781: 1 functions, 0 understood or later, 0 compared
+
+- [ ] `2781:000f` FUN_2781_000f · depth 1 · 32 B · 15 lines · int 21 · **untouched**
+
+### Cluster 2784: 2 functions, 0 understood or later, 0 compared
+
+- [ ] `2784:0000` FUN_2784_0000 · depth 0 · 114 B · 57 lines · **untouched**
+- [ ] `2784:0073` FUN_2784_0073 · depth 0 · 11 B · 8 lines · int 21 · **untouched**
+
+### Cluster 278c: 2 functions, 0 understood or later, 0 compared
+
+- [ ] `278c:000c` FUN_278c_000c · depth 0 · 17 B · 8 lines · int 21 · **untouched**
+- [ ] `278c:001e` FUN_278c_001e · depth 0 · 16 B · 7 lines · int 21 · **untouched**
+
+### Cluster 278e: 2 functions, 0 understood or later, 0 compared
+
+- [ ] `278e:0043` FUN_278e_0043 · depth 1 · 156 B · 90 lines · **untouched**
+- [ ] `278e:000f` FUN_278e_000f · depth 2 · 51 B · 9 lines · **untouched**
+
+### Cluster 279c: 1 functions, 0 understood or later, 0 compared
+
+- [ ] `279c:0031` FUN_279c_0031 · depth 1 · 99 B · 65 lines · int 21 · **untouched**
+
+### Cluster 27a5: 2 functions, 0 understood or later, 0 compared
+
+- [ ] `27a5:004c` FUN_27a5_004c · depth 0 · 0 B · 4 lines · **untouched**
+- [ ] `27a5:0005` FUN_27a5_0005 · depth 1 · 164 B · 100 lines · **untouched**
+
+### Cluster 27af: 1 functions, 0 understood or later, 0 compared
+
+- [ ] `27af:000a` FUN_27af_000a · depth 0 · 41 B · 7 lines · **untouched**
+
+### Cluster 27b2: 1 functions, 0 understood or later, 0 compared
+
+- [ ] `27b2:0004` FUN_27b2_0004 · depth 0 · 43 B · 29 lines · **untouched**
+
+### Cluster 27b5: 1 functions, 0 understood or later, 0 compared
+
+- [ ] `27b5:0011` FUN_27b5_0011 · depth 1 · 39 B · 8 lines · **untouched**
+
+### Cluster 27b8: 1 functions, 0 understood or later, 0 compared
+
+- [ ] `27b8:0009` FUN_27b8_0009 · depth 0 · 28 B · 14 lines · **untouched**
+
+### Cluster 27ba: 1 functions, 0 understood or later, 0 compared
+
+- [ ] `27ba:0006` FUN_27ba_0006 · depth 1 · 55 B · 7 lines · **untouched**
+
+### Cluster 27bd: 1 functions, 0 understood or later, 0 compared
+
+- [ ] `27bd:000e` FUN_27bd_000e · depth 0 · 57 B · 35 lines · **untouched**
+
+### Cluster 27c4: 2 functions, 0 understood or later, 0 compared
+
+- [ ] `27c4:7109` FUN_27c4_7109 · depth 0 · 746 B · 304 lines · **untouched**
+- [ ] `27c4:6f91` caseD_0 · depth 1 · 374 B · 564 lines · **untouched**
+
+## Runtime (tier `runtime`)
+
+4 functions set aside as C runtime or library code. They are not ported one by one: mark `replaced` when a ScummVM service covers them or `understood` when the game depends on their exact behaviour.
+
+- [ ] `1000:010d` inferred_c_exit · 31 B · **understood** — Borland C exit(): flushes, then AH=4Ch int 21h (read from asm)
+- [ ] `1000:0395` inferred_far_ptr_add_long · 14 B · **understood** — Borland runtime helper: far pointer DX:AX += long CX:BX, result normalised (read from asm, exercised by the loader emulation)
+- [ ] `1000:03c2` inferred_far_ptr_sub_long · 14 B · **understood** — far pointer minus long, shares code with 0395
+- [ ] `1000:0531` inferred_long_shr · 30 B · **understood** — unsigned 32-bit shift right by CL (DX:AX)

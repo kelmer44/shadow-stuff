@@ -1,0 +1,117 @@
+1f9e:000b: PUSH BP 
+1f9e:000c: MOV BP,SP 
+1f9e:000e: PUSH SI 
+1f9e:000f: MOV AX,0x1 
+1f9e:0012: PUSH AX 
+1f9e:0013: PUSH word ptr [BP + 0x8] 
+1f9e:0016: PUSH word ptr [BP + 0x6] 
+1f9e:0019: CALLF 0x2000:5f9d 
+1f9e:001e: ADD SP,0x6 
+1f9e:0021: MOV SI,AX 
+1f9e:0023: CMP SI,-0x1 
+1f9e:0026: JNZ 0x1000:fa0b 
+1f9e:0028: JMP 0x1000:face 
+1f9e:002b: MOV AX,0x3 
+1f9e:002e: PUSH AX 
+1f9e:002f: PUSH DS 
+1f9e:0030: MOV AX,0x62aa 
+1f9e:0033: PUSH AX 
+1f9e:0034: PUSH SI 
+1f9e:0035: CALLF 0x2000:64bc 
+1f9e:003a: ADD SP,0x8 
+1f9e:003d: MOV AX,0x1 
+1f9e:0040: PUSH AX 
+1f9e:0041: PUSH DS 
+1f9e:0042: MOV AX,0x62ad 
+1f9e:0045: PUSH AX 
+1f9e:0046: PUSH SI 
+1f9e:0047: CALLF 0x2000:64bc 
+1f9e:004c: ADD SP,0x8 
+1f9e:004f: MOV AX,0x1 
+1f9e:0052: PUSH AX 
+1f9e:0053: PUSH DS 
+1f9e:0054: MOV AX,0x62ae 
+1f9e:0057: PUSH AX 
+1f9e:0058: PUSH SI 
+1f9e:0059: CALLF 0x2000:64bc 
+1f9e:005e: ADD SP,0x8 
+1f9e:0061: MOV AX,0x1 
+1f9e:0064: PUSH AX 
+1f9e:0065: PUSH DS 
+1f9e:0066: MOV AX,0x62af 
+1f9e:0069: PUSH AX 
+1f9e:006a: PUSH SI 
+1f9e:006b: CALLF 0x2000:64bc 
+1f9e:0070: ADD SP,0x8 
+1f9e:0073: MOV AX,0x1 
+1f9e:0076: PUSH AX 
+1f9e:0077: PUSH DS 
+1f9e:0078: MOV AX,0x62b0 
+1f9e:007b: PUSH AX 
+1f9e:007c: PUSH SI 
+1f9e:007d: CALLF 0x2000:64bc 
+1f9e:0082: ADD SP,0x8 
+1f9e:0085: MOV AX,0x1 
+1f9e:0088: PUSH AX 
+1f9e:0089: PUSH DS 
+1f9e:008a: MOV AX,0x62b1 
+1f9e:008d: PUSH AX 
+1f9e:008e: PUSH SI 
+1f9e:008f: CALLF 0x2000:64bc 
+1f9e:0094: ADD SP,0x8 
+1f9e:0097: CMP byte ptr [0x62b1],0x0 
+1f9e:009c: JLE 0x1000:faaf 
+1f9e:009e: MOV AL,[0x62b1] 
+1f9e:00a1: CBW 
+1f9e:00a2: PUSH AX 
+1f9e:00a3: CALLF 0x2000:5ae8 
+1f9e:00a8: INC SP 
+1f9e:00a9: INC SP 
+1f9e:00aa: MOV word ptr [0x62b4],DX 
+1f9e:00ae: MOV [0x62b2],AX 
+1f9e:00b1: OR AX,DX 
+1f9e:00b3: JZ 0x1000:faaa 
+1f9e:00b5: MOV AL,[0x62b1] 
+1f9e:00b8: CBW 
+1f9e:00b9: PUSH AX 
+1f9e:00ba: PUSH DX 
+1f9e:00bb: PUSH word ptr [0x62b2] 
+1f9e:00bf: PUSH SI 
+1f9e:00c0: CALLF 0x2000:6581 
+1f9e:00c5: ADD SP,0x8 
+1f9e:00c8: JMP 0x1000:faaf 
+1f9e:00ca: MOV byte ptr [0x62b1],0x0 
+1f9e:00cf: MOV AX,0x50 
+1f9e:00d2: PUSH AX 
+1f9e:00d3: PUSH DS 
+1f9e:00d4: MOV AX,0x62b6 
+1f9e:00d7: PUSH AX 
+1f9e:00d8: PUSH SI 
+1f9e:00d9: CALLF 0x2000:64bc 
+1f9e:00de: ADD SP,0x8 
+1f9e:00e1: PUSH SI 
+1f9e:00e2: CALLF 0x2000:642b 
+1f9e:00e7: INC SP 
+1f9e:00e8: INC SP 
+1f9e:00e9: MOV SI,0x1 
+1f9e:00ec: JMP 0x1000:fb0a 
+1f9e:00ee: MOV byte ptr [0x62ad],0xff 
+1f9e:00f3: MOV byte ptr [0x62ae],0x0 
+1f9e:00f8: MOV byte ptr [0x62af],0x0 
+1f9e:00fd: MOV byte ptr [0x62b0],0x0 
+1f9e:0102: MOV word ptr [0x62b4],0x0 
+1f9e:0108: MOV word ptr [0x62b2],0x0 
+1f9e:010e: MOV byte ptr [0x62b1],0x0 
+1f9e:0113: PUSH DS 
+1f9e:0114: MOV AX,0x62b7 
+1f9e:0117: PUSH AX 
+1f9e:0118: XOR AX,AX 
+1f9e:011a: PUSH AX 
+1f9e:011b: CALLF 0x2000:781f 
+1f9e:0120: ADD SP,0x6 
+1f9e:0123: MOV byte ptr [0x62b6],0x5c 
+1f9e:0128: XOR SI,SI 
+1f9e:012a: MOV AX,SI 
+1f9e:012c: POP SI 
+1f9e:012d: POP BP 
+1f9e:012e: RETF 

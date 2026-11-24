@@ -1,0 +1,7 @@
+112a:0006: CMP word ptr [0x5a0c],0x0 
+112a:000b: JNZ 0x1000:12a6 
+112a:000d: CMP byte ptr [0x5a06],0x0 
+112a:0012: JNZ 0x1000:12ad 
+112a:0014: CMP byte ptr [0x5a04],0x0 
+112a:0019: JNZ 0x1000:12b4 
+112a:001b: RETF 

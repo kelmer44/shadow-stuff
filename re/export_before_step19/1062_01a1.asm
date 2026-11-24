@@ -1,0 +1,12 @@
+1062:01a1: PUSH BP 
+1062:01a2: MOV BP,SP 
+1062:01a4: CMP byte ptr [0x5da8],0x1 
+1062:01a9: JNZ 0x1000:07e0 
+1062:01ab: TEST word ptr [0x5da6],0x1 
+1062:01b1: JZ 0x1000:07e0 
+1062:01b3: PUSH word ptr [BP + 0x8] 
+1062:01b6: PUSH word ptr [BP + 0x6] 
+1062:01b9: CALLF 0x2000:2ca5 
+1062:01be: MOV SP,BP 
+1062:01c0: POP BP 
+1062:01c1: RETF 

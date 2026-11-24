@@ -1,0 +1,26 @@
+24cb:0026: PUSH BP 
+24cb:0027: MOV BP,SP 
+24cb:0029: PUSH DS 
+24cb:002a: PUSH ES 
+24cb:002b: PUSH SI 
+24cb:002c: PUSH DI 
+24cb:002d: LDS SI,[BP + 0x6] 
+24cb:0030: LES DI,[BP + 0xc] 
+24cb:0033: MOV BX,word ptr [BP + 0xa] 
+24cb:0036: SHL BX,0x1 
+24cb:0038: ADD SI,word ptr SS:[BX] 
+24cb:003b: MOV BX,word ptr [BP + 0x10] 
+24cb:003e: SHL BX,0x1 
+24cb:0040: ADD DI,word ptr SS:[BX] 
+24cb:0043: MOV AX,word ptr [BP + 0x12] 
+24cb:0046: MOV BX,0x140 
+24cb:0049: MUL BX 
+24cb:004b: SHR AX,0x1 
+24cb:004d: MOV CX,AX 
+24cb:004f: MOVSW.REP ES:DI,SI 
+24cb:0051: POP DI 
+24cb:0052: POP SI 
+24cb:0053: POP ES 
+24cb:0054: POP DS 
+24cb:0055: POP BP 
+24cb:0056: RETF 

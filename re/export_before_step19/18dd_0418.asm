@@ -1,0 +1,20 @@
+18dd:0418: PUSH BP 
+18dd:0419: MOV BP,SP 
+18dd:041b: SUB SP,0x2 
+18dd:041e: LES BX,[0x5e86] 
+18dd:0422: LES BX,ES:[BX + 0x4] 
+18dd:0426: CMP byte ptr ES:[BX],0xb 
+18dd:042a: JNZ 0x1000:9209 
+18dd:042c: PUSH CS 
+18dd:042d: CALL 0x1000:904f 
+18dd:0430: PUSH CS 
+18dd:0431: CALL 0x1000:9165 
+18dd:0434: MOV word ptr [BP + -0x2],AX 
+18dd:0437: JMP 0x1000:9210 
+18dd:0439: PUSH CS 
+18dd:043a: CALL 0x1000:918c 
+18dd:043d: MOV word ptr [BP + -0x2],AX 
+18dd:0440: MOV AX,word ptr [BP + -0x2] 
+18dd:0443: MOV SP,BP 
+18dd:0445: POP BP 
+18dd:0446: RETF 

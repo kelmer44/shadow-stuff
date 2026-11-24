@@ -12,7 +12,7 @@ from pathlib import Path
 
 R = Path(__file__).resolve().parents[1]
 EX = R / "export"
-HAND = ("name", "status", "engine", "notes")
+HAND = ("name", "status", "engine", "notes", "tier")
 
 
 def main():
@@ -65,7 +65,9 @@ def main():
     for a in rows: rows[a]["depth"] = d(a)
     for a, r in rows.items():
         o = old.get(a, {})
-        for k in HAND: r[k] = o.get(k, "untouched" if k == "status" else "")
+        for k in HAND: r[k] = o.get(k, "untouched" if k == "status" else "game" if k == "tier" else "")
+        c = EX / (a.replace(":", "_") + ".c")
+        r["lines"] = len([l for l in c.read_text().splitlines() if l.strip()]) if c.exists() else 0
     out = sorted(rows.values(), key=lambda r: (r["seg"], r["off"]))
     (R / "ledger.json").write_text(json.dumps(out, indent=1))
     with open(R / "ledger.csv", "w", newline="") as fh:

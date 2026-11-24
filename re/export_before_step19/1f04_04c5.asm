@@ -1,0 +1,36 @@
+1f04:04c5: PUSH BP 
+1f04:04c6: MOV BP,SP 
+1f04:04c8: SUB SP,0x2 
+1f04:04cb: CALLF 0x1000:fb8c 
+1f04:04d0: MOV AL,[0x608a] 
+1f04:04d3: SUB AL,byte ptr [0x3d2a] 
+1f04:04d7: MOV byte ptr [BP + -0x1],AL 
+1f04:04da: MOV AL,byte ptr [BP + -0x1] 
+1f04:04dd: SHL AL,0x1 
+1f04:04df: SHL AL,0x1 
+1f04:04e1: MOV byte ptr [BP + -0x1],AL 
+1f04:04e4: MOV AL,byte ptr [BP + -0x1] 
+1f04:04e7: MOV AH,0x0 
+1f04:04e9: ADD AX,0x3 
+1f04:04ec: PUSH AX 
+1f04:04ed: MOV AL,byte ptr [BP + -0x1] 
+1f04:04f0: MOV AH,0x0 
+1f04:04f2: INC AX 
+1f04:04f3: INC AX 
+1f04:04f4: PUSH AX 
+1f04:04f5: MOV AL,byte ptr [BP + -0x1] 
+1f04:04f8: MOV AH,0x0 
+1f04:04fa: INC AX 
+1f04:04fb: PUSH AX 
+1f04:04fc: MOV AL,byte ptr [BP + -0x1] 
+1f04:04ff: MOV AH,0x0 
+1f04:0501: PUSH AX 
+1f04:0502: PUSH CS 
+1f04:0503: CALL 0x1000:f04b 
+1f04:0506: ADD SP,0x8 
+1f04:0509: MOV byte ptr [0x4626],0x1 
+1f04:050e: PUSH CS 
+1f04:050f: CALL 0x1000:f244 
+1f04:0512: MOV SP,BP 
+1f04:0514: POP BP 
+1f04:0515: RETF 

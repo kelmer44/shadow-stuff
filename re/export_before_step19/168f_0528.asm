@@ -1,0 +1,20 @@
+168f:0528: PUSH BP 
+168f:0529: MOV BP,SP 
+168f:052b: MOV AX,word ptr [BP + 0x6] 
+168f:052e: CWD 
+168f:052f: MOV CL,0x2 
+168f:0531: CALLF 0x1000:0512 
+168f:0536: MOV BX,AX 
+168f:0538: MOV CX,DX 
+168f:053a: MOV DX,word ptr [BP + 0xa] 
+168f:053d: MOV AX,word ptr [BP + 0x8] 
+168f:0540: CALLF 0x1000:0395 
+168f:0545: MOV BX,AX 
+168f:0547: MOV ES,DX 
+168f:0549: MOV CX,word ptr ES:[BX + 0x2] 
+168f:054d: MOV BX,word ptr ES:[BX] 
+168f:0550: MOV DX,word ptr [BP + 0xa] 
+168f:0553: MOV AX,word ptr [BP + 0x8] 
+168f:0556: CALLF 0x1000:0395 
+168f:055b: POP BP 
+168f:055c: RETF 

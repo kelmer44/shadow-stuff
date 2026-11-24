@@ -1,0 +1,16 @@
+2678:00b1: PUSH BP 
+2678:00b2: MOV BP,SP 
+2678:00b4: PUSH word ptr [BP + 0x8] 
+2678:00b7: PUSH word ptr [BP + 0x6] 
+2678:00ba: PUSH word ptr [BP + 0xc] 
+2678:00bd: PUSH word ptr [BP + 0xa] 
+2678:00c0: PUSH word ptr [BP + 0xe] 
+2678:00c3: MOV AL,0x0 
+2678:00c5: PUSH AX 
+2678:00c6: MOV AL,0x61 
+2678:00c8: PUSH AX 
+2678:00c9: PUSH CS 
+2678:00ca: CALL 0x2000:6780 
+2678:00cd: JMP 0x2000:684f 
+2678:00cf: POP BP 
+2678:00d0: RETF 

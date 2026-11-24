@@ -1,0 +1,38 @@
+112a:0329: MOV BX,word ptr [0x564] 
+112a:032d: CMP byte ptr [BX + 0x6f3],0x0 
+112a:0332: JNZ 0x1000:15dc 
+112a:0334: MOV AX,[0x5c4] 
+112a:0337: MOV [0x564],AX 
+112a:033a: JMP 0x1000:1640 
+112a:033c: CMP word ptr [0x564],0x0 
+112a:0341: JNZ 0x1000:15eb 
+112a:0343: MOV word ptr [0x5a20],0x0 
+112a:0349: JMP 0x1000:15f1 
+112a:034b: MOV word ptr [0x5a20],0x1 
+112a:0351: MOV word ptr [0x3d50],0x0 
+112a:0357: MOV byte ptr [0x4626],0x0 
+112a:035c: MOV BX,word ptr [0x564] 
+112a:0360: MOV AL,byte ptr [BX + 0x6f3] 
+112a:0364: LES BX,[0x423a] 
+112a:0368: MOV byte ptr ES:[BX],AL 
+112a:036b: XOR DX,DX 
+112a:036d: MOV AX,0x3e8 
+112a:0370: PUSH DX 
+112a:0371: PUSH AX 
+112a:0372: MOV AX,DX 
+112a:0374: PUSH AX 
+112a:0375: PUSH word ptr [0x60d2] 
+112a:0379: PUSH word ptr [0x60d0] 
+112a:037d: CALLF 0x1000:7325 
+112a:0382: ADD SP,0xa 
+112a:0385: XOR DX,DX 
+112a:0387: MOV AX,0x898 
+112a:038a: PUSH DX 
+112a:038b: PUSH AX 
+112a:038c: MOV AX,0x1 
+112a:038f: PUSH AX 
+112a:0390: PUSH word ptr [0x60ca] 
+112a:0394: PUSH word ptr [0x60c8] 
+112a:0398: CALLF 0x1000:7325 
+112a:039d: ADD SP,0xa 
+112a:03a0: RETF 

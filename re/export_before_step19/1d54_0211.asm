@@ -1,0 +1,17 @@
+1d54:0211: PUSH BP 
+1d54:0212: MOV BP,SP 
+1d54:0214: MOV AX,word ptr [BP + 0x6] 
+1d54:0217: MOV [0x2e2c],AX 
+1d54:021a: PUSH AX 
+1d54:021b: PUSH word ptr [0x5e60] 
+1d54:021f: PUSH word ptr [0x5e5e] 
+1d54:0223: PUSH word ptr [0x5e78] 
+1d54:0227: PUSH word ptr [0x5e76] 
+1d54:022b: CALLF 0x2000:0455 
+1d54:0230: MOV SP,BP 
+1d54:0232: PUSH word ptr [0x5e60] 
+1d54:0236: PUSH word ptr [0x5e5e] 
+1d54:023a: CALLF 0x1000:dbb4 
+1d54:023f: MOV SP,BP 
+1d54:0241: POP BP 
+1d54:0242: RETF 

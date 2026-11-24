@@ -1,0 +1,6 @@
+1fb1:007c: XOR AX,AX 
+1fb1:007e: CMP word ptr [0x4664],0x0 
+1fb1:0083: JZ 0x1000:fb99 
+1fb1:0085: MOV AH,0x8 
+1fb1:0087: INT 0xf1 
+1fb1:0089: RETF 

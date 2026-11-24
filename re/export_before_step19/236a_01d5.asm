@@ -1,0 +1,21 @@
+236a:01d5: PUSH ES 
+236a:01d6: PUSH DS 
+236a:01d7: PUSH SI 
+236a:01d8: PUSH DI 
+236a:01d9: PUSH BP 
+236a:01da: LEA SI,[0x12] 
+236a:01de: MOV CX,0x6 
+236a:01e1: ADD SI,0x4 
+236a:01e4: CMP DX,word ptr CS:[SI] 
+236a:01e7: JNZ 0x2000:388f 
+236a:01e9: CMP AX,word ptr CS:[SI + 0x2] 
+236a:01ed: JZ 0x2000:3891 
+236a:01ef: LOOP 0x2000:3881 
+236a:01f1: MOV word ptr CS:[SI],0x0 
+236a:01f6: MOV word ptr CS:[SI + 0x2],0x0 
+236a:01fc: POP BP 
+236a:01fd: POP DI 
+236a:01fe: POP SI 
+236a:01ff: POP DS 
+236a:0200: POP ES 
+236a:0201: RET 

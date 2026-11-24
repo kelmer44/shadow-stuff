@@ -1,0 +1,15 @@
+1fb1:0036: PUSH BP 
+1fb1:0037: MOV BP,SP 
+1fb1:0039: PUSH ES 
+1fb1:003a: PUSH SI 
+1fb1:003b: XOR AX,AX 
+1fb1:003d: CMP word ptr [0x4664],0x0 
+1fb1:0042: JZ 0x1000:fb5e 
+1fb1:0044: MOV CX,0x1 
+1fb1:0047: LES SI,[BP + 0x6] 
+1fb1:004a: MOV AH,0x6 
+1fb1:004c: INT 0xf1 
+1fb1:004e: POP SI 
+1fb1:004f: POP ES 
+1fb1:0050: POP BP 
+1fb1:0051: RETF 

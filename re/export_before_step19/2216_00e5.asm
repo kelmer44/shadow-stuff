@@ -1,0 +1,13 @@
+2216:00e5: MOV byte ptr [0x512a],0xd 
+2216:00ea: MOV byte ptr [0x512c],0xc 
+2216:00ef: MOV word ptr [0x513c],0x2 
+2216:00f5: MOV AX,0x4d40 
+2216:00f8: MOV [0x5138],AX 
+2216:00fb: MOV word ptr [0x513a],DS 
+2216:00ff: MOV byte ptr [0x4d40],0x1 
+2216:0104: MOV byte ptr [0x4d41],0x0 
+2216:0109: CALLF 0x2000:2168 
+2216:010e: TEST AX,0x8000 
+2216:0111: JZ 0x2000:2275 
+2216:0113: JMP 0x2000:2269 
+2216:0115: RETF 

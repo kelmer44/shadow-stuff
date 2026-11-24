@@ -1,0 +1,14 @@
+26b4:0000: PUSH BP 
+26b4:0001: MOV BP,SP 
+26b4:0003: LES BX,[BP + 0x8] 
+26b4:0006: DEC word ptr ES:[BX] 
+26b4:0009: PUSH word ptr [BP + 0xa] 
+26b4:000c: PUSH word ptr [BP + 0x8] 
+26b4:000f: MOV AL,byte ptr [BP + 0x6] 
+26b4:0012: CBW 
+26b4:0013: PUSH AX 
+26b4:0014: CALLF 0x2000:6b5f 
+26b4:0019: MOV SP,BP 
+26b4:001b: JMP 0x2000:6b5d 
+26b4:001d: POP BP 
+26b4:001e: RETF 

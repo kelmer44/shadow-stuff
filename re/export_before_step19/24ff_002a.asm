@@ -1,0 +1,60 @@
+24ff:002a: PUSH BP 
+24ff:002b: MOV BP,SP 
+24ff:002d: PUSH ES 
+24ff:002e: PUSH DI 
+24ff:002f: PUSH SI 
+24ff:0030: LES DI,[0x59f0] 
+24ff:0034: MOV AX,word ptr [BP + 0xe] 
+24ff:0037: MOV CS:[0x8],AX 
+24ff:003b: MOV AX,word ptr [BP + 0x6] 
+24ff:003e: MOV CX,word ptr [BP + 0x8] 
+24ff:0041: MOV BX,word ptr [BP + 0xa] 
+24ff:0044: MOV DX,word ptr [BP + 0xc] 
+24ff:0047: CMP AX,word ptr SS:[0x196] 
+24ff:004c: JGE 0x2000:5042 
+24ff:004e: MOV AX,SS:[0x196] 
+24ff:0052: CMP BX,word ptr SS:[0x198] 
+24ff:0057: JLE 0x2000:504e 
+24ff:0059: MOV BX,word ptr SS:[0x198] 
+24ff:005e: CMP CX,word ptr SS:[0x192] 
+24ff:0063: JGE 0x2000:505a 
+24ff:0065: MOV CX,word ptr SS:[0x192] 
+24ff:006a: CMP DX,word ptr SS:[0x194] 
+24ff:006f: JLE 0x2000:5066 
+24ff:0071: MOV DX,word ptr SS:[0x194] 
+24ff:0076: CMP BX,AX 
+24ff:0078: JLE 0x2000:50a6 
+24ff:007a: CMP DX,CX 
+24ff:007c: JLE 0x2000:50a6 
+24ff:007e: SUB BX,AX 
+24ff:0080: INC BX 
+24ff:0081: SUB DX,CX 
+24ff:0083: INC DX 
+24ff:0084: MOV SI,CX 
+24ff:0086: MOV BP,CX 
+24ff:0088: SHL BP,0x1 
+24ff:008a: MOV CX,word ptr [BP + 0x0] 
+24ff:008d: ADD DI,CX 
+24ff:008f: ADD DI,AX 
+24ff:0091: MOV AX,CS:[0x8] 
+24ff:0095: MOV AH,AL 
+24ff:0097: MOV SI,DX 
+24ff:0099: MOV DX,0x140 
+24ff:009c: SUB DX,BX 
+24ff:009e: MOV CX,BX 
+24ff:00a0: AND BX,0x1 
+24ff:00a3: SHR CX,0x1 
+24ff:00a5: MOV BH,CL 
+24ff:00a7: XOR CX,CX 
+24ff:00a9: MOV CL,BH 
+24ff:00ab: STOSW.REP ES:DI 
+24ff:00ad: MOV CL,BL 
+24ff:00af: STOSB.REP ES:DI 
+24ff:00b1: ADD DI,DX 
+24ff:00b3: DEC SI 
+24ff:00b4: JNZ 0x2000:5099 
+24ff:00b6: POP SI 
+24ff:00b7: POP DI 
+24ff:00b8: POP ES 
+24ff:00b9: POP BP 
+24ff:00ba: RETF 

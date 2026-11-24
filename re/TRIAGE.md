@@ -79,9 +79,38 @@ entry table at `(index+1)*4`; entry = `u32 X`, [`X-4` extension bytes if `X != 0
 - Limits: not observed in DOSBox-X; failure paths other than "block too small" are not exercised (an open failure appears to fall into the fix-up with
   uninitialised variables; the disc handler `1dbc:0490`, installed by `1062:05ef` at `DS:59F8`, was not read). `2436:000c` was read, not emulated.
 
+## Who calls the loaders (24 Nov, call-site scan + `1062:05ef`, `1062:09d4`)
+Every loader call traces upward to `main` (`1062:09d4`, called from the C startup at `1000:0000`). Call sites (name far ptr, index, destination):
+| caller | loader | file | index | notes |
+|---|---|---|---|---|
+| 1062:05ef (10 calls) | 1ecd:000a | `RES.PAK` (via DS:422A) | 0,1,2,4,5,6,7,8,9,3 | resident resources, see contracts/1062_05ef.md |
+| 14ce:0524 | 1ecd:000a | `A07.PAK` | 0x18 | (unread caller) |
+| 14ce:0524 | 2436:000c | `SMP.PAK` | 0x4B | into shared buffer far ptr DS:5E7E |
+| 14ce:0ab7 / 14ce:0d6a | 1ecd:000a | `A05.PAK` / `a05.pak` | 0x12 / 0x13 | |
+| 18dd:0737, 18dd:07c9, 1b34:1143 | 2436:000c | `SMP.PAK` | local variables | samples into DS:5E7E |
+| 1b34:1564 / 1b34:1547 | 1ecd:000a / 2436:000c | `D00.PAK` (DS:4232, digits patched) | DS:2E14 + 1 | current chapter's file |
+| 1d54:006e | 2436:000c | `MUS.PAK` (DS:423E) | parameter | music, dest DS:421E |
+| 168f:0410 | 1ecd:000a (3 calls) | caller-supplied | caller-supplied | generic wrapper with a retry path |
+The CD `RES.PAK` entries are: 0 CTU.PFN, 1 BULLE.VA2, 2 MARCHE0.VA2, 3 ICONE.VA2, 4 OBJECTS.VA2, 5 CTU.PAL, 6 FLASHBAK.PAL, 7 CDINTRO.PAL, 8 PALI0.PAL, 9 CURSOR.VA2.
+The floppy bundle (`TMP3.$$$`) holds the first seven in the same order: sizes 1,120 / 966 / 22,037 (identical to CD), 51,197 / 16,271 (different from CD's 56,808 / 15,759),
+768, 768 (two palettes). The CD adds CDINTRO.PAL, PALI0.PAL, CURSOR.VA2.
+Limits: all of this comes from reading code and call sites; `14ce:0524` (which makes several of these calls) failed to decompile and is unread.
+
+## Animation (.VA2) format, read from the renderer (24 Nov, `tools/va2.py`, contracts/207c_drawing.md)
+The `.VA2` files (1,204 PAK entries) are **vector sprites**: elements made of commands (nested element, bitmap, filled polygon, rectangle, polyline, pixels).
+The format was read from the draw routine `207c:0483` and its shape handlers, then checked against the data: **every element of all 615 CD and 589 floppy VA2 files parses
+to exactly its slot boundary (10,110 and 9,459 elements, 100%)**. Quirks found by the check: a 2-byte tail word after each element (absent on the last), and
+element flags that are 0 in all the data (mirroring is done at draw time: the caller's frame bits 0x8000/0x2000 negate x/y of every point before the position is added; verified by running, contracts/207c_drawing.md "Flip flags"). Command types present: 0, 1, 2 (once), 4, 5, 6, 7, 10; the code also handles 3, 8, 9.
+Bitmaps (24 Nov, `tools/va2bitmaps.py`, contracts/rasterisers.md): section 1 holds bitmaps. Type 1 commands use a **run-coded** format (width in 16-pixel units, height, rows of skip/run
+records, a flags word before each record); verified on all 406 CD files that use type 1 (5,424 records, each ending exactly where the next begins). The 57 files that use type 10 use a **different
+encoding** (routine `210c:0678`, unread); 152 files use neither. Type 10 bitmaps: a delta-coded scanline format read from `210c:0678` and verified (763 of 763 records, 2,680 random streams; contracts/210c_type10.md). Not done: the animation tables (sections 2 and 3), palette use per sprite.
+
 ## Open questions (next)
 1. Segment map of `SHADOW.EXE` (which segments are code vs data): to be answered once the program is in Ghidra.
 2. Floppy executable: unpack `TATOU.COM` / `INFO.CC1` (optional, for version differences).
 3. ~~Does comet's implode decoder reproduce all type-1 entries?~~ Done 24 Nov: a fresh decoder reproduces all 1,455
    (see above). Still open: find the game's own decoder in `SHADOW.EXE` and compare it with ours (Unicorn).
 4. The 8 unknown bytes at the end of each 20-byte name field, and the one entry whose first header dword is 4.
+
+## Palette (24 Nov 2026, Step 20)
+DAC writer 2546:01ad (byte >> 2 into ports 3C8/3C9), only setter 1d54:0674; palette tables DS:5E76 (source), 5E5E (working), 5D96 (saved CTU), 5D9A/5D9E/5D92 (FLASHBAK/CDINTRO/PALI0); fades 18dd:0942/0a75/0a12, tints 2004:0415/1d54:0211/1d54:01b4; all run in Unicorn with OUT/IN hooks (tools/emu_palette.py, 0 differences). Five dead DAC routines. VA2 sprites have no palette; only RES.PAK holds .PAL files (the earlier count of 4 in A/D PAKs was wrong: they are RES.PAK's). Renderer: tools/render_scene.py. Details: contracts/palette.md. Open: which chapter-9 RAW uses CDINTRO vs PALI0; callers of the fade requests (DS:6084 writers); the per-scene brightness DS:2E06.

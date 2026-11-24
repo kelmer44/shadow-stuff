@@ -1,0 +1,39 @@
+18dd:0323: PUSH BP 
+18dd:0324: MOV BP,SP 
+18dd:0326: SUB SP,0x4 
+18dd:0329: PUSH SI 
+18dd:032a: MOV SI,word ptr [BP + 0x6] 
+18dd:032d: CMP SI,0x3e8 
+18dd:0331: JGE 0x1000:9115 
+18dd:0333: MOV BX,SI 
+18dd:0335: SHL BX,0x1 
+18dd:0337: SHL BX,0x1 
+18dd:0339: LES BX,[BX + 0x3d64] 
+18dd:033d: MOV word ptr [BP + -0x2],ES 
+18dd:0340: MOV word ptr [BP + -0x4],BX 
+18dd:0343: JMP 0x1000:9149 
+18dd:0345: CMP SI,0x7d0 
+18dd:0349: JGE 0x1000:9133 
+18dd:034b: MOV BX,SI 
+18dd:034d: ADD BX,0xfc18 
+18dd:0351: SHL BX,0x1 
+18dd:0353: ADD BX,0x3b2a 
+18dd:0357: MOV AX,DS 
+18dd:0359: MOV ES,AX 
+18dd:035b: MOV word ptr [BP + -0x2],ES 
+18dd:035e: MOV word ptr [BP + -0x4],BX 
+18dd:0361: JMP 0x1000:9149 
+18dd:0363: MOV BX,SI 
+18dd:0365: ADD BX,0xf830 
+18dd:0369: SHL BX,0x1 
+18dd:036b: ADD BX,0x392a 
+18dd:036f: MOV AX,DS 
+18dd:0371: MOV ES,AX 
+18dd:0373: MOV word ptr [BP + -0x2],ES 
+18dd:0376: MOV word ptr [BP + -0x4],BX 
+18dd:0379: MOV DX,word ptr [BP + -0x2] 
+18dd:037c: MOV AX,word ptr [BP + -0x4] 
+18dd:037f: POP SI 
+18dd:0380: MOV SP,BP 
+18dd:0382: POP BP 
+18dd:0383: RETF 
