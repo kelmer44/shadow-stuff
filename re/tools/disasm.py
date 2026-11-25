@@ -22,4 +22,12 @@ for i in md.disasm(img[base:base + n], off):
     if i.mnemonic in ('lcall', 'ljmp') and m:
         s, o = int(m.group(1), 16) + 0x1000, int(m.group(2), 16)
         t = lin.get(s * 16 + o, ''); ops = f'{s:04x}:{o:04x}'; note = f'   ; {t}' if t else '   ; (not a known function)'
+    if i.mnemonic in ('call', 'jmp') and re.match(r'0x[0-9a-f]+$', ops) and i.mnemonic == 'call':
+        o = int(ops, 16); t = lin.get(seg * 16 + o, ''); ops = f'{seg:04x}:{o:04x}'; note = f'   ; {t}' if t else '   ; (near, not a known function)'
+    m = re.match(r'(?:mov ax|push), (0x[0-9a-f]{3,4})$', i.mnemonic + (' ax' if i.mnemonic == 'mov' and ops.startswith('ax,') else '') + ', ' + ops.split(', ')[-1]) if False else None
+    if i.mnemonic in ('mov', 'push') and not note:
+        mm = re.search(r'(?:^ax, )?(0x[0-9a-f]{3,4})$', ops)
+        if mm and (i.mnemonic == 'push' or ops.startswith('ax,')):
+            b = img[0x17c4 * 16 + int(mm.group(1), 16):][:40].split(b'\0')[0]
+            if len(b) >= 3 and all(32 <= c < 127 for c in b): note = f'   ; ds string "{b.decode()}"'
     print(f'{seg:04x}:{i.address:04x}  {i.bytes.hex():16s} {i.mnemonic:6s} {ops}{note}')

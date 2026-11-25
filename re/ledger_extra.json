@@ -1,0 +1,74 @@
+[
+ {
+  "addr": "223e:01d4",
+  "size_bytes": 223,
+  "name": "",
+  "status": "untouched",
+  "engine": "",
+  "notes": "",
+  "tier": "game"
+ },
+ {
+  "addr": "223e:0374",
+  "size_bytes": 13,
+  "name": "",
+  "status": "untouched",
+  "engine": "",
+  "notes": "",
+  "tier": "game"
+ },
+ {
+  "addr": "223e:0381",
+  "size_bytes": 43,
+  "name": "",
+  "status": "untouched",
+  "engine": "",
+  "notes": "",
+  "tier": "game"
+ },
+ {
+  "addr": "223e:03ac",
+  "size_bytes": 59,
+  "name": "",
+  "status": "untouched",
+  "engine": "",
+  "notes": "",
+  "tier": "game"
+ },
+ {
+  "addr": "223e:03e7",
+  "size_bytes": 64,
+  "name": "",
+  "status": "untouched",
+  "engine": "",
+  "notes": "",
+  "tier": "game"
+ },
+ {
+  "addr": "2282:0530",
+  "size_bytes": 19,
+  "name": "",
+  "status": "untouched",
+  "engine": "",
+  "notes": "",
+  "tier": "game"
+ },
+ {
+  "addr": "2282:0543",
+  "size_bytes": 60,
+  "name": "",
+  "status": "untouched",
+  "engine": "",
+  "notes": "",
+  "tier": "game"
+ },
+ {
+  "addr": "2282:06e7",
+  "size_bytes": 175,
+  "name": "",
+  "status": "untouched",
+  "engine": "",
+  "notes": "",
+  "tier": "game"
+ }
+]

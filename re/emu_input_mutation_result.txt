@@ -1,0 +1,185 @@
+# Mutation checks (deliberately wrong models; each must be detected), seed 7
+
+## emu_input.py MUT=1..7, 1500 rounds (MUT 1 types 2/3 swapped, 2 break does not clear last key, 3 ignores the no-store bit, 4 reset needs only Ctrl, 5 cursor step tables swapped, 6 mouse mask keeps bit 7 of the high byte, 7 clamp 0x13E)
+MUT=1
+keyboard ISR 223e:01d4: 1301/1500 identical, 199 different, seed 7
+key table 223e:02d3 / 0427: 1500/1500 identical, 0 different, seed 7
+key cursor 223e:0374 (+03ac clamp): 1500/1500 identical, 0 different, seed 7
+mouse reader 223e:03e7 (+03ac): 1500/1500 identical, 0 different, seed 7
+init 223e:0334 / 0303, exit 0365: 1500/1500 identical, 0 different, seed 7
+MUT=2
+keyboard ISR 223e:01d4: 1114/1500 identical, 386 different, seed 7
+key table 223e:02d3 / 0427: 1500/1500 identical, 0 different, seed 7
+key cursor 223e:0374 (+03ac clamp): 1500/1500 identical, 0 different, seed 7
+mouse reader 223e:03e7 (+03ac): 1500/1500 identical, 0 different, seed 7
+init 223e:0334 / 0303, exit 0365: 1500/1500 identical, 0 different, seed 7
+MUT=3
+keyboard ISR 223e:01d4: 1223/1500 identical, 277 different, seed 7
+key table 223e:02d3 / 0427: 1500/1500 identical, 0 different, seed 7
+key cursor 223e:0374 (+03ac clamp): 1500/1500 identical, 0 different, seed 7
+mouse reader 223e:03e7 (+03ac): 1500/1500 identical, 0 different, seed 7
+init 223e:0334 / 0303, exit 0365: 1500/1500 identical, 0 different, seed 7
+MUT=4
+keyboard ISR 223e:01d4: 1477/1500 identical, 23 different, seed 7
+key table 223e:02d3 / 0427: 1500/1500 identical, 0 different, seed 7
+key cursor 223e:0374 (+03ac clamp): 1500/1500 identical, 0 different, seed 7
+mouse reader 223e:03e7 (+03ac): 1500/1500 identical, 0 different, seed 7
+init 223e:0334 / 0303, exit 0365: 1500/1500 identical, 0 different, seed 7
+MUT=5
+keyboard ISR 223e:01d4: 1500/1500 identical, 0 different, seed 7
+key table 223e:02d3 / 0427: 1500/1500 identical, 0 different, seed 7
+key cursor 223e:0374 (+03ac clamp): 586/1500 identical, 914 different, seed 7
+mouse reader 223e:03e7 (+03ac): 1500/1500 identical, 0 different, seed 7
+init 223e:0334 / 0303, exit 0365: 1500/1500 identical, 0 different, seed 7
+MUT=6
+keyboard ISR 223e:01d4: 1500/1500 identical, 0 different, seed 7
+key table 223e:02d3 / 0427: 1500/1500 identical, 0 different, seed 7
+key cursor 223e:0374 (+03ac clamp): 1500/1500 identical, 0 different, seed 7
+mouse reader 223e:03e7 (+03ac): 1354/1500 identical, 146 different, seed 7
+init 223e:0334 / 0303, exit 0365: 1500/1500 identical, 0 different, seed 7
+MUT=7
+keyboard ISR 223e:01d4: 1500/1500 identical, 0 different, seed 7
+key table 223e:02d3 / 0427: 1500/1500 identical, 0 different, seed 7
+key cursor 223e:0374 (+03ac clamp): 1498/1500 identical, 2 different, seed 7
+mouse reader 223e:03e7 (+03ac): 1497/1500 identical, 3 different, seed 7
+init 223e:0334 / 0303, exit 0365: 1500/1500 identical, 0 different, seed 7
+
+## emu_verbs.py MUT=1..8, 2000 rounds (1 verbs 0/1 keys swapped, 2 right wrap goes to 1, 3 left-key mouse shift wrong sign, 4 code word of 6 keys, 5 right button = T, 6 verb bar draws verb not verb+1, 7 wait loop skips the third spin loop, 8 use-item tests flag 0)
+MUT=1
+key dispatcher 112a:38f4: 2000/2000 identical, 0 different, seed 7
+key dispatcher, code-word sequences: 2000/2000 identical, 0 different, seed 7
+wait until released 112a:0006: 2000/2000 identical, 0 different, seed 7
+verb bar 112a:04c7: 1824/2000 identical, 0 different, seed 7
+verb popup 112a:2e01: 1886/2000 identical, 91 different, seed 7
+small verb routines 112a:2788 / 38ce / 3873 / 37bf: 2000/2000 identical, 0 different, seed 7
+MUT=2
+key dispatcher 112a:38f4: 2000/2000 identical, 0 different, seed 7
+key dispatcher, code-word sequences: 2000/2000 identical, 0 different, seed 7
+wait until released 112a:0006: 2000/2000 identical, 0 different, seed 7
+verb bar 112a:04c7: 1824/2000 identical, 0 different, seed 7
+verb popup 112a:2e01: 1940/2000 identical, 37 different, seed 7
+small verb routines 112a:2788 / 38ce / 3873 / 37bf: 2000/2000 identical, 0 different, seed 7
+MUT=3
+key dispatcher 112a:38f4: 2000/2000 identical, 0 different, seed 7
+key dispatcher, code-word sequences: 2000/2000 identical, 0 different, seed 7
+wait until released 112a:0006: 2000/2000 identical, 0 different, seed 7
+verb bar 112a:04c7: 1824/2000 identical, 0 different, seed 7
+verb popup 112a:2e01: 1906/2000 identical, 71 different, seed 7
+small verb routines 112a:2788 / 38ce / 3873 / 37bf: 2000/2000 identical, 0 different, seed 7
+MUT=4
+key dispatcher 112a:38f4: 1967/2000 identical, 33 different, seed 7
+key dispatcher, code-word sequences: 1055/2000 identical, 945 different, seed 7
+wait until released 112a:0006: 2000/2000 identical, 0 different, seed 7
+verb bar 112a:04c7: 1824/2000 identical, 0 different, seed 7
+verb popup 112a:2e01: 1977/2000 identical, 0 different, seed 7
+small verb routines 112a:2788 / 38ce / 3873 / 37bf: 2000/2000 identical, 0 different, seed 7
+MUT=5
+key dispatcher 112a:38f4: 1206/2000 identical, 794 different, seed 7
+key dispatcher, code-word sequences: 2000/2000 identical, 0 different, seed 7
+wait until released 112a:0006: 2000/2000 identical, 0 different, seed 7
+verb bar 112a:04c7: 1824/2000 identical, 0 different, seed 7
+verb popup 112a:2e01: 1977/2000 identical, 0 different, seed 7
+small verb routines 112a:2788 / 38ce / 3873 / 37bf: 2000/2000 identical, 0 different, seed 7
+MUT=6
+key dispatcher 112a:38f4: 2000/2000 identical, 0 different, seed 7
+key dispatcher, code-word sequences: 2000/2000 identical, 0 different, seed 7
+wait until released 112a:0006: 2000/2000 identical, 0 different, seed 7
+verb bar 112a:04c7: 0/2000 identical, 1824 different, seed 7
+verb popup 112a:2e01: 0/2000 identical, 1977 different, seed 7
+small verb routines 112a:2788 / 38ce / 3873 / 37bf: 2000/2000 identical, 0 different, seed 7
+MUT=7
+key dispatcher 112a:38f4: 2000/2000 identical, 0 different, seed 7
+key dispatcher, code-word sequences: 2000/2000 identical, 0 different, seed 7
+wait until released 112a:0006: 0/2000 identical, 2000 different, seed 7
+verb bar 112a:04c7: 1824/2000 identical, 0 different, seed 7
+verb popup 112a:2e01: 1977/2000 identical, 0 different, seed 7
+small verb routines 112a:2788 / 38ce / 3873 / 37bf: 2000/2000 identical, 0 different, seed 7
+MUT=8
+key dispatcher 112a:38f4: 2000/2000 identical, 0 different, seed 7
+key dispatcher, code-word sequences: 2000/2000 identical, 0 different, seed 7
+wait until released 112a:0006: 2000/2000 identical, 0 different, seed 7
+verb bar 112a:04c7: 1824/2000 identical, 0 different, seed 7
+verb popup 112a:2e01: 1977/2000 identical, 0 different, seed 7
+small verb routines 112a:2788 / 38ce / 3873 / 37bf: 1721/2000 identical, 279 different, seed 7
+
+## emu_scenestart.py MUT=1..10, 600 rounds (1 shape segment 0, 2 hide leaves flag, 3 depth count +1, 4 scroll directions swapped, 5 slide offset +2, 6 depth insert with <, 7/8 zoom clamp off by one, 9 dissolve 0x23B5 bytes, 10 dissolve stride 6)
+MUT=1
+screen slide primitives 2004:001b/0059/0096/00dd: 120/120 identical, 0 different, seed 7
+scroll transition 1b34:0ccd/0d47/0d52: 30/30 identical, 0 different, seed 7
+depth list insert actors 168f:1f2e: 600/600 identical, 0 different, seed 7
+background reload 1b34:1547: 600/600 identical, 0 different, seed 7
+cursor 2282:041b/0485/0650/04ed + 1062:01a1: 519/600 identical, 81 different, seed 7
+zoom effect 2004:0322/02a9/0236: 60/60 identical, 0 different, seed 7
+dissolve transition 2004:0190 (consumer of DS:3D5C): 30/30 identical, 0 different, seed 7
+MUT=2
+screen slide primitives 2004:001b/0059/0096/00dd: 120/120 identical, 0 different, seed 7
+scroll transition 1b34:0ccd/0d47/0d52: 30/30 identical, 0 different, seed 7
+depth list insert actors 168f:1f2e: 600/600 identical, 0 different, seed 7
+background reload 1b34:1547: 600/600 identical, 0 different, seed 7
+cursor 2282:041b/0485/0650/04ed + 1062:01a1: 442/600 identical, 158 different, seed 7
+zoom effect 2004:0322/02a9/0236: 60/60 identical, 0 different, seed 7
+dissolve transition 2004:0190 (consumer of DS:3D5C): 30/30 identical, 0 different, seed 7
+MUT=3
+screen slide primitives 2004:001b/0059/0096/00dd: 120/120 identical, 0 different, seed 7
+scroll transition 1b34:0ccd/0d47/0d52: 30/30 identical, 0 different, seed 7
+depth list insert actors 168f:1f2e: 0/600 identical, 600 different, seed 7
+background reload 1b34:1547: 600/600 identical, 0 different, seed 7
+cursor 2282:041b/0485/0650/04ed + 1062:01a1: 600/600 identical, 0 different, seed 7
+zoom effect 2004:0322/02a9/0236: 60/60 identical, 0 different, seed 7
+dissolve transition 2004:0190 (consumer of DS:3D5C): 30/30 identical, 0 different, seed 7
+MUT=4
+screen slide primitives 2004:001b/0059/0096/00dd: 120/120 identical, 0 different, seed 7
+scroll transition 1b34:0ccd/0d47/0d52: 26/30 identical, 4 different, seed 7
+depth list insert actors 168f:1f2e: 600/600 identical, 0 different, seed 7
+background reload 1b34:1547: 600/600 identical, 0 different, seed 7
+cursor 2282:041b/0485/0650/04ed + 1062:01a1: 600/600 identical, 0 different, seed 7
+zoom effect 2004:0322/02a9/0236: 60/60 identical, 0 different, seed 7
+dissolve transition 2004:0190 (consumer of DS:3D5C): 30/30 identical, 0 different, seed 7
+MUT=5
+screen slide primitives 2004:001b/0059/0096/00dd: 90/120 identical, 30 different, seed 7
+scroll transition 1b34:0ccd/0d47/0d52: 16/30 identical, 14 different, seed 7
+depth list insert actors 168f:1f2e: 600/600 identical, 0 different, seed 7
+background reload 1b34:1547: 600/600 identical, 0 different, seed 7
+cursor 2282:041b/0485/0650/04ed + 1062:01a1: 600/600 identical, 0 different, seed 7
+zoom effect 2004:0322/02a9/0236: 60/60 identical, 0 different, seed 7
+dissolve transition 2004:0190 (consumer of DS:3D5C): 30/30 identical, 0 different, seed 7
+MUT=6
+screen slide primitives 2004:001b/0059/0096/00dd: 120/120 identical, 0 different, seed 7
+scroll transition 1b34:0ccd/0d47/0d52: 30/30 identical, 0 different, seed 7
+depth list insert actors 168f:1f2e: 59/600 identical, 541 different, seed 7
+background reload 1b34:1547: 600/600 identical, 0 different, seed 7
+cursor 2282:041b/0485/0650/04ed + 1062:01a1: 600/600 identical, 0 different, seed 7
+zoom effect 2004:0322/02a9/0236: 60/60 identical, 0 different, seed 7
+dissolve transition 2004:0190 (consumer of DS:3D5C): 30/30 identical, 0 different, seed 7
+MUT=7
+screen slide primitives 2004:001b/0059/0096/00dd: 120/120 identical, 0 different, seed 7
+scroll transition 1b34:0ccd/0d47/0d52: 30/30 identical, 0 different, seed 7
+depth list insert actors 168f:1f2e: 600/600 identical, 0 different, seed 7
+background reload 1b34:1547: 600/600 identical, 0 different, seed 7
+cursor 2282:041b/0485/0650/04ed + 1062:01a1: 600/600 identical, 0 different, seed 7
+zoom effect 2004:0322/02a9/0236: 48/60 identical, 12 different, seed 7
+dissolve transition 2004:0190 (consumer of DS:3D5C): 30/30 identical, 0 different, seed 7
+MUT=8
+screen slide primitives 2004:001b/0059/0096/00dd: 120/120 identical, 0 different, seed 7
+scroll transition 1b34:0ccd/0d47/0d52: 30/30 identical, 0 different, seed 7
+depth list insert actors 168f:1f2e: 600/600 identical, 0 different, seed 7
+background reload 1b34:1547: 600/600 identical, 0 different, seed 7
+cursor 2282:041b/0485/0650/04ed + 1062:01a1: 600/600 identical, 0 different, seed 7
+zoom effect 2004:0322/02a9/0236: 49/60 identical, 11 different, seed 7
+dissolve transition 2004:0190 (consumer of DS:3D5C): 30/30 identical, 0 different, seed 7
+MUT=9
+screen slide primitives 2004:001b/0059/0096/00dd: 120/120 identical, 0 different, seed 7
+scroll transition 1b34:0ccd/0d47/0d52: 30/30 identical, 0 different, seed 7
+depth list insert actors 168f:1f2e: 600/600 identical, 0 different, seed 7
+background reload 1b34:1547: 600/600 identical, 0 different, seed 7
+cursor 2282:041b/0485/0650/04ed + 1062:01a1: 600/600 identical, 0 different, seed 7
+zoom effect 2004:0322/02a9/0236: 60/60 identical, 0 different, seed 7
+dissolve transition 2004:0190 (consumer of DS:3D5C): 0/30 identical, 30 different, seed 7
+MUT=10
+screen slide primitives 2004:001b/0059/0096/00dd: 120/120 identical, 0 different, seed 7
+scroll transition 1b34:0ccd/0d47/0d52: 30/30 identical, 0 different, seed 7
+depth list insert actors 168f:1f2e: 600/600 identical, 0 different, seed 7
+background reload 1b34:1547: 600/600 identical, 0 different, seed 7
+cursor 2282:041b/0485/0650/04ed + 1062:01a1: 600/600 identical, 0 different, seed 7
+zoom effect 2004:0322/02a9/0236: 60/60 identical, 0 different, seed 7
+dissolve transition 2004:0190 (consumer of DS:3D5C): 0/30 identical, 30 different, seed 7

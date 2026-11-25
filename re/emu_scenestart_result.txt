@@ -1,0 +1,42 @@
+screen slide primitives 2004:001b/0059/0096/00dd: 600/600 identical, 0 different, seed 7
+  coverage: {'00dd': 145, '001b': 147, '0096': 160, '0059': 148}
+scroll transition 1b34:0ccd/0d47/0d52: 150/150 identical, 0 different, seed 7
+  coverage: {'0d52': 25, 'ccd5': 34, 'ccd-1': 29, 'ccd0': 34, '0d47': 28}
+depth list insert actors 168f:1f2e: 3000/3000 identical, 0 different, seed 7
+  coverage: {'inserted': 18472}
+background reload 1b34:1547: 3000/3000 identical, 0 different, seed 7
+  coverage: {}
+cursor 2282:041b/0485/0650/04ed + 1062:01a1: 3000/3000 identical, 0 different, seed 7
+  coverage: {'install': 388, 'ff': 379, 'shape': 364, 'hide': 708, 'pixels restored': 387, 'show': 409, 'wrapper': 370, 'shape0': 382}
+zoom effect 2004:0322/02a9/0236: 300/300 identical, 0 different, seed 7
+  coverage: {'0322': 95, '02a9': 105, '0236': 100}
+dissolve transition 2004:0190 (consumer of DS:3D5C): 150/150 identical, 0 different, seed 7
+  coverage: {'bytes changed': 9561458}
+screen slide primitives 2004:001b/0059/0096/00dd: 600/600 identical, 0 different, seed 11
+  coverage: {'00dd': 146, '0059': 126, '0096': 165, '001b': 163}
+scroll transition 1b34:0ccd/0d47/0d52: 150/150 identical, 0 different, seed 11
+  coverage: {'ccd0': 25, '0d47': 30, 'ccd5': 39, 'ccd-1': 33, '0d52': 23}
+depth list insert actors 168f:1f2e: 3000/3000 identical, 0 different, seed 11
+  coverage: {'inserted': 18394}
+background reload 1b34:1547: 3000/3000 identical, 0 different, seed 11
+  coverage: {}
+cursor 2282:041b/0485/0650/04ed + 1062:01a1: 3000/3000 identical, 0 different, seed 11
+  coverage: {'ff': 356, 'hide': 734, 'pixels restored': 381, 'install': 391, 'shape': 382, 'shape0': 368, 'show': 382, 'wrapper': 387}
+zoom effect 2004:0322/02a9/0236: 300/300 identical, 0 different, seed 11
+  coverage: {'0322': 94, '0236': 109, '02a9': 97}
+dissolve transition 2004:0190 (consumer of DS:3D5C): 150/150 identical, 0 different, seed 11
+  coverage: {'bytes changed': 9561980}
+screen slide primitives 2004:001b/0059/0096/00dd: 600/600 identical, 0 different, seed 12
+  coverage: {'0059': 132, '001b': 169, '0096': 142, '00dd': 157}
+scroll transition 1b34:0ccd/0d47/0d52: 150/150 identical, 0 different, seed 12
+  coverage: {'0d52': 30, 'ccd0': 32, 'ccd-1': 23, '0d47': 37, 'ccd5': 28}
+depth list insert actors 168f:1f2e: 3000/3000 identical, 0 different, seed 12
+  coverage: {'inserted': 18543}
+background reload 1b34:1547: 3000/3000 identical, 0 different, seed 12
+  coverage: {}
+cursor 2282:041b/0485/0650/04ed + 1062:01a1: 3000/3000 identical, 0 different, seed 12
+  coverage: {'wrapper': 352, 'show': 376, 'install': 390, 'shape0': 367, 'shape': 417, 'ff': 347, 'hide': 751, 'pixels restored': 405}
+zoom effect 2004:0322/02a9/0236: 300/300 identical, 0 different, seed 12
+  coverage: {'0322': 107, '02a9': 103, '0236': 90}
+dissolve transition 2004:0190 (consumer of DS:3D5C): 150/150 identical, 0 different, seed 12
+  coverage: {'bytes changed': 9561713}

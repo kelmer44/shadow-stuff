@@ -1,0 +1,36 @@
+key dispatcher 112a:38f4: 6000/6000 identical, 0 different, seed 7
+  coverage: {'verb_popup': 2501, 'wait': 738, 'cursor': 524, 'none': 1522, 'f2788': 146, 'f168f_1f9f': 166, 'f37bf': 185, 'text': 57, 'f168f_05d4': 161}
+key dispatcher, code-word sequences: 6000/6000 identical, 0 different, seed 7
+  coverage: {'"Test OK" text calls': 2713}
+wait until released 112a:0006: 6000/6000 identical, 0 different, seed 7
+  coverage: {'loop heads run': 70689}
+verb bar 112a:04c7: 5471/6000 identical, 0 different, seed 7
+  coverage: {'55e reselected': 3153, 'drawn item': 5471, 'both hang (skipped, same behaviour)': 529}
+verb popup 112a:2e01: 5903/6000 identical, 0 different, seed 7
+  coverage: {'sound_stop': 5903, 'wait': 25023, 'show': 17709, 'copy_screen': 11806, 'cursor': 5903, 'draw_element': 47170, 'verb_item': 23585, 'present': 23585, 'load_bg': 5903, 'other key': 6802, 'no click': 12196, 'key 01': 2678, 'key 14': 457, 'f2788': 479, 'right key next': 1451, 'right key moves the mouse': 537, 'key 16': 444, 'key 26': 471, 'f1e9e': 462, 'key 20': 421, 'f37bf': 503, 'key 27': 468, 'left button on verb': 1021, 'f2998': 501, 'key 18': 467, 'left key moves the mouse': 412, 'key 0f': 294, 'key 22': 437, 'right key wraps': 224, 'key 1c': 278, 'left key wraps': 222, 'both hang (skipped, same behaviour)': 97}
+small verb routines 112a:2788 / 38ce / 3873 / 37bf: 6000/6000 identical, 0 different, seed 7
+  coverage: {'37bf': 1480, '2788': 1487, '38ce': 1458, '3873': 1575, '3873 moved the selection': 534, '37bf opened the map': 65}
+key dispatcher 112a:38f4: 6000/6000 identical, 0 different, seed 11
+  coverage: {'verb_popup': 2555, 'none': 1484, 'f168f_1f9f': 170, 'cursor': 504, 'wait': 746, 'f37bf': 164, 'f168f_05d4': 184, 'text': 52, 'f2788': 141}
+key dispatcher, code-word sequences: 6000/6000 identical, 0 different, seed 11
+  coverage: {'"Test OK" text calls': 2818}
+wait until released 112a:0006: 6000/6000 identical, 0 different, seed 11
+  coverage: {'loop heads run': 70012}
+verb bar 112a:04c7: 5510/6000 identical, 0 different, seed 11
+  coverage: {'55e reselected': 3240, 'drawn item': 5510, 'both hang (skipped, same behaviour)': 490}
+verb popup 112a:2e01: 5922/6000 identical, 0 different, seed 11
+  coverage: {'sound_stop': 5922, 'wait': 25031, 'show': 17766, 'copy_screen': 11844, 'cursor': 5922, 'draw_element': 47222, 'verb_item': 23611, 'present': 23611, 'f1e9e': 459, 'load_bg': 5922, 'other key': 6765, 'no click': 12198, 'key 20': 426, 'f2788': 476, 'key 16': 440, 'key 01': 2706, 'left key moves the mouse': 358, 'key 26': 489, 'f37bf': 479, 'right key next': 1464, 'right key moves the mouse': 560, 'key 27': 442, 'left button on verb': 989, 'key 14': 442, 'f2998': 508, 'key 18': 474, 'key 22': 424, 'key 0f': 304, 'key 1c': 275, 'right key wraps': 206, 'left key wraps': 218, 'both hang (skipped, same behaviour)': 78}
+small verb routines 112a:2788 / 38ce / 3873 / 37bf: 6000/6000 identical, 0 different, seed 11
+  coverage: {'3873': 1507, '38ce': 1494, '2788': 1501, '3873 moved the selection': 494, '37bf': 1498, '37bf opened the map': 64}
+key dispatcher 112a:38f4: 6000/6000 identical, 0 different, seed 12
+  coverage: {'none': 1486, 'verb_popup': 2488, 'wait': 790, 'f168f_05d4': 180, 'cursor': 520, 'f37bf': 154, 'f168f_1f9f': 179, 'f2788': 161, 'text': 42}
+key dispatcher, code-word sequences: 6000/6000 identical, 0 different, seed 12
+  coverage: {'"Test OK" text calls': 2742}
+wait until released 112a:0006: 6000/6000 identical, 0 different, seed 12
+  coverage: {'loop heads run': 70332}
+verb bar 112a:04c7: 5508/6000 identical, 0 different, seed 12
+  coverage: {'55e reselected': 3232, 'drawn item': 5508, 'both hang (skipped, same behaviour)': 492}
+verb popup 112a:2e01: 5903/6000 identical, 0 different, seed 12
+  coverage: {'sound_stop': 5903, 'wait': 24916, 'show': 17709, 'copy_screen': 11806, 'cursor': 5903, 'draw_element': 47048, 'verb_item': 23524, 'present': 23524, 'f37bf': 513, 'load_bg': 5903, 'key 27': 471, 'no click': 12118, 'key 01': 2697, 'other key': 6678, 'key 0f': 307, 'left key moves the mouse': 365, 'right key next': 1418, 'right key moves the mouse': 541, 'key 22': 454, 'key 26': 432, 'f2788': 493, 'key 16': 449, 'left button on verb': 992, 'key 1c': 310, 'right key wraps': 207, 'f1e9e': 456, 'key 20': 419, 'key 14': 457, 'left key wraps': 242, 'f2998': 473, 'key 18': 436, 'both hang (skipped, same behaviour)': 97}
+small verb routines 112a:2788 / 38ce / 3873 / 37bf: 6000/6000 identical, 0 different, seed 12
+  coverage: {'2788': 1488, '3873': 1536, '3873 moved the selection': 523, '38ce': 1499, '37bf': 1477, '37bf opened the map': 71}

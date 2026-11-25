@@ -68,6 +68,15 @@ def main():
         for k in HAND: r[k] = o.get(k, "untouched" if k == "status" else "game" if k == "tier" else "")
         c = EX / (a.replace(":", "_") + ".c")
         r["lines"] = len([l for l in c.read_text().splitlines() if l.strip()]) if c.exists() else 0
+    # routines Ghidra has no function for (entered through interrupt vectors / hook tables): re/ledger_extra.json, see tools/add_ledger_rows.py
+    if (R / "ledger_extra.json").exists():
+        for x in json.loads((R / "ledger_extra.json").read_text()):
+            if x["addr"] in rows: continue
+            o = old.get(x["addr"], {})
+            r = dict(x, ghidra_name="(no Ghidra function)", spills_into=[], callers=[], callees=[], unresolved_calls=0, indirect_calls=0, ints=x.get("ints", []), depth=0, lines=0, cluster=f"seg_{x['addr'][:4]}")
+            r["seg"], r["off"] = x["addr"][:4], x["addr"][5:]
+            for k in HAND: r[k] = o.get(k, "untouched" if k == "status" else "game" if k == "tier" else "")
+            rows[x["addr"]] = r
     out = sorted(rows.values(), key=lambda r: (r["seg"], r["off"]))
     (R / "ledger.json").write_text(json.dumps(out, indent=1))
     with open(R / "ledger.csv", "w", newline="") as fh:

@@ -3,19 +3,19 @@
 Generated from `ledger.json` by `tools/make_checklist.py`. Update with `tools/mark.py` (see its docstring); never edit by hand.
 `[x]` means a reference implementation exists (so far the Python tools in `re/tools/`; later the engine C++) **and** it was compared with the original code. The status says how far a function got: untouched < decompiled < understood < ported < emu-compared < original-compared (`replaced` = a ScummVM service covers it). Names: `confirmed_` = two independent proofs, `inferred_` = read from code.
 
-## Overall (game code: 593 functions)
+## Overall (game code: 601 functions)
 
 | Stage | Count | Share |
 |---|---|---|
-| untouched or later | 593 | 100% |
-| decompiled or later | 258 | 43% |
-| understood or later | 258 | 43% |
-| ported or later | 151 | 25% |
-| emu-compared or later | 151 | 25% |
+| untouched or later | 601 | 100% |
+| decompiled or later | 290 | 48% |
+| understood or later | 290 | 48% |
+| ported or later | 187 | 31% |
+| emu-compared or later | 187 | 31% |
 | original-compared or later | 1 | 0% |
 | replaced by a ScummVM service | 0 | |
 
-Current counts: untouched 335, understood 107, emu-compared 150, original-compared 1.
+Current counts: untouched 311, understood 103, emu-compared 186, original-compared 1.
 
 ## Game code by cluster (one cluster = one code segment)
 
@@ -43,11 +43,11 @@ Current counts: untouched 335, understood 107, emu-compared 150, original-compar
 - [ ] `1000:02ce` FUN_1000_02ce · depth 7 · 67 B · 37 lines · **untouched**
 - [ ] `1000:0000` entry · depth 16 · 264 B · 262 lines · int 1a,21 · **untouched**
 
-### Cluster 1062: 9 functions, 4 understood or later, 0 compared
+### Cluster 1062: 9 functions, 4 understood or later, 1 compared
 
 - [ ] `1062:007f` FUN_1062_007f · depth 1 · 118 B · 12 lines · **untouched**
 - [ ] `1062:00f6` FUN_1062_00f6 · depth 1 · 52 B · 7 lines · **untouched**
-- [ ] `1062:01a1` inferred_cursor_show_wrapper · depth 2 · 32 B · 7 lines · **understood** — Step 29: cursor show/hide wrapper (only if DS:5DA8==1 and DS:5DA6 bit0); hooked, args compared
+- [x] `1062:01a1` inferred_cursor_show_wrapper · depth 2 · 32 B · 7 lines · **emu-compared** — Step 29: cursor show/hide wrapper (only if DS:5DA8==1 and DS:5DA6 bit0); hooked, args compared | Step 30: contracts/input_layer.md; emu-compared; see re/emu_scenestart_result.txt: wrapper, only if DS:5DA8 == 1 and DS:5DA6 bit 0
 - [ ] `1062:012b` FUN_1062_012b · depth 4 · 117 B · 24 lines · **untouched**
 - [ ] `1062:005d` FUN_1062_005d · depth 9 · 33 B · 7 lines · **untouched**
 - [ ] `1062:0587` FUN_1062_0587 · depth 10 · 103 B · 13 lines · **untouched**
@@ -55,12 +55,12 @@ Current counts: untouched 335, understood 107, emu-compared 150, original-compar
 - [ ] `1062:05ef` inferred_init_resident_resources · depth 14 · 996 B · 105 lines · **understood** — contracts/1062_05ef.md; loads RES.PAK 0-9, needs EMS
 - [ ] `1062:09d4` inferred_main · depth 15 · 683 B · 90 lines · **understood** — outline only: contracts/1062_09d4.md
 
-### Cluster 112a: 32 functions, 3 understood or later, 0 compared
+### Cluster 112a: 32 functions, 9 understood or later, 8 compared
 
-- [ ] `112a:0006` FUN_112a_0006 · depth 0 · 21 B · 10 lines · **untouched**
+- [x] `112a:0006` inferred_wait_inputs_released · depth 0 · 21 B · 10 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared (whole DS + call log); see re/emu_verbs_result.txt: three spin loops on DS:5A0C, 5A06, 5A04; run for real with scripted releases
 - [ ] `112a:01f5` FUN_112a_01f5 · depth 0 · 1 B · 25 lines · **untouched**
-- [ ] `112a:2788` FUN_112a_2788 · depth 0 · 81 B · 13 lines · **untouched**
-- [ ] `112a:38ce` FUN_112a_38ce · depth 0 · 37 B · 8 lines · **untouched**
+- [x] `112a:2788` inferred_use_inventory_item · depth 0 · 81 B · 13 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared (whole DS + call log); see re/emu_verbs_result.txt: flags 2->1, selected item -> 2
+- [x] `112a:38ce` inferred_enable_all_item_flags · depth 0 · 37 B · 8 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared (whole DS + call log); see re/emu_verbs_result.txt: DS:392A[0..255] := 1
 - [ ] `112a:0716` FUN_112a_0716 · depth 1 · 310 B · 45 lines · **untouched**
 - [ ] `112a:001c` FUN_112a_001c · depth 2 · 61 B · 14 lines · **untouched**
 - [ ] `112a:00c0` FUN_112a_00c0 · depth 2 · 308 B · 28 lines · **untouched**
@@ -71,7 +71,7 @@ Current counts: untouched 335, understood 107, emu-compared 150, original-compar
 - [ ] `112a:31be` FUN_112a_31be · depth 2 · 291 B · 21 lines · **untouched**
 - [ ] `112a:005a` FUN_112a_005a · depth 3 · 101 B · 15 lines · **untouched**
 - [ ] `112a:0329` inferred_select_language_load_ui_text · depth 3 · 119 B · 16 lines · **understood** — patches letter DS:6F3[lang] (T E S D I = French English Spanish German Italian, DS:564) into the CC4 name template DS:423A, loads tables 0 (DS:60D0, 1000 B) and 1 (DS:60C8, 2200 B)
-- [ ] `112a:04c7` FUN_112a_04c7 · depth 3 · 161 B · 21 lines · **untouched**
+- [x] `112a:04c7` inferred_verb_bar_redraw · depth 3 · 161 B · 21 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared (whole DS + call log); see re/emu_verbs_result.txt: redraw verb bar; endless loop in the original if flag 0 <= 0 (never reached in play)
 - [ ] `112a:1527` FUN_112a_1527 · depth 3 · 686 B · 1 lines · **untouched**
 - [ ] `112a:2184` FUN_112a_2184 · depth 3 · 532 B · 77 lines · **untouched**
 - [ ] `112a:2399` FUN_112a_2399 · depth 3 · 193 B · 26 lines · **untouched**
@@ -79,16 +79,16 @@ Current counts: untouched 335, understood 107, emu-compared 150, original-compar
 - [ ] `112a:32e2` FUN_112a_32e2 · depth 3 · 1244 B · 147 lines · **untouched**
 - [ ] `112a:0569` FUN_112a_0569 · depth 4 · 428 B · 384 lines · **untouched**
 - [ ] `112a:245b` FUN_112a_245b · depth 4 · 97 B · 18 lines · **untouched**
-- [ ] `112a:37bf` FUN_112a_37bf · depth 4 · 179 B · 21 lines · **untouched**
+- [x] `112a:37bf` inferred_map_gate · depth 4 · 179 B · 21 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared (whole DS + call log); see re/emu_verbs_result.txt: opens map screen 32e2 in chapter 0 scenes 0-16h,1E-34h,3C-52h and chapter 6 scenes 0-16h when nothing blocks; AX at exit undefined
 - [ ] `112a:17d6` FUN_112a_17d6 · depth 5 · 1735 B · 1 lines · **untouched**
 - [ ] `112a:2998` FUN_112a_2998 · depth 5 · 1128 B · 189 lines · **untouched**
 - [ ] `112a:0cac` FUN_112a_0cac · depth 11 · 1010 B · 137 lines · **untouched**
 - [ ] `112a:109f` FUN_112a_109f · depth 11 · 1159 B · 157 lines · **untouched**
 - [ ] `112a:24bd` FUN_112a_24bd · depth 11 · 714 B · 124 lines · **untouched**
 - [ ] `112a:1e9e` FUN_112a_1e9e · depth 12 · 741 B · 1 lines · **untouched**
-- [ ] `112a:3873` FUN_112a_3873 · depth 12 · 90 B · 21 lines · **untouched**
-- [ ] `112a:2e01` inferred_verb_popup · depth 13 · 956 B · 1 lines · **understood** — Step 28 (contracts/actors.md): 7-verb popup (DS:562 = verb): left click sets the verb flag (verb0 DS:60E4, verb1 DS:60DA, verb3 DS:60E2) or opens a menu; read only
-- [ ] `112a:38f4` inferred_ingame_key_dispatch · depth 14 · 336 B · 1000 lines · **understood** — Step 28 (contracts/actors.md): scan code dispatch: T -> DS:60E4, G -> DS:60DA, L -> DS:60E2, Tab / right button -> verb popup 112a:2e01; read only
+- [x] `112a:3873` inferred_fix_selected_item · depth 12 · 90 B · 21 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared (whole DS + call log); see re/emu_verbs_result.txt: step selection back to a flag >= 1; flag 0 == 2 opens 24bd
+- [x] `112a:2e01` inferred_verb_popup · depth 13 · 956 B · 1 lines · **emu-compared** — Step 28 (contracts/actors.md): 7-verb popup (DS:562 = verb): left click sets the verb flag (verb0 DS:60E4, verb1 DS:60DA, verb3 DS:60E2) or opens a menu; read only | Step 30: contracts/input_layer.md; emu-compared (whole DS + call log); see re/emu_verbs_result.txt: verb popup, 7 verbs T G U L O M D, arrows move selection and shift the mouse, right button / Esc / Tab leave; stubs for the verb screens
+- [x] `112a:38f4` inferred_ingame_key_dispatch · depth 14 · 336 B · 1000 lines · **emu-compared** — Step 28 (contracts/actors.md): scan code dispatch: T -> DS:60E4, G -> DS:60DA, L -> DS:60E2, Tab / right button -> verb popup 112a:2e01; read only | Step 30: contracts/input_layer.md; emu-compared (whole DS + call log); see re/emu_verbs_result.txt: key dispatcher, includes code word C T H U L H U -> text DS:9E3 'Test OK' at (10,10); keys T G L U I O P Enter D M(27) Tab. 3x6000 + sequence test, wrong models caught
 
 ### Cluster 14ce: 10 functions, 7 understood or later, 3 compared
 
@@ -138,7 +138,7 @@ Current counts: untouched 335, understood 107, emu-compared 150, original-compar
 - [ ] `1617:0103` FUN_1617_0103 · depth 3 · 369 B · 49 lines · **untouched**
 - [ ] `1617:0275` FUN_1617_0275 · depth 3 · 1290 B · 206 lines · **untouched**
 
-### Cluster 168f: 67 functions, 42 understood or later, 33 compared
+### Cluster 168f: 67 functions, 43 understood or later, 34 compared
 
 - [x] `168f:0000` inferred_frame_pace_wait · depth 0 · 28 B · 8 lines · **emu-compared** — Step 29: waits DS:0190 >= 0x23/(DS:2E12+8), clears it; run inside 12f1 test
 - [x] `168f:001d` confirmed_swap_words · depth 0 · 39 B · 8 lines · **emu-compared** — Step 28 (contracts/actors.md): swap two words
@@ -182,9 +182,9 @@ Current counts: untouched 335, understood 107, emu-compared 150, original-compar
 - [ ] `168f:0c66` FUN_168f_0c66 · depth 2 · 20 B · 6 lines · **untouched**
 - [ ] `168f:0c7b` FUN_168f_0c7b · depth 2 · 34 B · 9 lines · **untouched**
 - [ ] `168f:0ea1` FUN_168f_0ea1 · depth 2 · 152 B · 14 lines · **untouched**
-- [ ] `168f:1f9f` FUN_168f_1f9f · depth 2 · 40 B · 15 lines · **untouched**
+- [ ] `168f:1f9f` inferred_dismiss_text · depth 2 · 40 B · 15 lines · **understood** — Step 30: DS:60C4 := 1, 3D50 := 0, 1f04:01d4, wait for button/key release
 - [x] `168f:0f68` confirmed_actor_set_anim · depth 3 · 112 B · 24 lines · **emu-compared** — Step 28 (contracts/actors.md): frame count, frame 0, anim index, hold flag 0xFF
-- [ ] `168f:1f2e` inferred_depth_list_insert_actors · depth 3 · 68 B · 13 lines · **understood** — Step 22: for each of 11 actor records with +0x1A and +0x32 set calls 168f:08c6(record y, n); not run directly
+- [x] `168f:1f2e` inferred_depth_list_insert_actors · depth 3 · 68 B · 13 lines · **emu-compared** — Step 22: for each of 11 actor records with +0x1A and +0x32 set calls 168f:08c6(record y, n); not run directly | Step 30: contracts/input_layer.md; emu-compared; see re/emu_scenestart_result.txt: actors into depth list: 18000/18000 with the real insert
 - [x] `168f:2100` inferred_player_controller · depth 3 · 718 B · 1 lines · **emu-compared** — Step 28 (contracts/actors.md): player input: keyboard direction bits DS:5A04, mouse via 168f:2031, cursor arrows, sets actor 0 mode/direction; read, not run | Step 29: contracts/168f_2100.md. Keys/mouse -> 6098 dir; left button HELD steers like an arrow key (no walk-to-click); turn via 416E then mode 4. emu 6000/6000 x3 seeds whole DS + outside-call log. comet-agrees except mouse reference y (see 2031).
 - [x] `168f:0fd9` inferred_actor_init · depth 4 · 178 B · 29 lines · **emu-compared** — Step 28 (contracts/actors.md): zero record, +4 mode, +0x15=4 +0x16=2, +0x1A=0xA; read, not run | Step 29: emu 6000/6000 whole DS
 - [x] `168f:120d` confirmed_actor_step_anim · depth 4 · 227 B · 42 lines · **emu-compared** — Step 28 (contracts/actors.md): per-tick frame advance (mode-1 records wait for the step counter)
@@ -284,7 +284,7 @@ Current counts: untouched 335, understood 107, emu-compared 150, original-compar
 - [ ] `18dd:084e` inferred_op_4d_music · depth 11 · 42 B · 13 lines · **understood** — script opcode 0x4D music (b): b==0xFF stop (1d54:002c) else play song b (1d54:006e)
 - [ ] `18dd:1f34` inferred_op_59_dialogue_line · depth 13 · 193 B · 30 lines · **understood** — script opcode 0x59 dialogue_line (bwbb): speech with actor 0xA (see contract)
 
-### Cluster 1b34: 29 functions, 19 understood or later, 11 compared
+### Cluster 1b34: 29 functions, 22 understood or later, 15 compared
 
 - [x] `1b34:03ab` confirmed_text_next_line · depth 0 · 22 B · 11 lines · **emu-compared** — pointer after the next NUL
 - [ ] `1b34:077c` FUN_1b34_077c · depth 0 · 17 B · 7 lines · **untouched**
@@ -300,16 +300,16 @@ Current counts: untouched 335, understood 107, emu-compared 150, original-compar
 - [x] `1b34:1504` confirmed_draw_overlay_element0 · depth 2 · 66 B · 10 lines · **emu-compared** — Step 22: draws element 0 of DS:4212 at 0,0 if command count != 0 (the foreground pieces over the RAW holes); emu_scene.py T1 155/155
 - [ ] `1b34:15f4` FUN_1b34_15f4 · depth 2 · 126 B · 22 lines · **untouched**
 - [x] `1b34:03c2` confirmed_draw_text_block · depth 3 · 192 B · 40 lines · **emu-compared** — <=3 lines, centred (mode 0) or left; pitch DS:45FE (8); returns y; no word wrap in the game: line breaks are NULs in the text
-- [ ] `1b34:0ccd` FUN_1b34_0ccd · depth 3 · 121 B · 18 lines · **untouched**
+- [x] `1b34:0ccd` inferred_scroll_transition · depth 3 · 121 B · 18 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared; see re/emu_scenestart_result.txt: 8 strips of 40 px, arg -1 = new picture from the right
 - [ ] `1b34:0f1e` FUN_1b34_0f1e · depth 3 · 125 B · 26 lines · **untouched**
-- [ ] `1b34:1547` inferred_load_background_raw · depth 3 · 28 B · 7 lines · **understood** — pak_load_entry_into(D0n.PAK DS:4232, entry DS:2E14, DS:5E82) = the 64,000-byte RAW into the background buffer. Read, not run
+- [x] `1b34:1547` inferred_load_background_raw · depth 3 · 28 B · 7 lines · **emu-compared** — pak_load_entry_into(D0n.PAK DS:4232, entry DS:2E14, DS:5E82) = the 64,000-byte RAW into the background buffer. Read, not run | Step 30: contracts/input_layer.md; emu-compared; see re/emu_scenestart_result.txt: 2436:000c(4232,4234,2E14,5E82,5E84) arguments compared
 - [ ] `1b34:1564` inferred_load_background_overlay · depth 3 · 53 B · 11 lines · **understood** — frees DS:4212, loads entry DS:2E14+1 (the Fnn.VA2 of the pair) into DS:4212. Read, not run
 - [ ] `1b34:0b52` inferred_speech_text_tick · depth 4 · 348 B · 60 lines · **understood** — per-tick speech: frame + centred text at speaker (x, y-height-50), duration DS:60C4, text/voice mode DS:568; read, not run
-- [ ] `1b34:0d47` FUN_1b34_0d47 · depth 4 · 10 B · 5 lines · **untouched**
-- [ ] `1b34:0d52` FUN_1b34_0d52 · depth 4 · 9 B · 5 lines · **untouched**
+- [x] `1b34:0d47` inferred_scroll_transition_from_right · depth 4 · 10 B · 5 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared; see re/emu_scenestart_result.txt: 0ccd(-1)
+- [x] `1b34:0d52` inferred_scroll_transition_from_left · depth 4 · 9 B · 5 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared; see re/emu_scenestart_result.txt: 0ccd(0)
 - [ ] `1b34:0f9c` inferred_draw_actor · depth 4 · 284 B · 37 lines · **understood** — Step 22: actor record -> element via anim table, own clip, draw_element; run inside T3 (930 frames identical) but the record+6==2 branch (1b34:0d75) and the 0f1e branch were not exercised
 - [ ] `1b34:159a` inferred_load_background · depth 4 · 89 B · 16 lines · **understood** — clear work screen, 1b34:1547 (RAW -> DS:5E82), 1b34:1564 (VA2 -> DS:4212), copy to screen, draw 1b34:1504, redraw. Called by script opcode 0x3A. Read, not run | Step 22: clear, RAW -> DS:5E82, VA2 -> DS:4212, copy to work screen, 1b34:1504 bakes element 0, copy back: the baked buffer is the finished background (contracts/scene_layers.md)
-- [ ] `1b34:0003` inferred_frame_update_palette_fades · depth 5 · 800 B · 91 lines · **understood** — per-frame: swaps palettes at chapter/scene numbers (FLASHBAK/PALI0/CDINTRO/CTU), runs fade-in/out when DS:6084 = 1/2, else present_frame. Read, not run
+- [ ] `1b34:0003` inferred_frame_flip · depth 5 · 800 B · 91 lines · **understood** — per-frame: swaps palettes at chapter/scene numbers (FLASHBAK/PALI0/CDINTRO/CTU), runs fade-in/out when DS:6084 = 1/2, else present_frame. Read, not run | Step 30: contracts/input_layer.md: end-of-tick present: consumes DS:3D5C (dissolve 2004:0190), zoom modes, fades; read, branches not run
 - [ ] `1b34:078e` inferred_draw_menu_text · depth 5 · 471 B · 58 lines · **understood** — menu rows (DS:4368, 10 B each) built from DS:5E9A texts, drawn left-aligned with 03c2 mode 1; read, not run
 - [x] `1b34:13e5` confirmed_draw_layers · depth 5 · 286 B · 53 lines · **emu-compared** — Step 22: walks the depth list: actors via 1b34:0f9c, overlay pieces via draw_element / bitmap blit; whole frame identical 930/930 (emu_scene.py T3); the 1b34:0f1e tail was not run
 - [ ] `1b34:0966` FUN_1b34_0966 · depth 7 · 491 B · 43 lines · **untouched**
@@ -433,26 +433,26 @@ Current counts: untouched 335, understood 107, emu-compared 150, original-compar
 - [ ] `1fc3:03a6` FUN_1fc3_03a6 · depth 0 · 105 B · 59 lines · **untouched**
 - [x] `1fc3:000a` confirmed_poly_fill · depth 1 · 562 B · 197 lines · **emu-compared**
 
-### Cluster 2004: 18 functions, 3 understood or later, 3 compared
+### Cluster 2004: 18 functions, 11 understood or later, 11 compared
 
 - [ ] `2004:0008` FUN_2004_0008 · depth 0 · 18 B · 4 lines · **untouched**
-- [ ] `2004:001b` FUN_2004_001b · depth 0 · 61 B · 28 lines · **untouched**
-- [ ] `2004:0059` FUN_2004_0059 · depth 0 · 60 B · 31 lines · **untouched**
-- [ ] `2004:0096` FUN_2004_0096 · depth 0 · 70 B · 33 lines · **untouched**
-- [ ] `2004:00dd` FUN_2004_00dd · depth 0 · 72 B · 33 lines · **untouched**
+- [x] `2004:001b` inferred_screen_shift_left · depth 0 · 61 B · 28 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared; see re/emu_scenestart_result.txt: shift work screen left by n
+- [x] `2004:0059` inferred_screen_shift_right · depth 0 · 60 B · 31 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared; see re/emu_scenestart_result.txt: shift right by n (backward MOVSW)
+- [x] `2004:0096` inferred_screen_edge_from_bg_right · depth 0 · 70 B · 33 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared; see re/emu_scenestart_result.txt: (width, off): background columns off.. to the right edge
+- [x] `2004:00dd` inferred_screen_edge_from_bg_left · depth 0 · 72 B · 33 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared; see re/emu_scenestart_result.txt: (width, off): background columns 320-off-width.. to the left edge
 - [x] `2004:0126` confirmed_copy_background_to_screen · depth 0 · 50 B · 33 lines · **emu-compared** — Step 22: DS:5E82 -> work screen DS:59F0 (MOVSW path; MOVSD path read only); emu_scene.py T0 155/155
 - [ ] `2004:01d8` FUN_2004_01d8 · depth 0 · 32 B · 20 lines · **untouched**
 - [ ] `2004:01f9` FUN_2004_01f9 · depth 0 · 60 B · 46 lines · **untouched**
-- [ ] `2004:0236` FUN_2004_0236 · depth 0 · 114 B · 58 lines · **untouched**
-- [ ] `2004:02a9` FUN_2004_02a9 · depth 0 · 120 B · 85 lines · **untouched**
-- [ ] `2004:0322` FUN_2004_0322 · depth 0 · 95 B · 56 lines · **untouched**
+- [x] `2004:0236` inferred_zoom_4x · depth 0 · 114 B · 58 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared; see re/emu_scenestart_result.txt: zoom mode 3, 80x50 window
+- [x] `2004:02a9` inferred_zoom_3x · depth 0 · 120 B · 85 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared; see re/emu_scenestart_result.txt: zoom mode 2, 106x66 window, last two rows black
+- [x] `2004:0322` inferred_zoom_2x · depth 0 · 95 B · 56 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared; see re/emu_scenestart_result.txt: zoom mode 1, 160x100 window, 300x3 centres
 - [ ] `2004:0382` FUN_2004_0382 · depth 0 · 40 B · 20 lines · **untouched**
 - [ ] `2004:03ab` FUN_2004_03ab · depth 0 · 105 B · 21 lines · **untouched**
 - [x] `2004:0415` confirmed_palette_tint_red · depth 0 · 104 B · 30 lines · **emu-compared** — red -> (R+G+B+100)/4 by level/16, green/blue * (16-level)/16; emu_palette.py identical
 - [x] `2004:047e` confirmed_floor_line · depth 0 · 105 B · 74 lines · **emu-compared** — Step 28 (contracts/actors.md): polyline -> floor[x] table; quirk: last byte = x1 low byte if last segment vertical; 557/557 incl. all 257 real walk areas
 - [ ] `2004:04e8` FUN_2004_04e8 · depth 0 · 498 B · 155 lines · **untouched**
 - [ ] `2004:06db` FUN_2004_06db · depth 0 · 34 B · 13 lines · int 21 · **untouched**
-- [ ] `2004:0190` FUN_2004_0190 · depth 1 · 71 B · 30 lines · **untouched**
+- [x] `2004:0190` inferred_dissolve_transition · depth 1 · 71 B · 30 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared; see re/emu_scenestart_result.txt: consumer of DS:3D5C: 7 phases every 7th byte, 2 retrace waits each; comet uses stride 6
 
 ### Cluster 2073: 4 functions, 4 understood or later, 4 compared
 
@@ -528,20 +528,28 @@ Current counts: untouched 335, understood 107, emu-compared 150, original-compar
 - [ ] `2238:004e` FUN_2238_004e · depth 0 · 12 B · 8 lines · int 67 · **untouched**
 - [ ] `2238:005b` FUN_2238_005b · depth 0 · 18 B · 7 lines · int 67 · **untouched**
 
-### Cluster 223e: 5 functions, 0 understood or later, 0 compared
+### Cluster 223e: 10 functions, 10 understood or later, 10 compared
 
-- [ ] `223e:02d3` FUN_223e_02d3 · depth 0 · 41 B · 17 lines · **untouched**
-- [ ] `223e:0365` FUN_223e_0365 · depth 0 · 14 B · 7 lines · int 21 · **untouched**
-- [ ] `223e:0427` FUN_223e_0427 · depth 0 · 24 B · 13 lines · **untouched**
-- [ ] `223e:0303` FUN_223e_0303 · depth 2 · 48 B · 14 lines · int 21 · **untouched**
-- [ ] `223e:0334` FUN_223e_0334 · depth 3 · 48 B · 12 lines · int 33 · **untouched**
+- [x] `223e:01d4` inferred_keyboard_isr · depth 0 · 223 B · 0 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared (whole DS + call log); see re/emu_input_result.txt: keyboard ISR INT 9: key table cs:000E types 1-4, translate table cs:0144 when DS:5A20, last key DS:5A06 cleared by any release, Ctrl+Alt+Del -> FFFF:0000, chain via 5A0A. 18000/18000, 7 wrong models caught
+- [x] `223e:02d3` inferred_key_table_install · depth 0 · 41 B · 17 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared (whole DS + call log); see re/emu_input_result.txt: installs (scan, word) triplets from a far pointer up to scan 0; CD game installs only 4 arrow keys from DS:B4
+- [x] `223e:0365` inferred_keyboard_hook_remove · depth 0 · 14 B · 7 lines · int 21 · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared (whole DS + call log); see re/emu_input_result.txt: restore INT 9 vector
+- [x] `223e:0374` inferred_key_cursor_hook · depth 0 · 13 B · 0 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared (whole DS + call log); see re/emu_input_result.txt: timer hook, keys move the cursor (dead in the CD game: no type-2 key installed)
+- [x] `223e:0381` inferred_key_cursor_step · depth 0 · 43 B · 0 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared (whole DS + call log); see re/emu_input_result.txt: helper of 0374
+- [x] `223e:03ac` inferred_cursor_clamp · depth 0 · 59 B · 0 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared (whole DS + call log); see re/emu_input_result.txt: clamp DS:5A14/16 to 0..319 / 0..199 if DS:5A10
+- [x] `223e:03e7` inferred_mouse_poll_hook · depth 0 · 64 B · 0 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared (whole DS + call log); see re/emu_input_result.txt: timer hook: INT 33h fn 3 buttons -> DS:5A0C (0,2,1,3) and 5A02 bit 7; fn 0Bh motion -> 5A14/16
+- [x] `223e:0427` inferred_key_table_clear · depth 0 · 24 B · 13 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared (whole DS + call log); see re/emu_input_result.txt: zero cs:000E..010D
+- [x] `223e:0303` inferred_keyboard_hook_install · depth 2 · 48 B · 14 lines · int 21 · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared (whole DS + call log); see re/emu_input_result.txt: timer hook 0374, save INT 9, install 01d4
+- [x] `223e:0334` inferred_input_init · depth 3 · 48 B · 12 lines · int 33 · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared (whole DS + call log); see re/emu_input_result.txt: INT 33h presence (vector not null, first byte != CF) -> reset + mouse timer hook 03e7; then always 0303
 
-### Cluster 2282: 4 functions, 3 understood or later, 0 compared
+### Cluster 2282: 7 functions, 7 understood or later, 4 compared
 
-- [ ] `2282:041b` inferred_cursor_set_shape · depth 0 · 104 B · 42 lines · **understood** — Step 29: cursor shape select (0xFF none, 0 = far pointer arg copied into the cursor, n = DS:5978 table); hooked, args compared
-- [ ] `2282:0650` FUN_2282_0650 · depth 0 · 56 B · 32 lines · **untouched**
-- [ ] `2282:0485` inferred_cursor_show_hide · depth 1 · 103 B · 18 lines · **understood** — b==0 show at mouse pos, else hide
-- [ ] `2282:04ed` inferred_cursor_install_hooks · depth 2 · 66 B · 12 lines · **understood** — software cursor: pre/post flip hooks 2282:0530/0543
+- [x] `2282:041b` inferred_cursor_set_shape · depth 0 · 104 B · 42 lines · **emu-compared** — Step 29: cursor shape select (0xFF none, 0 = far pointer arg copied into the cursor, n = DS:5978 table); hooked, args compared | Step 30: contracts/input_layer.md; emu-compared; see re/emu_scenestart_result.txt: cursor set shape (returns old pointer in DX:AX; idx 0 copies 256 words to cs:21B)
+- [ ] `2282:0530` (no Ghidra function) · depth 0 · 19 B · 0 lines · **understood** — Step 30: contracts/input_layer.md: cursor hooks / timer draw, read not run
+- [ ] `2282:0543` (no Ghidra function) · depth 0 · 60 B · 0 lines · **understood** — Step 30: contracts/input_layer.md: cursor hooks / timer draw, read not run
+- [x] `2282:0650` inferred_cursor_restore_background · depth 0 · 56 B · 32 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared; see re/emu_scenestart_result.txt: put the saved 16x16 pixels back
+- [ ] `2282:06e7` inferred_cursor_timer_draw · depth 0 · 175 B · 0 lines · **understood** — Step 30: contracts/input_layer.md: cursor hooks / timer draw, read not run
+- [x] `2282:0485` inferred_cursor_show_hide · depth 1 · 103 B · 18 lines · **emu-compared** — b==0 show at mouse pos, else hide | Step 30: contracts/input_layer.md; emu-compared; see re/emu_scenestart_result.txt: segment word 0 = show, non-zero = hide (restores saved pixels via 0650)
+- [x] `2282:04ed` inferred_cursor_install_hooks · depth 2 · 66 B · 12 lines · **emu-compared** — software cursor: pre/post flip hooks 2282:0530/0543 | Step 30: contracts/input_layer.md; emu-compared; see re/emu_scenestart_result.txt: install cursor timer hook 06e7, DS:5A22/26 hooks 0530/0543
 
 ### Cluster 2307: 1 functions, 1 understood or later, 0 compared
 

@@ -780,6 +780,43 @@ but nothing yet has been compared with the real game running.
 
 **What is next.** Read the verb popup and key handler, the keyboard interrupt, and the scene-start helpers; read the zoom effect; then use the verified input and placement in the engine port.
 
+*Correction 25 Nov 2026 (Step 30):* the space bar is not an action key in the CD game; the key table the program file holds is overwritten at start-up by one with only the four arrow keys. The controller model is still exact, only the meaning of that bit was wrong. See Step 30.
+
+---
+
+## Step 30: Keys, mouse and the verb menu: the input layer (25 Nov)
+
+**Question.** Step 29 showed what the hero does with a key or a mouse press, but not how the press gets there. Who reads the keyboard and the mouse, what exactly arrives in the variables the player controller reads, and what is the small "verb popup" (talk, take, look...) that opens with Tab or the right mouse button? And what happens when a new scene starts: the screen slide, the dissolve, the zoom?
+
+**What we did.**
+- Read the keyboard interrupt (a tiny routine the PC calls by itself whenever a key goes down or up) and the table it uses to turn a key into an action. The first reading of that table was done from the bytes stored in the program file, so I wrote it down as "this is the table". Then I looked for who fills it while the game runs and found that the game first wipes the table and installs a very small one from its own data. That reading therefore had to be corrected (see below).
+- Read the mouse routine (a timer routine that asks the mouse driver for buttons and for "how far did you move since last time") and the older "keys move the cursor" routine that sits next to it.
+- Wrote a Python copy of each routine, and ran the **real** routines in the emulator with pretend interrupts, a pretend mouse driver and pretend keyboard hardware, thousands of times on random states, comparing the *whole* working memory plus every call to the outside. A routine that waits for keys to be released was run for real too, with a script that "releases the keys" after a random time, and the number of loop turns had to match as well.
+- Did the same for the key dispatcher (the routine that turns the last key into a game action), the verb popup (the pop-up bar of seven commands), the routines it uses, the screen slide, the zoom, the dissolve and the software mouse cursor. For the popup the "frame show" call is where my test slips in mouse moves and key presses, the same ones for the real code and for my copy.
+- Broke my copies on purpose in 21 different ways to be sure the tests can fail; each break was caught.
+- Only afterwards read the old engine's code and compared it, with numbers, using the real data of the game (the scripts, the tables).
+
+**What we learned.**
+- The game does **not** use the space bar as an action key (my earlier note said it did). The game installs exactly four keys in the table: the four arrows. Everything else is just "the last key pressed", and releasing *any* key clears it. The letters the game reacts to are chosen by their place on a French keyboard; on other keyboards the game translates the three keys that differ (A/Q, W/Z, M/;).
+- The key dispatcher works one key at a time: T and G and L set the three "click flags" the scripts test (talk, take, look); U uses the selected inventory item; O, I, D and M open other screens (inventory, journal, main menu, map); Tab or the right mouse button opens the verb popup; P and Enter do something with the text or the pause. The map only opens in some chapters and scenes.
+- **A hidden code word**: typing C T H U L H U one after the other and then waiting one tick makes the game print the words "Test OK" at the top left. Nothing else visible happens in that routine. It looks like a leftover from development.
+- The verb popup has seven commands (talk, take, use, look, inventory, map, menu). The mouse chooses by pointing, the left and right arrows move the choice and move the mouse pointer along, a click or the matching letter runs the command, the right button or Tab or Esc closes it. It closes by itself when a command like the inventory or the map returns.
+- A tiny thing in the original that never matters: the routine that redraws the verb bar would loop forever if the very first inventory slot were not "present". It never is, so the game never hangs.
+- A new scene coming in from the left or right slides in in eight strips of 40 pixels; from above or below it dissolves in seven steps (every seventh pixel at a time). That settled the question from Step 29 about the "fade flag": the routine that ends every game tick looks at it and runs the dissolve. The zoom effect (used 30 times in the game's scripts) cuts a window out of the picture around a point and magnifies it two, three or four times.
+- The mouse pointer on screen is drawn by the game itself (not by DOS): it saves the pixels under it, draws a small shape and puts the pixels back later. The routines that hide and show it are called around every direct drawing.
+- The old engine agrees on the table that turns arrow keys into a walking direction (all 16 combinations), on the strip width of the slide and on which letters do what. It differs in measured ways: it remembers only one arrow key at a time, its hit test for the verb bar is one pixel stricter on every border, the popup moves the mouse to the middle of the chosen command instead of keeping its place, its zoom picks the wrong window (it forgets to subtract half the window) and writes the result in the wrong rows, and its dissolve steps by six instead of seven. It has no code word, and the command bar itself is not in the reference code at all.
+
+**Dead ends and slips.**
+- The first test of the keyboard routine "failed" on everything: not because of the routine, but because my test put the harness's own stack inside the memory area being compared. After that I only compared the area the game really owns. The same problem showed up once more later (one popup test wandered into the stack area through a random index) and I fixed the test, not the model.
+- A test of the reset key combination crashed the emulator: jumping to the PC's restart address ran off into nothing. I put a stop instruction there.
+- My first copy of the cursor routine forgot that one of its paths overwrites the returned value with the code segment; the comparison of returned values found it.
+- The first version of the verb-bar test hit the endless loop above in a third of the runs; I counted those as "both hang" (the real code really hung each time) instead of leaving them out silently, and made the fuzzing produce fewer of them.
+- A test of the slide primitives failed for positions where the source runs past the end of a 64 KB block; that never happens in the game (the largest use ends exactly at the edge), so the test only uses real ranges and says so.
+
+**Not certain.** Which label is printed on the key for the map: I assume M, because all other action keys are letters and the old engine uses M. The screens behind inventory, journal, main menu, map and pause were not read; the popup test replaces them with pretend routines, so only the moment and the arguments of the calls are verified. The drawing of the mouse pointer (how its shape is stored and painted) was read but not run, and the tick-ending routine was read, not run, in its palette and fade branches. Nothing was seen in the running original. Details: `re/contracts/input_layer.md`, results `re/emu_input_result.txt`, `re/emu_verbs_result.txt`, `re/emu_scenestart_result.txt`, `re/emu_input_mutation_result.txt`, comparison `re/comet_input_compare_result.txt`.
+
+**What is next.** Read the screens the dispatcher opens (inventory, journal, main menu, map, pause) and the pointer drawing, then run the end-of-tick routine with its palette branches; after that the engine port can take the input layer, the popup and the transitions as verified.
+
 ---
 
 ## Template for the next steps
