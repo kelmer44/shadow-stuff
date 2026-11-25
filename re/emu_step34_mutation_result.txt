@@ -1,0 +1,40 @@
+emu_step34_clip.py MUT=1: CAUGHT  seed 7: 130/150 identical (whole data segment, far memory, ordered call log); MUT=1
+emu_step34_clip.py MUT=2: CAUGHT  seed 7: 110/150 identical (whole data segment, far memory, ordered call log); MUT=2
+emu_step34_clip.py MUT=3: CAUGHT  seed 7: 145/150 identical (whole data segment, far memory, ordered call log); MUT=3
+emu_step34_clip.py MUT=4: CAUGHT  seed 7: 110/150 identical (whole data segment, far memory, ordered call log); MUT=4
+emu_step34_clip.py MUT=5: CAUGHT  seed 7: 140/150 identical (whole data segment, far memory, ordered call log); MUT=5
+emu_step34_clip.py MUT=6: CAUGHT  seed 7: 0/150 identical (whole data segment, far memory, ordered call log); MUT=6
+emu_step34_clip.py MUT=7: CAUGHT  seed 7: 105/150 identical (whole data segment, far memory, ordered call log); MUT=7
+emu_step34_clip.py MUT=8: CAUGHT  seed 7: 148/150 identical (whole data segment, far memory, ordered call log); MUT=8
+emu_step34_clip.py MUT=9: CAUGHT  seed 7: 111/150 identical (whole data segment, far memory, ordered call log); MUT=9
+emu_step34_clip.py MUT=10: CAUGHT  seed 7: 141/150 identical (whole data segment, far memory, ordered call log); MUT=10
+emu_step34_clip.py MUT=11: CAUGHT  seed 7: 127/150 identical (whole data segment, far memory, ordered call log); MUT=11
+emu_step34_clip.py MUT=12: CAUGHT  seed 7: 139/150 identical (whole data segment, far memory, ordered call log); MUT=12
+emu_step34_clip.py MUT=13: CAUGHT  seed 7: 89/150 identical (whole data segment, far memory, ordered call log); MUT=13
+emu_step34_clip.py MUT=14: CAUGHT  seed 7: 135/150 identical (whole data segment, far memory, ordered call log); MUT=14
+emu_step34_clip.py MUT=15: CAUGHT  seed 7: 122/150 identical (whole data segment, far memory, ordered call log); MUT=15
+emu_step34_clip.py MUT=16: CAUGHT  seed 7: 93/150 identical (whole data segment, far memory, ordered call log); MUT=16
+emu_step34_clip.py MUT=17: CAUGHT  seed 7: 139/150 identical (whole data segment, far memory, ordered call log); MUT=17
+emu_step34_clip_real.py MUT=21: CAUGHT  [ 0] SHADOW/R00.CC4 scene 3 script 4 @ 354: A00#38 TOCK.VA2 anim 1 w=0x7d00 reps 3: 18 frames, 0 not renderable by the model, 0 different; plays [4, 10, 16]  (0.4s)
+emu_step34_clip_real.py MUT=22: CAUGHT  [ 5] SHADOW/R00.CC4 scene 12 script 4 @ 1041: A00#25 TAKEBAT.VA anim 0 w=0x0 reps 1: 18 frames, 0 not renderable by the model, 0 different; plays []  (0.3s)
+emu_step34_clip_real.py MUT=23: CAUGHT  [ 0] SHADOW/R00.CC4 scene 3 script 4 @ 354: A00#38 TOCK.VA2 anim 1 w=0x7d00 reps 3: 18 frames, 0 not renderable by the model, 1 different; plays [4, 10, 16]  (0.4s)
+emu_step34_menu.py MUT=1: CAUGHT  seed 5: housekeeping 3/150, speech_t
+emu_step34_menu.py MUT=2: CAUGHT  seed 5: housekeeping 150/150, speech
+emu_step34_menu.py MUT=3: CAUGHT  seed 5: housekeeping 150/150, speech
+emu_step34_menu.py MUT=4: CAUGHT  seed 5: housekeeping 150/150, speech
+emu_step34_menu.py MUT=5: CAUGHT  seed 5: housekeeping 150/150, speech
+emu_step34_menu.py MUT=6: CAUGHT  seed 5: housekeeping 150/150, speech
+emu_step34_menu.py MUT=7: CAUGHT  seed 5: housekeeping 150/150, speech
+emu_step34_menu.py MUT=8: CAUGHT  seed 5: housekeeping 150/150, speech
+emu_step34_menu.py MUT=9: CAUGHT  seed 5: housekeeping 150/150, speech
+emu_step34_menu.py MUT=10: CAUGHT  seed 5: housekeeping 150/150, speec
+emu_step34_menu.py MUT=11: CAUGHT  seed 5: housekeeping 150/150, speec
+emu_step34_menu.py MUT=12: CAUGHT  seed 5: housekeeping 150/150, speec
+emu_step34_menu.py MUT=13: CAUGHT  seed 5: housekeeping 150/150, speec
+emu_step34_menu.py MUT=14: CAUGHT  seed 5: housekeeping 150/150, speec
+emu_step34_menu.py MUT=15: CAUGHT  seed 5: housekeeping 150/150, speec
+emu_step34_menu.py MUT=16: CAUGHT  seed 5: housekeeping 150/150, speec
+emu_step34_menu.py MUT=17: CAUGHT  seed 5: housekeeping 150/150, speec
+emu_step34_loader.py MUT=31: CAUGHT  [0/16] D00.PAK pair 0 (0s)
+emu_step34_loader.py MUT=32: CAUGHT  [0/16] D00.PAK pair 0 (0s)
+emu_step34_loader.py MUT=33: CAUGHT  [0/16] D00.PAK pair 0 (0s)

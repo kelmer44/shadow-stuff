@@ -3,23 +3,23 @@
 Generated from `ledger.json` by `tools/make_checklist.py`. Update with `tools/mark.py` (see its docstring); never edit by hand.
 `[x]` means a reference implementation exists (so far the Python tools in `re/tools/`; later the engine C++) **and** it was compared with the original code. The status says how far a function got: untouched < decompiled < understood < ported < emu-compared < original-compared (`replaced` = a ScummVM service covers it). Names: `confirmed_` = two independent proofs, `inferred_` = read from code.
 
-## Overall (game code: 602 functions)
+## Overall (game code: 672 functions)
 
 | Stage | Count | Share |
 |---|---|---|
-| untouched or later | 602 | 100% |
-| decompiled or later | 342 | 56% |
-| understood or later | 342 | 56% |
-| ported or later | 245 | 40% |
-| emu-compared or later | 245 | 40% |
+| untouched or later | 672 | 100% |
+| decompiled or later | 452 | 67% |
+| understood or later | 452 | 67% |
+| ported or later | 406 | 60% |
+| emu-compared or later | 406 | 60% |
 | original-compared or later | 1 | 0% |
 | replaced by a ScummVM service | 0 | |
 
-Current counts: untouched 260, understood 97, emu-compared 244, original-compared 1.
+Current counts: untouched 220, understood 46, emu-compared 405, original-compared 1.
 
 ## Game code by cluster (one cluster = one code segment)
 
-### Cluster 1000: 21 functions, 0 understood or later, 0 compared
+### Cluster 1000: 21 functions, 4 understood or later, 4 compared
 
 - [ ] `1000:012f` FUN_1000_012f · depth 0 · 66 B · 26 lines · int 21 · **untouched**
 - [ ] `1000:0172` FUN_1000_0172 · depth 0 · 44 B · 13 lines · int 21 · **untouched**
@@ -27,15 +27,15 @@ Current counts: untouched 260, understood 97, emu-compared 244, original-compare
 - [ ] `1000:01a6` FUN_1000_01a6 · depth 0 · 0 B · 4 lines · **untouched**
 - [ ] `1000:01a7` FUN_1000_01a7 · depth 0 · 7 B · 7 lines · int 21 · **untouched**
 - [ ] `1000:025e` FUN_1000_025e · depth 0 · 39 B · 25 lines · **untouched**
-- [ ] `1000:0312` FUN_1000_0312 · depth 0 · 130 B · 30 lines · **untouched**
+- [x] `1000:0312` FUN_1000_0312 · depth 0 · 130 B · 30 lines · **emu-compared** — Step 34: C far-pointer / long-shift helpers run for real in 168f:0528 / 055d (clip tests)
 - [ ] `1000:03a6` FUN_1000_03a6 · depth 0 · 27 B · 6 lines · **untouched**
 - [ ] `1000:03d2` FUN_1000_03d2 · depth 0 · 29 B · 6 lines · **untouched**
 - [ ] `1000:03f0` FUN_1000_03f0 · depth 0 · 32 B · 5 lines · **untouched**
-- [ ] `1000:0411` FUN_1000_0411 · depth 0 · 24 B · 6 lines · **untouched**
+- [x] `1000:0411` confirmed_crt_long_multiply · depth 0 · 24 B · 6 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds): contracts/slots_exit.md: C long multiply (run inside the wipe and the script tests)
 - [ ] `1000:044d` FUN_1000_044d · depth 0 · 0 B · 7 lines · **untouched**
-- [ ] `1000:0451` FUN_1000_0451 · depth 0 · 161 B · 54 lines · **untouched**
+- [x] `1000:0451` confirmed_crt_long_divide · depth 0 · 161 B · 54 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds): contracts/slots_exit.md: C signed long divide (run inside the wipe)
 - [ ] `1000:04f4` FUN_1000_04f4 · depth 0 · 29 B · 10 lines · **untouched**
-- [ ] `1000:0512` FUN_1000_0512 · depth 0 · 30 B · 9 lines · **untouched**
+- [x] `1000:0512` FUN_1000_0512 · depth 0 · 30 B · 9 lines · **emu-compared** — Step 34: C far-pointer / long-shift helpers run for real in 168f:0528 / 055d (clip tests)
 - [ ] `1000:0550` FUN_1000_0550 · depth 0 · 25 B · 30 lines · **untouched**
 - [ ] `1000:01d0` FUN_1000_01d0 · depth 1 · 249 B · 109 lines · **untouched**
 - [ ] `1000:0570` FUN_1000_0570 · depth 1 · 176 B · 71 lines · int 21 · **untouched**
@@ -138,15 +138,15 @@ Current counts: untouched 260, understood 97, emu-compared 244, original-compare
 - [ ] `1617:0103` FUN_1617_0103 · depth 3 · 369 B · 49 lines · **untouched**
 - [ ] `1617:0275` FUN_1617_0275 · depth 3 · 1290 B · 206 lines · **untouched**
 
-### Cluster 168f: 67 functions, 45 understood or later, 35 compared
+### Cluster 168f: 67 functions, 64 understood or later, 56 compared
 
 - [x] `168f:0000` inferred_frame_pace_wait · depth 0 · 28 B · 8 lines · **emu-compared** — Step 29: waits DS:0190 >= 0x23/(DS:2E12+8), clears it; run inside 12f1 test | Step 32 re-run (emu_pace): 35/(speed+8) ticks of the 60.0011 Hz timer; contracts/pacing.md
 - [x] `168f:001d` confirmed_swap_words · depth 0 · 39 B · 8 lines · **emu-compared** — Step 28 (contracts/actors.md): swap two words
-- [ ] `168f:0045` FUN_168f_0045 · depth 0 · 67 B · 18 lines · **untouched**
-- [ ] `168f:0089` FUN_168f_0089 · depth 0 · 63 B · 16 lines · **untouched**
-- [ ] `168f:00c9` FUN_168f_00c9 · depth 0 · 60 B · 14 lines · **untouched**
-- [ ] `168f:038b` FUN_168f_038b · depth 0 · 58 B · 16 lines · **untouched**
-- [ ] `168f:03c6` FUN_168f_03c6 · depth 0 · 73 B · 16 lines · **untouched**
+- [x] `168f:0045` confirmed_slot_find · depth 0 · 67 B · 18 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds): contracts/slots_exit.md: slot table DS:3286 (20 x 6 bytes: kind, id, far pointer): index of the slot with this kind and id, 0xFFFF if none; kind and id compared as sign-extended bytes (ids >= 0x80 never match)
+- [x] `168f:0089` confirmed_slot_in_use_by_actor · depth 0 · 63 B · 16 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds): contracts/slots_exit.md: 1 if any of the 11 actors has +0xB == slot and +0x1A != 0 (it is using the slot)
+- [x] `168f:00c9` confirmed_slot_unlink_actors · depth 0 · 60 B · 14 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds): contracts/slots_exit.md: actors 1..10 that use the slot: +0xB := 0xFF, +0x1A := 0
+- [x] `168f:038b` confirmed_slot_first_empty · depth 0 · 58 B · 16 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds): contracts/slots_exit.md: first slot whose far pointer is 0, else 0xFFFF
+- [x] `168f:03c6` confirmed_slot_fixed_pointer · depth 0 · 73 B · 16 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds): contracts/slots_exit.md: fixed buffers: kind 1 -> DS:609E, 2 -> DS:4212, 3 -> DS:421A (far pointers), else null
 - [ ] `168f:0c0b` inferred_patch_chapter_digits · depth 0 · 90 B · 23 lines · **understood** — writes chapter/10 and chapter%10 as ASCII at +1,+2 of the three name templates. Read, not run
 - [x] `168f:0f53` confirmed_abs16 · depth 0 · 20 B · 7 lines · **emu-compared** — Step 28 (contracts/actors.md): signed 16-bit abs; exercised by 113b/10dc tests
 - [x] `168f:108c` confirmed_actor_set_dir · depth 0 · 42 B · 12 lines · **emu-compared** — Step 28 (contracts/actors.md): set direction + restart flag unless scripted anim (+6==2)
@@ -156,16 +156,16 @@ Current counts: untouched 260, understood 97, emu-compared 244, original-compare
 - [x] `168f:1953` confirmed_step_adjust · depth 0 · 129 B · 29 lines · **emu-compared** — Step 28 (contracts/actors.md): walk step bias (DS:2E2A, 2E24, 2E26: always 0 in the CD data)
 - [x] `168f:1b29` confirmed_wall_vertex_fwd · depth 0 · 93 B · 20 lines · **emu-compared** — Step 28 (contracts/actors.md): first walk-area vertex ahead (to the right)
 - [x] `168f:1b87` confirmed_wall_vertex_back · depth 0 · 104 B · 20 lines · **emu-compared** — Step 28 (contracts/actors.md): first walk-area vertex behind (to the left)
-- [ ] `168f:1ef4` FUN_168f_1ef4 · depth 0 · 57 B · 8 lines · **untouched**
-- [ ] `168f:0106` FUN_168f_0106 · depth 1 · 108 B · 23 lines · **untouched**
-- [ ] `168f:0173` FUN_168f_0173 · depth 1 · 126 B · 21 lines · **untouched**
-- [ ] `168f:01f2` FUN_168f_01f2 · depth 1 · 112 B · 26 lines · **untouched**
-- [ ] `168f:0528` FUN_168f_0528 · depth 1 · 52 B · 7 lines · **untouched**
-- [ ] `168f:055d` inferred_vector_file_section_entry · depth 1 · 118 B · 12 lines · **understood** — Step 22: (far file, section, index) -> far pointer to an entry of a section of a VA2 file (0 elements, 2 animation tables); used by the layer code
+- [x] `168f:1ef4` confirmed_actor_set_position · depth 0 · 57 B · 8 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds): contracts/slots_exit.md: actor n: x, y := args, byte +0x19 := 0, word +0x22 := 0
+- [x] `168f:0106` confirmed_slots_free_all_unused · depth 1 · 108 B · 23 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds): contracts/slots_exit.md: free (DOS) every kind-0 slot buffer except the slot named by DS:2E5F, unlinking its actors first; pointer := 0 (does NOT check whether an actor is using it)
+- [x] `168f:0173` confirmed_slot_free_for_actor · depth 1 · 126 B · 21 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds): contracts/slots_exit.md: free the kind-0 slot buffer of the actor passed (far pointer), only if no actor is using it
+- [x] `168f:01f2` confirmed_slots_free_unused · depth 1 · 112 B · 26 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds): contracts/slots_exit.md: free every kind-0 slot buffer that no actor is using
+- [x] `168f:0528` confirmed_vector_file_section_ptr · depth 1 · 52 B · 7 lines · **emu-compared** — Step 34: file + dword[4*section]; run for real in the clip tests (palette variant)
+- [x] `168f:055d` inferred_vector_file_section_entry · depth 1 · 118 B · 12 lines · **emu-compared** — Step 22: (far file, section, index) -> far pointer to an entry of a section of a VA2 file (0 elements, 2 animation tables); used by the layer code | Step 34: run for real inside the clip player and loader tests
 - [ ] `168f:09a9` FUN_168f_09a9 · depth 1 · 40 B · 6 lines · **untouched**
 - [x] `168f:09d2` inferred_decode_text_bytes · depth 1 · 98 B · 21 lines · **emu-compared** — dest[j] -= 0x54*(rel+j+1) (mod 256); run inside 0a97 over all strings
 - [ ] `168f:0cb3` inferred_set_chapter_files · depth 1 · 25 B · 7 lines · **understood** — stores next chapter/scene (DS:2DF4/2DFA) and 168f:0c0b patches the 2 digits of the three file name templates A0n.PAK (DS:422E), D0n.PAK (DS:4232), R0n.CC4 (DS:4236). Read, not run
-- [ ] `168f:0e85` FUN_168f_0e85 · depth 1 · 27 B · 5 lines · **untouched**
+- [x] `168f:0e85` confirmed_free_far_pointer · depth 1 · 27 B · 5 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds): contracts/slots_exit.md: DOS free of a far pointer passed by value; its two writes of 0 only reach its own stack copy (the variable is not cleared)
 - [x] `168f:0f3a` confirmed_build_floor_line · depth 1 · 24 B · 6 lines · **emu-compared** — Step 28 (contracts/actors.md): DS:2E04 = count, call 2004:047e(41A8 -> 339E)
 - [x] `168f:10dc` confirmed_direction_toward · depth 1 · 94 B · 24 lines · **emu-compared** — Step 28 (contracts/actors.md): 1 N 2 E 3 S 4 W toward a point; 6000/6000
 - [x] `168f:113b` confirmed_actor_face_target · depth 1 · 182 B · 46 lines · **emu-compared** — Step 28 (contracts/actors.md): direction from walk axis flags and target
@@ -174,14 +174,14 @@ Current counts: untouched 260, understood 97, emu-compared 244, original-compare
 - [x] `168f:2031` confirmed_mouse_direction · depth 1 · 206 B · 27 lines · **emu-compared** — Step 28 (contracts/actors.md): direction from player (feet-14) to mouse; 6000/6000 (non-negative mouse coords) | Step 29: comet-differs: comet uses player y, original y-14 (7.3% of random mouse positions give another direction; comet with y-14: 0/100000 diffs)
 - [x] `168f:05d4` inferred_pause_screen · depth 2 · 397 B · 15 lines · **emu-compared** — Step 31: contracts/screens.md; real routine vs model in Unicorn (emu_screens.py), outside calls stubbed (args compared)
 - [x] `168f:0762` inferred_random · depth 2 · 27 B · 12 lines · **emu-compared** — n<2 -> 0 else rand() mod n (27b5:0011); used by op 0x4F | Step 29: run inside the portrait test
-- [ ] `168f:077e` FUN_168f_077e · depth 2 · 327 B · 60 lines · **untouched**
+- [x] `168f:077e` inferred_build_overlay_boxes · depth 2 · 327 B · 60 lines · **emu-compared** — Step 34: builds DS:3544 table (4 bytes per overlay piece) and count DS:3542; 170 boxes compared on real scenes
 - [x] `168f:08c6` confirmed_depth_list_insert · depth 2 · 114 B · 18 lines · **emu-compared** — Step 22: sorted insert (key y&0xFF, value actor) after entries with key <= y; emu_scene.py T2 155/155 with random inserts
 - [x] `168f:0939` confirmed_depth_list_seed · depth 2 · 111 B · 21 lines · **emu-compared** — Step 22: DS:34DE/34E0 list seeded with (low byte of y, 0x10) per overlay command; emu_scene.py T2 155/155
 - [ ] `168f:0a35` inferred_load_text_table · depth 2 · 97 B · 10 lines · **understood** — loads a whole table (UI/object names) and decodes with rel 0; read, not run; caller 112a:0329
 - [x] `168f:0a97` inferred_load_text_string · depth 2 · 371 B · 41 lines · **emu-compared** — text loader (table,id,dest far)->len; real code run over all 15,181 strings of both installs = tools/text_cc4.py (emu_textload_result.txt); contracts/text.md
-- [ ] `168f:0c66` FUN_168f_0c66 · depth 2 · 20 B · 6 lines · **untouched**
-- [ ] `168f:0c7b` FUN_168f_0c7b · depth 2 · 34 B · 9 lines · **untouched**
-- [ ] `168f:0ea1` FUN_168f_0ea1 · depth 2 · 152 B · 14 lines · **untouched**
+- [x] `168f:0c66` confirmed_free_slots_and_vector_file · depth 2 · 20 B · 6 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds): contracts/slots_exit.md: free unused slots, free the buffer at DS:4212 (vector file) unconditionally
+- [x] `168f:0c7b` confirmed_free_slots_and_vector_file_if_set · depth 2 · 34 B · 9 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds): contracts/slots_exit.md: 1b34:077c, free unused slots, free DS:4212 only if set
+- [x] `168f:0ea1` confirmed_free_session_buffers · depth 2 · 152 B · 14 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds): contracts/slots_exit.md: frees ten session buffers (DS:5E84, 4218, the data segment itself, 60A4, 60C2, 5E60, 5E78, 60CA, 5E8E, 5E80)
 - [ ] `168f:1f9f` inferred_dismiss_text · depth 2 · 40 B · 15 lines · **understood** — Step 30: DS:60C4 := 1, 3D50 := 0, 1f04:01d4, wait for button/key release
 - [x] `168f:0f68` confirmed_actor_set_anim · depth 3 · 112 B · 24 lines · **emu-compared** — Step 28 (contracts/actors.md): frame count, frame 0, anim index, hold flag 0xFF
 - [x] `168f:1f2e` inferred_depth_list_insert_actors · depth 3 · 68 B · 13 lines · **emu-compared** — Step 22: for each of 11 actor records with +0x1A and +0x32 set calls 168f:08c6(record y, n); not run directly | Step 30: contracts/input_layer.md; emu-compared; see re/emu_scenestart_result.txt: actors into depth list: 18000/18000 with the real insert
@@ -195,24 +195,24 @@ Current counts: untouched 260, understood 97, emu-compared 244, original-compare
 - [x] `168f:1cbf` confirmed_bump_rect · depth 5 · 168 B · 267 lines · **emu-compared** — Step 28 (contracts/actors.md): detour around a blocking rectangle, random side
 - [x] `168f:1559` inferred_find_entry_exit · depth 6 · 403 B · 58 lines · **emu-compared** — Step 28 (contracts/actors.md): after a scene change: find the exit row leading back and place the player; read only | Step 29: emu 6000/6000 whole DS + call log; comet findExitRect agrees (same defaults, last-match direction)
 - [x] `168f:1d68` confirmed_actor_bump · depth 6 · 122 B · 24 lines · **emu-compared** — Step 28 (contracts/actors.md): dispatch on collision class
-- [ ] `168f:1fc8` FUN_168f_1fc8 · depth 6 · 104 B · 21 lines · **untouched**
+- [x] `168f:1fc8` confirmed_menu_accept · depth 6 · 104 B · 21 lines · **emu-compared** — Step 34: accept (Return / click): voice mode 1 says the choice, waits for the sample, waits for key release
 - [x] `168f:19d5` confirmed_actor_try_move · depth 7 · 339 B · 63 lines · **emu-compared** — Step 28 (contracts/actors.md): one walk step: animation record dx,dy, clip, collision, commit
 - [x] `168f:1de3` confirmed_actor_after_move · depth 7 · 186 B · 24 lines · **emu-compared** — Step 28 (contracts/actors.md): arrival / axis switch / resume saved target
 - [ ] `168f:179a` inferred_scene_change · depth 8 · 174 B · 29 lines · **understood** — cur<-next scene/chapter (DS:2DF6/2DF0 keep the previous), loads the scene's script record (18dd:01f5) and runs 168f:1559(prev scene, prev chapter). Read, not run
 - [x] `168f:1e9e` confirmed_move_all_actors · depth 8 · 85 B · 17 lines · **emu-compared** — Step 28 (contracts/actors.md): per-tick mover for the 11 records
-- [ ] `168f:0263` inferred_exit_game_with_thanks · depth 9 · 206 B · 27 lines · **understood** — Step 32 read only (stub in tests): ignores its argument, prints text 17
+- [x] `168f:0263` confirmed_exit_game_with_thanks · depth 9 · 206 B · 27 lines · **emu-compared** — Step 32 read only (stub in tests): ignores its argument, prints text 17 | Step 33 emu-compared (Unicorn vs python model, 3 seeds): contracts/slots_exit.md: exit with the thank-you text: sample/voice stop, EMS release, text 0x11, display cursor, exit wipe (colour 0), free buffers, driver shutdown, keyboard hook removed, printf, cd.. via system(), exit(0); the code argument is ignored
 - [ ] `168f:1849` inferred_chapter_change · depth 9 · 34 B · 10 lines · **understood** — if DS:2DF4 != -1: 168f:0106, 0c66, 168f:0cb3(next chapter, scene) patches file names, then 168f:179a. Read, not run
-- [ ] `168f:0332` FUN_168f_0332 · depth 10 · 88 B · 15 lines · **untouched**
+- [x] `168f:0332` confirmed_fatal_slot_or_memory · depth 10 · 88 B · 15 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds): contracts/slots_exit.md: (0) draws NO SLOT FREE !! (never called with 0) / (1) message box OUT OF MEMORY, then waits for a key and exits with code 7
 - [ ] `168f:23cf` inferred_game_tick · depth 10 · 283 B · 67 lines · **understood** — per-frame game update: if DS:2DF4 != DS:2DF2 (next chapter) -> 168f:1849; if DS:2DFA != DS:2DF8 (next scene) -> 168f:179a; then actors, draw, 1b34:0003 (palette swaps, fade requests, frame flip). Read, not run
-- [ ] `168f:0410` FUN_168f_0410 · depth 11 · 115 B · 18 lines · **untouched**
-- [ ] `168f:0484` FUN_168f_0484 · depth 12 · 163 B · 32 lines · **untouched**
+- [x] `168f:0410` confirmed_slot_load_with_retry · depth 11 · 115 B · 18 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds): contracts/slots_exit.md: load PAK entry with a retry ladder: load; free unused slots + retry; free everything and reload + retry; OUT OF MEMORY exit(7)
+- [x] `168f:0484` confirmed_slot_get_or_load · depth 12 · 163 B · 32 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds): contracts/slots_exit.md: get-or-load a slot (kind, id): find, else first empty, else free unused and look again; QUIRK: if still none the stores go to DS:3280 (index 0xFFFF * 6); returns a char (AH stale)
 - [ ] `168f:0ccd` FUN_168f_0ccd · depth 13 · 439 B · 65 lines · **untouched**
 
-### Cluster 18dd: 73 functions, 68 understood or later, 33 compared
+### Cluster 18dd: 142 functions, 142 understood or later, 142 compared
 
-- [ ] `18dd:00ac` inferred_actor_record_ptr · depth 0 · 17 B · 4 lines · **understood** — Step 28 (contracts/actors.md): actor n record = DS:2E54 + 0x34*n
+- [x] `18dd:00ac` confirmed_actor_record_ptr · depth 0 · 17 B · 4 lines · **emu-compared** — Step 28 (contracts/actors.md): actor n record = DS:2E54 + 0x34*n | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): contracts/script_commands.md
 - [x] `18dd:00be` inferred_script_reset · depth 0 · 102 B · 18 lines · **emu-compared** — script record n: start/IP = record base + offset word, owner 0, flags 0x20; run through ops 0x1B/0x1D
-- [ ] `18dd:0125` FUN_18dd_0125 · depth 0 · 46 B · 11 lines · **untouched**
+- [x] `18dd:0125` confirmed_script_clear_actor_busy · depth 0 · 46 B · 11 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds): contracts/slots_exit.md: actors 1..10: +0x1A := 0
 - [x] `18dd:022a` inferred_script_read_u8 · depth 0 · 23 B · 13 lines · **emu-compared** — read byte at IP, IP++
 - [x] `18dd:0242` inferred_script_read_x2 · depth 0 · 27 B · 13 lines · **emu-compared** — read byte, return byte*2 (halved x coordinate)
 - [x] `18dd:025e` inferred_script_read_u16 · depth 0 · 32 B · 7 lines · **emu-compared** — read word at IP, IP += 2
@@ -220,101 +220,171 @@ Current counts: untouched 260, understood 97, emu-compared 244, original-compare
 - [x] `18dd:0288` inferred_script_jump · depth 0 · 19 B · 9 lines · **emu-compared** — IP = address of the offset word + s16 offset
 - [x] `18dd:0323` inferred_script_var_address · depth 0 · 96 B · 14 lines · **emu-compared** — n<1000: far pointer table DS:3D64; 1000..: DS:3B2A; 2000..: DS:392A (16-bit words)
 - [x] `18dd:03bc` inferred_script_read_immediate · depth 0 · 91 B · 27 lines · **emu-compared** — tag 0C: byte, else word
-- [ ] `18dd:0629` FUN_18dd_0629 · depth 0 · 6 B · 5 lines · **untouched**
+- [x] `18dd:0447` confirmed_native_call_1 · depth 0 · 31 B · 0 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): DS:3D58 := 1, 1d54:02a1(DS:5E62, 5E64, 0x32, 0x1F4); index 1 of the op 0x32 table DS:4554
+- [x] `18dd:0466` confirmed_native_call_2 · depth 0 · 7 B · 0 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): DS:3D5C := 1; index 2 of the op 0x32 table
+- [x] `18dd:046d` confirmed_native_call_3 · depth 0 · 41 B · 0 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): font colour 0x49, "The End" drawn at DS:5E62 / 5E64 on the display screen; index 3 of the op 0x32 table
+- [x] `18dd:0496` confirmed_op_1f_set · depth 0 · 52 B · 0 lines · **emu-compared** — Step 26 emu-compared (emu_script.py, whole data segment vs model): script op 0x1F
+- [x] `18dd:059a` confirmed_op_22_talk_on · depth 0 · 34 B · 0 lines · **emu-compared** — Step 26 emu-compared (emu_script.py, whole data segment vs model): script op 0x22
+- [x] `18dd:05bc` confirmed_op_23_talk_off · depth 0 · 34 B · 0 lines · **emu-compared** — Step 26 emu-compared (emu_script.py, whole data segment vs model): script op 0x23
+- [x] `18dd:05de` confirmed_op_0a_if · depth 0 · 75 B · 0 lines · **emu-compared** — Step 26 emu-compared (emu_script.py, whole data segment vs model): script op 0x0A
+- [x] `18dd:0629` confirmed_native_call_0 · depth 0 · 6 B · 5 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): DS:3D58 := 0; index 0 of the op 0x32 table and the whole body of the op 0x67 handler
+- [x] `18dd:0630` confirmed_script_hang_handler · depth 0 · 1 B · 0 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): bare RETF, IP not advanced, the interpreter loops for ever (instruction limit reached in the run); ops 00 0B 0C 0D 18 31 4B
+- [x] `18dd:0631` confirmed_op_58_anim · depth 0 · 67 B · 0 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x58 (contracts/script_commands.md)
+- [x] `18dd:0674` confirmed_op_57_anim_wait · depth 0 · 20 B · 0 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x57 (contracts/script_commands.md)
+- [x] `18dd:0688` confirmed_op_56_wait_click · depth 0 · 54 B · 0 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x56 (contracts/script_commands.md)
+- [x] `18dd:06be` confirmed_op_2d_actor_anim · depth 0 · 90 B · 0 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x2D (contracts/script_commands.md)
+- [x] `18dd:0898` confirmed_op_4f_random · depth 0 · 22 B · 0 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x4F (contracts/script_commands.md)
+- [x] `18dd:08ae` confirmed_op_2f_set_3d5e · depth 0 · 14 B · 0 lines · **emu-compared** — Step 26 emu-compared (emu_script.py, whole data segment vs model): script op 0x2F
+- [x] `18dd:08bc` confirmed_op_5b_actor_cmd_5b · depth 0 · 95 B · 0 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x5B (contracts/script_commands.md)
+- [x] `18dd:091b` confirmed_op_5c_set_actor_32 · depth 0 · 39 B · 0 lines · **emu-compared** — Step 26 emu-compared (emu_script.py, whole data segment vs model): script op 0x5C
+- [x] `18dd:0afc` confirmed_op_5d_fade_in · depth 0 · 20 B · 0 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x5D (contracts/script_commands.md)
+- [x] `18dd:0b10` confirmed_op_5f_fade_group · depth 0 · 43 B · 0 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x5F (contracts/script_commands.md)
+- [x] `18dd:0b3b` confirmed_op_5e_fade_out · depth 0 · 20 B · 0 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x5E (contracts/script_commands.md)
+- [x] `18dd:0b4f` confirmed_op_32_native_call · depth 0 · 50 B · 0 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x32 (contracts/script_commands.md)
+- [x] `18dd:0d9f` confirmed_op_37_set_3d3e · depth 0 · 11 B · 0 lines · **emu-compared** — Step 26 emu-compared (emu_script.py, whole data segment vs model): script op 0x37
+- [x] `18dd:0daa` confirmed_op_3a_background · depth 0 · 23 B · 0 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x3A (contracts/script_commands.md); callee 1b34:159a stand-in, NOT verified
+- [x] `18dd:0dc1` confirmed_op_3b_set_2e2a · depth 0 · 12 B · 0 lines · **emu-compared** — Step 26 emu-compared (emu_script.py, whole data segment vs model): script op 0x3B
+- [x] `18dd:0dcd` confirmed_op_30_place_at_player · depth 0 · 32 B · 0 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x30 (contracts/script_commands.md)
+- [x] `18dd:0ded` confirmed_op_01_actor_turn_anim · depth 0 · 67 B · 0 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x01 (contracts/script_commands.md)
 - [x] `18dd:0f62` inferred_find_free_hotspot · depth 0 · 58 B · 16 lines · **emu-compared** — first row of DS:32FE (20 rows of 8) with +2 == 0, else NULL
-- [ ] `18dd:1568` FUN_18dd_1568 · depth 0 · 4 B · 4 lines · **untouched**
+- [x] `18dd:104a` confirmed_op_19_add_hotspot_b · depth 0 · 10 B · 0 lines · **emu-compared** — Step 26 emu-compared (emu_script.py, whole data segment vs model): script op 0x19
+- [x] `18dd:1054` confirmed_op_54_add_hotspot_w · depth 0 · 11 B · 0 lines · **emu-compared** — Step 26 emu-compared (emu_script.py, whole data segment vs model): script op 0x54
+- [x] `18dd:105f` confirmed_op_1e_effect_seq · depth 0 · 112 B · 0 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x1E (contracts/script_commands.md); callee 1b34:10d1 (effect clip player) stand-in, NOT verified
+- [x] `18dd:11b1` confirmed_op_50_next_chapter · depth 0 · 20 B · 0 lines · **emu-compared** — Step 26 emu-compared (emu_script.py, whole data segment vs model): script op 0x50
+- [x] `18dd:11c5` confirmed_op_1a_set_3d60 · depth 0 · 11 B · 0 lines · **emu-compared** — Step 26 emu-compared (emu_script.py, whole data segment vs model): script op 0x1A
+- [x] `18dd:11d0` confirmed_op_02_end · depth 0 · 16 B · 0 lines · **emu-compared** — Step 26 emu-compared (emu_script.py, whole data segment vs model): script op 0x02
+- [x] `18dd:11e0` confirmed_op_1b_start_script · depth 0 · 59 B · 0 lines · **emu-compared** — Step 26 emu-compared (emu_script.py, whole data segment vs model): script op 0x1B
+- [x] `18dd:1288` confirmed_op_03_jump · depth 0 · 9 B · 0 lines · **emu-compared** — Step 26 emu-compared (emu_script.py, whole data segment vs model): script op 0x03
+- [x] `18dd:1291` confirmed_op_48_anim0_jump · depth 0 · 15 B · 0 lines · **emu-compared** — Step 26 emu-compared (emu_script.py, whole data segment vs model): script op 0x48
+- [x] `18dd:12a0` confirmed_op_24_walk_to · depth 0 · 104 B · 0 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x24 (contracts/script_commands.md)
+- [x] `18dd:13ab` confirmed_op_04_walk_x · depth 0 · 10 B · 0 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x04 (contracts/script_commands.md)
+- [x] `18dd:13b5` confirmed_op_05_walk_y · depth 0 · 11 B · 0 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x05 (contracts/script_commands.md)
+- [x] `18dd:13c0` confirmed_op_walk_rel_axis · depth 0 · 165 B · 0 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): ops 0F / 10: walk to player.x + b / player.y + b; marks +0x22 bit 8 / 0x10
+- [x] `18dd:1465` confirmed_op_0f_walk_rel_x · depth 0 · 10 B · 0 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x0F (contracts/script_commands.md)
+- [x] `18dd:146f` confirmed_op_10_walk_rel_y · depth 0 · 11 B · 0 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x10 (contracts/script_commands.md)
+- [x] `18dd:147a` confirmed_op_11_walk_rel · depth 0 · 165 B · 0 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x11 (contracts/script_commands.md)
+- [x] `18dd:151f` confirmed_op_47_nop · depth 0 · 5 B · 0 lines · **emu-compared** — Step 26 emu-compared (emu_script.py, whole data segment vs model): script op 0x47
+- [x] `18dd:1524` confirmed_op_4a_set_actor_0a · depth 0 · 47 B · 0 lines · **emu-compared** — Step 26 emu-compared (emu_script.py, whole data segment vs model): script op 0x4A
+- [x] `18dd:1553` confirmed_op_51_skip_xbxb · depth 0 · 21 B · 0 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x51 (contracts/script_commands.md)
+- [x] `18dd:1568` confirmed_empty_function · depth 0 · 4 B · 4 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds): contracts/slots_exit.md: empty function (op 0x4C helper)
+- [x] `18dd:1610` confirmed_op_08_sync · depth 0 · 30 B · 0 lines · **emu-compared** — Step 26 emu-compared (emu_script.py, whole data segment vs model): script op 0x08
+- [x] `18dd:162e` confirmed_script_read_rect_test · depth 0 · 244 B · 0 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): ops 0E / 3F / 42: reads x2 b x2 b, stores them in the script record +0xE..+0x14, tests the overlap with the player box (234a:000e)
+- [x] `18dd:183e` confirmed_op_0e_if_player_in_rect · depth 0 · 28 B · 0 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x0E (contracts/script_commands.md)
+- [x] `18dd:185a` confirmed_op_3d_if_flag_60e4 · depth 0 · 33 B · 0 lines · **emu-compared** — Step 26 emu-compared (emu_script.py, whole data segment vs model): script op 0x3D
+- [x] `18dd:187b` confirmed_op_3f_if_flag_60e4_rect · depth 0 · 52 B · 0 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x3F (contracts/script_commands.md)
+- [x] `18dd:18af` confirmed_op_3e_if_flag_60e4_near · depth 0 · 65 B · 0 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x3E (contracts/script_commands.md)
+- [x] `18dd:18f0` confirmed_op_61_if_near · depth 0 · 84 B · 0 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x61 (contracts/script_commands.md)
+- [x] `18dd:1944` confirmed_op_40_if_flag_60e2 · depth 0 · 33 B · 0 lines · **emu-compared** — Step 26 emu-compared (emu_script.py, whole data segment vs model): script op 0x40
+- [x] `18dd:1965` confirmed_op_42_if_flag_60e2_rect · depth 0 · 52 B · 0 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x42 (contracts/script_commands.md)
+- [x] `18dd:1999` confirmed_op_41_if_flag_60e2_near · depth 0 · 65 B · 0 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x41 (contracts/script_commands.md)
+- [x] `18dd:19da` confirmed_op_43_add_verb_5ef2 · depth 0 · 89 B · 0 lines · **emu-compared** — Step 26 emu-compared (emu_script.py, whole data segment vs model): script op 0x43
+- [x] `18dd:1a33` confirmed_op_49_set_rect_5e4c · depth 0 · 43 B · 0 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x49 (contracts/script_commands.md)
+- [x] `18dd:1c01` confirmed_op_27_wait_player_out_of_rect · depth 0 · 44 B · 0 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x27 (contracts/script_commands.md)
+- [x] `18dd:1c2d` confirmed_op_28_wait_player_in_rect · depth 0 · 114 B · 0 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x28 (contracts/script_commands.md)
 - [x] `18dd:1ce6` inferred_script_player_free · depth 0 · 19 B · 8 lines · **emu-compared** — DS:2E28=0; DS:2E5A 2->0
-- [ ] `18dd:20c8` inferred_script_wait_sync · depth 0 · 92 B · 21 lines · **understood** — flag 8: rendezvous of two scripts
-- [ ] `18dd:2239` inferred_script_wait_sleep · depth 0 · 39 B · 20 lines · **understood** — flag 2: counter at +0xA down to 0
-- [ ] `18dd:000b` inferred_read_indexed_record · depth 1 · 160 B · 21 lines · **understood** — (name, index, dest, size): file header offset table, seek, read. Read, not run
-- [ ] `18dd:0154` FUN_18dd_0154 · depth 1 · 87 B · 19 lines · **untouched**
+- [x] `18dd:1cfa` confirmed_op_13_player_free · depth 0 · 9 B · 0 lines · **emu-compared** — Step 26 emu-compared (emu_script.py, whole data segment vs model): script op 0x13
+- [x] `18dd:1df1` confirmed_op_45_set_actor_1c · depth 0 · 39 B · 0 lines · **emu-compared** — Step 26 emu-compared (emu_script.py, whole data segment vs model): script op 0x45
+- [x] `18dd:1e97` confirmed_op_53_set_3d4a · depth 0 · 17 B · 0 lines · **emu-compared** — Step 26 emu-compared (emu_script.py, whole data segment vs model): script op 0x53
+- [x] `18dd:1ea8` confirmed_op_60_set_text_table · depth 0 · 19 B · 0 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x60 (contracts/script_commands.md)
+- [x] `18dd:208a` confirmed_op_26_brightness · depth 0 · 62 B · 0 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x26 (contracts/script_commands.md)
+- [x] `18dd:20c8` confirmed_script_wait_sync · depth 0 · 92 B · 21 lines · **emu-compared** — flag 8: rendezvous of two scripts | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): contracts/script_commands.md
+- [x] `18dd:2125` confirmed_op_09_sleep · depth 0 · 30 B · 0 lines · **emu-compared** — Step 26 emu-compared (emu_script.py, whole data segment vs model): script op 0x09
+- [x] `18dd:2143` confirmed_op_55_nop · depth 0 · 5 B · 0 lines · **emu-compared** — Step 26 emu-compared (emu_script.py, whole data segment vs model): script op 0x55
+- [x] `18dd:2148` confirmed_op_15_set_owner · depth 0 · 17 B · 0 lines · **emu-compared** — Step 26 emu-compared (emu_script.py, whole data segment vs model): script op 0x15
+- [x] `18dd:2159` confirmed_op_5a_set_owner_release · depth 0 · 34 B · 0 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x5A (contracts/script_commands.md)
+- [x] `18dd:217b` confirmed_op_25_black_screen · depth 0 · 16 B · 0 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x25 (contracts/script_commands.md)
+- [x] `18dd:2239` confirmed_script_wait_sleep · depth 0 · 39 B · 20 lines · **emu-compared** — flag 2: counter at +0xA down to 0 | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): contracts/script_commands.md
+- [x] `18dd:2338` confirmed_script_error_screen · depth 0 · 337 B · 0 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): debug screen "WARNING:OVERFLOW DETECTION!" with room and sequence numbers, waits for a key, exit; nothing in the program calls it
+- [x] `18dd:000b` confirmed_read_indexed_record · depth 1 · 160 B · 21 lines · **emu-compared** — (name, index, dest, size): file header offset table, seek, read. Read, not run | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): contracts/script_commands.md
+- [x] `18dd:0154` confirmed_script_reset_scene_flags · depth 1 · 87 B · 19 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds): contracts/slots_exit.md: DS:3D58, 2E06 := 0xFF, 2E2A, click flags, exits count, 3 more words := 0; hot-spot rows inactive
 - [x] `18dd:0384` inferred_script_read_var_index · depth 1 · 16 B · 5 lines · **emu-compared** — reads u16 variable number
 - [x] `18dd:0a12` confirmed_fade_palette_group · depth 1 · 98 B · 11 lines · **emu-compared** — scale 16 colours at group*16, wait retrace, DAC 16 colours; emu_palette.py identical
-- [ ] `18dd:0b81` inferred_op_33_zoom · depth 1 · 60 B · 16 lines · **understood** — script opcode 0x33 zoom (xbb): zoom centre [2E1E]=2*x, [2E20]=b, mode [3D46]=b3 (tick calls 2004:0322/02A9/0236 for modes 1/2/3); old!=0 && new==0 -> [3D38]=1
-- [ ] `18dd:0bbe` inferred_op_34_zoom_actor · depth 1 · 84 B · 16 lines · **understood** — script opcode 0x34 zoom_actor (bb): zoom centre = position of actor b; mode [3D46]=b2
-- [x] `18dd:0ef1` inferred_op_17_set_exits · depth 1 · 112 B · 30 lines · **emu-compared** — script opcode 0x17 set_exits (bN5): n=b, then n rows (b,b,b,x,x) -> exit table DS:3090 (8-byte rows); DS:2DFC=n
+- [x] `18dd:0b81` confirmed_op_33_zoom · depth 1 · 60 B · 16 lines · **emu-compared** — script opcode 0x33 zoom (xbb): zoom centre [2E1E]=2*x, [2E20]=b, mode [3D46]=b3 (tick calls 2004:0322/02A9/0236 for modes 1/2/3); old!=0 && new==0 -> [3D38]=1 | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x33 (contracts/script_commands.md) | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): contracts/script_commands.md
+- [x] `18dd:0bbe` confirmed_op_34_zoom_actor · depth 1 · 84 B · 16 lines · **emu-compared** — script opcode 0x34 zoom_actor (bb): zoom centre = position of actor b; mode [3D46]=b2 | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x34 (contracts/script_commands.md) | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): contracts/script_commands.md
+- [x] `18dd:0ef1` confirmed_op_17_set_exits · depth 1 · 112 B · 30 lines · **emu-compared** — script opcode 0x17 set_exits (bN5): n=b, then n rows (b,b,b,x,x) -> exit table DS:3090 (8-byte rows); DS:2DFC=n | Step 26 emu-compared (emu_script.py, whole data segment vs model): script op 0x17
 - [x] `18dd:0f9d` inferred_script_add_hotspot · depth 1 · 98 B · 27 lines · **emu-compared** — ops 0x19/0x54: fill a free hot-spot row
-- [x] `18dd:1000` inferred_op_62_remove_hotspot · depth 1 · 73 B · 20 lines · **emu-compared** — script opcode 0x62 remove_hotspot (b): DS:32FE rows with id==b and active: clear
-- [x] `18dd:1116` inferred_op_2a_set_actor_2c · depth 1 · 57 B · 13 lines · **emu-compared** — script opcode 0x2A set_actor_2c (xx): actor[+0x2C]=2*b, [+0x2E]=2*b
-- [x] `18dd:1150` inferred_op_2b_set_actor_30 · depth 1 · 57 B · 13 lines · **emu-compared** — script opcode 0x2B set_actor_30 (bb): actor[+0x30]=b, [+0x31]=b
-- [x] `18dd:118a` inferred_op_2c_next_scene · depth 1 · 38 B · 13 lines · **emu-compared** — script opcode 0x2C next_scene (b): DS:2DFA = b (0xFF -> 0xFFFF)
-- [x] `18dd:121b` inferred_op_1c_stop_script · depth 1 · 42 B · 9 lines · **emu-compared** — script opcode 0x1C stop_script (b): script b flags |= 0x20
-- [x] `18dd:1246` inferred_op_1d_start_scripts · depth 1 · 65 B · 15 lines · **emu-compared** — script opcode 0x1D start_scripts (Z): list of script numbers ended by 0xFF: start each
-- [ ] `18dd:156d` inferred_op_4c_op4c · depth 1 · 41 B · 10 lines · **understood** — script opcode 0x4C op4c (b): call 18dd:1568(b) (empty), [3D3E]=1, yield
-- [x] `18dd:1597` inferred_op_06_loop · depth 1 · 68 B · 23 lines · **emu-compared** — script opcode 0x06 loop (Rb): counter[+0xC]++; if < b jump else counter=0 and fall through (djnz style)
-- [ ] `18dd:15dc` inferred_op_07_set_pos · depth 1 · 51 B · 10 lines · **understood** — script opcode 0x07 set_pos (xb): place owner at (2*x, y) (168f:1ef4)
-- [ ] `18dd:1722` inferred_actors_near · depth 1 · 283 B · 42 lines · **understood** — box of actor a vs actor b grown by tolerances; uses 234a:000e (read partly)
-- [x] `18dd:1a5e` inferred_op_3c_add_table_3544 · depth 1 · 101 B · 24 lines · **emu-compared** — script opcode 0x3C add_table_3544 (bbbb): entry (b,b,b,b) appended to DS:3544 (count DS:3542)
-- [x] `18dd:1ac4` inferred_op_44_patch_table_3544 · depth 1 · 112 B · 22 lines · **emu-compared** — script opcode 0x44 patch_table_3544 (bb): for entries (b1,b2): entry[2]=entry[0]
-- [ ] `18dd:1b35` inferred_script_rect_test · depth 1 · 203 B · 1 lines · **understood** — rect args vs player box via 234a:000e (read)
-- [ ] `18dd:1d03` inferred_menu_text_pointer · depth 1 · 69 B · 10 lines · **understood** — text table entry n of the loaded dialogue block (read)
-- [x] `18dd:204e` inferred_op_46_set_actor_1e · depth 1 · 59 B · 14 lines · **emu-compared** — script opcode 0x46 set_actor_1e (xb): owner [+0x1E]=2*x, [+0x20]=b
-- [ ] `18dd:218b` inferred_script_wait_anim · depth 1 · 64 B · 15 lines · **understood** — flag 4: until last animation frame
-- [ ] `18dd:22f5` inferred_script_wait_menu · depth 1 · 66 B · 21 lines · **understood** — flag 0x10: after the choice, IP = stored option IP and jump
+- [x] `18dd:1000` confirmed_op_62_remove_hotspot · depth 1 · 73 B · 20 lines · **emu-compared** — script opcode 0x62 remove_hotspot (b): DS:32FE rows with id==b and active: clear | Step 26 emu-compared (emu_script.py, whole data segment vs model): script op 0x62
+- [x] `18dd:1116` confirmed_op_2a_set_actor_2c · depth 1 · 57 B · 13 lines · **emu-compared** — script opcode 0x2A set_actor_2c (xx): actor[+0x2C]=2*b, [+0x2E]=2*b | Step 26 emu-compared (emu_script.py, whole data segment vs model): script op 0x2A
+- [x] `18dd:1150` confirmed_op_2b_set_actor_30 · depth 1 · 57 B · 13 lines · **emu-compared** — script opcode 0x2B set_actor_30 (bb): actor[+0x30]=b, [+0x31]=b | Step 26 emu-compared (emu_script.py, whole data segment vs model): script op 0x2B
+- [x] `18dd:118a` confirmed_op_2c_next_scene · depth 1 · 38 B · 13 lines · **emu-compared** — script opcode 0x2C next_scene (b): DS:2DFA = b (0xFF -> 0xFFFF) | Step 26 emu-compared (emu_script.py, whole data segment vs model): script op 0x2C
+- [x] `18dd:121b` confirmed_op_1c_stop_script · depth 1 · 42 B · 9 lines · **emu-compared** — script opcode 0x1C stop_script (b): script b flags |= 0x20 | Step 26 emu-compared (emu_script.py, whole data segment vs model): script op 0x1C
+- [x] `18dd:1246` confirmed_op_1d_start_scripts · depth 1 · 65 B · 15 lines · **emu-compared** — script opcode 0x1D start_scripts (Z): list of script numbers ended by 0xFF: start each | Step 26 emu-compared (emu_script.py, whole data segment vs model): script op 0x1D
+- [x] `18dd:156d` confirmed_op_4c_op4c · depth 1 · 41 B · 10 lines · **emu-compared** — script opcode 0x4C op4c (b): call 18dd:1568(b) (empty), [3D3E]=1, yield | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x4C (contracts/script_commands.md) | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): contracts/script_commands.md
+- [x] `18dd:1597` confirmed_op_06_loop · depth 1 · 68 B · 23 lines · **emu-compared** — script opcode 0x06 loop (Rb): counter[+0xC]++; if < b jump else counter=0 and fall through (djnz style) | Step 26 emu-compared (emu_script.py, whole data segment vs model): script op 0x06
+- [x] `18dd:15dc` confirmed_op_07_set_pos · depth 1 · 51 B · 10 lines · **emu-compared** — script opcode 0x07 set_pos (xb): place owner at (2*x, y) (168f:1ef4) | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x07 (contracts/script_commands.md) | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): contracts/script_commands.md
+- [x] `18dd:1722` confirmed_actors_near · depth 1 · 283 B · 42 lines · **emu-compared** — box of actor a vs actor b grown by tolerances; uses 234a:000e (read partly) | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): contracts/script_commands.md
+- [x] `18dd:1a5e` confirmed_op_3c_add_table_3544 · depth 1 · 101 B · 24 lines · **emu-compared** — script opcode 0x3C add_table_3544 (bbbb): entry (b,b,b,b) appended to DS:3544 (count DS:3542) | Step 26 emu-compared (emu_script.py, whole data segment vs model): script op 0x3C
+- [x] `18dd:1ac4` confirmed_op_44_patch_table_3544 · depth 1 · 112 B · 22 lines · **emu-compared** — script opcode 0x44 patch_table_3544 (bb): for entries (b1,b2): entry[2]=entry[0] | Step 26 emu-compared (emu_script.py, whole data segment vs model): script op 0x44
+- [x] `18dd:1b35` confirmed_script_rect_test · depth 1 · 203 B · 1 lines · **emu-compared** — rect args vs player box via 234a:000e (read) | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): contracts/script_commands.md
+- [x] `18dd:1d03` confirmed_menu_text_pointer · depth 1 · 69 B · 10 lines · **emu-compared** — text table entry n of the loaded dialogue block (read) | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): contracts/script_commands.md
+- [x] `18dd:204e` confirmed_op_46_set_actor_1e · depth 1 · 59 B · 14 lines · **emu-compared** — script opcode 0x46 set_actor_1e (xb): owner [+0x1E]=2*x, [+0x20]=b | Step 26 emu-compared (emu_script.py, whole data segment vs model): script op 0x46
+- [x] `18dd:218b` confirmed_script_wait_anim · depth 1 · 64 B · 15 lines · **emu-compared** — flag 4: until last animation frame | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): contracts/script_commands.md
+- [x] `18dd:22f5` confirmed_script_wait_menu · depth 1 · 66 B · 21 lines · **emu-compared** — flag 0x10: after the choice, IP = stored option IP and jump | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): contracts/script_commands.md
 - [x] `18dd:0395` inferred_script_read_var_value · depth 2 · 38 B · 7 lines · **emu-compared** — variable number -> its value
-- [ ] `18dd:0718` inferred_op_2e_jingle · depth 2 · 30 B · 8 lines · **understood** — script opcode 0x2E jingle (b): music jingle b (1d54:0103)
-- [ ] `18dd:0879` inferred_op_4e_music_volume · depth 2 · 30 B · 8 lines · **understood** — script opcode 0x4E music_volume (b): 1d54:000f(b)
+- [x] `18dd:0718` confirmed_op_2e_jingle · depth 2 · 30 B · 8 lines · **emu-compared** — script opcode 0x2E jingle (b): music jingle b (1d54:0103) | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x2E (contracts/script_commands.md); callee 1d54:0103 stand-in, NOT verified | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): contracts/script_commands.md
+- [x] `18dd:0879` confirmed_op_4e_music_volume · depth 2 · 30 B · 8 lines · **emu-compared** — script opcode 0x4E music_volume (b): 1d54:000f(b) | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x4E (contracts/script_commands.md) | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): contracts/script_commands.md
 - [x] `18dd:0942` confirmed_palette_fade_in · depth 2 · 207 B · 16 lines · **emu-compared** — levels 0, 0..255 step DS:6096, 255; no retrace wait; DS:6084=0, DS:3D2E=0; emu_palette.py identical
 - [x] `18dd:0a75` confirmed_palette_fade_out · depth 2 · 134 B · 13 lines · **emu-compared** — levels 255 down by DS:6096, then 0; DS:6084=0, DS:3D2E=1; emu_palette.py identical
-- [ ] `18dd:0e30` inferred_op_14_face_player · depth 2 · 98 B · 1 lines · **understood** — script opcode 0x14 face_player (no operands): owner state=0; direction from 168f:10dc toward player; 168f:108c
-- [ ] `18dd:0e93` inferred_op_16_set_walk_area · depth 2 · 93 B · 1 lines · **understood** — script opcode 0x16 set_walk_area (bN2): n=b, then n pairs (x,b) -> DS:41A8; 168f:0f3a
-- [ ] `18dd:10cf` inferred_op_29_actor_release · depth 2 · 70 B · 16 lines · **understood** — script opcode 0x29 actor_release (no operands): owner!=0: [+0x1A]=0; if [+0xB]!=0xFF 168f:0173(actor)
-- [ ] `18dd:1c9f` inferred_op_12_player_control · depth 2 · 70 B · 15 lines · **understood** — script opcode 0x12 player_control (b): b==0: clear [6098], [2E28]=0xF, 168f:11f2(player); else [2E28] |= DS:4570[b]
+- [x] `18dd:0e30` confirmed_op_14_face_player · depth 2 · 98 B · 1 lines · **emu-compared** — script opcode 0x14 face_player (no operands): owner state=0; direction from 168f:10dc toward player; 168f:108c | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x14 (contracts/script_commands.md) | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): contracts/script_commands.md
+- [x] `18dd:0e93` confirmed_op_16_set_walk_area · depth 2 · 93 B · 1 lines · **emu-compared** — script opcode 0x16 set_walk_area (bN2): n=b, then n pairs (x,b) -> DS:41A8; 168f:0f3a | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x16 (contracts/script_commands.md) | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): contracts/script_commands.md
+- [x] `18dd:10cf` confirmed_op_29_actor_release · depth 2 · 70 B · 16 lines · **emu-compared** — script opcode 0x29 actor_release (no operands): owner!=0: [+0x1A]=0; if [+0xB]!=0xFF 168f:0173(actor) | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x29 (contracts/script_commands.md) | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): contracts/script_commands.md
+- [x] `18dd:1c9f` confirmed_op_12_player_control · depth 2 · 70 B · 15 lines · **emu-compared** — script opcode 0x12 player_control (b): b==0: clear [6098], [2E28]=0xF, 168f:11f2(player); else [2E28] |= DS:4570[b] | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x12 (contracts/script_commands.md) | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): contracts/script_commands.md
 - [x] `18dd:0418` inferred_script_read_value · depth 3 · 46 B · 12 lines · **emu-compared** — value operand: tag 0B variable, 0C byte, else word
-- [ ] `18dd:0737` inferred_op_63_sample · depth 3 · 145 B · 28 lines · **understood** — script opcode 0x63 sample (b): play sample b once
-- [ ] `18dd:07c9` inferred_op_64_sample_repeat · depth 3 · 132 B · 25 lines · **understood** — script opcode 0x64 sample_repeat (bb): play sample b1 repeating, b2 loops
-- [ ] `18dd:1ef6` inferred_op_set_red_palette · depth 3 · 30 B · 8 lines · **understood** — script opcode wrapper: reads one script value, calls 1d54:0211 (comet opcode o1_setRedPalette) | script opcode 0x65 red_palette (b): 1d54:0211(b)
-- [ ] `18dd:1f15` inferred_op_set_white_palette · depth 3 · 30 B · 8 lines · **understood** — script opcode wrapper: reads one script value, calls 1d54:01b4 (comet opcode o1_setWhitePalette) | script opcode 0x66 white_palette (b): 1d54:01b4(b)
-- [x] `18dd:04ca` inferred_op_20_add · depth 4 · 51 B · 15 lines · **emu-compared** — script opcode 0x20 add (IV): var += value
-- [x] `18dd:04fe` inferred_op_38_or · depth 4 · 51 B · 15 lines · **emu-compared** — script opcode 0x38 or (IV): var |= value
-- [x] `18dd:0532` inferred_op_39_and · depth 4 · 51 B · 15 lines · **emu-compared** — script opcode 0x39 and (IV): var &= value
-- [x] `18dd:0566` inferred_op_21_sub · depth 4 · 51 B · 15 lines · **emu-compared** — script opcode 0x21 sub (IV): var -= value
-- [ ] `18dd:1d49` inferred_show_text · depth 4 · 167 B · 31 lines · **understood** — loads string (table DS:2E16+3, id) into DS:60A2 buffer+4 via 168f:0a97, then measure/show; read, not run
-- [ ] `18dd:21cc` inferred_script_wait_walk · depth 4 · 108 B · 19 lines · **understood** — flag 1: until owner walk status clear
-- [ ] `18dd:2261` inferred_script_wait_speech · depth 4 · 147 B · 28 lines · **understood** — flag 0x40: speech finished handling
-- [ ] `18dd:1308` inferred_op_walk_axis · depth 5 · 162 B · 33 lines · **understood** — Step 28 (contracts/actors.md): ops 0x04/0x05: walk one coordinate, keep the other; flag 0x01 waits
-- [ ] `18dd:1e18` FUN_18dd_1e18 · depth 5 · 126 B · 22 lines · **untouched**
-- [ ] `18dd:1ff6` inferred_op_36_say · depth 5 · 87 B · 14 lines · **understood** — script opcode 0x36 say (wb): text w spoken by owner (1d49), [60E8]=b
+- [x] `18dd:0737` confirmed_op_63_sample · depth 3 · 145 B · 28 lines · **emu-compared** — script opcode 0x63 sample (b): play sample b once | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x63 (contracts/script_commands.md); load callee 2436:000c stand-in, NOT verified | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): contracts/script_commands.md
+- [x] `18dd:07c9` confirmed_op_64_sample_repeat · depth 3 · 132 B · 25 lines · **emu-compared** — script opcode 0x64 sample_repeat (bb): play sample b1 repeating, b2 loops | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x64 (contracts/script_commands.md); load callee 2436:000c stand-in, NOT verified | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): contracts/script_commands.md
+- [x] `18dd:1ef6` confirmed_op_set_red_palette · depth 3 · 30 B · 8 lines · **emu-compared** — script opcode wrapper: reads one script value, calls 1d54:0211 (comet opcode o1_setRedPalette) | script opcode 0x65 red_palette (b): 1d54:0211(b) | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x65 (contracts/script_commands.md) | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): contracts/script_commands.md
+- [x] `18dd:1f15` confirmed_op_set_white_palette · depth 3 · 30 B · 8 lines · **emu-compared** — script opcode wrapper: reads one script value, calls 1d54:01b4 (comet opcode o1_setWhitePalette) | script opcode 0x66 white_palette (b): 1d54:01b4(b) | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x66 (contracts/script_commands.md) | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): contracts/script_commands.md
+- [x] `18dd:04ca` confirmed_op_20_add · depth 4 · 51 B · 15 lines · **emu-compared** — script opcode 0x20 add (IV): var += value | Step 26 emu-compared (emu_script.py, whole data segment vs model): script op 0x20
+- [x] `18dd:04fe` confirmed_op_38_or · depth 4 · 51 B · 15 lines · **emu-compared** — script opcode 0x38 or (IV): var |= value | Step 26 emu-compared (emu_script.py, whole data segment vs model): script op 0x38
+- [x] `18dd:0532` confirmed_op_39_and · depth 4 · 51 B · 15 lines · **emu-compared** — script opcode 0x39 and (IV): var &= value | Step 26 emu-compared (emu_script.py, whole data segment vs model): script op 0x39
+- [x] `18dd:0566` confirmed_op_21_sub · depth 4 · 51 B · 15 lines · **emu-compared** — script opcode 0x21 sub (IV): var -= value | Step 26 emu-compared (emu_script.py, whole data segment vs model): script op 0x21
+- [x] `18dd:1d49` confirmed_show_text · depth 4 · 167 B · 31 lines · **emu-compared** — loads string (table DS:2E16+3, id) into DS:60A2 buffer+4 via 168f:0a97, then measure/show; read, not run | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): contracts/script_commands.md
+- [x] `18dd:21cc` confirmed_script_wait_walk · depth 4 · 108 B · 19 lines · **emu-compared** — flag 1: until owner walk status clear | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): contracts/script_commands.md
+- [x] `18dd:2261` confirmed_script_wait_speech · depth 4 · 147 B · 28 lines · **emu-compared** — flag 0x40: speech finished handling | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): contracts/script_commands.md
+- [x] `18dd:1308` confirmed_op_walk_axis · depth 5 · 162 B · 33 lines · **emu-compared** — Step 28 (contracts/actors.md): ops 0x04/0x05: walk one coordinate, keep the other; flag 0x01 waits | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): contracts/script_commands.md
+- [x] `18dd:1e18` confirmed_say_actor_text · depth 5 · 126 B · 22 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds): contracts/slots_exit.md: actor says text: show_text with the actor colour, then the talk animation (or none if 0xFF), flag 0x40 wait, yield
+- [x] `18dd:1ff6` confirmed_op_36_say · depth 5 · 87 B · 14 lines · **emu-compared** — script opcode 0x36 say (wb): text w spoken by owner (1d49), [60E8]=b | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x36 (contracts/script_commands.md) | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): contracts/script_commands.md
 - [x] `18dd:2489` inferred_run_script · depth 5 · 195 B · 37 lines · **emu-compared** — run one script until it yields; pending waits first, then fetch/dispatch via DS:43B8; whole data segment equal to model (emu_script.py)
-- [ ] `18dd:01ac` inferred_init_scene_scripts · depth 6 · 72 B · 14 lines · **understood** — DS:2E02 = first word / 2 = actor count; 18dd:00be per actor (script pointers), clears state, runs 18dd:2489(0). Read, not run
-- [ ] `18dd:0c13` inferred_op_35_choice_menu · depth 6 · 395 B · 81 lines · **understood** — script opcode 0x35 choice_menu (wxbbMENU): w -> [60B6], x,b -> [5E58],[5E5A], n=b -> [5E66]; then n x (w text, R target); yield flag 0x10
-- [ ] `18dd:1ebb` inferred_op_52_say_actor · depth 6 · 58 B · 15 lines · **understood** — script opcode 0x52 say_actor (bwb): actor b says text w, talk anim b (1e18)
-- [ ] `18dd:254d` inferred_run_all_scripts · depth 6 · 37 B · 8 lines · **understood** — calls 2489(n) for n = 1..count-1; called from the tick 168f:23cf
-- [ ] `18dd:01f5` inferred_load_scene_script · depth 7 · 52 B · 12 lines · **understood** — reads record DS:2DF8 (scene) of the R0n.CC4 file (DS:4236) into DS:4216 (3000 B) via 18dd:000b, then 18dd:01ac (init actors from it) or 1dbc:056d when loading a save. Read, not run
-- [ ] `18dd:084e` inferred_op_4d_music · depth 11 · 42 B · 13 lines · **understood** — script opcode 0x4D music (b): b==0xFF stop (1d54:002c) else play song b (1d54:006e)
-- [ ] `18dd:1f34` inferred_op_59_dialogue_line · depth 13 · 193 B · 30 lines · **understood** — script opcode 0x59 dialogue_line (bwbb): speech with actor 0xA (see contract)
+- [x] `18dd:01ac` confirmed_init_scene_scripts · depth 6 · 72 B · 14 lines · **emu-compared** — DS:2E02 = first word / 2 = actor count; 18dd:00be per actor (script pointers), clears state, runs 18dd:2489(0). Read, not run | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): contracts/script_commands.md
+- [x] `18dd:0c13` confirmed_op_35_choice_menu · depth 6 · 395 B · 81 lines · **emu-compared** — script opcode 0x35 choice_menu (wxbbMENU): w -> [60B6], x,b -> [5E58],[5E5A], n=b -> [5E66]; then n x (w text, R target); yield flag 0x10 | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x35 (contracts/script_commands.md); draw callee 1b34:078e stand-in, NOT verified | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): contracts/script_commands.md
+- [x] `18dd:1ebb` confirmed_op_52_say_actor · depth 6 · 58 B · 15 lines · **emu-compared** — script opcode 0x52 say_actor (bwb): actor b says text w, talk anim b (1e18) | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x52 (contracts/script_commands.md) | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): contracts/script_commands.md
+- [x] `18dd:254d` confirmed_run_all_scripts · depth 6 · 37 B · 8 lines · **emu-compared** — calls 2489(n) for n = 1..count-1; called from the tick 168f:23cf | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): contracts/script_commands.md
+- [x] `18dd:01f5` confirmed_load_scene_script · depth 7 · 52 B · 12 lines · **emu-compared** — reads record DS:2DF8 (scene) of the R0n.CC4 file (DS:4236) into DS:4216 (3000 B) via 18dd:000b, then 18dd:01ac (init actors from it) or 1dbc:056d when loading a save. Read, not run | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): contracts/script_commands.md
+- [x] `18dd:084e` confirmed_op_4d_music · depth 11 · 42 B · 13 lines · **emu-compared** — script opcode 0x4D music (b): b==0xFF stop (1d54:002c) else play song b (1d54:006e) | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x4D (contracts/script_commands.md); play callee 1d54:006e stand-in, NOT verified | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): contracts/script_commands.md
+- [x] `18dd:1f34` confirmed_op_59_dialogue_line · depth 13 · 193 B · 30 lines · **emu-compared** — script opcode 0x59 dialogue_line (bwbb): speech with actor 0xA (see contract) | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): script op 0x59 (contracts/script_commands.md) | Step 33 emu-compared (Unicorn vs python model, 3 seeds x 200): contracts/script_commands.md
 
-### Cluster 1b34: 29 functions, 22 understood or later, 16 compared
+### Cluster 1b34: 30 functions, 30 understood or later, 28 compared
 
 - [x] `1b34:03ab` confirmed_text_next_line · depth 0 · 22 B · 11 lines · **emu-compared** — pointer after the next NUL
-- [ ] `1b34:077c` FUN_1b34_077c · depth 0 · 17 B · 7 lines · **untouched**
+- [x] `1b34:077c` confirmed_text_state_reset · depth 0 · 17 B · 7 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds): contracts/slots_exit.md: DS:3D54 := 0, 3D62 := 0, 3D50 := 0
+- [x] `1b34:10d1` confirmed_effect_clip_player · depth 0 · 788 B · 0 lines · **emu-compared** — Step 34: contracts/clip_player.md. Real player vs model 900/900 runs (whole DS, call log, 17 wrong models caught) and all 74 CD uses pixel-identical to our renderer (2558 frames, 6 not renderable); palette section path dead in the data
 - [x] `1b34:0324` confirmed_set_font_colour · depth 1 · 22 B · 5 lines · **emu-compared** — 2529:011f(DS:5E6C, colour)
 - [x] `1b34:033b` confirmed_set_clip_window · depth 1 · 30 B · 7 lines · **emu-compared** — Step 22: (x1,x2,y1,y2) -> 2000:4960 / 2000:4973; exercised in T3 with actor clips
 - [x] `1b34:0483` confirmed_measure_text_block · depth 1 · 223 B · 47 lines · **emu-compared** — sets DS:5EEE half width, 5EF0 height, 3D52 more-text flag, 60C4/60E8 duration, 5E54 next pos
-- [ ] `1b34:10b9` FUN_1b34_10b9 · depth 1 · 23 B · 5 lines · **untouched**
+- [x] `1b34:10b9` confirmed_fill_work_screen_black · depth 1 · 23 B · 5 lines · **emu-compared** — Step 34: fill_rect 0,0,320,199 colour 0
 - [x] `1b34:035a` confirmed_reset_clip_full · depth 2 · 19 B · 5 lines · **emu-compared** — Step 22: clip 0..319 x 0..199 via 1b34:033b; exercised in T3
 - [x] `1b34:0382` confirmed_draw_text_line · depth 2 · 40 B · 8 lines · **emu-compared** — (str far, x, y, colour): set colour then 2529:0014 on DS:59F0
 - [x] `1b34:0563` confirmed_draw_speech_frame · depth 2 · 536 B · 44 lines · **emu-compared** — 8x8 tile frame of BULLE.VA2 (elements 0-8); call sequence of 207c:0483 compared (callee stubbed)
-- [ ] `1b34:0d5c` inferred_get_section_table · depth 2 · 24 B · 5 lines · **understood** — Step 22: wrapper over 168f:055d(file, section 2.., index) | Step 23: = 168f:055d(sprite, section 2, entry)
+- [x] `1b34:0d5c` inferred_get_section_table · depth 2 · 24 B · 5 lines · **emu-compared** — Step 22: wrapper over 168f:055d(file, section 2.., index) | Step 23: = 168f:055d(sprite, section 2, entry) | Step 34: run for real inside the clip player and loader tests
 - [x] `1b34:0d75` inferred_draw_animation_record · depth 2 · 424 B · 65 lines · **emu-compared** — Step 23: walks an animation record (section 2): mode 0 plain, 1 morph, 2 scaled, 3 rotated; mode 1 run end to end on all real records (224/224); modes 0/2/3 not run
 - [x] `1b34:1504` confirmed_draw_overlay_element0 · depth 2 · 66 B · 10 lines · **emu-compared** — Step 22: draws element 0 of DS:4212 at 0,0 if command count != 0 (the foreground pieces over the RAW holes); emu_scene.py T1 155/155
-- [ ] `1b34:15f4` FUN_1b34_15f4 · depth 2 · 126 B · 22 lines · **untouched**
+- [x] `1b34:15f4` inferred_draw_exit_box_outlines · depth 2 · 126 B · 22 lines · **emu-compared** — Step 34: outlines for exit rows of type 3 (outline 0x78 + line 0x7F at the bottom edge); debug-looking overlay, caller 168f:23cf
 - [x] `1b34:03c2` confirmed_draw_text_block · depth 3 · 192 B · 40 lines · **emu-compared** — <=3 lines, centred (mode 0) or left; pitch DS:45FE (8); returns y; no word wrap in the game: line breaks are NULs in the text
 - [x] `1b34:0ccd` inferred_scroll_transition · depth 3 · 121 B · 18 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared; see re/emu_scenestart_result.txt: 8 strips of 40 px, arg -1 = new picture from the right
-- [ ] `1b34:0f1e` FUN_1b34_0f1e · depth 3 · 125 B · 26 lines · **untouched**
+- [x] `1b34:0f1e` inferred_draw_target_line · depth 3 · 125 B · 26 lines · **emu-compared** — Step 34: one line colour 7 from the hero's head to (DS:5EEC, DS:6082) +-1 jitter while DS:3D40; purpose inferred
 - [x] `1b34:1547` inferred_load_background_raw · depth 3 · 28 B · 7 lines · **emu-compared** — pak_load_entry_into(D0n.PAK DS:4232, entry DS:2E14, DS:5E82) = the 64,000-byte RAW into the background buffer. Read, not run | Step 30: contracts/input_layer.md; emu-compared; see re/emu_scenestart_result.txt: 2436:000c(4232,4234,2E14,5E82,5E84) arguments compared
-- [ ] `1b34:1564` inferred_load_background_overlay · depth 3 · 53 B · 11 lines · **understood** — frees DS:4212, loads entry DS:2E14+1 (the Fnn.VA2 of the pair) into DS:4212. Read, not run
-- [ ] `1b34:0b52` inferred_speech_text_tick · depth 4 · 348 B · 60 lines · **understood** — per-tick speech: frame + centred text at speaker (x, y-height-50), duration DS:60C4, text/voice mode DS:568; read, not run
+- [x] `1b34:1564` confirmed_load_background_overlay · depth 3 · 53 B · 11 lines · **emu-compared** — frees DS:4212, loads entry DS:2E14+1 (the Fnn.VA2 of the pair) into DS:4212. Read, not run | Step 34: run in the end-to-end loader test
+- [x] `1b34:0b52` confirmed_speech_text_tick · depth 4 · 348 B · 60 lines · **emu-compared** — per-tick speech: frame + centred text at speaker (x, y-height-50), duration DS:60C4, text/voice mode DS:568; read, not run | Step 34: run vs model 900/900 (text chain stand-ins), contracts/menu_speech.md
 - [x] `1b34:0d47` inferred_scroll_transition_from_right · depth 4 · 10 B · 5 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared; see re/emu_scenestart_result.txt: 0ccd(-1)
 - [x] `1b34:0d52` inferred_scroll_transition_from_left · depth 4 · 9 B · 5 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared; see re/emu_scenestart_result.txt: 0ccd(0)
 - [ ] `1b34:0f9c` inferred_draw_actor · depth 4 · 284 B · 37 lines · **understood** — Step 22: actor record -> element via anim table, own clip, draw_element; run inside T3 (930 frames identical) but the record+6==2 branch (1b34:0d75) and the 0f1e branch were not exercised
-- [ ] `1b34:159a` inferred_load_background · depth 4 · 89 B · 16 lines · **understood** — clear work screen, 1b34:1547 (RAW -> DS:5E82), 1b34:1564 (VA2 -> DS:4212), copy to screen, draw 1b34:1504, redraw. Called by script opcode 0x3A. Read, not run | Step 22: clear, RAW -> DS:5E82, VA2 -> DS:4212, copy to work screen, 1b34:1504 bakes element 0, copy back: the baked buffer is the finished background (contracts/scene_layers.md)
+- [x] `1b34:159a` confirmed_load_background · depth 4 · 89 B · 16 lines · **emu-compared** — clear work screen, 1b34:1547 (RAW -> DS:5E82), 1b34:1564 (VA2 -> DS:4212), copy to screen, draw 1b34:1504, redraw. Called by script opcode 0x3A. Read, not run | Step 22: clear, RAW -> DS:5E82, VA2 -> DS:4212, copy to work screen, 1b34:1504 bakes element 0, copy back: the baked buffer is the finished background (contracts/scene_layers.md) | Step 34: end to end on 155 real scenes x2 with real loaders and DOS emulation: contracts/background_loader.md
 - [x] `1b34:0003` inferred_frame_flip · depth 5 · 800 B · 91 lines · **emu-compared** — per-frame: swaps palettes at chapter/scene numbers (FLASHBAK/PALI0/CDINTRO/CTU), runs fade-in/out when DS:6084 = 1/2, else present_frame. Read, not run | Step 30: contracts/input_layer.md: end-of-tick present: consumes DS:3D5C (dissolve 2004:0190), zoom modes, fades; read, branches not run | Step 31: run in Unicorn (emu_tick.py): every palette branch, fades, dissolve, zoom selection; callees stubbed, args compared. Supersedes 'read, branches not run'
-- [ ] `1b34:078e` inferred_draw_menu_text · depth 5 · 471 B · 58 lines · **understood** — menu rows (DS:4368, 10 B each) built from DS:5E9A texts, drawn left-aligned with 03c2 mode 1; read, not run
+- [x] `1b34:078e` confirmed_draw_menu_text · depth 5 · 471 B · 58 lines · **emu-compared** — menu rows (DS:4368, 10 B each) built from DS:5E9A texts, drawn left-aligned with 03c2 mode 1; read, not run | Step 34: run vs model 900/900; builds the 10-byte row hit boxes at DS:4368
 - [x] `1b34:13e5` confirmed_draw_layers · depth 5 · 286 B · 53 lines · **emu-compared** — Step 22: walks the depth list: actors via 1b34:0f9c, overlay pieces via draw_element / bitmap blit; whole frame identical 930/930 (emu_scene.py T3); the 1b34:0f1e tail was not run
-- [ ] `1b34:0966` FUN_1b34_0966 · depth 7 · 491 B · 43 lines · **untouched**
-- [ ] `1b34:0caf` FUN_1b34_0caf · depth 8 · 29 B · 10 lines · **untouched**
-- [ ] `1b34:1143` caseD_0 · depth 11 · 673 B · 126 lines · **untouched**
+- [x] `1b34:0966` confirmed_menu_update · depth 7 · 491 B · 43 lines · **emu-compared** — Step 34: choice-menu keys / mouse / selection, run vs model 900/900
+- [x] `1b34:0caf` confirmed_frame_housekeeping · depth 8 · 29 B · 10 lines · **emu-compared** — Step 34: contracts/menu_speech.md: speech tick if DS:3D50 or 3D62, menu update if DS:3D54
+- [ ] `1b34:1143` caseD_0 · depth 11 · 673 B · 126 lines · **understood** — Step 33: this Ghidra function starts in the middle of an instruction of inferred_effect_clip_player (1b34:10d1..13e4); boundary wrong | Step 34: not a function: starts inside 1b34:10d1 (confirmed_effect_clip_player)
 
 ### Cluster 1c9c: 5 functions, 5 understood or later, 5 compared
 
@@ -324,10 +394,10 @@ Current counts: untouched 260, understood 97, emu-compared 244, original-compare
 - [x] `1c9c:01f5` inferred_take_hotspot · depth 3 · 165 B · 24 lines · **emu-compared** — Step 28 (contracts/actors.md): verb flag DS:60DA: type-0 hot spot -> variable 2000+id = 1, hot spot removed, text shown; read only | Step 29: emu 6000/6000 (outside calls hooked)
 - [x] `1c9c:029b` inferred_look_hotspot · depth 4 · 10 B · 5 lines · **emu-compared** — Step 28 (contracts/actors.md): verb flag DS:60E2: calls 1c9c:0130(1); read only | Step 29: emu 6000/6000
 
-### Cluster 1cc6: 12 functions, 11 understood or later, 11 compared
+### Cluster 1cc6: 12 functions, 12 understood or later, 12 compared
 
 - [x] `1cc6:0008` confirmed_equal_flags · depth 0 · 43 B · 9 lines · **emu-compared** — Step 28 (contracts/actors.md): bit0 x equal, bit1 y equal; 6000/6000
-- [ ] `1cc6:0170` FUN_1cc6_0170 · depth 0 · 177 B · 25 lines · **untouched**
+- [x] `1cc6:0170` confirmed_clamp_to_walk_area · depth 0 · 177 B · 25 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds): contracts/slots_exit.md: clamp a walk target into x 1+w..0x13E-w and below the floor line (table DS:339E) at both ends, y <= 199
 - [x] `1cc6:0222` confirmed_save_walk_target · depth 0 · 45 B · 13 lines · **emu-compared** — Step 28 (contracts/actors.md): remember the previous target once
 - [x] `1cc6:033e` confirmed_collide_edges · depth 0 · 181 B · 37 lines · **emu-compared** — Step 28 (contracts/actors.md): walk-area line / screen bottom test -> class 1/2
 - [x] `1cc6:03f4` confirmed_collide_actors · depth 1 · 194 B · 1 lines · **emu-compared** — Step 28 (contracts/actors.md): other active actors (class 6)
@@ -365,15 +435,15 @@ Current counts: untouched 260, understood 97, emu-compared 244, original-compare
 - [ ] `1d54:05e6` FUN_1d54_05e6 · depth 4 · 29 B · 6 lines · **untouched**
 - [ ] `1d54:006e` inferred_music_play · depth 10 · 148 B · 24 lines · **understood** — play MUS.PAK entry n only if the query (0,0,0x10) returns -1:-1; query and commands run
 
-### Cluster 1dbc: 10 functions, 10 understood or later, 7 compared
+### Cluster 1dbc: 10 functions, 10 understood or later, 10 compared
 
-- [ ] `1dbc:056d` inferred_rebase_script_records · depth 0 · 122 B · 27 lines · **understood** — Step 32 read only
+- [x] `1dbc:056d` confirmed_rebase_script_records · depth 0 · 122 B · 27 lines · **emu-compared** — Step 32 read only | Step 33 emu-compared (Unicorn vs python model, 3 seeds): contracts/slots_exit.md: after a saved game was read: every script record gets start := record base + its table offset, IP := start + (old IP - old start), both in the record segment DS:4218
 - [x] `1dbc:06ab` inferred_xor_scramble · depth 0 · 52 B · 12 lines · **emu-compared** — Step 32 emu-compared (Unicorn vs menus_model, 3 seeds): contracts/menus.md: byte i ^= 5*(i+1)
 - [x] `1dbc:008d` inferred_dialog_frame_draw · depth 1 · 230 B · 12 lines · **emu-compared** — Step 32 emu-compared (Unicorn vs menus_model, 3 seeds): contracts/menus.md
 - [x] `1dbc:05e8` inferred_reload_resource_slots · depth 1 · 117 B · 26 lines · **emu-compared** — Step 32 emu-compared (Unicorn vs menus_model, 3 seeds): contracts/menus.md
-- [ ] `1dbc:065e` inferred_free_resource_slots_and_reload · depth 2 · 76 B · 18 lines · **understood** — Step 32 read only
+- [x] `1dbc:065e` confirmed_free_resource_slots_and_reload · depth 2 · 76 B · 18 lines · **emu-compared** — Step 32 read only | Step 33 emu-compared (Unicorn vs python model, 3 seeds): contracts/slots_exit.md: free ALL kind-0 slot buffers (pointers kept) and reload every slot (memory compaction); only used by 168f:0410
 - [x] `1dbc:0a37` inferred_game_state_write · depth 2 · 149 B · 26 lines · **emu-compared** — Step 32 emu-compared (Unicorn vs menus_model, 3 seeds): contracts/menus.md: 3902 B DS:2DEE.. XOR-scrambled
-- [ ] `1dbc:06e0` inferred_exit_random_wipe · depth 3 · 533 B · 70 lines · **understood** — Step 32 read only (exit visual effect, random)
+- [x] `1dbc:06e0` confirmed_exit_random_wipe · depth 3 · 533 B · 70 lines · **emu-compared** — Step 32 read only (exit visual effect, random) | Step 33 emu-compared (Unicorn vs python model, 3 seeds): contracts/slots_exit.md: exit wipe: 30 passes x 200 rows of black spans (random centre per pass, width grows with the pass number), edges in colour 0x87, drawn straight onto the display, no waiting
 - [x] `1dbc:0174` inferred_menu_return_to_dos_confirm · depth 10 · 795 B · 497 lines · **emu-compared** — Step 31: read only: language-dependent texts by DS:564; role (quit?) is a guess; not run | Step 32 emu-compared (Unicorn vs menus_model, 3 seeds): contracts/menus.md: 'RETURN TO DOS ?'
 - [x] `1dbc:08f6` inferred_game_state_read · depth 10 · 320 B · 42 lines · **emu-compared** — Step 32 emu-compared (Unicorn vs menus_model, 3 seeds): contracts/menus.md
 - [x] `1dbc:0490` inferred_file_error_prompt_hook · depth 11 · 220 B · 24 lines · **emu-compared** — critical-error/open-failure handler at DS:59F8; two-phase; draws message and waits; read | Step 32 emu-compared (Unicorn vs menus_model, 3 seeds): contracts/menus.md: hook of the file-open wrapper (disc handler)
@@ -386,7 +456,7 @@ Current counts: untouched 260, understood 97, emu-compared 244, original-compare
 
 - [x] `1ecd:000a` inferred_pak_load_entry · depth 2 · 880 B · 99 lines · **emu-compared** — PAK entry loader (name,index)->far ptr; contracts/1ecd_000a.md. Unicorn + emulated int21h: 884/884 CD and 774/774 floppy entries pass (contents, in-place layout, resize); pointer fix-up checked on floppy RES.PAK#0. Not seen in DOSBox-X.
 
-### Cluster 1f04: 12 functions, 9 understood or later, 9 compared
+### Cluster 1f04: 12 functions, 10 understood or later, 10 compared
 
 - [x] `1f04:000b` inferred_ems_map_four_pages · depth 1 · 59 B · 9 lines · **emu-compared** — Step 32
 - [x] `1f04:0047` inferred_voice_patch_header · depth 1 · 95 B · 18 lines · **emu-compared** — Step 32
@@ -398,7 +468,7 @@ Current counts: untouched 260, understood 97, emu-compared 244, original-compare
 - [x] `1f04:04c5` inferred_voice_next_piece · depth 3 · 80 B · 10 lines · **emu-compared** — Step 32
 - [ ] `1f04:0806` FUN_1f04_0806 · depth 3 · 121 B · 26 lines · **untouched**
 - [x] `1f04:0516` inferred_voice_tick · depth 4 · 98 B · 19 lines · **emu-compared** — Step 32; lip-sync peek byte role unproven
-- [ ] `1f04:0579` FUN_1f04_0579 · depth 4 · 543 B · 48 lines · **untouched**
+- [x] `1f04:0579` confirmed_voice_only_menu_draw · depth 4 · 543 B · 48 lines · **emu-compared** — Step 34: numbered A,B,C buttons for voice-only mode (DS:568 == 2), plays the voice of the selected choice
 - [x] `1f04:00d9` inferred_voice_file_open · depth 10 · 250 B · 36 lines · **emu-compared** — Step 32
 
 ### Cluster 1f8c: 4 functions, 2 understood or later, 2 compared
@@ -433,7 +503,7 @@ Current counts: untouched 260, understood 97, emu-compared 244, original-compare
 - [ ] `1fc3:03a6` FUN_1fc3_03a6 · depth 0 · 105 B · 59 lines · **untouched**
 - [x] `1fc3:000a` confirmed_poly_fill · depth 1 · 562 B · 197 lines · **emu-compared**
 
-### Cluster 2004: 18 functions, 11 understood or later, 11 compared
+### Cluster 2004: 18 functions, 12 understood or later, 12 compared
 
 - [ ] `2004:0008` FUN_2004_0008 · depth 0 · 18 B · 4 lines · **untouched**
 - [x] `2004:001b` inferred_screen_shift_left · depth 0 · 61 B · 28 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared; see re/emu_scenestart_result.txt: shift work screen left by n
@@ -442,7 +512,7 @@ Current counts: untouched 260, understood 97, emu-compared 244, original-compare
 - [x] `2004:00dd` inferred_screen_edge_from_bg_left · depth 0 · 72 B · 33 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared; see re/emu_scenestart_result.txt: (width, off): background columns 320-off-width.. to the left edge
 - [x] `2004:0126` confirmed_copy_background_to_screen · depth 0 · 50 B · 33 lines · **emu-compared** — Step 22: DS:5E82 -> work screen DS:59F0 (MOVSW path; MOVSD path read only); emu_scene.py T0 155/155
 - [ ] `2004:01d8` FUN_2004_01d8 · depth 0 · 32 B · 20 lines · **untouched**
-- [ ] `2004:01f9` FUN_2004_01f9 · depth 0 · 60 B · 46 lines · **untouched**
+- [x] `2004:01f9` inferred_background_gradient_colour15 · depth 0 · 60 B · 46 lines · **emu-compared** — Step 34: when DS:2E22 != 0 recolours colour-15 pixels of the background buffer into a 0xFF..0xE0 gradient; run on 155 scenes
 - [x] `2004:0236` inferred_zoom_4x · depth 0 · 114 B · 58 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared; see re/emu_scenestart_result.txt: zoom mode 3, 80x50 window
 - [x] `2004:02a9` inferred_zoom_3x · depth 0 · 120 B · 85 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared; see re/emu_scenestart_result.txt: zoom mode 2, 106x66 window, last two rows black
 - [x] `2004:0322` inferred_zoom_2x · depth 0 · 95 B · 56 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared; see re/emu_scenestart_result.txt: zoom mode 1, 160x100 window, 300x3 centres
@@ -606,19 +676,19 @@ Current counts: untouched 260, understood 97, emu-compared 244, original-compare
 
 - [ ] `238d:0004` FUN_238d_0004 · depth 0 · 30 B · 14 lines · **untouched**
 
-### Cluster 238f: 3 functions, 3 understood or later, 0 compared
+### Cluster 238f: 3 functions, 3 understood or later, 3 compared
 
-- [ ] `238f:000a` inferred_dos_alloc · depth 0 · 92 B · 19 lines · int 21 · **understood** — FFFF:FFFF = largest block; contracts/2315_wrappers.md
-- [ ] `238f:0067` inferred_dos_free · depth 0 · 23 B · 11 lines · int 21 · **understood** — contracts/2315_wrappers.md
-- [ ] `238f:007f` inferred_dos_resize · depth 0 · 67 B · 15 lines · int 21 · **understood** — contracts/2315_wrappers.md
+- [x] `238f:000a` inferred_dos_alloc · depth 0 · 92 B · 19 lines · int 21 · **emu-compared** — FFFF:FFFF = largest block; contracts/2315_wrappers.md | Step 34: run for real inside the background-loader test (alloc largest block / resize / add .PAK)
+- [x] `238f:0067` confirmed_dos_free · depth 0 · 23 B · 11 lines · int 21 · **emu-compared** — contracts/2315_wrappers.md | Step 33 emu-compared (Unicorn vs python model, 3 seeds): contracts/slots_exit.md: DOS INT 21h AH=49h free of a segment (returns 0xFFFF on success)
+- [x] `238f:007f` inferred_dos_resize · depth 0 · 67 B · 15 lines · int 21 · **emu-compared** — contracts/2315_wrappers.md | Step 34: run for real inside the background-loader test (alloc largest block / resize / add .PAK)
 
 ### Cluster 239b: 1 functions, 0 understood or later, 0 compared
 
 - [ ] `239b:0004` FUN_239b_0004 · depth 0 · 29 B · 8 lines · **untouched**
 
-### Cluster 23c7: 1 functions, 1 understood or later, 0 compared
+### Cluster 23c7: 1 functions, 1 understood or later, 1 compared
 
-- [ ] `23c7:0001` inferred_add_default_extension · depth 0 · 118 B · 36 lines · **understood** — contracts/2315_wrappers.md
+- [x] `23c7:0001` inferred_add_default_extension · depth 0 · 118 B · 36 lines · **emu-compared** — contracts/2315_wrappers.md | Step 34: run for real inside the background-loader test (alloc largest block / resize / add .PAK)
 
 ### Cluster 23ce: 3 functions, 0 understood or later, 0 compared
 
@@ -632,10 +702,10 @@ Current counts: untouched 260, understood 97, emu-compared 244, original-compare
 - [x] `23dc:02af` confirmed_implode_decode_symbol · depth 0 · 104 B · 44 lines · **emu-compared** — symbol decoder, see contracts/23dc_02af.md
 - [x] `23dc:0318` confirmed_pak_implode · depth 1 · 656 B · 185 lines · **emu-compared** — PAK type-1 implode decoder; contracts/23dc_0318.md; Unicorn: 778/778 CD + 677/677 floppy identical to tools/pakdec.py. Callers 1ecd:000a, 2436:000c.
 
-### Cluster 2436: 2 functions, 1 understood or later, 0 compared
+### Cluster 2436: 2 functions, 1 understood or later, 1 compared
 
 - [ ] `2436:032c` FUN_2436_032c · depth 1 · 304 B · 32 lines · **untouched**
-- [ ] `2436:000c` inferred_pak_load_entry_into · depth 2 · 799 B · 85 lines · **understood** — same as 1ecd:000a into a caller buffer, temp scratch block; contracts/2436_000c.md. Read only, not emulated.
+- [x] `2436:000c` confirmed_pak_load_entry_into · depth 2 · 799 B · 85 lines · **emu-compared** — same as 1ecd:000a into a caller buffer, temp scratch block; contracts/2436_000c.md. Read only, not emulated. | Step 34: run for real (with the file wrappers and unpacker) in the background-loader test on 155 RAW entries: contents equal to tools/pakdec.py
 
 ### Cluster 247b: 3 functions, 3 understood or later, 1 compared
 
@@ -643,9 +713,9 @@ Current counts: untouched 260, understood 97, emu-compared 244, original-compare
 - [ ] `247b:01c3` inferred_set_clip_y · depth 0 · 18 B · 7 lines · **understood**
 - [x] `247b:01d6` inferred_blit_runcoded_bitmap · depth 0 · 822 B · 342 lines · **emu-compared** — run-coded bitmap blit; format verified on 5424 records; draw not emulated; contracts/rasterisers.md | run-coded bitmap blit incl. mirror and clipping, exercised through 207c:0483 (12118 draws identical)
 
-### Cluster 24cb: 2 functions, 1 understood or later, 0 compared
+### Cluster 24cb: 2 functions, 1 understood or later, 1 compared
 
-- [ ] `24cb:000e` inferred_copy_screen · depth 0 · 23 B · 18 lines · **understood** — copy 64000 bytes far->far
+- [x] `24cb:000e` inferred_copy_screen · depth 0 · 23 B · 18 lines · **emu-compared** — copy 64000 bytes far->far | Step 34: run for real inside the clip player and loader tests
 - [ ] `24cb:0026` FUN_24cb_0026 · depth 0 · 48 B · 20 lines · **untouched**
 
 ### Cluster 24d0: 1 functions, 0 understood or later, 0 compared
@@ -685,12 +755,12 @@ Current counts: untouched 260, understood 97, emu-compared 244, original-compare
 - [ ] `2529:017b` inferred_font_set_spacing · depth 0 · 18 B · 6 lines · **understood** — writes the two advance immediates (space 2, gap 1); no caller anywhere
 - [x] `2529:018e` confirmed_font_string_width · depth 0 · 67 B · 32 lines · **emu-compared** — sum(width+1), width 0 -> 3
 
-### Cluster 2546: 9 functions, 9 understood or later, 4 compared
+### Cluster 2546: 9 functions, 9 understood or later, 5 compared
 
 - [ ] `2546:0006` inferred_video_init · depth 0 · 176 B · 44 lines · int 10 · **understood** — mode 13h, clip window, row-offset table; also INT24h and sound-driver detection (partly read)
 - [ ] `2546:00cf` inferred_video_restore_mode · depth 0 · 16 B · 7 lines · int 10 · **understood** — restores saved video mode
 - [ ] `2546:00e0` inferred_wait_vretrace · depth 0 · 24 B · 12 lines · **understood** — waits for start of vertical retrace (port 3DAh bit 3)
-- [ ] `2546:00f9` inferred_clear_work_screen · depth 0 · 15 B · 15 lines · **understood** — zero 64000 B at DS:59F0
+- [x] `2546:00f9` inferred_clear_work_screen · depth 0 · 15 B · 15 lines · **emu-compared** — zero 64000 B at DS:59F0 | Step 34: run for real inside the clip player and loader tests
 - [x] `2546:0186` confirmed_set_dac_rgb6_unused · depth 0 · 38 B · 22 lines · **emu-compared** — dead code (no caller): 6-bit table, AND 3F; emu_palette.py
 - [x] `2546:01ad` confirmed_set_dac_from_rgb8 · depth 0 · 44 B · 18 lines · **emu-compared** — DAC writer: OUT 3C8=start, 3 x OUT 3C9 per colour = file byte >> 2; tools/emu_palette.py identical
 - [x] `2546:01da` confirmed_set_dac_single_buggy_unused · depth 0 · 26 B · 9 lines · **emu-compared** — dead code: writes colour data to port 0x2C9 (typo for 0x3C9); emu_palette.py
@@ -869,9 +939,9 @@ Current counts: untouched 260, understood 97, emu-compared 244, original-compare
 - [ ] `2735:02e7` FUN_2735_02e7 · depth 5 · 73 B · 14 lines · **untouched**
 - [ ] `2735:000d` FUN_2735_000d · depth 6 · 17 B · 5 lines · **untouched**
 
-### Cluster 2768: 1 functions, 0 understood or later, 0 compared
+### Cluster 2768: 1 functions, 1 understood or later, 1 compared
 
-- [ ] `2768:0001` FUN_2768_0001 · depth 0 · 15 B · 7 lines · **untouched**
+- [x] `2768:0001` confirmed_crt_abs · depth 0 · 15 B · 7 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds): contracts/slots_exit.md: abs
 
 ### Cluster 2769: 2 functions, 1 understood or later, 0 compared
 
@@ -918,9 +988,9 @@ Current counts: untouched 260, understood 97, emu-compared 244, original-compare
 
 - [ ] `27b2:0004` FUN_27b2_0004 · depth 0 · 43 B · 29 lines · **untouched**
 
-### Cluster 27b5: 1 functions, 0 understood or later, 0 compared
+### Cluster 27b5: 1 functions, 1 understood or later, 1 compared
 
-- [ ] `27b5:0011` FUN_27b5_0011 · depth 1 · 39 B · 8 lines · **untouched**
+- [x] `27b5:0011` confirmed_crt_rand · depth 1 · 39 B · 8 lines · **emu-compared** — Step 33 emu-compared (Unicorn vs python model, 3 seeds): contracts/slots_exit.md: Turbo C rand: seed (DS:5D6A) * 0x015A4E35 + 1, returns bits 16..30
 
 ### Cluster 27b8: 1 functions, 0 understood or later, 0 compared
 
@@ -944,7 +1014,7 @@ Current counts: untouched 260, understood 97, emu-compared 244, original-compare
 7 functions set aside as C runtime or library code. They are not ported one by one: mark `replaced` when a ScummVM service covers them or `understood` when the game depends on their exact behaviour.
 
 - [ ] `1000:010d` inferred_c_exit · 31 B · **understood** — Borland C exit(): flushes, then AH=4Ch int 21h (read from asm)
-- [ ] `1000:0395` inferred_far_ptr_add_long · 14 B · **understood** — Borland runtime helper: far pointer DX:AX += long CX:BX, result normalised (read from asm, exercised by the loader emulation)
+- [x] `1000:0395` confirmed_far_ptr_add_long · 14 B · **emu-compared** — Borland runtime helper: far pointer DX:AX += long CX:BX, result normalised (read from asm, exercised by the loader emulation) | Step 33 emu-compared (Unicorn vs python model, 3 seeds): contracts/slots_exit.md: far pointer + long, normalised (run inside 18dd:1d03)
 - [ ] `1000:03c2` inferred_far_ptr_sub_long · 14 B · **understood** — far pointer minus long, shares code with 0395
 - [ ] `1000:0531` inferred_long_shr · 30 B · **understood** — unsigned 32-bit shift right by CL (DX:AX)
 - [ ] `1fb1:00e3` inferred_dos_set_drive · 21 B · **understood** — INT 21h AH=0Eh

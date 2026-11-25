@@ -1,0 +1,11 @@
+  [0/155] D00.PAK pair 0 (0s)
+  [20/155] D00.PAK pair 20 (9s)
+  [40/155] D01.PAK pair 13 (16s)
+  [60/155] D02.PAK pair 2 (23s)
+  [80/155] D04.PAK pair 0 (31s)
+  [100/155] D05.PAK pair 1 (83s)
+  [120/155] D06.PAK pair 16 (90s)
+  [140/155] D07.PAK pair 14 (97s)
+overlays whose bitmap records were reversed in place by a mirrored draw: 2 runs; scenes 155, runs 310, all checks passed 310, zone boxes compared 170; MUT=0
+data segment bytes changed outside the modelled words, identical in every run: [] (0)
+data segment bytes that changed differently between runs: 604 bytes, all inside DS:466C..0x4b27 (the unpacker working tables)

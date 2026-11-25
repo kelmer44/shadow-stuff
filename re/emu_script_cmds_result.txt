@@ -1,0 +1,186 @@
+op 01              200/200 identical (seed 33)   outcomes {'fell': 200}
+op 04              200/200 identical (seed 33)   outcomes {'yielded/other': 107, 'fell': 93}
+op 05              200/200 identical (seed 33)   outcomes {'fell': 97, 'yielded/other': 103}
+op 07              200/200 identical (seed 33)   outcomes {'fell': 200}
+op 0E              200/200 identical (seed 33)   outcomes {'jumped': 87, 'fell': 113}
+op 0F              200/200 identical (seed 33)   outcomes {'fell': 92, 'yielded/other': 108}
+op 10              200/200 identical (seed 33)   outcomes {'yielded/other': 93, 'fell': 107}
+op 11              200/200 identical (seed 33)   outcomes {'fell': 91, 'yielded/other': 109}
+op 12              200/200 identical (seed 33)   outcomes {'fell': 200}
+op 14              200/200 identical (seed 33)   outcomes {'fell': 200}
+op 16              200/200 identical (seed 33)   outcomes {'fell': 200}
+op 1E              200/200 identical (seed 33)   outcomes {'yielded/other': 200}
+op 24              200/200 identical (seed 33)   outcomes {'yielded/other': 84, 'fell': 116}
+op 25              200/200 identical (seed 33)   outcomes {'fell': 200}
+op 26              200/200 identical (seed 33)   outcomes {'fell': 200}
+op 27              200/200 identical (seed 33)   outcomes {'fell': 190, 'yielded/other': 10}
+op 28              200/200 identical (seed 33)   outcomes {'fell': 118, 'yielded/other': 82}
+op 29              200/200 identical (seed 33)   outcomes {'fell': 200}
+op 2D              200/200 identical (seed 33)   outcomes {'fell': 200}
+op 2E              200/200 identical (seed 33)   outcomes {'fell': 200}
+op 30              200/200 identical (seed 33)   outcomes {'fell': 200}
+op 32              200/200 identical (seed 33)   outcomes {'fell': 200}
+op 33              200/200 identical (seed 33)   outcomes {'fell': 200}
+op 34              200/200 identical (seed 33)   outcomes {'fell': 200}
+op 35              200/200 identical (seed 33)   outcomes {'yielded/other': 200}
+op 36              200/200 identical (seed 33)   outcomes {'fell': 200}
+op 3A              200/200 identical (seed 33)   outcomes {'fell': 200}
+op 3E              200/200 identical (seed 33)   outcomes {'fell': 80, 'jumped': 120}
+op 3F              200/200 identical (seed 33)   outcomes {'fell': 81, 'jumped': 119}
+op 41              200/200 identical (seed 33)   outcomes {'fell': 83, 'jumped': 117}
+op 42              200/200 identical (seed 33)   outcomes {'jumped': 117, 'fell': 83}
+op 49              200/200 identical (seed 33)   outcomes {'fell': 200}
+op 4C              200/200 identical (seed 33)   outcomes {'yielded/other': 200}
+op 4D              200/200 identical (seed 33)   outcomes {'fell': 200}
+op 4E              200/200 identical (seed 33)   outcomes {'fell': 200}
+op 4F              200/200 identical (seed 33)   outcomes {'fell': 200}
+op 51              200/200 identical (seed 33)   outcomes {'fell': 200}
+op 52              200/200 identical (seed 33)   outcomes {'yielded/other': 200}
+op 56              200/200 identical (seed 33)   outcomes {'fell': 200}
+op 57              200/200 identical (seed 33)   outcomes {'yielded/other': 200}
+op 58              200/200 identical (seed 33)   outcomes {'fell': 200}
+op 59              200/200 identical (seed 33)   outcomes {'yielded/other': 200}
+op 5A              200/200 identical (seed 33)   outcomes {'fell': 200}
+op 5B              200/200 identical (seed 33)   outcomes {'fell': 200}
+op 5D              200/200 identical (seed 33)   outcomes {'fell': 200}
+op 5E              200/200 identical (seed 33)   outcomes {'fell': 200}
+op 5F              200/200 identical (seed 33)   outcomes {'fell': 200}
+op 60              200/200 identical (seed 33)   outcomes {'fell': 200}
+op 61              200/200 identical (seed 33)   outcomes {'fell': 102, 'jumped': 98}
+op 63              200/200 identical (seed 33)   outcomes {'fell': 200}
+op 64              200/200 identical (seed 33)   outcomes {'fell': 200}
+op 65              200/200 identical (seed 33)   outcomes {'fell': 200}
+op 66              200/200 identical (seed 33)   outcomes {'fell': 200}
+hang 00            5/5 identical (seed 33)
+hang 0B            5/5 identical (seed 33)
+hang 0C            5/5 identical (seed 33)
+hang 0D            5/5 identical (seed 33)
+hang 18            5/5 identical (seed 33)
+hang 31            5/5 identical (seed 33)
+hang 4B            5/5 identical (seed 33)
+hang 67            5/5 identical (seed 33)
+waits (prelude)    200/200 identical (seed 33)
+op 01              200/200 identical (seed 34)   outcomes {'fell': 200}
+op 04              200/200 identical (seed 34)   outcomes {'yielded/other': 113, 'fell': 87}
+op 05              200/200 identical (seed 34)   outcomes {'fell': 98, 'yielded/other': 102}
+op 07              200/200 identical (seed 34)   outcomes {'fell': 200}
+op 0E              200/200 identical (seed 34)   outcomes {'jumped': 83, 'fell': 117}
+op 0F              200/200 identical (seed 34)   outcomes {'yielded/other': 99, 'fell': 101}
+op 10              200/200 identical (seed 34)   outcomes {'fell': 102, 'yielded/other': 98}
+op 11              200/200 identical (seed 34)   outcomes {'fell': 90, 'yielded/other': 110}
+op 12              200/200 identical (seed 34)   outcomes {'fell': 200}
+op 14              200/200 identical (seed 34)   outcomes {'fell': 200}
+op 16              200/200 identical (seed 34)   outcomes {'fell': 200}
+op 1E              200/200 identical (seed 34)   outcomes {'yielded/other': 200}
+op 24              200/200 identical (seed 34)   outcomes {'fell': 102, 'yielded/other': 98}
+op 25              200/200 identical (seed 34)   outcomes {'fell': 200}
+op 26              200/200 identical (seed 34)   outcomes {'fell': 200}
+op 27              200/200 identical (seed 34)   outcomes {'fell': 188, 'yielded/other': 12}
+op 28              200/200 identical (seed 34)   outcomes {'yielded/other': 74, 'fell': 126}
+op 29              200/200 identical (seed 34)   outcomes {'fell': 200}
+op 2D              200/200 identical (seed 34)   outcomes {'fell': 200}
+op 2E              200/200 identical (seed 34)   outcomes {'fell': 200}
+op 30              200/200 identical (seed 34)   outcomes {'fell': 200}
+op 32              200/200 identical (seed 34)   outcomes {'fell': 200}
+op 33              200/200 identical (seed 34)   outcomes {'fell': 200}
+op 34              200/200 identical (seed 34)   outcomes {'fell': 200}
+op 35              200/200 identical (seed 34)   outcomes {'yielded/other': 200}
+op 36              200/200 identical (seed 34)   outcomes {'fell': 200}
+op 3A              200/200 identical (seed 34)   outcomes {'fell': 200}
+op 3E              200/200 identical (seed 34)   outcomes {'fell': 70, 'jumped': 130}
+op 3F              200/200 identical (seed 34)   outcomes {'jumped': 108, 'fell': 92}
+op 41              200/200 identical (seed 34)   outcomes {'fell': 85, 'jumped': 115}
+op 42              200/200 identical (seed 34)   outcomes {'fell': 81, 'jumped': 119}
+op 49              200/200 identical (seed 34)   outcomes {'fell': 200}
+op 4C              200/200 identical (seed 34)   outcomes {'yielded/other': 200}
+op 4D              200/200 identical (seed 34)   outcomes {'fell': 200}
+op 4E              200/200 identical (seed 34)   outcomes {'fell': 200}
+op 4F              200/200 identical (seed 34)   outcomes {'fell': 200}
+op 51              200/200 identical (seed 34)   outcomes {'fell': 200}
+op 52              200/200 identical (seed 34)   outcomes {'yielded/other': 200}
+op 56              200/200 identical (seed 34)   outcomes {'fell': 200}
+op 57              200/200 identical (seed 34)   outcomes {'yielded/other': 200}
+op 58              200/200 identical (seed 34)   outcomes {'fell': 200}
+op 59              200/200 identical (seed 34)   outcomes {'yielded/other': 200}
+op 5A              200/200 identical (seed 34)   outcomes {'fell': 200}
+op 5B              200/200 identical (seed 34)   outcomes {'fell': 200}
+op 5D              200/200 identical (seed 34)   outcomes {'fell': 200}
+op 5E              200/200 identical (seed 34)   outcomes {'fell': 200}
+op 5F              200/200 identical (seed 34)   outcomes {'fell': 200}
+op 60              200/200 identical (seed 34)   outcomes {'fell': 200}
+op 61              200/200 identical (seed 34)   outcomes {'jumped': 101, 'fell': 99}
+op 63              200/200 identical (seed 34)   outcomes {'fell': 200}
+op 64              200/200 identical (seed 34)   outcomes {'fell': 200}
+op 65              200/200 identical (seed 34)   outcomes {'fell': 200}
+op 66              200/200 identical (seed 34)   outcomes {'fell': 200}
+hang 00            5/5 identical (seed 34)
+hang 0B            5/5 identical (seed 34)
+hang 0C            5/5 identical (seed 34)
+hang 0D            5/5 identical (seed 34)
+hang 18            5/5 identical (seed 34)
+hang 31            5/5 identical (seed 34)
+hang 4B            5/5 identical (seed 34)
+hang 67            5/5 identical (seed 34)
+waits (prelude)    200/200 identical (seed 34)
+op 01              200/200 identical (seed 35)   outcomes {'fell': 200}
+op 04              200/200 identical (seed 35)   outcomes {'yielded/other': 105, 'fell': 95}
+op 05              200/200 identical (seed 35)   outcomes {'yielded/other': 111, 'fell': 89}
+op 07              200/200 identical (seed 35)   outcomes {'fell': 200}
+op 0E              200/200 identical (seed 35)   outcomes {'fell': 111, 'jumped': 89}
+op 0F              200/200 identical (seed 35)   outcomes {'yielded/other': 106, 'fell': 94}
+op 10              200/200 identical (seed 35)   outcomes {'yielded/other': 100, 'fell': 100}
+op 11              200/200 identical (seed 35)   outcomes {'yielded/other': 103, 'fell': 97}
+op 12              200/200 identical (seed 35)   outcomes {'fell': 200}
+op 14              200/200 identical (seed 35)   outcomes {'fell': 200}
+op 16              200/200 identical (seed 35)   outcomes {'fell': 200}
+op 1E              200/200 identical (seed 35)   outcomes {'yielded/other': 200}
+op 24              200/200 identical (seed 35)   outcomes {'yielded/other': 103, 'fell': 97}
+op 25              200/200 identical (seed 35)   outcomes {'fell': 200}
+op 26              200/200 identical (seed 35)   outcomes {'fell': 200}
+op 27              200/200 identical (seed 35)   outcomes {'fell': 185, 'yielded/other': 15}
+op 28              200/200 identical (seed 35)   outcomes {'yielded/other': 95, 'fell': 105}
+op 29              200/200 identical (seed 35)   outcomes {'fell': 200}
+op 2D              200/200 identical (seed 35)   outcomes {'fell': 200}
+op 2E              200/200 identical (seed 35)   outcomes {'fell': 200}
+op 30              200/200 identical (seed 35)   outcomes {'fell': 200}
+op 32              200/200 identical (seed 35)   outcomes {'fell': 200}
+op 33              200/200 identical (seed 35)   outcomes {'fell': 200}
+op 34              200/200 identical (seed 35)   outcomes {'fell': 200}
+op 35              200/200 identical (seed 35)   outcomes {'yielded/other': 200}
+op 36              200/200 identical (seed 35)   outcomes {'fell': 200}
+op 3A              200/200 identical (seed 35)   outcomes {'fell': 200}
+op 3E              200/200 identical (seed 35)   outcomes {'jumped': 118, 'fell': 82}
+op 3F              200/200 identical (seed 35)   outcomes {'fell': 89, 'jumped': 111}
+op 41              200/200 identical (seed 35)   outcomes {'jumped': 119, 'fell': 81}
+op 42              200/200 identical (seed 35)   outcomes {'fell': 89, 'jumped': 111}
+op 49              200/200 identical (seed 35)   outcomes {'fell': 200}
+op 4C              200/200 identical (seed 35)   outcomes {'yielded/other': 200}
+op 4D              200/200 identical (seed 35)   outcomes {'fell': 200}
+op 4E              200/200 identical (seed 35)   outcomes {'fell': 200}
+op 4F              200/200 identical (seed 35)   outcomes {'fell': 200}
+op 51              200/200 identical (seed 35)   outcomes {'fell': 200}
+op 52              200/200 identical (seed 35)   outcomes {'yielded/other': 200}
+op 56              200/200 identical (seed 35)   outcomes {'fell': 200}
+op 57              200/200 identical (seed 35)   outcomes {'yielded/other': 200}
+op 58              200/200 identical (seed 35)   outcomes {'fell': 200}
+op 59              200/200 identical (seed 35)   outcomes {'yielded/other': 200}
+op 5A              200/200 identical (seed 35)   outcomes {'fell': 200}
+op 5B              200/200 identical (seed 35)   outcomes {'fell': 200}
+op 5D              200/200 identical (seed 35)   outcomes {'fell': 200}
+op 5E              200/200 identical (seed 35)   outcomes {'fell': 200}
+op 5F              200/200 identical (seed 35)   outcomes {'fell': 200}
+op 60              200/200 identical (seed 35)   outcomes {'fell': 200}
+op 61              200/200 identical (seed 35)   outcomes {'fell': 99, 'jumped': 101}
+op 63              200/200 identical (seed 35)   outcomes {'fell': 200}
+op 64              200/200 identical (seed 35)   outcomes {'fell': 200}
+op 65              200/200 identical (seed 35)   outcomes {'fell': 200}
+op 66              200/200 identical (seed 35)   outcomes {'fell': 200}
+hang 00            5/5 identical (seed 35)
+hang 0B            5/5 identical (seed 35)
+hang 0C            5/5 identical (seed 35)
+hang 0D            5/5 identical (seed 35)
+hang 18            5/5 identical (seed 35)
+hang 31            5/5 identical (seed 35)
+hang 4B            5/5 identical (seed 35)
+hang 67            5/5 identical (seed 35)
+waits (prelude)    200/200 identical (seed 35)

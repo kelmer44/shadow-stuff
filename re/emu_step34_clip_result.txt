@@ -1,0 +1,7 @@
+# Step 34 (a) clip player control flow: real 1b34:10d1 vs model (tools/emu_step34_clip.py)
+seed 1: 300/300 identical (whole data segment, far memory, ordered call log); MUT=0
+  coverage: {'calls dismiss_text': 300, 'calls draw_anim': 150, 'calls load_into': 78, 'calls play_once': 25, 'calls quit_confirm': 57, 'frame repeated (state != 0 passed back)': 82, 'palette set at first frame': 77, 'runs': 300, 'w=0': 30, 'w=above': 58, 'w=keep': 58, 'w=neg': 93, 'w=scene': 61}
+seed 2: 300/300 identical (whole data segment, far memory, ordered call log); MUT=0
+  coverage: {'calls dismiss_text': 300, 'calls draw_anim': 130, 'calls load_into': 85, 'calls play_once': 26, 'calls quit_confirm': 48, 'frame repeated (state != 0 passed back)': 71, 'palette set at first frame': 76, 'runs': 300, 'w=0': 24, 'w=above': 62, 'w=keep': 56, 'w=neg': 89, 'w=scene': 69}
+seed 3: 300/300 identical (whole data segment, far memory, ordered call log); MUT=0
+  coverage: {'calls dismiss_text': 300, 'calls draw_anim': 140, 'calls load_into': 79, 'calls play_once': 24, 'calls quit_confirm': 46, 'frame repeated (state != 0 passed back)': 69, 'palette set at first frame': 75, 'runs': 300, 'w=0': 25, 'w=above': 64, 'w=keep': 70, 'w=neg': 87, 'w=scene': 54}

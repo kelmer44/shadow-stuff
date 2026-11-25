@@ -171,3 +171,6 @@ Names are mine (inferred); the "count" column is the number of occurrences in th
 | jump targets | relative to the offset word, branch-not-taken skips 2 | same (`script->jump()`, `ip += 2`) |
 | terminator / halt | op 0x02 does not advance IP, sets flag 0x20 | o1_break sets kScriptPaused |
 | sleep/sync/walk/anim/dialog waits | six wait kinds in a fixed order | processScriptSynchronize/Sleep/Walk/Anim/Dialog: same set (order not compared) |
+
+## Update (27 Nov 2026, Step 33)
+**Every handler in the table above has now been run in Unicorn against a model** (the walking, box-test, animation, text, sound, palette, zoom, menu, slot and native-call commands, the six wait routines, the eight hang handlers), with the callees real where state-only or verified earlier and logged stand-ins otherwise. The complete 104-row table with callee and status, the confirmed semantics (owner / actor pointer, `0x11` signed bytes, `0x61` owner-vs-actor, the `0x35` buffer and entry layout, the waits) and the callees that still have no run (`1b34:10d1` effect clip player first among them) are in **`contracts/script_commands.md`**. The status words 'read' in the table above are superseded by it. The scene-script loader (`18dd:01f5`, `000b`, `01ac`, `0125`, `0154`, `254d`) and the rebasing (`1dbc:056d`) were run in the same step (`contracts/slots_exit.md`).
