@@ -1,0 +1,26 @@
+CAUGHT     emu_menus.py MUT=1 [state write] state write without the XOR scramble   | state write 1dbc:0a37: 0/40 identical, 40 different, 0 hang mismatch, 0 both hang, seed 7
+CAUGHT     emu_menus.py MUT=2 [state read] XOR scramble step 4 instead of 5   | state read 1dbc:08f6: 26/40 identical, 14 different, 0 hang mismatch, 0 both hang, seed 7
+CAUGHT     emu_menus.py MUT=3 [save 112a] save file signature written without its NUL   | save 112a:0cac: 123/150 identical, 27 different, 0 hang mismatch, 0 both hang, seed 7
+CAUGHT     emu_menus.py MUT=4 [slot scan] slot scan accepts any signature   | slot scan 112a:0716: 37/80 identical, 43 different, 0 hang mismatch, 0 both hang, seed 7
+CAUGHT     emu_menus.py MUT=5 [load of a bad] load: bad signature closes with 0 instead of 2   | load of a bad init.sav: 0/100 identical, 100 different (mutation changed to the form that differs on this path, re-run alone)
+CAUGHT     emu_menus.py MUT=6 [options 112a] options: music volume stored as v << 2   | options 112a:17d6: 95/100 identical, 5 different, 0 hang mismatch, 0 both hang, seed 7
+CAUGHT     emu_menus.py MUT=7 [options 112a] options: game speed applied on cancel   | options 112a:17d6: 97/100 identical, 3 different, 0 hang mismatch, 0 both hang, seed 7
+CAUGHT     emu_menus.py MUT=8 [quit by pointer] quit: Italian yes key = German   | quit by pointer: 116/150 identical, 0 different, 34 hang mismatch, 0 both hang, seed 7
+CAUGHT     emu_menus.py MUT=9 [name editor] name editor: German Y/Z swap ignored   | name editor 112a:0979: 144/150 identical, 6 different, 0 hang mismatch, 0 both hang, seed 7
+CAUGHT     emu_menus.py MUT=10 [file open] disc hook: first call returns 0 (no silent retry)   | file open + insert-disc hook 2315:0031 / 1dbc:0490: 80/100 identical, 17 different, 0 hang mismatch, 3 both hang, seed 7
+CAUGHT     emu_menus.py MUT=11 [file open] file open never probes drive B   | file open + insert-disc hook 2315:0031 / 1dbc:0490: 70/100 identical, 27 different, 0 hang mismatch, 3 both hang, seed 7
+CAUGHT     emu_menus.py MUT=12 [save 112a] save: mouse follows the arrow key one pixel off   | save 112a:0cac: 149/150 identical, 1 different, 0 hang mismatch, 0 both hang, seed 7
+CAUGHT     emu_menus.py MUT=13 [language select] language letter patched wrongly   | language select 112a:0329: 23/80 identical, 57 different, 0 hang mismatch, 0 both hang, seed 7
+CAUGHT     emu_menus.py MUT=14 [message boxes] message box one pixel wider   | message boxes 112a:00c0 / 01f5: 0/80 identical, 80 different, 0 hang mismatch, 0 both hang, seed 7
+CAUGHT     emu_menus.py MUT=15 [options 112a] options: Enter on the 6th row does nothing   | options 112a:17d6: 145/150 identical, 5 different, 0 hang mismatch, 0 both hang, seed 7
+CAUGHT     emu_menus.py MUT=16 [load 112a] load: language not reselected   | load 112a:109f: 87/150 identical, 40 different, 0 hang mismatch, 23 both hang, seed 7
+CAUGHT     emu_menus.py MUT=17 [save 112a] save: failed create does not close the screen   | save 112a:0cac: 146/150 identical, 4 different, 0 hang mismatch, 0 both hang, seed 7
+CAUGHT     emu_voice.py MUT=20 [voice loader] voice: piece header length off by one   | voice loader 1f04:0204 (+ header 0047): 24/80 identical, 56 different, 0 hang mismatch, 0 both hang, seed 7
+CAUGHT     emu_voice.py MUT=21 [voice tick] voice: next-piece EMS pages computed without << 2   | voice tick 1f04:0516 (+ next piece 04c5): 44/80 identical, 36 different, 0 hang mismatch, 0 both hang, seed 7
+CAUGHT     emu_voice.py MUT=22 [voice tick] voice: mouth-closed range 0x7E..0x7F   | voice tick 1f04:0516 (+ next piece 04c5): 61/80 identical, 19 different, 0 hang mismatch, 0 both hang, seed 7
+CAUGHT     emu_voice.py MUT=23 [voice play] voice: table index n << 1   | voice play 1f04:0428: 37/80 identical, 43 different, 0 hang mismatch, 0 both hang, seed 7
+CAUGHT     emu_voice.py MUT=24 [voice loader] voice: piece count threshold off by one   | voice loader 1f04:0204 (+ header 0047): 299/300 identical, 1 different, 0 hang mismatch, 0 both hang, seed 7
+CAUGHT     emu_pace.py MUT=1 [all] pace: wait while q >= counter   | pace wait 168f:0000: 115/200 identical, 63 different, 22 both did not finish (counter never reaches the quotient), seed 7
+CAUGHT     emu_pace.py MUT=2 [all] pace: 36 instead of 35   | pace wait 168f:0000: 175/200 identical, 3 different, 22 both did not finish (counter never reaches the quotient), seed 7
+CAUGHT     emu_pace.py MUT=3 [all] timer interrupt: chain every 3rd tick   | timer interrupt 236a:00de: 338/600 identical, 262 different; branches seen {'iret': 338, 'chain': 262, 'busy': 136, 'pause hooks off': 228, 
+CAUGHT     emu_pace.py MUT=4 [all] timer interrupt: hooks run while paused   | timer interrupt 236a:00de: 441/600 identical, 159 different; branches seen {'iret': 338, 'chain': 262, 'busy': 136, 'pause hooks off': 228, 

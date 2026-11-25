@@ -849,7 +849,41 @@ but nothing yet has been compared with the real game running.
 
 **Not certain.** The four sub-screens of the main menu and their roles are guesses from the data they touch, and are not run. The text loader, string width, sound and voice routines were stand-ins (the real ones were checked in earlier steps). Input was scripted, not read from the keyboard interrupt (checked in Step 30). A pointer shape that is malformed was not tried. Nothing was seen in the running original. Details: `re/contracts/screens.md`, `re/contracts/pointer_draw.md`, `re/contracts/end_of_tick.md`; results `re/emu_screens_result.txt`, `re/emu_cursor_draw_result.txt`, `re/emu_tick_result.txt`.
 
-**What is next.** Read and run the four menu sub-screens (save, load, options, quit), the sound-stop and voice leaves, and `168f:0000` pacing; then start the engine port with the input layer, the screens and the pointer as verified, and use a fixed time for key repeat.
+**Note (26 Nov, Step 32):** the four sub-screens were read and run in Step 32; the save screen is not read-only, it writes a file. **What is next.** Read and run the four menu sub-screens (save, load, options, quit), the sound-stop and voice leaves, and `168f:0000` pacing; then start the engine port with the input layer, the screens and the pointer as verified, and use a fixed time for key repeat.
+
+---
+
+## Step 32: Save, load, options, quit, spoken text and the game clock (26 Nov)
+
+**Question.** Step 31 left four menu screens (we had guessed "save, load, options, quit"), the code that stops sound and voice, and the routine that paces every frame as stand-ins or unread. What do they really do, what is inside a save file, and how fast does the game actually tick?
+
+**What we did.**
+- Read the four screens from the machine code and the little helpers they use: the list of ten save slots, the small text editor for the slot name, the message boxes, the code that reads and writes files, and the code that rebuilds the game after a load.
+- Wrote a Python copy of each, and ran the **real** routines in the emulator with a tiny pretend DOS behind them (files, handles, disk drives, even "this file only appears after the third try"). Scripted mouse and keys were identical for the real code and the copy. We compared the whole working memory, every call to the outside, every DOS call, and the final state of the pretend disk, over three random seeds and hundreds of runs per routine.
+- Did the same for the spoken-text code (the part that streams a recorded voice into expanded memory and starts it), for the timer interrupt that counts game time, and for the pacing routine.
+- Checked the save format against the real starting-state file that ships on the CD: it has exactly the layout we found. Then saved with the real save screen and loaded with the real load screen in a different state: the saved game came back identical.
+- Read the language files afterwards. The message texts ("RETURN TO DOS ?", "No files available!", "Game saved", "FILE ERROR") confirmed each role independently.
+- Broke the copies on purpose in 26 ways; every one was caught (one of my first wrong versions did not differ on the path it was tested on, so I changed it to a form that does, and it was then caught).
+
+**What we learned.**
+- **Step 31 was wrong about "read only": the save screen writes a file.** Ten slots; you type a name (letters, digits, space, backspace; German swaps Y and Z), press Enter and the game creates the file, writes a 4-byte signature, the name, a 30-byte block of settings (language, voice mode, selected slot...) and then 3,902 bytes of the whole game state, lightly scrambled (each byte XOR-ed with 5, 10, 15... a trivial disguise). A full disk still shows "Game saved", because the result of the write is ignored.
+- Load shows only slots that hold a valid file. At the title screen with no saves it loads the shipped starting-state file instead, and pressing Esc there opens the quit question instead of closing the screen. A bad signature shows "FILE ERROR" and never closes the file. After reading, the game rebuilds itself: file names for the chapter, scene script, background, palettes, music volume, and a reload of twenty resource records.
+- **Options** are five rows: music volume, sample volume, game speed, voice mode and language, plus an OK button. The music volume is sent to the sound driver every frame, so cancelling does not undo the preview. The speed slider is the game clock setting (below). Two values are carried along but have no control (an unknown flag and the drive).
+- The fourth screen is the **"Return to DOS ?"** question: yes keys differ per language (O, Y, S, J, S); yes ends the game with a thank-you text. The exit routine ignores whichever error code it is given: every fatal error ends with the same thank-you text.
+- **The disc handler is the "file error" hook of the file-open code.** After a failed open the game tries drive A, then B, then calls the hook, which silently retries once, then shows "FILE ERROR" with the file name and waits for a key: you insert the disc and press a key, and the game retries for ever. Making a new file never calls the hook; the save screen switches it off while it probes the slots.
+- **Spoken text:** voice files hold a table of offsets, then recorded sounds in the Creative Voice format whose first letter was replaced by a flag; big sounds are cut into up to four 64 KB pieces and mapped through expanded memory. The sound-stop leaves are small and exact.
+- **Game clock:** the timer interrupt runs at 60.0011 times a second (the music tempo capture of Step 25 measured the same rate in the running game, so this is now more than an inference). The pacing routine waits for 35 / (speed + 8) of those ticks: speeds 0, 1 to 3, 4 to 9, 10 to 15 give 15, 20, 30 and 60 game ticks a second. The default speed is 30. Key repeat has no clock: it is empty counting loops whose speed depends on the computer.
+
+**Dead ends and slips.**
+- I first took the signature check for a full string compare; it only compares as many bytes as the text read has, which matters for short files.
+- The first model of the name editor drew its background once; the real code redraws it every loop.
+- My models disagreed with the real code on several drawing details (the order of the lines of a frame, which pair of pointers a picture call receives, a byte that is sign-extended before it is passed). Each time the test showed it and I fixed the model, never the test.
+- Some random tests gave "wrong" results because they put impossible values into the language word; the real code then walked into the stack. I fixed the test data, not the models. Reading a voice header past the end of a file leaves an uninitialised local in the original, so I kept the tests inside the file.
+- Some load-screen runs never end (28 of 200 in one seed): either Esc re-opens the quit question for ever at the title screen, or the file-error prompt waits for a key that the script never gives. Real code and model agree on those runs; I counted them as agreement.
+
+**Not certain.** Nothing was seen in the running original; the texts only confirm the roles. The voice code ran with synthetic files of the documented shape, not with the huge real ones; what the first-byte values 1 to 3 mean and what the byte the voice tick peeks at really is (it may be a lip-sync signal) are not settled. The exit effect, a script-record rebasing routine and the resource-slot freeing routines were read, not run. The meaning of the CD request in the file-error code (probably "stop CD audio") comes from the standard CD-ROM driver list, not from a run. The slow-down of key repeat on a fast PC is unmeasured. Details: `re/contracts/menus.md`, `re/contracts/voice.md`, `re/contracts/pacing.md`; results `re/emu_menus_result.txt`, `re/emu_voice_result.txt`, `re/emu_pace_result.txt`, `re/emu_step32_mutation_result.txt`.
+
+**What is next.** Start the engine port with the screens, input layer and pointer as verified; use fixed times for every busy-loop delay and a 60 Hz clock divided by the speed setting; read ScummVM's own save format for importing originals and use the starting-state file for new games; then decide how the voice files are streamed (ScummVM can play the pieces directly).
 
 ---
 

@@ -1,0 +1,10 @@
+voice init 1f04:00d9 (+ close 00a7): 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 23
+  seen: {'cd_recheck': 200, 'close': 79, 'dos_alloc': 183, 'dos_free': 79, 'exit': 41, 'open': 200, 'read': 342, 'seek': 183}
+voice play 1f04:0428: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 23
+  seen: {'draw_line': 608, 'draw_string': 304, 'fill_rect': 152, 'int': 2044, 'itoa': 76, 'present': 152, 'read': 332, 'seek': 124, 'set_colour': 304}
+voice loader 1f04:0204 (+ header 0047): 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 23
+  seen: {'int': 2086, 'read': 369}
+voice tick 1f04:0516 (+ next piece 04c5): 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 23
+  seen: {'int': 1186, 'read': 88, 'set_anim': 147}
+voice stop / EMS pages / sound stop 1f04:01d4 000b 112a:001c: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 23
+  seen: {'int': 749}

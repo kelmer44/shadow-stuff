@@ -89,3 +89,10 @@ Skips are counted in the result file (e.g. mirrored bitmap records >= 300 bytes,
   7. The command bar (`GuiCommandBar`) is declared in the reference `comet_gui.h` but not implemented in the snapshot: implement it from contracts/input_layer.md (7 verbs T G U L O M D, rectangles at DS:6FE, flags 60E4 / 60DA / 60E2, close with right button / Esc / Tab, the arrow-key behaviour above).
 - **Not compared:** the mouse itself (original: relative motion counters + own clamp 0..319 / 0..199, buttons polled in a timer hook; comet: host position): equivalent for the engine. The software cursor drawing (the engine uses the host cursor).
 
+
+
+## Update (26 Nov 2026, Step 32): priorities that change
+- **Tick rate:** the original clock is 60.0011 Hz (the music tempo capture measured the same interrupt); game ticks per second = 60 / (35 / (speed + 8)): 15, 20, 30 (default) or 60 depending on the options 'game speed' slider (comet's fixed 10 Hz tick stays wrong). Contract `contracts/pacing.md`.
+- **Options screen:** music volume, sample volume, game speed, voice mode, language: the engine needs all five; cancel keeps the music-volume preview and the voice-mode change (measured).
+- **Saves:** the engine uses ScummVM's own save system; the original layout (`contracts/menus.md`) is only needed to read `INIT.SAV` (the starting state, same format) and to import original saves. comet has no save/load/options code to compare.
+- **Voice files** (`D0n.NAR`): offset table + Creative Voice entries cut into up to four 64 KB pieces; see `contracts/voice.md`. comet's voice handling was not compared in this step.

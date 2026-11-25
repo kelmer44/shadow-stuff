@@ -1,0 +1,33 @@
+save 112a:0cac: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 23
+  seen: {'close': 1100, 'copy_screen': 74, 'create': 34, 'cursor': 4, 'cursor_shape': 4, 'draw_element': 599, 'draw_line': 172, 'draw_string': 9246, 'fill_rect': 149, 'free_c': 29, 'int': 21, 'load_bg': 34, 'menu_text': 47, 'open': 1910, 'present': 600, 'puts': 36, 'read': 1924, 'rect_outline': 451, 'set_colour': 9246, 'verb_bar': 43, 'write': 116}
+load 112a:109f: 174/200 identical, 0 different, 0 hang mismatch, 26 both hang, seed 23
+  seen: {'cd_recheck': 15, 'chapter_files': 52, 'clear_work': 81, 'close': 870, 'copy_screen': 9774, 'cursor': 83331, 'cursor_shape': 83331, 'draw_element': 186574, 'draw_line': 329, 'draw_string': 1840550, 'exit': 1, 'f18dd_0125': 53, 'fill_rect': 71, 'free_a': 53, 'free_b': 53, 'get_drive': 30, 'int': 1378, 'int11': 30, 'load_bg': 52, 'load_bg_img': 52, 'load_slot_a': 2, 'load_slot_b': 1038, 'load_table': 104, 'menu_text': 83402, 'music_cmd': 52, 'open': 2078, 'present': 167152, 'read': 1712, 'rect_outline': 167015, 'red_palette': 52, 'scale_palette': 52, 'scene_script': 52, 'set_colour': 1840544, 'set_drive': 87, 'set_palette': 60, 'verb_bar': 4105, 'voice_init': 52}
+options 112a:17d6: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 23
+  seen: {'copy_screen': 62, 'draw_element': 5043, 'load_bg': 20, 'load_table': 40, 'music_cmd': 583, 'present': 563, 'rect_outline': 148, 'verb_bar': 36, 'verb_item': 563}
+quit 1dbc:0174: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 23
+  seen: {'copy_screen': 74, 'cursor': 200, 'cursor_shape': 200, 'draw_element': 615, 'draw_string': 934, 'exit': 24, 'menu_text': 200, 'present': 467, 'rect_outline': 467, 'set_colour': 934, 'verb_bar': 51}
+slot scan 112a:0716: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 23
+  seen: {'close': 1037, 'open': 1910, 'read': 1876}
+name editor 112a:0979: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 23
+  seen: {'draw_string': 1226, 'fill_rect': 613, 'present': 613, 'set_colour': 1226}
+message boxes 112a:00c0 / 01f5: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 23
+  seen: {'draw_line': 800, 'draw_string': 400, 'fill_rect': 200, 'present': 200, 'set_colour': 400}
+language select 112a:0329: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 23
+  seen: {'load_table': 294}
+options drawing 112a:1527: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 23
+  seen: {'draw_element': 1721, 'rect_outline': 60, 'verb_item': 200}
+state write 1dbc:0a37: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 23
+  seen: {'free_c': 200, 'write': 200}
+state read 1dbc:08f6: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 23
+  seen: {'chapter_files': 106, 'clear_work': 200, 'exit': 94, 'f18dd_0125': 200, 'free_a': 200, 'free_b': 200, 'int': 99, 'load_bg_img': 106, 'load_slot_a': 9, 'load_slot_b': 2111, 'music_cmd': 106, 'present': 200, 'read': 200, 'red_palette': 106, 'scale_palette': 106, 'scene_script': 106, 'set_palette': 106}
+file open + insert-disc hook 2315:0031 / 1dbc:0490: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 23
+  seen: {'cd_recheck': 50, 'copy_screen': 1, 'create': 50, 'cursor': 2, 'cursor_shape': 2, 'draw_element': 5, 'draw_line': 105, 'draw_string': 36, 'fill_rect': 15, 'get_drive': 109, 'int11': 83, 'menu_text': 17, 'open': 407, 'present': 3, 'rect_outline': 3, 'set_colour': 21, 'set_drive': 257}
+main menu 112a:1e9e with the real sub-screens: 194/200 identical, 0 different, 0 hang mismatch, 6 both hang, seed 23
+  seen: {'cd_recheck': 1, 'chapter_files': 4, 'clear_work': 8, 'close': 151, 'copy_screen': 4731, 'create': 3, 'cursor': 23972, 'cursor_shape': 23572, 'draw_element': 58524, 'draw_line': 34, 'draw_string': 519900, 'exit': 5, 'f18dd_0125': 4, 'fill_rect': 9, 'free_a': 4, 'free_b': 4, 'free_c': 3, 'get_drive': 3, 'int': 1335, 'int11': 3, 'load_bg': 71, 'load_bg_img': 4, 'load_slot_a': 1, 'load_slot_b': 79, 'load_table': 12, 'menu_text': 23579, 'music_cmd': 69, 'open': 270, 'present': 48080, 'puts': 2, 'read': 267, 'rect_outline': 47272, 'red_palette': 4, 'scale_palette': 4, 'scene_script': 4, 'set_colour': 519900, 'set_drive': 6, 'set_palette': 5, 'verb_bar': 4593, 'verb_item': 63, 'voice_init': 4, 'write': 12}
+load of the real INIT.SAV: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 23
+  seen: {'chapter_files': 200, 'clear_work': 200, 'close': 200, 'draw_line': 800, 'draw_string': 400, 'f18dd_0125': 200, 'fill_rect': 200, 'free_a': 200, 'free_b': 200, 'int': 2188, 'load_bg': 200, 'load_bg_img': 200, 'load_slot_a': 1000, 'load_slot_b': 3000, 'load_table': 400, 'menu_text': 200, 'music_cmd': 200, 'open': 2200, 'present': 400, 'read': 800, 'scale_palette': 200, 'scene_script': 200, 'set_colour': 400, 'set_palette': 200, 'voice_init': 200}
+load of a bad init.sav: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 23
+  seen: {'copy_screen': 84, 'draw_element': 168, 'draw_line': 1600, 'draw_string': 800, 'fill_rect': 400, 'int': 1079, 'menu_text': 400, 'open': 2200, 'present': 400, 'read': 200, 'set_colour': 800, 'verb_bar': 58}
+quit by pointer: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 23
+  seen: {'cursor': 200, 'cursor_shape': 200, 'draw_element': 200, 'draw_string': 400, 'exit': 200, 'menu_text': 200, 'present': 200, 'rect_outline': 200, 'set_colour': 400}
+round trip (real save, then real load in another state): 12 saves written of 200 scripted tries; file layout as documented in 12; the saved game block came back identical in 12

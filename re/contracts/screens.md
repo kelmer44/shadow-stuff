@@ -65,3 +65,6 @@ Every routine 200/200 identical on all three seeds, except the inventory: 189, 1
 - The voice path (`1f04:0204..0516`) and the sample leaves are stubs; the real text loader and width were verified in Step 27, here only stand-ins.
 - Inputs were scripted, not read from a keyboard: ISR and mouse reader were verified in Step 30.
 - Nothing seen in the running original. Ghidra names were set afterwards (17 functions, inferred_ prefix); the cursor hooks in module 2282 have no Ghidra function (ledger rows only).
+
+## Correction (26 Nov 2026, Step 32)
+The four main-menu sub-screens are no longer stand-ins: save (`112a:0cac`) is NOT read-only, it creates `CTUn.SAV` (3,966 bytes); the fourth entry is the 'RETURN TO DOS ?' confirmation. See `contracts/menus.md`. The voice, sound-stop and EMS leaves are run for real in `contracts/voice.md`; pacing in `contracts/pacing.md`.

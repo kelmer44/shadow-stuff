@@ -1,0 +1,16 @@
+# Step 32 results: spoken text and sound-stop leaves (tools/emu_voice.py, 200 runs per routine, seeds 7, 11, 23)
+voice init 1f04:00d9 (+ close 00a7): 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 7
+voice play 1f04:0428: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 7
+voice loader 1f04:0204 (+ header 0047): 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 7
+voice tick 1f04:0516 (+ next piece 04c5): 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 7
+voice stop / EMS pages / sound stop 1f04:01d4 000b 112a:001c: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 7
+voice init 1f04:00d9 (+ close 00a7): 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 11
+voice play 1f04:0428: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 11
+voice loader 1f04:0204 (+ header 0047): 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 11
+voice tick 1f04:0516 (+ next piece 04c5): 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 11
+voice stop / EMS pages / sound stop 1f04:01d4 000b 112a:001c: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 11
+voice init 1f04:00d9 (+ close 00a7): 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 23
+voice play 1f04:0428: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 23
+voice loader 1f04:0204 (+ header 0047): 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 23
+voice tick 1f04:0516 (+ next piece 04c5): 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 23
+voice stop / EMS pages / sound stop 1f04:01d4 000b 112a:001c: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 23

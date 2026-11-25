@@ -1,0 +1,6 @@
+pace wait 168f:0000: 359/400 identical, 0 different, 41 both did not finish (counter never reaches the quotient), seed 7
+  loop-head polls seen: {1: 283, 2: 30, 3: 9, 4: 14, 5: 13, 6: 6, 7: 3, 8: 1}
+PIT divisor 236a:0031: 400/400 identical, 0 different
+timer interrupt 236a:00de: 1200/1200 identical, 0 different; branches seen {'iret': 678, 'chain': 522, 'busy': 309, 'pause hooks off': 470, 'hooks on': 0}
+
+tick rate: 1,193,182 Hz / 0x4DAE (19,886) = 60.0011 Hz; game ticks per second for speed 0..15: [15.0, 20.0, 20.0, 20.0, 30.0, 30.0, 30.0, 30.0, 30.0, 30.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0]

@@ -3,19 +3,19 @@
 Generated from `ledger.json` by `tools/make_checklist.py`. Update with `tools/mark.py` (see its docstring); never edit by hand.
 `[x]` means a reference implementation exists (so far the Python tools in `re/tools/`; later the engine C++) **and** it was compared with the original code. The status says how far a function got: untouched < decompiled < understood < ported < emu-compared < original-compared (`replaced` = a ScummVM service covers it). Names: `confirmed_` = two independent proofs, `inferred_` = read from code.
 
-## Overall (game code: 601 functions)
+## Overall (game code: 602 functions)
 
 | Stage | Count | Share |
 |---|---|---|
-| untouched or later | 601 | 100% |
-| decompiled or later | 307 | 51% |
-| understood or later | 307 | 51% |
-| ported or later | 204 | 33% |
-| emu-compared or later | 204 | 33% |
+| untouched or later | 602 | 100% |
+| decompiled or later | 342 | 56% |
+| understood or later | 342 | 56% |
+| ported or later | 245 | 40% |
+| emu-compared or later | 245 | 40% |
 | original-compared or later | 1 | 0% |
 | replaced by a ScummVM service | 0 | |
 
-Current counts: untouched 294, understood 103, emu-compared 203, original-compared 1.
+Current counts: untouched 260, understood 97, emu-compared 244, original-compared 1.
 
 ## Game code by cluster (one cluster = one code segment)
 
@@ -55,24 +55,24 @@ Current counts: untouched 294, understood 103, emu-compared 203, original-compar
 - [ ] `1062:05ef` inferred_init_resident_resources · depth 14 · 996 B · 105 lines · **understood** — contracts/1062_05ef.md; loads RES.PAK 0-9, needs EMS
 - [ ] `1062:09d4` inferred_main · depth 15 · 683 B · 90 lines · **understood** — outline only: contracts/1062_09d4.md
 
-### Cluster 112a: 32 functions, 24 understood or later, 20 compared
+### Cluster 112a: 32 functions, 30 understood or later, 30 compared
 
 - [x] `112a:0006` inferred_wait_inputs_released · depth 0 · 21 B · 10 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared (whole DS + call log); see re/emu_verbs_result.txt: three spin loops on DS:5A0C, 5A06, 5A04; run for real with scripted releases
-- [ ] `112a:01f5` FUN_112a_01f5 · depth 0 · 1 B · 25 lines · **untouched**
+- [x] `112a:01f5` inferred_message_box_timed · depth 0 · 1 B · 25 lines · **emu-compared** — Step 32 emu-compared (Unicorn vs menus_model, 3 seeds): contracts/menus.md
 - [x] `112a:2788` inferred_use_inventory_item · depth 0 · 81 B · 13 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared (whole DS + call log); see re/emu_verbs_result.txt: flags 2->1, selected item -> 2
 - [x] `112a:38ce` inferred_enable_all_item_flags · depth 0 · 37 B · 8 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared (whole DS + call log); see re/emu_verbs_result.txt: DS:392A[0..255] := 1
-- [ ] `112a:0716` FUN_112a_0716 · depth 1 · 310 B · 45 lines · **untouched**
+- [x] `112a:0716` inferred_save_slot_scan · depth 1 · 310 B · 45 lines · **emu-compared** — Step 32 emu-compared (Unicorn vs menus_model, 3 seeds): contracts/menus.md
 - [x] `112a:001c` inferred_stop_sound_remap_icons · depth 2 · 61 B · 14 lines · **emu-compared** — Step 31: run for real inside the screen tests (sample / voice / EMS leaves stubbed)
-- [ ] `112a:00c0` FUN_112a_00c0 · depth 2 · 308 B · 28 lines · **untouched**
+- [x] `112a:00c0` inferred_message_box_wait_key · depth 2 · 308 B · 28 lines · **emu-compared** — Step 32 emu-compared (Unicorn vs menus_model, 3 seeds): contracts/menus.md
 - [ ] `112a:03a1` FUN_112a_03a1 · depth 2 · 211 B · 38 lines · **untouched**
 - [x] `112a:0475` inferred_main_menu_highlight · depth 2 · 81 B · 12 lines · **emu-compared** — Step 31: contracts/screens.md; real routine vs model in Unicorn (emu_screens.py), outside calls stubbed (args compared)
-- [ ] `112a:084d` FUN_112a_084d · depth 2 · 299 B · 31 lines · **untouched**
-- [ ] `112a:0979` FUN_112a_0979 · depth 2 · 204 B · 84 lines · **untouched**
+- [x] `112a:084d` inferred_save_slot_list_draw · depth 2 · 299 B · 31 lines · **emu-compared** — Step 32 emu-compared (Unicorn vs menus_model, 3 seeds): contracts/menus.md
+- [x] `112a:0979` inferred_save_name_editor · depth 2 · 204 B · 84 lines · **emu-compared** — Step 32 emu-compared (Unicorn vs menus_model, 3 seeds): contracts/menus.md
 - [x] `112a:31be` inferred_draw_text_shadow · depth 2 · 291 B · 21 lines · **emu-compared** — Step 31: contracts/screens.md; real routine vs model in Unicorn (emu_screens.py), outside calls stubbed (args compared)
 - [ ] `112a:005a` FUN_112a_005a · depth 3 · 101 B · 15 lines · **untouched**
-- [ ] `112a:0329` inferred_select_language_load_ui_text · depth 3 · 119 B · 16 lines · **understood** — patches letter DS:6F3[lang] (T E S D I = French English Spanish German Italian, DS:564) into the CC4 name template DS:423A, loads tables 0 (DS:60D0, 1000 B) and 1 (DS:60C8, 2200 B)
+- [x] `112a:0329` inferred_select_language_load_ui_text · depth 3 · 119 B · 16 lines · **emu-compared** — patches letter DS:6F3[lang] (T E S D I = French English Spanish German Italian, DS:564) into the CC4 name template DS:423A, loads tables 0 (DS:60D0, 1000 B) and 1 (DS:60C8, 2200 B) | Step 32 emu-compared (Unicorn vs menus_model, 3 seeds): contracts/menus.md
 - [x] `112a:04c7` inferred_verb_bar_redraw · depth 3 · 161 B · 21 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared (whole DS + call log); see re/emu_verbs_result.txt: redraw verb bar; endless loop in the original if flag 0 <= 0 (never reached in play)
-- [ ] `112a:1527` FUN_112a_1527 · depth 3 · 686 B · 1 lines · **untouched**
+- [x] `112a:1527` inferred_options_draw · depth 3 · 686 B · 1 lines · **emu-compared** — Step 32 emu-compared (Unicorn vs menus_model, 3 seeds): contracts/menus.md
 - [x] `112a:2184` inferred_journal_page_draw · depth 3 · 532 B · 77 lines · **emu-compared** — Step 31: contracts/screens.md; real routine vs model in Unicorn (emu_screens.py), outside calls stubbed (args compared)
 - [x] `112a:2399` inferred_journal_page_turn · depth 3 · 193 B · 26 lines · **emu-compared** — Step 31: contracts/screens.md; real routine vs model in Unicorn (emu_screens.py), outside calls stubbed (args compared)
 - [x] `112a:27da` inferred_inventory_list_draw · depth 3 · 445 B · 49 lines · **emu-compared** — Step 31: contracts/screens.md; real routine vs model in Unicorn (emu_screens.py), outside calls stubbed (args compared)
@@ -80,10 +80,10 @@ Current counts: untouched 294, understood 103, emu-compared 203, original-compar
 - [x] `112a:0569` inferred_menu_restore_background · depth 4 · 428 B · 384 lines · **emu-compared** — Step 31: contracts/screens.md; real routine vs model in Unicorn (emu_screens.py), outside calls stubbed (args compared)
 - [x] `112a:245b` inferred_journal_text_fade · depth 4 · 97 B · 18 lines · **emu-compared** — Step 31: contracts/screens.md; real routine vs model in Unicorn (emu_screens.py), outside calls stubbed (args compared)
 - [x] `112a:37bf` inferred_map_gate · depth 4 · 179 B · 21 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared (whole DS + call log); see re/emu_verbs_result.txt: opens map screen 32e2 in chapter 0 scenes 0-16h,1E-34h,3C-52h and chapter 6 scenes 0-16h when nothing blocks; AX at exit undefined
-- [ ] `112a:17d6` inferred_menu_options_screen · depth 5 · 1735 B · 1 lines · **understood** — Step 31: read only: sliders DS:2E0E/2E10/2E12/2E18, language DS:564, voice mode DS:568 0..2; not run
+- [x] `112a:17d6` inferred_menu_options_screen · depth 5 · 1735 B · 1 lines · **emu-compared** — Step 31: read only: sliders DS:2E0E/2E10/2E12/2E18, language DS:564, voice mode DS:568 0..2; not run | Step 32 emu-compared (Unicorn vs menus_model, 3 seeds): contracts/menus.md: options (music, sample, speed, voice mode, language)
 - [x] `112a:2998` inferred_inventory_screen · depth 5 · 1128 B · 189 lines · **emu-compared** — Step 31: contracts/screens.md; real routine vs model in Unicorn (emu_screens.py), outside calls stubbed (args compared)
-- [ ] `112a:0cac` inferred_menu_save_screen · depth 11 · 1010 B · 137 lines · **understood** — Step 31: read only: 10 save slots (DS:560), writes ctu0.sav; not run
-- [ ] `112a:109f` inferred_menu_load_screen · depth 11 · 1159 B · 157 lines · **understood** — Step 31: read only: slots, reads ctu0.sav / init.sav; not run
+- [x] `112a:0cac` inferred_menu_save_screen · depth 11 · 1010 B · 137 lines · **emu-compared** — Step 31: read only: 10 save slots (DS:560), writes ctu0.sav; not run | Step 32 emu-compared (Unicorn vs menus_model, 3 seeds): contracts/menus.md: SAVE (creates CTUn.SAV 3966 B), Step 31 'read only' was wrong
+- [x] `112a:109f` inferred_menu_load_screen · depth 11 · 1159 B · 157 lines · **emu-compared** — Step 31: read only: slots, reads ctu0.sav / init.sav; not run | Step 32 emu-compared (Unicorn vs menus_model, 3 seeds): contracts/menus.md: LOAD, init.sav at title
 - [x] `112a:24bd` inferred_journal_screen · depth 11 · 714 B · 124 lines · **emu-compared** — Step 31: contracts/screens.md; real routine vs model in Unicorn (emu_screens.py), outside calls stubbed (args compared)
 - [x] `112a:1e9e` inferred_main_menu · depth 12 · 741 B · 1 lines · **emu-compared** — Step 31: contracts/screens.md; real routine vs model in Unicorn (emu_screens.py), outside calls stubbed (args compared)
 - [x] `112a:3873` inferred_fix_selected_item · depth 12 · 90 B · 21 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared (whole DS + call log); see re/emu_verbs_result.txt: step selection back to a flag >= 1; flag 0 == 2 opens 24bd
@@ -138,9 +138,9 @@ Current counts: untouched 294, understood 103, emu-compared 203, original-compar
 - [ ] `1617:0103` FUN_1617_0103 · depth 3 · 369 B · 49 lines · **untouched**
 - [ ] `1617:0275` FUN_1617_0275 · depth 3 · 1290 B · 206 lines · **untouched**
 
-### Cluster 168f: 67 functions, 44 understood or later, 35 compared
+### Cluster 168f: 67 functions, 45 understood or later, 35 compared
 
-- [x] `168f:0000` inferred_frame_pace_wait · depth 0 · 28 B · 8 lines · **emu-compared** — Step 29: waits DS:0190 >= 0x23/(DS:2E12+8), clears it; run inside 12f1 test
+- [x] `168f:0000` inferred_frame_pace_wait · depth 0 · 28 B · 8 lines · **emu-compared** — Step 29: waits DS:0190 >= 0x23/(DS:2E12+8), clears it; run inside 12f1 test | Step 32 re-run (emu_pace): 35/(speed+8) ticks of the 60.0011 Hz timer; contracts/pacing.md
 - [x] `168f:001d` confirmed_swap_words · depth 0 · 39 B · 8 lines · **emu-compared** — Step 28 (contracts/actors.md): swap two words
 - [ ] `168f:0045` FUN_168f_0045 · depth 0 · 67 B · 18 lines · **untouched**
 - [ ] `168f:0089` FUN_168f_0089 · depth 0 · 63 B · 16 lines · **untouched**
@@ -200,7 +200,7 @@ Current counts: untouched 294, understood 103, emu-compared 203, original-compar
 - [x] `168f:1de3` confirmed_actor_after_move · depth 7 · 186 B · 24 lines · **emu-compared** — Step 28 (contracts/actors.md): arrival / axis switch / resume saved target
 - [ ] `168f:179a` inferred_scene_change · depth 8 · 174 B · 29 lines · **understood** — cur<-next scene/chapter (DS:2DF6/2DF0 keep the previous), loads the scene's script record (18dd:01f5) and runs 168f:1559(prev scene, prev chapter). Read, not run
 - [x] `168f:1e9e` confirmed_move_all_actors · depth 8 · 85 B · 17 lines · **emu-compared** — Step 28 (contracts/actors.md): per-tick mover for the 11 records
-- [ ] `168f:0263` FUN_168f_0263 · depth 9 · 206 B · 27 lines · **untouched**
+- [ ] `168f:0263` inferred_exit_game_with_thanks · depth 9 · 206 B · 27 lines · **understood** — Step 32 read only (stub in tests): ignores its argument, prints text 17
 - [ ] `168f:1849` inferred_chapter_change · depth 9 · 34 B · 10 lines · **understood** — if DS:2DF4 != -1: 168f:0106, 0c66, 168f:0cb3(next chapter, scene) patches file names, then 168f:179a. Read, not run
 - [ ] `168f:0332` FUN_168f_0332 · depth 10 · 88 B · 15 lines · **untouched**
 - [ ] `168f:23cf` inferred_game_tick · depth 10 · 283 B · 67 lines · **understood** — per-frame game update: if DS:2DF4 != DS:2DF2 (next chapter) -> 168f:1849; if DS:2DFA != DS:2DF8 (next scene) -> 168f:179a; then actors, draw, 1b34:0003 (palette swaps, fade requests, frame flip). Read, not run
@@ -365,18 +365,18 @@ Current counts: untouched 294, understood 103, emu-compared 203, original-compar
 - [ ] `1d54:05e6` FUN_1d54_05e6 · depth 4 · 29 B · 6 lines · **untouched**
 - [ ] `1d54:006e` inferred_music_play · depth 10 · 148 B · 24 lines · **understood** — play MUS.PAK entry n only if the query (0,0,0x10) returns -1:-1; query and commands run
 
-### Cluster 1dbc: 10 functions, 2 understood or later, 0 compared
+### Cluster 1dbc: 10 functions, 10 understood or later, 7 compared
 
-- [ ] `1dbc:056d` FUN_1dbc_056d · depth 0 · 122 B · 27 lines · **untouched**
-- [ ] `1dbc:06ab` FUN_1dbc_06ab · depth 0 · 52 B · 12 lines · **untouched**
-- [ ] `1dbc:008d` FUN_1dbc_008d · depth 1 · 230 B · 12 lines · **untouched**
-- [ ] `1dbc:05e8` FUN_1dbc_05e8 · depth 1 · 117 B · 26 lines · **untouched**
-- [ ] `1dbc:065e` FUN_1dbc_065e · depth 2 · 76 B · 18 lines · **untouched**
-- [ ] `1dbc:0a37` FUN_1dbc_0a37 · depth 2 · 149 B · 26 lines · **untouched**
-- [ ] `1dbc:06e0` FUN_1dbc_06e0 · depth 3 · 533 B · 70 lines · **untouched**
-- [ ] `1dbc:0174` inferred_menu_quit_screen · depth 10 · 795 B · 497 lines · **understood** — Step 31: read only: language-dependent texts by DS:564; role (quit?) is a guess; not run
-- [ ] `1dbc:08f6` FUN_1dbc_08f6 · depth 10 · 320 B · 42 lines · **untouched**
-- [ ] `1dbc:0490` inferred_insert_disc_handler · depth 11 · 220 B · 24 lines · **understood** — critical-error/open-failure handler at DS:59F8; two-phase; draws message and waits; read
+- [ ] `1dbc:056d` inferred_rebase_script_records · depth 0 · 122 B · 27 lines · **understood** — Step 32 read only
+- [x] `1dbc:06ab` inferred_xor_scramble · depth 0 · 52 B · 12 lines · **emu-compared** — Step 32 emu-compared (Unicorn vs menus_model, 3 seeds): contracts/menus.md: byte i ^= 5*(i+1)
+- [x] `1dbc:008d` inferred_dialog_frame_draw · depth 1 · 230 B · 12 lines · **emu-compared** — Step 32 emu-compared (Unicorn vs menus_model, 3 seeds): contracts/menus.md
+- [x] `1dbc:05e8` inferred_reload_resource_slots · depth 1 · 117 B · 26 lines · **emu-compared** — Step 32 emu-compared (Unicorn vs menus_model, 3 seeds): contracts/menus.md
+- [ ] `1dbc:065e` inferred_free_resource_slots_and_reload · depth 2 · 76 B · 18 lines · **understood** — Step 32 read only
+- [x] `1dbc:0a37` inferred_game_state_write · depth 2 · 149 B · 26 lines · **emu-compared** — Step 32 emu-compared (Unicorn vs menus_model, 3 seeds): contracts/menus.md: 3902 B DS:2DEE.. XOR-scrambled
+- [ ] `1dbc:06e0` inferred_exit_random_wipe · depth 3 · 533 B · 70 lines · **understood** — Step 32 read only (exit visual effect, random)
+- [x] `1dbc:0174` inferred_menu_return_to_dos_confirm · depth 10 · 795 B · 497 lines · **emu-compared** — Step 31: read only: language-dependent texts by DS:564; role (quit?) is a guess; not run | Step 32 emu-compared (Unicorn vs menus_model, 3 seeds): contracts/menus.md: 'RETURN TO DOS ?'
+- [x] `1dbc:08f6` inferred_game_state_read · depth 10 · 320 B · 42 lines · **emu-compared** — Step 32 emu-compared (Unicorn vs menus_model, 3 seeds): contracts/menus.md
+- [x] `1dbc:0490` inferred_file_error_prompt_hook · depth 11 · 220 B · 24 lines · **emu-compared** — critical-error/open-failure handler at DS:59F8; two-phase; draws message and waits; read | Step 32 emu-compared (Unicorn vs menus_model, 3 seeds): contracts/menus.md: hook of the file-open wrapper (disc handler)
 
 ### Cluster 1e68: 1 functions, 1 understood or later, 1 compared
 
@@ -386,25 +386,25 @@ Current counts: untouched 294, understood 103, emu-compared 203, original-compar
 
 - [x] `1ecd:000a` inferred_pak_load_entry · depth 2 · 880 B · 99 lines · **emu-compared** — PAK entry loader (name,index)->far ptr; contracts/1ecd_000a.md. Unicorn + emulated int21h: 884/884 CD and 774/774 floppy entries pass (contents, in-place layout, resize); pointer fix-up checked on floppy RES.PAK#0. Not seen in DOSBox-X.
 
-### Cluster 1f04: 12 functions, 0 understood or later, 0 compared
+### Cluster 1f04: 12 functions, 9 understood or later, 9 compared
 
-- [ ] `1f04:000b` FUN_1f04_000b · depth 1 · 59 B · 9 lines · **untouched**
-- [ ] `1f04:0047` FUN_1f04_0047 · depth 1 · 95 B · 18 lines · **untouched**
-- [ ] `1f04:00a7` FUN_1f04_00a7 · depth 1 · 49 B · 9 lines · **untouched**
-- [ ] `1f04:01d4` FUN_1f04_01d4 · depth 1 · 47 B · 14 lines · **untouched**
+- [x] `1f04:000b` inferred_ems_map_four_pages · depth 1 · 59 B · 9 lines · **emu-compared** — Step 32
+- [x] `1f04:0047` inferred_voice_patch_header · depth 1 · 95 B · 18 lines · **emu-compared** — Step 32
+- [x] `1f04:00a7` inferred_voice_file_close · depth 1 · 49 B · 9 lines · **emu-compared** — Step 32
+- [x] `1f04:01d4` inferred_voice_stop · depth 1 · 47 B · 14 lines · **emu-compared** — Step 32: contracts/voice.md
 - [ ] `1f04:0799` FUN_1f04_0799 · depth 1 · 108 B · 14 lines · **untouched**
-- [ ] `1f04:0204` FUN_1f04_0204 · depth 2 · 547 B · 88 lines · **untouched**
-- [ ] `1f04:0428` FUN_1f04_0428 · depth 3 · 156 B · 29 lines · **untouched**
-- [ ] `1f04:04c5` FUN_1f04_04c5 · depth 3 · 80 B · 10 lines · **untouched**
+- [x] `1f04:0204` inferred_voice_load_and_start · depth 2 · 547 B · 88 lines · **emu-compared** — Step 32 (synthetic NAR-shaped files)
+- [x] `1f04:0428` inferred_voice_play_entry · depth 3 · 156 B · 29 lines · **emu-compared** — Step 32
+- [x] `1f04:04c5` inferred_voice_next_piece · depth 3 · 80 B · 10 lines · **emu-compared** — Step 32
 - [ ] `1f04:0806` FUN_1f04_0806 · depth 3 · 121 B · 26 lines · **untouched**
-- [ ] `1f04:0516` FUN_1f04_0516 · depth 4 · 98 B · 19 lines · **untouched**
+- [x] `1f04:0516` inferred_voice_tick · depth 4 · 98 B · 19 lines · **emu-compared** — Step 32; lip-sync peek byte role unproven
 - [ ] `1f04:0579` FUN_1f04_0579 · depth 4 · 543 B · 48 lines · **untouched**
-- [ ] `1f04:00d9` FUN_1f04_00d9 · depth 10 · 250 B · 36 lines · **untouched**
+- [x] `1f04:00d9` inferred_voice_file_open · depth 10 · 250 B · 36 lines · **emu-compared** — Step 32
 
-### Cluster 1f8c: 4 functions, 0 understood or later, 0 compared
+### Cluster 1f8c: 4 functions, 2 understood or later, 2 compared
 
-- [ ] `1f8c:0078` FUN_1f8c_0078 · depth 0 · 12 B · 6 lines · **untouched**
-- [ ] `1f8c:0085` FUN_1f8c_0085 · depth 0 · 25 B · 4 lines · **untouched**
+- [x] `1f8c:0078` inferred_voice_reset_peek_offset · depth 0 · 12 B · 6 lines · **emu-compared** — Step 32
+- [x] `1f8c:0085` inferred_voice_peek_byte · depth 0 · 25 B · 4 lines · **emu-compared** — Step 32
 - [ ] `1f8c:003f` FUN_1f8c_003f · depth 1 · 35 B · 8 lines · **untouched**
 - [ ] `1f8c:0063` FUN_1f8c_0063 · depth 1 · 20 B · 5 lines · **untouched**
 
@@ -509,24 +509,24 @@ Current counts: untouched 294, understood 103, emu-compared 203, original-compar
 - [ ] `210c:0f45` inferred_type10_fragment_11_skip · depth 0 · 78 B · 18 lines · **untouched**
 - [ ] `210c:0f94` inferred_type10_fragment_12_skip · depth 0 · 10 B · 9 lines · **untouched**
 
-### Cluster 2216: 8 functions, 1 understood or later, 0 compared
+### Cluster 2216: 8 functions, 2 understood or later, 0 compared
 
 - [ ] `2216:0008` FUN_2216_0008 · depth 0 · 28 B · 8 lines · int 2f · **untouched**
 - [ ] `2216:006f` inferred_mscdex_first_cd_drive · depth 0 · 24 B · 14 lines · int 2f · **understood** — int 2Fh AX=1500h; returns first CD drive letter or 0xFFFF
 - [ ] `2216:0208` FUN_2216_0208 · depth 0 · 23 B · 7 lines · **untouched**
 - [ ] `2216:00e5` FUN_2216_00e5 · depth 1 · 48 B · 15 lines · **untouched**
 - [ ] `2216:0116` FUN_2216_0116 · depth 1 · 78 B · 21 lines · **untouched**
-- [ ] `2216:01b4` FUN_2216_01b4 · depth 1 · 22 B · 10 lines · **untouched**
+- [ ] `2216:01b4` inferred_cd_stop_audio_retry · depth 1 · 22 B · 10 lines · **understood** — Step 32 read only (MSCDEX request 0x85, meaning inferred); stub in tests
 - [ ] `2216:01cb` FUN_2216_01cb · depth 1 · 60 B · 15 lines · **untouched**
 - [ ] `2216:0165` FUN_2216_0165 · depth 2 · 78 B · 16 lines · **untouched**
 
-### Cluster 2238: 5 functions, 0 understood or later, 0 compared
+### Cluster 2238: 5 functions, 2 understood or later, 1 compared
 
 - [ ] `2238:0030` FUN_2238_0030 · depth 0 · 8 B · 7 lines · int 67 · **untouched**
 - [ ] `2238:0039` FUN_2238_0039 · depth 0 · 6 B · 8 lines · int 67 · **untouched**
 - [ ] `2238:0040` FUN_2238_0040 · depth 0 · 13 B · 8 lines · int 67 · **untouched**
-- [ ] `2238:004e` FUN_2238_004e · depth 0 · 12 B · 8 lines · int 67 · **untouched**
-- [ ] `2238:005b` FUN_2238_005b · depth 0 · 18 B · 7 lines · int 67 · **untouched**
+- [ ] `2238:004e` inferred_ems_release_handle · depth 0 · 12 B · 8 lines · int 67 · **understood** — Step 32 read only
+- [x] `2238:005b` inferred_ems_map_page · depth 0 · 18 B · 7 lines · int 67 · **emu-compared** — Step 32 via INT 67h hook
 
 ### Cluster 223e: 10 functions, 10 understood or later, 10 compared
 
@@ -560,15 +560,15 @@ Current counts: untouched 294, understood 103, emu-compared 203, original-compar
 - [ ] `230e:0004` inferred_fps_hook_install · depth 0 · 46 B · 15 lines · int 21 · **understood** — hooks INT 08h to copy frame counter DS:5A1E to DS:59A6 every DS:59A8 interrupts
 - [ ] `230e:0033` FUN_230e_0033 · depth 0 · 23 B · 7 lines · int 21 · **untouched**
 
-### Cluster 2315: 12 functions, 4 understood or later, 0 compared
+### Cluster 2315: 12 functions, 5 understood or later, 5 compared
 
-- [ ] `2315:0006` inferred_file_seek · depth 0 · 42 B · 15 lines · int 21 · **understood** — returns 0/-1 not position; contracts/2315_wrappers.md
-- [ ] `2315:0031` inferred_file_open · depth 0 · 222 B · 78 lines · int 11,21 · **understood** — contracts/2315_wrappers.md; exercised via emu_loader
-- [ ] `2315:0114` FUN_2315_0114 · depth 0 · 124 B · 39 lines · int 21 · **untouched**
-- [ ] `2315:0191` inferred_file_read · depth 0 · 124 B · 39 lines · int 21 · **understood** — 48000-byte chunks, returns count; contracts/2315_wrappers.md
+- [x] `2315:0006` inferred_file_seek · depth 0 · 42 B · 15 lines · int 21 · **emu-compared** — returns 0/-1 not position; contracts/2315_wrappers.md | Step 32 run over DOS emulation (emu_menus/emu_voice)
+- [x] `2315:0031` inferred_file_open · depth 0 · 222 B · 78 lines · int 11,21 · **emu-compared** — contracts/2315_wrappers.md; exercised via emu_loader | Step 32 run over DOS emulation
+- [x] `2315:0114` inferred_file_write · depth 0 · 124 B · 39 lines · int 21 · **emu-compared** — Step 32 run over DOS emulation
+- [x] `2315:0191` inferred_file_read · depth 0 · 124 B · 39 lines · int 21 · **emu-compared** — 48000-byte chunks, returns count; contracts/2315_wrappers.md | Step 32 run over DOS emulation (emu_menus/emu_voice)
 - [ ] `2315:020e` FUN_2315_020e · depth 0 · 10 B · 11 lines · **untouched**
 - [ ] `2315:0219` FUN_2315_0219 · depth 0 · 19 B · 14 lines · **untouched**
-- [ ] `2315:022d` inferred_file_close · depth 0 · 25 B · 12 lines · int 21 · **understood** — contracts/2315_wrappers.md
+- [x] `2315:022d` inferred_file_close · depth 0 · 25 B · 12 lines · int 21 · **emu-compared** — contracts/2315_wrappers.md | Step 32 run over DOS emulation (emu_menus/emu_voice)
 - [ ] `2315:0345` FUN_2315_0345 · depth 0 · 24 B · 12 lines · int 21 · **untouched**
 - [ ] `2315:0247` FUN_2315_0247 · depth 1 · 50 B · 17 lines · int 21 · **untouched**
 - [ ] `2315:027a` FUN_2315_027a · depth 1 · 52 B · 17 lines · int 21 · **untouched**
@@ -589,9 +589,10 @@ Current counts: untouched 294, understood 103, emu-compared 203, original-compar
 - [ ] `234f:00b3` inferred_music_driver_init · depth 2 · 84 B · 18 lines · int f0 · **understood** — IFGM check on vector F0h, CS:[0]=1, registers tick hook 234f:0108 (236a:016f), AH=2, AH=10h; read
 - [ ] `234f:0111` inferred_music_driver_shutdown · depth 2 · 36 B · 10 lines · int f0 · **understood** — removes tick hook (236a:01c0), AH=4; read
 
-### Cluster 236a: 9 functions, 9 understood or later, 1 compared
+### Cluster 236a: 10 functions, 10 understood or later, 3 compared
 
-- [ ] `236a:0031` inferred_timer_set_divisor · depth 0 · 25 B · 9 lines · **understood** — PIT mode 3 divisor from DS:59AA
+- [x] `236a:0031` inferred_timer_set_divisor · depth 0 · 25 B · 9 lines · **emu-compared** — PIT mode 3 divisor from DS:59AA | Step 32 run (PIT divisor DS:59AA)
+- [x] `236a:00de` inferred_timer_isr · depth 0 · 122 B · 0 lines · **emu-compared** — Step 32 run: counts DS:0190, hook lists, chain every 4th tick
 - [ ] `236a:0186` inferred_timer_hook_insert · depth 0 · 36 B · 19 lines · **understood** — first free of 6 slots at CS:0x16..
 - [ ] `236a:01d5` inferred_timer_hook_remove_entry · depth 0 · 44 B · 19 lines · **understood** — clears the matching slot
 - [ ] `236a:0202` inferred_timer_restore · depth 0 · 48 B · 11 lines · **understood** — restores INT 08h and the PIT divisor
@@ -805,30 +806,30 @@ Current counts: untouched 294, understood 103, emu-compared 203, original-compar
 
 - [ ] `2687:000c` FUN_2687_000c · depth 0 · 65 B · 52 lines · **untouched**
 
-### Cluster 268b: 1 functions, 0 understood or later, 0 compared
+### Cluster 268b: 1 functions, 1 understood or later, 1 compared
 
-- [ ] `268b:000e` FUN_268b_000e · depth 0 · 26 B · 15 lines · **untouched**
+- [x] `268b:000e` inferred_c_strlen · depth 0 · 26 B · 15 lines · **emu-compared** — Step 32 run inside the screens
 
-### Cluster 268d: 1 functions, 0 understood or later, 0 compared
+### Cluster 268d: 1 functions, 1 understood or later, 1 compared
 
-- [ ] `268d:0009` FUN_268d_0009 · depth 0 · 49 B · 32 lines · **untouched**
+- [x] `268d:0009` inferred_c_strcmp_prefix · depth 0 · 49 B · 32 lines · **emu-compared** — Step 32 run inside the screens
 
-### Cluster 2690: 1 functions, 0 understood or later, 0 compared
+### Cluster 2690: 1 functions, 1 understood or later, 1 compared
 
-- [ ] `2690:000b` FUN_2690_000b · depth 0 · 40 B · 28 lines · **untouched**
+- [x] `2690:000b` inferred_c_strcpy · depth 0 · 40 B · 28 lines · **emu-compared** — Step 32 run inside the screens
 
-### Cluster 2693: 1 functions, 0 understood or later, 0 compared
+### Cluster 2693: 1 functions, 1 understood or later, 1 compared
 
-- [ ] `2693:0004` FUN_2693_0004 · depth 0 · 37 B · 25 lines · **untouched**
+- [x] `2693:0004` inferred_c_memcpy · depth 0 · 37 B · 25 lines · **emu-compared** — Step 32 run inside voice header
 
 ### Cluster 2695: 2 functions, 0 understood or later, 0 compared
 
 - [ ] `2695:000a` FUN_2695_000a · depth 0 · 37 B · 26 lines · **untouched**
 - [ ] `2695:0030` FUN_2695_0030 · depth 1 · 30 B · 6 lines · **untouched**
 
-### Cluster 2699: 2 functions, 1 understood or later, 0 compared
+### Cluster 2699: 2 functions, 1 understood or later, 1 compared
 
-- [ ] `2699:000f` inferred_memmove_far · depth 1 · 83 B · 50 lines · **understood** — overlap-safe far memmove
+- [x] `2699:000f` inferred_memmove_far · depth 1 · 83 B · 50 lines · **emu-compared** — overlap-safe far memmove | Step 32 run (far palette copies)
 - [ ] `2699:0063` FUN_2699_0063 · depth 2 · 31 B · 7 lines · **untouched**
 
 ### Cluster 26a1: 1 functions, 0 understood or later, 0 compared
