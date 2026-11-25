@@ -33,23 +33,27 @@ class Rig:
         self.uc.hook_add(UC_HOOK_CODE, self._reset, begin=0xFFFF0, end=0xFFFF0)
 
     # ---- stubs
-    def stub(self, seg, off, name, nargs, ret=None):
+    def stub(self, seg, off, name, nargs, ret=None, fmt=None):
         """ret: None, or callable(rig, args) -> value for AX (DX untouched)."""
         a = seg * 16 + off
         if a not in self.stubs: self.uc.hook_add(UC_HOOK_CODE, self._stub, begin=a, end=a)
-        self.stubs[a] = (name, nargs, ret)
+        self.stubs[a] = (name, nargs, ret, fmt)
 
     def unstub_all(self):
         for a in self.stubs: self.stubs[a] = None
 
     def _stub(self, uc, addr, size, ud):
         if self.stubs[addr] is None: return
-        name, n, ret = self.stubs[addr]
+        name, n, ret, fmt = self.stubs[addr]
         ss, sp = uc.reg_read(UC_X86_REG_SS), uc.reg_read(UC_X86_REG_SP)
         raw = bytes(uc.mem_read(ss * 16 + sp, 4 + 2 * n)); ip, cs = struct.unpack_from('<HH', raw)
         a = struct.unpack_from(f'<{n}H', raw, 4)
-        self.log.append((name,) + a)
-        if ret: uc.reg_write(UC_X86_REG_AX, ret(self, a) & 0xFFFF)
+        logged = fmt(self, a) if fmt else a
+        if logged is not None: self.log.append((name,) + tuple(logged))
+        if ret:
+            v = ret(self, a)
+            if isinstance(v, tuple): uc.reg_write(UC_X86_REG_AX, v[0] & 0xFFFF); uc.reg_write(UC_X86_REG_DX, v[1] & 0xFFFF)
+            else: uc.reg_write(UC_X86_REG_AX, v & 0xFFFF)
         uc.reg_write(UC_X86_REG_SP, sp + 4); uc.reg_write(UC_X86_REG_CS, cs); uc.reg_write(UC_X86_REG_IP, ip)
 
     def _reset(self, uc, addr, size, ud):

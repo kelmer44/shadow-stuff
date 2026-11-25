@@ -1,0 +1,6 @@
+end of tick 1b34:0003: 4000/4000 identical, 0 different, seed 7
+  outside calls seen: {'f1d54_02f1': 993, 'f1d54_04a4': 2988, 'f1d54_05e6': 2990, 'cursor': 5326, 'dissolve': 348, 'pacing': 4000, 'present': 1355, 'f1b34_10b9': 3015, 'zoom4': 348, 'fade_in': 653, 'zoom2': 352, 'fade_out': 651, 'memmove': 1207, 'clear_work': 325, 'set_palette': 555, 'zoom3': 311}
+end of tick 1b34:0003: 4000/4000 identical, 0 different, seed 11
+  outside calls seen: {'f1d54_04a4': 3012, 'f1d54_05e6': 3064, 'f1b34_10b9': 2995, 'pacing': 4000, 'cursor': 5336, 'fade_out': 636, 'f1d54_02f1': 1014, 'zoom3': 346, 'zoom4': 333, 'memmove': 1209, 'set_palette': 560, 'fade_in': 659, 'zoom2': 315, 'dissolve': 379, 'present': 1379, 'clear_work': 351}
+end of tick 1b34:0003: 4000/4000 identical, 0 different, seed 23
+  outside calls seen: {'f1d54_02f1': 979, 'f1b34_10b9': 3017, 'pacing': 4000, 'present': 1374, 'f1d54_04a4': 2969, 'f1d54_05e6': 3005, 'cursor': 5484, 'fade_out': 664, 'fade_in': 674, 'zoom3': 358, 'zoom4': 305, 'dissolve': 378, 'memmove': 1294, 'set_palette': 600, 'clear_work': 352, 'zoom2': 363}

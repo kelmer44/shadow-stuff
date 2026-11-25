@@ -1,0 +1,72 @@
+map 112a:32e2: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 7
+  outside calls seen: {'cursor_shape': 200, 'cursor': 600, 'load_text': 2000, 'copy_screen': 200, 'draw_element': 1647, 'present': 890, 'set_colour': 266, 'draw_string': 1197}
+pause 168f:05d4: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 7
+  outside calls seen: {'set_colour': 264, 'draw_string': 1188, 'sample_stop': 132, 'voice_stop': 132}
+background restore 112a:0569: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 7
+  outside calls seen: {'copy_screen': 70, 'verb_bar': 31, 'draw_element': 96, 'load_bg': 7}
+highlight 112a:0475: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 7
+  outside calls seen: {'draw_element': 400}
+shadow text 112a:31be: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 7
+  outside calls seen: {'set_colour': 400, 'draw_string': 1800}
+inventory list 112a:27da: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 7
+  outside calls seen: {'draw_element': 335, 'menu_text': 1096, 'set_colour': 2192, 'draw_string': 2192, 'verb_item': 1096, 'rect_outline': 170}
+journal page 112a:2184: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 7
+  outside calls seen: {'sample_stop': 200, 'is_playing': 200, 'voice_stop': 200, 'ems': 800, 'load_text': 200, 'draw_element': 308, 'set_colour': 400, 'draw_string': 3096}
+page fade 112a:245b: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 7
+  outside calls seen: {'sample_stop': 1000, 'is_playing': 1000, 'voice_stop': 1000, 'ems': 4000, 'load_text': 800, 'draw_element': 1192, 'set_colour': 1600, 'draw_string': 12648, 'present': 800}
+page turn 112a:2399: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 7
+  outside calls seen: {'sample_stop': 400, 'is_playing': 400, 'voice_stop': 400, 'ems': 1600, 'draw_element': 4400, 'present': 2200}
+inventory 112a:2998: 189/200 identical, 0 different, 0 hang mismatch, 11 both hang, seed 7
+  outside calls seen: {'sample_stop': 200, 'is_playing': 200, 'voice_stop': 200, 'ems': 800, 'cursor': 400, 'draw_element': 685, 'menu_text': 2975, 'set_colour': 5950, 'draw_string': 5950, 'verb_item': 2975, 'rect_outline': 432, 'present': 465, 'load_bg': 61, 'copy_screen': 39}
+journal 112a:24bd: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 7
+  outside calls seen: {'sample_stop': 2009, 'is_playing': 2009, 'voice_stop': 2234, 'ems': 8036, 'load_text': 1419, 'draw_element': 2303, 'set_colour': 2838, 'draw_string': 17764, 'present': 1782, 'voice_init': 400, 'voice_play': 130, 'voice_tick': 451, 'cursor_shape': 555, 'cursor': 555, 'copy_screen': 34, 'load_bg': 37}
+main menu 112a:1e9e: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 7
+  outside calls seen: {'sample_stop': 200, 'is_playing': 200, 'voice_stop': 200, 'ems': 800, 'cursor': 400, 'draw_element': 1078, 'present': 539, 'f109f': 19, 'copy_screen': 51, 'f0cac': 20, 'load_bg': 48, 'f17d6': 20, 'f1dbc_0174': 23}
+map 112a:32e2: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 11
+  outside calls seen: {'cursor_shape': 200, 'cursor': 600, 'load_text': 2000, 'copy_screen': 200, 'draw_element': 1639, 'present': 868, 'set_colour': 194, 'draw_string': 873}
+pause 168f:05d4: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 11
+  outside calls seen: {'set_colour': 254, 'draw_string': 1143, 'sample_stop': 127, 'voice_stop': 127}
+background restore 112a:0569: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 11
+  outside calls seen: {'copy_screen': 74, 'verb_bar': 21, 'draw_element': 100, 'load_bg': 9}
+highlight 112a:0475: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 11
+  outside calls seen: {'draw_element': 400}
+shadow text 112a:31be: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 11
+  outside calls seen: {'set_colour': 400, 'draw_string': 1800}
+inventory list 112a:27da: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 11
+  outside calls seen: {'draw_element': 360, 'menu_text': 1064, 'set_colour': 2128, 'draw_string': 2128, 'verb_item': 1064, 'rect_outline': 170}
+journal page 112a:2184: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 11
+  outside calls seen: {'sample_stop': 200, 'is_playing': 200, 'voice_stop': 200, 'ems': 800, 'load_text': 200, 'draw_element': 295, 'set_colour': 400, 'draw_string': 3330}
+page fade 112a:245b: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 11
+  outside calls seen: {'sample_stop': 1000, 'is_playing': 1000, 'voice_stop': 1000, 'ems': 4000, 'load_text': 800, 'draw_element': 1164, 'set_colour': 1600, 'draw_string': 12772, 'present': 800}
+page turn 112a:2399: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 11
+  outside calls seen: {'sample_stop': 400, 'is_playing': 400, 'voice_stop': 400, 'ems': 1600, 'draw_element': 4400, 'present': 2200}
+inventory 112a:2998: 187/200 identical, 0 different, 0 hang mismatch, 13 both hang, seed 11
+  outside calls seen: {'sample_stop': 200, 'is_playing': 200, 'voice_stop': 200, 'ems': 800, 'cursor': 400, 'draw_element': 783, 'menu_text': 3162, 'set_colour': 6324, 'draw_string': 6324, 'verb_item': 3162, 'rect_outline': 495, 'present': 526, 'copy_screen': 54, 'load_bg': 71}
+journal 112a:24bd: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 11
+  outside calls seen: {'sample_stop': 2069, 'is_playing': 2069, 'voice_stop': 2298, 'ems': 8276, 'load_text': 1445, 'draw_element': 2488, 'set_colour': 2890, 'draw_string': 17865, 'present': 1874, 'voice_init': 400, 'voice_tick': 340, 'cursor_shape': 468, 'cursor': 468, 'voice_play': 109, 'copy_screen': 28, 'load_bg': 46}
+main menu 112a:1e9e: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 11
+  outside calls seen: {'sample_stop': 200, 'is_playing': 200, 'voice_stop': 200, 'ems': 800, 'cursor': 400, 'draw_element': 1108, 'present': 554, 'copy_screen': 45, 'f17d6': 19, 'f109f': 31, 'load_bg': 65, 'f1dbc_0174': 17, 'f0cac': 27}
+map 112a:32e2: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 23
+  outside calls seen: {'cursor_shape': 200, 'cursor': 600, 'load_text': 2000, 'copy_screen': 200, 'draw_element': 1747, 'present': 938, 'set_colour': 258, 'draw_string': 1161}
+pause 168f:05d4: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 23
+  outside calls seen: {'set_colour': 268, 'draw_string': 1206, 'sample_stop': 134, 'voice_stop': 134}
+background restore 112a:0569: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 23
+  outside calls seen: {'copy_screen': 52, 'verb_bar': 14, 'draw_element': 68, 'load_bg': 14}
+highlight 112a:0475: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 23
+  outside calls seen: {'draw_element': 400}
+shadow text 112a:31be: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 23
+  outside calls seen: {'set_colour': 400, 'draw_string': 1800}
+inventory list 112a:27da: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 23
+  outside calls seen: {'draw_element': 353, 'menu_text': 1169, 'set_colour': 2338, 'draw_string': 2338, 'verb_item': 1169, 'rect_outline': 179}
+journal page 112a:2184: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 23
+  outside calls seen: {'sample_stop': 200, 'is_playing': 200, 'voice_stop': 200, 'ems': 800, 'load_text': 200, 'draw_element': 308, 'set_colour': 400, 'draw_string': 3105}
+page fade 112a:245b: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 23
+  outside calls seen: {'sample_stop': 1000, 'is_playing': 1000, 'voice_stop': 1000, 'ems': 4000, 'load_text': 800, 'draw_element': 1176, 'set_colour': 1600, 'draw_string': 11928, 'present': 800}
+page turn 112a:2399: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 23
+  outside calls seen: {'sample_stop': 400, 'is_playing': 400, 'voice_stop': 400, 'ems': 1600, 'draw_element': 4400, 'present': 2200}
+inventory 112a:2998: 188/200 identical, 0 different, 0 hang mismatch, 12 both hang, seed 23
+  outside calls seen: {'sample_stop': 200, 'is_playing': 200, 'voice_stop': 200, 'ems': 800, 'cursor': 400, 'draw_element': 655, 'menu_text': 2783, 'set_colour': 5566, 'draw_string': 5566, 'verb_item': 2783, 'rect_outline': 415, 'present': 450, 'load_bg': 66, 'copy_screen': 43}
+journal 112a:24bd: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 23
+  outside calls seen: {'sample_stop': 2007, 'is_playing': 2007, 'voice_stop': 2230, 'ems': 8028, 'load_text': 1404, 'draw_element': 2370, 'set_colour': 2808, 'draw_string': 18128, 'present': 1800, 'voice_init': 400, 'voice_play': 116, 'voice_tick': 334, 'cursor_shape': 477, 'cursor': 477, 'copy_screen': 30, 'load_bg': 43}
+main menu 112a:1e9e: 200/200 identical, 0 different, 0 hang mismatch, 0 both hang, seed 23
+  outside calls seen: {'sample_stop': 200, 'is_playing': 200, 'voice_stop': 200, 'ems': 800, 'cursor': 400, 'draw_element': 1100, 'present': 550, 'f0cac': 11, 'load_bg': 58, 'f109f': 27, 'copy_screen': 53, 'f1dbc_0174': 23, 'f17d6': 19}

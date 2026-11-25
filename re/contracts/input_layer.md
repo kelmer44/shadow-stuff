@@ -90,3 +90,8 @@ Order: sample / music housekeeping (`1d54:02f1`, `04a4`, `05e6`), the special pa
 - What the verb flags mean to the scripts is in actors.md (guesses). The "Test OK" text is the only visible effect of the code word seen.
 - The popup's behaviour when `37bf` / `2998` / `1e9e` return depends on their AX (not defined by `37bf`).
 - Nothing observed in the running original (DOSBox-X not used).
+
+## Update, Step 31 (26 Nov 2026)
+The screens opened by the dispatcher, the pointer drawing and the end-of-tick routine were read and run afterwards: see `screens.md` (inventory 112a:2998, journal 24bd, main menu 1e9e, map 32e2, pause 168f:05d4 and their helpers), `pointer_draw.md` (2282:0530 / 0543 / 06e7, 0650 / 0689 / 0796 / 07e0) and `end_of_tick.md` (1b34:0003).
+Still open from the list above: 112a:0cac, 109f, 17d6, 1dbc:0174 (the four main-menu sub-screens: read from data use only), the map gate stays as written (its AX is whatever the last callee left: the map screen itself returns 1).
+Correction: "Not done / open" above lists the screens as unread; that is superseded.

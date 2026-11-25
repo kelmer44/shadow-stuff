@@ -819,6 +819,40 @@ but nothing yet has been compared with the real game running.
 
 ---
 
+## Step 31: The screens behind the keys, the mouse pointer, and the end of every tick (26 Nov)
+
+**Question.** Step 30 found the key that opens each screen (inventory, journal, main menu, map, pause) but replaced the screens themselves with pretend routines, left the drawing of the mouse pointer unrun, and left the routine that ends every game tick unrun in its palette and fade branches. Do those parts really do what we read, and what exactly do they do?
+
+**What we did.**
+- Started from the key handler and the verb popup of Step 30 to find where each screen begins, then read every screen and the little routines they share (the highlight on the main menu, a text routine that draws a dark outline around letters, the inventory list, the journal page, the page-turn animation).
+- For each one wrote a Python copy from the assembly and ran the **real** routine in the emulator with scripted mouse moves, clicks and key presses (the same script for the real routine and for the copy). Everything outside the routine (drawing, the sound card, loading text) was replaced by recorders that note what was asked, and the lists of asked-for calls had to be identical, as did the whole working memory.
+- Did the same for the pointer drawing: the routine that saves the pixels under the pointer, paints the shape, and puts the pixels back, plus the two hooks around the screen copy, comparing three whole screens pixel by pixel.
+- Did the same for the end-of-tick routine, forcing every chapter and scene that has its own palette trick.
+- Broke the copies on purpose (about twenty ways) to make sure the tests notice, then read the old engine afterwards.
+
+**What we learned.**
+- **The pause screen** just writes "Game Paused" in the middle near the bottom, with a dark outline made by drawing the text eight times around it, and waits for any key. Nothing restores the picture; the next frame does.
+- **The inventory** lists the items you hold (the item flags), ten rows at a time with scroll arrows, a highlight frame that cycles colour, and the keys U or Enter or a click choose an item, Esc or the right button cancel. The arrow keys also move the mouse pointer along with the selection. A surprise: holding an arrow key makes the game count up to 400,000 in a loop as the repeat delay, so the speed depends on the computer; an engine should use a fixed time.
+- **The journal** shows two pages at once; the text of both pages comes as one entry from the language file, thirteen lines per page, each line centred in its column. Clicking the left or right page, or using the arrow keys, turns the page: the text fades out, a page-turn picture sequence plays, the text fades in. In some voice modes the game plays a recording for the page.
+- **The main menu** has four entries chosen by the letters S, L, T and X (or by clicking): from their data use they look like save game, load game, options and a confirmation (probably quit). Those four screens were only read, not run.
+- **The map** moves the pointer to the place where the hero is, lets the player move it with the mouse or the arrow keys (eight pixels per step), shows a name for every unlocked place under the pointer, and a click writes the chosen place into the **"next chapter / next scene" variables** that the game tick compares with the current ones (Step 21): that is how the map teleports you. There is one hard-coded exception that sends you to scene 36 in a special story state.
+- **The mouse pointer** is painted twice per frame: into the working screen before the screen is copied to the display, and, right after the copy, moved on the display itself if the mouse has moved since, so it never lags a frame. It is cut off at the right and bottom edge and never at the left or top. Its shape is stored as rows of "skip so many pixels, then copy so many".
+- **The end-of-tick routine**: a few fade counters, then colour tricks at chapters 9, 5 and 0 (copies of palette buffers), then the dissolve, the frame pacing, and one of fade-in, fade-out, zoom or a plain screen copy. The tests walked through every branch and found no surprise.
+- The old engine's tree has no code for these screens (only a header listing the same seven screens), so only the item list could be compared, and it agrees.
+
+**Dead ends and slips.**
+- My first model of the pointer shape copied four bytes where I had assumed two per "word" unit; the real routine ran off into the weeds and the emulator stopped on an impossible instruction, which is how I noticed.
+- The first test of the journal never finished: a sound-stop helper waits while a sample is playing and my recorder happened to answer "yes" forever. I made the recorder answer "no".
+- A map test overflowed a local buffer because my stand-in text was longer than the original's names; I made the map stand-in text short.
+- One wrong-model test (a deliberately wrong pointer address) did not finish within two minutes and was stopped, so it does not count as caught; another wrong model of the map (the special scene) was at first not noticed because the test never reached that branch, so I forced it in half of the runs and then it was caught.
+- Ghidra's connection was not running at first, so the names went into the checklist first and into Ghidra later the same day (17 functions).
+
+**Not certain.** The four sub-screens of the main menu and their roles are guesses from the data they touch, and are not run. The text loader, string width, sound and voice routines were stand-ins (the real ones were checked in earlier steps). Input was scripted, not read from the keyboard interrupt (checked in Step 30). A pointer shape that is malformed was not tried. Nothing was seen in the running original. Details: `re/contracts/screens.md`, `re/contracts/pointer_draw.md`, `re/contracts/end_of_tick.md`; results `re/emu_screens_result.txt`, `re/emu_cursor_draw_result.txt`, `re/emu_tick_result.txt`.
+
+**What is next.** Read and run the four menu sub-screens (save, load, options, quit), the sound-stop and voice leaves, and `168f:0000` pacing; then start the engine port with the input layer, the screens and the pointer as verified, and use a fixed time for key repeat.
+
+---
+
 ## Template for the next steps
 
 ```

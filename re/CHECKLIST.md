@@ -8,14 +8,14 @@ Generated from `ledger.json` by `tools/make_checklist.py`. Update with `tools/ma
 | Stage | Count | Share |
 |---|---|---|
 | untouched or later | 601 | 100% |
-| decompiled or later | 290 | 48% |
-| understood or later | 290 | 48% |
-| ported or later | 187 | 31% |
-| emu-compared or later | 187 | 31% |
+| decompiled or later | 307 | 51% |
+| understood or later | 307 | 51% |
+| ported or later | 204 | 33% |
+| emu-compared or later | 204 | 33% |
 | original-compared or later | 1 | 0% |
 | replaced by a ScummVM service | 0 | |
 
-Current counts: untouched 311, understood 103, emu-compared 186, original-compared 1.
+Current counts: untouched 294, understood 103, emu-compared 203, original-compared 1.
 
 ## Game code by cluster (one cluster = one code segment)
 
@@ -55,37 +55,37 @@ Current counts: untouched 311, understood 103, emu-compared 186, original-compar
 - [ ] `1062:05ef` inferred_init_resident_resources · depth 14 · 996 B · 105 lines · **understood** — contracts/1062_05ef.md; loads RES.PAK 0-9, needs EMS
 - [ ] `1062:09d4` inferred_main · depth 15 · 683 B · 90 lines · **understood** — outline only: contracts/1062_09d4.md
 
-### Cluster 112a: 32 functions, 9 understood or later, 8 compared
+### Cluster 112a: 32 functions, 24 understood or later, 20 compared
 
 - [x] `112a:0006` inferred_wait_inputs_released · depth 0 · 21 B · 10 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared (whole DS + call log); see re/emu_verbs_result.txt: three spin loops on DS:5A0C, 5A06, 5A04; run for real with scripted releases
 - [ ] `112a:01f5` FUN_112a_01f5 · depth 0 · 1 B · 25 lines · **untouched**
 - [x] `112a:2788` inferred_use_inventory_item · depth 0 · 81 B · 13 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared (whole DS + call log); see re/emu_verbs_result.txt: flags 2->1, selected item -> 2
 - [x] `112a:38ce` inferred_enable_all_item_flags · depth 0 · 37 B · 8 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared (whole DS + call log); see re/emu_verbs_result.txt: DS:392A[0..255] := 1
 - [ ] `112a:0716` FUN_112a_0716 · depth 1 · 310 B · 45 lines · **untouched**
-- [ ] `112a:001c` FUN_112a_001c · depth 2 · 61 B · 14 lines · **untouched**
+- [x] `112a:001c` inferred_stop_sound_remap_icons · depth 2 · 61 B · 14 lines · **emu-compared** — Step 31: run for real inside the screen tests (sample / voice / EMS leaves stubbed)
 - [ ] `112a:00c0` FUN_112a_00c0 · depth 2 · 308 B · 28 lines · **untouched**
 - [ ] `112a:03a1` FUN_112a_03a1 · depth 2 · 211 B · 38 lines · **untouched**
-- [ ] `112a:0475` FUN_112a_0475 · depth 2 · 81 B · 12 lines · **untouched**
+- [x] `112a:0475` inferred_main_menu_highlight · depth 2 · 81 B · 12 lines · **emu-compared** — Step 31: contracts/screens.md; real routine vs model in Unicorn (emu_screens.py), outside calls stubbed (args compared)
 - [ ] `112a:084d` FUN_112a_084d · depth 2 · 299 B · 31 lines · **untouched**
 - [ ] `112a:0979` FUN_112a_0979 · depth 2 · 204 B · 84 lines · **untouched**
-- [ ] `112a:31be` FUN_112a_31be · depth 2 · 291 B · 21 lines · **untouched**
+- [x] `112a:31be` inferred_draw_text_shadow · depth 2 · 291 B · 21 lines · **emu-compared** — Step 31: contracts/screens.md; real routine vs model in Unicorn (emu_screens.py), outside calls stubbed (args compared)
 - [ ] `112a:005a` FUN_112a_005a · depth 3 · 101 B · 15 lines · **untouched**
 - [ ] `112a:0329` inferred_select_language_load_ui_text · depth 3 · 119 B · 16 lines · **understood** — patches letter DS:6F3[lang] (T E S D I = French English Spanish German Italian, DS:564) into the CC4 name template DS:423A, loads tables 0 (DS:60D0, 1000 B) and 1 (DS:60C8, 2200 B)
 - [x] `112a:04c7` inferred_verb_bar_redraw · depth 3 · 161 B · 21 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared (whole DS + call log); see re/emu_verbs_result.txt: redraw verb bar; endless loop in the original if flag 0 <= 0 (never reached in play)
 - [ ] `112a:1527` FUN_112a_1527 · depth 3 · 686 B · 1 lines · **untouched**
-- [ ] `112a:2184` FUN_112a_2184 · depth 3 · 532 B · 77 lines · **untouched**
-- [ ] `112a:2399` FUN_112a_2399 · depth 3 · 193 B · 26 lines · **untouched**
-- [ ] `112a:27da` FUN_112a_27da · depth 3 · 445 B · 49 lines · **untouched**
-- [ ] `112a:32e2` FUN_112a_32e2 · depth 3 · 1244 B · 147 lines · **untouched**
-- [ ] `112a:0569` FUN_112a_0569 · depth 4 · 428 B · 384 lines · **untouched**
-- [ ] `112a:245b` FUN_112a_245b · depth 4 · 97 B · 18 lines · **untouched**
+- [x] `112a:2184` inferred_journal_page_draw · depth 3 · 532 B · 77 lines · **emu-compared** — Step 31: contracts/screens.md; real routine vs model in Unicorn (emu_screens.py), outside calls stubbed (args compared)
+- [x] `112a:2399` inferred_journal_page_turn · depth 3 · 193 B · 26 lines · **emu-compared** — Step 31: contracts/screens.md; real routine vs model in Unicorn (emu_screens.py), outside calls stubbed (args compared)
+- [x] `112a:27da` inferred_inventory_list_draw · depth 3 · 445 B · 49 lines · **emu-compared** — Step 31: contracts/screens.md; real routine vs model in Unicorn (emu_screens.py), outside calls stubbed (args compared)
+- [x] `112a:32e2` inferred_map_screen · depth 3 · 1244 B · 147 lines · **emu-compared** — Step 31: contracts/screens.md; real routine vs model in Unicorn (emu_screens.py), outside calls stubbed (args compared)
+- [x] `112a:0569` inferred_menu_restore_background · depth 4 · 428 B · 384 lines · **emu-compared** — Step 31: contracts/screens.md; real routine vs model in Unicorn (emu_screens.py), outside calls stubbed (args compared)
+- [x] `112a:245b` inferred_journal_text_fade · depth 4 · 97 B · 18 lines · **emu-compared** — Step 31: contracts/screens.md; real routine vs model in Unicorn (emu_screens.py), outside calls stubbed (args compared)
 - [x] `112a:37bf` inferred_map_gate · depth 4 · 179 B · 21 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared (whole DS + call log); see re/emu_verbs_result.txt: opens map screen 32e2 in chapter 0 scenes 0-16h,1E-34h,3C-52h and chapter 6 scenes 0-16h when nothing blocks; AX at exit undefined
-- [ ] `112a:17d6` FUN_112a_17d6 · depth 5 · 1735 B · 1 lines · **untouched**
-- [ ] `112a:2998` FUN_112a_2998 · depth 5 · 1128 B · 189 lines · **untouched**
-- [ ] `112a:0cac` FUN_112a_0cac · depth 11 · 1010 B · 137 lines · **untouched**
-- [ ] `112a:109f` FUN_112a_109f · depth 11 · 1159 B · 157 lines · **untouched**
-- [ ] `112a:24bd` FUN_112a_24bd · depth 11 · 714 B · 124 lines · **untouched**
-- [ ] `112a:1e9e` FUN_112a_1e9e · depth 12 · 741 B · 1 lines · **untouched**
+- [ ] `112a:17d6` inferred_menu_options_screen · depth 5 · 1735 B · 1 lines · **understood** — Step 31: read only: sliders DS:2E0E/2E10/2E12/2E18, language DS:564, voice mode DS:568 0..2; not run
+- [x] `112a:2998` inferred_inventory_screen · depth 5 · 1128 B · 189 lines · **emu-compared** — Step 31: contracts/screens.md; real routine vs model in Unicorn (emu_screens.py), outside calls stubbed (args compared)
+- [ ] `112a:0cac` inferred_menu_save_screen · depth 11 · 1010 B · 137 lines · **understood** — Step 31: read only: 10 save slots (DS:560), writes ctu0.sav; not run
+- [ ] `112a:109f` inferred_menu_load_screen · depth 11 · 1159 B · 157 lines · **understood** — Step 31: read only: slots, reads ctu0.sav / init.sav; not run
+- [x] `112a:24bd` inferred_journal_screen · depth 11 · 714 B · 124 lines · **emu-compared** — Step 31: contracts/screens.md; real routine vs model in Unicorn (emu_screens.py), outside calls stubbed (args compared)
+- [x] `112a:1e9e` inferred_main_menu · depth 12 · 741 B · 1 lines · **emu-compared** — Step 31: contracts/screens.md; real routine vs model in Unicorn (emu_screens.py), outside calls stubbed (args compared)
 - [x] `112a:3873` inferred_fix_selected_item · depth 12 · 90 B · 21 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared (whole DS + call log); see re/emu_verbs_result.txt: step selection back to a flag >= 1; flag 0 == 2 opens 24bd
 - [x] `112a:2e01` inferred_verb_popup · depth 13 · 956 B · 1 lines · **emu-compared** — Step 28 (contracts/actors.md): 7-verb popup (DS:562 = verb): left click sets the verb flag (verb0 DS:60E4, verb1 DS:60DA, verb3 DS:60E2) or opens a menu; read only | Step 30: contracts/input_layer.md; emu-compared (whole DS + call log); see re/emu_verbs_result.txt: verb popup, 7 verbs T G U L O M D, arrows move selection and shift the mouse, right button / Esc / Tab leave; stubs for the verb screens
 - [x] `112a:38f4` inferred_ingame_key_dispatch · depth 14 · 336 B · 1000 lines · **emu-compared** — Step 28 (contracts/actors.md): scan code dispatch: T -> DS:60E4, G -> DS:60DA, L -> DS:60E2, Tab / right button -> verb popup 112a:2e01; read only | Step 30: contracts/input_layer.md; emu-compared (whole DS + call log); see re/emu_verbs_result.txt: key dispatcher, includes code word C T H U L H U -> text DS:9E3 'Test OK' at (10,10); keys T G L U I O P Enter D M(27) Tab. 3x6000 + sequence test, wrong models caught
@@ -138,7 +138,7 @@ Current counts: untouched 311, understood 103, emu-compared 186, original-compar
 - [ ] `1617:0103` FUN_1617_0103 · depth 3 · 369 B · 49 lines · **untouched**
 - [ ] `1617:0275` FUN_1617_0275 · depth 3 · 1290 B · 206 lines · **untouched**
 
-### Cluster 168f: 67 functions, 43 understood or later, 34 compared
+### Cluster 168f: 67 functions, 44 understood or later, 35 compared
 
 - [x] `168f:0000` inferred_frame_pace_wait · depth 0 · 28 B · 8 lines · **emu-compared** — Step 29: waits DS:0190 >= 0x23/(DS:2E12+8), clears it; run inside 12f1 test
 - [x] `168f:001d` confirmed_swap_words · depth 0 · 39 B · 8 lines · **emu-compared** — Step 28 (contracts/actors.md): swap two words
@@ -172,7 +172,7 @@ Current counts: untouched 311, understood 103, emu-compared 186, original-compar
 - [x] `168f:11f2` confirmed_actor_stop · depth 1 · 26 B · 8 lines · **emu-compared** — Step 28 (contracts/actors.md): walk flags=0, mode 0
 - [x] `168f:16ed` confirmed_exit_rect · depth 1 · 172 B · 23 lines · **emu-compared** — Step 28 (contracts/actors.md): exit row -> rectangle along the floor line
 - [x] `168f:2031` confirmed_mouse_direction · depth 1 · 206 B · 27 lines · **emu-compared** — Step 28 (contracts/actors.md): direction from player (feet-14) to mouse; 6000/6000 (non-negative mouse coords) | Step 29: comet-differs: comet uses player y, original y-14 (7.3% of random mouse positions give another direction; comet with y-14: 0/100000 diffs)
-- [ ] `168f:05d4` FUN_168f_05d4 · depth 2 · 397 B · 15 lines · **untouched**
+- [x] `168f:05d4` inferred_pause_screen · depth 2 · 397 B · 15 lines · **emu-compared** — Step 31: contracts/screens.md; real routine vs model in Unicorn (emu_screens.py), outside calls stubbed (args compared)
 - [x] `168f:0762` inferred_random · depth 2 · 27 B · 12 lines · **emu-compared** — n<2 -> 0 else rand() mod n (27b5:0011); used by op 0x4F | Step 29: run inside the portrait test
 - [ ] `168f:077e` FUN_168f_077e · depth 2 · 327 B · 60 lines · **untouched**
 - [x] `168f:08c6` confirmed_depth_list_insert · depth 2 · 114 B · 18 lines · **emu-compared** — Step 22: sorted insert (key y&0xFF, value actor) after entries with key <= y; emu_scene.py T2 155/155 with random inserts
@@ -284,7 +284,7 @@ Current counts: untouched 311, understood 103, emu-compared 186, original-compar
 - [ ] `18dd:084e` inferred_op_4d_music · depth 11 · 42 B · 13 lines · **understood** — script opcode 0x4D music (b): b==0xFF stop (1d54:002c) else play song b (1d54:006e)
 - [ ] `18dd:1f34` inferred_op_59_dialogue_line · depth 13 · 193 B · 30 lines · **understood** — script opcode 0x59 dialogue_line (bwbb): speech with actor 0xA (see contract)
 
-### Cluster 1b34: 29 functions, 22 understood or later, 15 compared
+### Cluster 1b34: 29 functions, 22 understood or later, 16 compared
 
 - [x] `1b34:03ab` confirmed_text_next_line · depth 0 · 22 B · 11 lines · **emu-compared** — pointer after the next NUL
 - [ ] `1b34:077c` FUN_1b34_077c · depth 0 · 17 B · 7 lines · **untouched**
@@ -309,7 +309,7 @@ Current counts: untouched 311, understood 103, emu-compared 186, original-compar
 - [x] `1b34:0d52` inferred_scroll_transition_from_left · depth 4 · 9 B · 5 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared; see re/emu_scenestart_result.txt: 0ccd(0)
 - [ ] `1b34:0f9c` inferred_draw_actor · depth 4 · 284 B · 37 lines · **understood** — Step 22: actor record -> element via anim table, own clip, draw_element; run inside T3 (930 frames identical) but the record+6==2 branch (1b34:0d75) and the 0f1e branch were not exercised
 - [ ] `1b34:159a` inferred_load_background · depth 4 · 89 B · 16 lines · **understood** — clear work screen, 1b34:1547 (RAW -> DS:5E82), 1b34:1564 (VA2 -> DS:4212), copy to screen, draw 1b34:1504, redraw. Called by script opcode 0x3A. Read, not run | Step 22: clear, RAW -> DS:5E82, VA2 -> DS:4212, copy to work screen, 1b34:1504 bakes element 0, copy back: the baked buffer is the finished background (contracts/scene_layers.md)
-- [ ] `1b34:0003` inferred_frame_flip · depth 5 · 800 B · 91 lines · **understood** — per-frame: swaps palettes at chapter/scene numbers (FLASHBAK/PALI0/CDINTRO/CTU), runs fade-in/out when DS:6084 = 1/2, else present_frame. Read, not run | Step 30: contracts/input_layer.md: end-of-tick present: consumes DS:3D5C (dissolve 2004:0190), zoom modes, fades; read, branches not run
+- [x] `1b34:0003` inferred_frame_flip · depth 5 · 800 B · 91 lines · **emu-compared** — per-frame: swaps palettes at chapter/scene numbers (FLASHBAK/PALI0/CDINTRO/CTU), runs fade-in/out when DS:6084 = 1/2, else present_frame. Read, not run | Step 30: contracts/input_layer.md: end-of-tick present: consumes DS:3D5C (dissolve 2004:0190), zoom modes, fades; read, branches not run | Step 31: run in Unicorn (emu_tick.py): every palette branch, fades, dissolve, zoom selection; callees stubbed, args compared. Supersedes 'read, branches not run'
 - [ ] `1b34:078e` inferred_draw_menu_text · depth 5 · 471 B · 58 lines · **understood** — menu rows (DS:4368, 10 B each) built from DS:5E9A texts, drawn left-aligned with 03c2 mode 1; read, not run
 - [x] `1b34:13e5` confirmed_draw_layers · depth 5 · 286 B · 53 lines · **emu-compared** — Step 22: walks the depth list: actors via 1b34:0f9c, overlay pieces via draw_element / bitmap blit; whole frame identical 930/930 (emu_scene.py T3); the 1b34:0f1e tail was not run
 - [ ] `1b34:0966` FUN_1b34_0966 · depth 7 · 491 B · 43 lines · **untouched**
@@ -365,7 +365,7 @@ Current counts: untouched 311, understood 103, emu-compared 186, original-compar
 - [ ] `1d54:05e6` FUN_1d54_05e6 · depth 4 · 29 B · 6 lines · **untouched**
 - [ ] `1d54:006e` inferred_music_play · depth 10 · 148 B · 24 lines · **understood** — play MUS.PAK entry n only if the query (0,0,0x10) returns -1:-1; query and commands run
 
-### Cluster 1dbc: 10 functions, 1 understood or later, 0 compared
+### Cluster 1dbc: 10 functions, 2 understood or later, 0 compared
 
 - [ ] `1dbc:056d` FUN_1dbc_056d · depth 0 · 122 B · 27 lines · **untouched**
 - [ ] `1dbc:06ab` FUN_1dbc_06ab · depth 0 · 52 B · 12 lines · **untouched**
@@ -374,7 +374,7 @@ Current counts: untouched 311, understood 103, emu-compared 186, original-compar
 - [ ] `1dbc:065e` FUN_1dbc_065e · depth 2 · 76 B · 18 lines · **untouched**
 - [ ] `1dbc:0a37` FUN_1dbc_0a37 · depth 2 · 149 B · 26 lines · **untouched**
 - [ ] `1dbc:06e0` FUN_1dbc_06e0 · depth 3 · 533 B · 70 lines · **untouched**
-- [ ] `1dbc:0174` FUN_1dbc_0174 · depth 10 · 795 B · 497 lines · **untouched**
+- [ ] `1dbc:0174` inferred_menu_quit_screen · depth 10 · 795 B · 497 lines · **understood** — Step 31: read only: language-dependent texts by DS:564; role (quit?) is a guess; not run
 - [ ] `1dbc:08f6` FUN_1dbc_08f6 · depth 10 · 320 B · 42 lines · **untouched**
 - [ ] `1dbc:0490` inferred_insert_disc_handler · depth 11 · 220 B · 24 lines · **understood** — critical-error/open-failure handler at DS:59F8; two-phase; draws message and waits; read
 
@@ -541,13 +541,13 @@ Current counts: untouched 311, understood 103, emu-compared 186, original-compar
 - [x] `223e:0303` inferred_keyboard_hook_install · depth 2 · 48 B · 14 lines · int 21 · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared (whole DS + call log); see re/emu_input_result.txt: timer hook 0374, save INT 9, install 01d4
 - [x] `223e:0334` inferred_input_init · depth 3 · 48 B · 12 lines · int 33 · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared (whole DS + call log); see re/emu_input_result.txt: INT 33h presence (vector not null, first byte != CF) -> reset + mouse timer hook 03e7; then always 0303
 
-### Cluster 2282: 7 functions, 7 understood or later, 4 compared
+### Cluster 2282: 7 functions, 7 understood or later, 7 compared
 
 - [x] `2282:041b` inferred_cursor_set_shape · depth 0 · 104 B · 42 lines · **emu-compared** — Step 29: cursor shape select (0xFF none, 0 = far pointer arg copied into the cursor, n = DS:5978 table); hooked, args compared | Step 30: contracts/input_layer.md; emu-compared; see re/emu_scenestart_result.txt: cursor set shape (returns old pointer in DX:AX; idx 0 copies 256 words to cs:21B)
-- [ ] `2282:0530` (no Ghidra function) · depth 0 · 19 B · 0 lines · **understood** — Step 30: contracts/input_layer.md: cursor hooks / timer draw, read not run
-- [ ] `2282:0543` (no Ghidra function) · depth 0 · 60 B · 0 lines · **understood** — Step 30: contracts/input_layer.md: cursor hooks / timer draw, read not run
+- [x] `2282:0530` inferred_cursor_hook_before_flip · depth 0 · 19 B · 0 lines · **emu-compared** — Step 30: contracts/input_layer.md: cursor hooks / timer draw, read not run | Step 31: contracts/pointer_draw.md; real routines vs model (emu_cursor_draw.py), whole data segment + cs state + 3 screens
+- [x] `2282:0543` inferred_cursor_hook_after_flip · depth 0 · 60 B · 0 lines · **emu-compared** — Step 30: contracts/input_layer.md: cursor hooks / timer draw, read not run | Step 31: contracts/pointer_draw.md; real routines vs model (emu_cursor_draw.py), whole data segment + cs state + 3 screens
 - [x] `2282:0650` inferred_cursor_restore_background · depth 0 · 56 B · 32 lines · **emu-compared** — Step 30: contracts/input_layer.md; emu-compared; see re/emu_scenestart_result.txt: put the saved 16x16 pixels back
-- [ ] `2282:06e7` inferred_cursor_timer_draw · depth 0 · 175 B · 0 lines · **understood** — Step 30: contracts/input_layer.md: cursor hooks / timer draw, read not run
+- [x] `2282:06e7` inferred_cursor_timer_draw · depth 0 · 175 B · 0 lines · **emu-compared** — Step 30: contracts/input_layer.md: cursor hooks / timer draw, read not run | Step 31: contracts/pointer_draw.md; real routines vs model (emu_cursor_draw.py), whole data segment + cs state + 3 screens
 - [x] `2282:0485` inferred_cursor_show_hide · depth 1 · 103 B · 18 lines · **emu-compared** — b==0 show at mouse pos, else hide | Step 30: contracts/input_layer.md; emu-compared; see re/emu_scenestart_result.txt: segment word 0 = show, non-zero = hide (restores saved pixels via 0650)
 - [x] `2282:04ed` inferred_cursor_install_hooks · depth 2 · 66 B · 12 lines · **emu-compared** — software cursor: pre/post flip hooks 2282:0530/0543 | Step 30: contracts/input_layer.md; emu-compared; see re/emu_scenestart_result.txt: install cursor timer hook 06e7, DS:5A22/26 hooks 0530/0543
 

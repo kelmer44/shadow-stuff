@@ -1,0 +1,6 @@
+pointer drawing 2282:06e7 / 0530 / 0543: 1500/1500 identical, 0 different, seed 7
+  coverage: {'after': 388, 'screens changed': 847, 'before': 373, 'seq': 371, 'clipped-width draws': 290, 'clipped-height draws': 343, 'timer': 368}
+pointer drawing 2282:06e7 / 0530 / 0543: 1500/1500 identical, 0 different, seed 11
+  coverage: {'seq': 399, 'before': 369, 'screens changed': 825, 'timer': 363, 'after': 369, 'clipped-height draws': 305, 'clipped-width draws': 258}
+pointer drawing 2282:06e7 / 0530 / 0543: 1500/1500 identical, 0 different, seed 23
+  coverage: {'after': 363, 'screens changed': 812, 'before': 348, 'clipped-height draws': 325, 'timer': 394, 'clipped-width draws': 261, 'seq': 395}
