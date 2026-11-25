@@ -151,6 +151,7 @@ Names are mine (inferred); the "count" column is the number of occurrences in th
 4. `168f:0762` (op 0x4F) was read and is a random number: n < 2 -> 0, else `rand() mod n` with rand from `27b5:0011`.
 
 ## Not done / open
+- **Update (Step 28):** walking (`1cc6:0250`), the box tests, the animation step, the click flags DS:60E2/60E4/60DA and the actor record are now in `contracts/actors.md` (zoom `2004:0322/02A9/0236` still not read).
 - Meaning of DS:60E4 and DS:60E2 (set outside this module; ops 0x3D..0x42 test and clear them; comet's names suggest speak / look verbs). Writers not traced.
 - Text: `168f:0a97(table, id)` opens the language file (DS:423A `T.CC4`), reads a dword at 4*table (= DS:2E16 + 3 for the speech ops), then a header and a dword at 4*id; **decoded later (Step 27): see contracts/text.md** (second offset = string offset inside the table, obfuscation `byte - 0x54*(rel+j+1)`, `*`/NUL line format, all language files parsed).
 - `1722` / `1b35` / `162e` rectangle and proximity tests, walking `1cc6:0250`, the zoom modes of `2004:0322/02A9/0236`, `0x1E` (`1b34:10d1`), `0x32` (table DS:4554) were read only partly or not at all.

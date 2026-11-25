@@ -1,0 +1,11 @@
+walk areas 257 floor tables where comet algorithm differs from the original (measured by running the original in Unicorn through the model): 11
+differing index sets: {(318,): 11}
+
+Read side by side (reference/comet-sev/actor.cpp, scene.cpp) after the results above existed; matching by reading, not by running comet:
+ same: startWalking/saveWalkDestXY/walk flags (axis bits 1,2; bit 4 saved target; 8/0x10 relative walks), updateDirection, getNextWalkDestXY (= 168f:186c),
+       updateWalking (= 168f:1de3), handleCollision incl. the 'value6 == 6 && index 0' branch (comet notes it is never taken: in the original it needs +0x19 == 6,
+       and no code that was read ever stores 6 there), moveAroundObstacle (= 168f:1cbf), moveAroundSceneBounds (= 168f:1bf0), findBoundsRight/Left (= 168f:1b29/1b87, 190 = 0xBE),
+       checkCollisionWithBounds/Exits/BlockingRects, getExitRect, filterWalkDestXY (= 1cc6:0034), updatePortraitAnimation (= 168f:12f1: this identifies actor 10's record as the portrait/talk animation).
+ DIFFERENCE (measured): the walk-area line. For a polyline that ends with a vertical segment the original's final byte (floor[318]) is the low byte of that segment's x (318 -> 62),
+       comet writes the last y. 11 of the 257 CD walk areas end that way; floor[318] is used by exits at x = 318 and by rectangles touching the right edge.
+ Not compared: the player controller 168f:2100, hotspot/click handlers (1c9c), scene leave 168f:1480 placement, the zoom code.

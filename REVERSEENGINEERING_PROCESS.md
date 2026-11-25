@@ -729,6 +729,32 @@ but nothing yet has been compared with the real game running.
 
 ---
 
+## Step 28: Walking, bumping and clicking: the actor layer (25 Nov)
+
+**Question.** The script language says "walk to here". What really happens afterwards: how does a character move, how does the game keep him on the floor and out of crates, how does it decide a character is "standing in this box", and what do the click flags the scripts test actually mean?
+
+**What we did.**
+- Read the walking code from the disassembly: the routine that starts a walk, the one that runs every tick, the collision routines and the small helpers they use. The characters are *records* (one block of 52 bytes per character); I wrote down each field only where code proves what it means.
+- Wrote a Python copy of all of it from the assembly and ran the **real** routines in the emulator against the copy. The first test was small pieces (is this rectangle inside that one, which way to face). The big test gave 11 random characters random positions inside the **real** floors, exits and crates of random scenes from the game files, ran a few ticks, and compared the *entire* working memory of the real code with the copy after every tick. I also made four deliberate mistakes in the copy to check that the test would notice (it did every time).
+- Rendered a real walk: the hero on the first beach scene, following the real script (walk down, then left, then down), drawn with our own sprite drawing. The same ticks were also run on the real code and the character's record matched on every tick.
+- Only then read the old engine's code and compared.
+
+**What we learned.**
+- A character never walks diagonally. A walk is an L: first along one direction (chosen at random if both are needed), and when that coordinate is reached it turns and walks the other. One step per tick is simply the "how far to move" numbers stored in the current picture of his walking animation, so speed comes from the animation, not from a speed setting.
+- The floor of a scene is a polyline drawn from the left edge to the right edge; the game turns it into one number per column ("the ground starts here"). The target of a walk is pushed down to stay under it. Exits are zones along the edges; touching one ends the scene (the player keeps walking off the screen first).
+- There is no real path-finding. If a character bumps into the edge of the floor or a crate, he picks a new target beside the obstacle (a random side for crates, below the next corner for the floor edge) and later goes back to the real target. That is all.
+- "Is the player in this box" is a single small routine used everywhere: do two rectangles overlap, borders included.
+- The "click flags" the scripts test are three keys (T, G, L) or the same three entries of a small verb menu opened with Tab or the right mouse button. They last exactly one tick. Roughly: one shows the name of the object in front of the player, one picks it up, one is for scripts only. The names are my guesses.
+- The old engine agrees with all of it, with one measured difference: when the floor polyline ends with a vertical line (11 of the 257 floors), the original writes a junk number (62) for the last column and the old engine writes the last real height. A tiny effect near the right edge, but a real difference.
+
+**Dead ends and slips.** My first copy of the floor routine failed on 11 floors; the whole-memory comparison pointed at one byte, and the cause was a leftover register value in the original that I had not noticed. My first "mutation" check changed nothing (the two comparisons were equivalent), so it proved nothing; I replaced it. A mouse-direction test failed on a few cases with negative coordinates: the original subtracts as unsigned numbers, my copy as plain numbers; the mouse is never negative, so I restricted the test and said so. A shell command that waited for input hung one background run for a while.
+
+**Not certain.** The player's own controller (keyboard and mouse), the placing of the player after a scene change, the hot-spot and verb-menu code and the script tests that call them were read but not run. The zoom effect was not read at all. The sound played when characters bump is stubbed in the test. One field (the counter that the actor-bump rule needs to be 6) is never seen set, as in the old engine. Nothing was seen in the running original. Details: `re/contracts/actors.md`.
+
+**What is next.** Run the player controller and the hot-spot code the same way, read the zoom effect, then use the verified walking in the engine port.
+
+---
+
 ## Template for the next steps
 
 ```

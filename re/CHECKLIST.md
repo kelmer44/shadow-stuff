@@ -8,14 +8,14 @@ Generated from `ledger.json` by `tools/make_checklist.py`. Update with `tools/ma
 | Stage | Count | Share |
 |---|---|---|
 | untouched or later | 593 | 100% |
-| decompiled or later | 206 | 34% |
-| understood or later | 206 | 34% |
-| ported or later | 104 | 17% |
-| emu-compared or later | 104 | 17% |
+| decompiled or later | 255 | 43% |
+| understood or later | 255 | 43% |
+| ported or later | 139 | 23% |
+| emu-compared or later | 139 | 23% |
 | original-compared or later | 1 | 0% |
 | replaced by a ScummVM service | 0 | |
 
-Current counts: untouched 387, understood 102, emu-compared 103, original-compared 1.
+Current counts: untouched 338, understood 116, emu-compared 138, original-compared 1.
 
 ## Game code by cluster (one cluster = one code segment)
 
@@ -55,7 +55,7 @@ Current counts: untouched 387, understood 102, emu-compared 103, original-compar
 - [ ] `1062:05ef` inferred_init_resident_resources · depth 14 · 996 B · 105 lines · **understood** — contracts/1062_05ef.md; loads RES.PAK 0-9, needs EMS
 - [ ] `1062:09d4` inferred_main · depth 15 · 683 B · 90 lines · **understood** — outline only: contracts/1062_09d4.md
 
-### Cluster 112a: 32 functions, 1 understood or later, 0 compared
+### Cluster 112a: 32 functions, 3 understood or later, 0 compared
 
 - [ ] `112a:0006` FUN_112a_0006 · depth 0 · 21 B · 10 lines · **untouched**
 - [ ] `112a:01f5` FUN_112a_01f5 · depth 0 · 1 B · 25 lines · **untouched**
@@ -87,8 +87,8 @@ Current counts: untouched 387, understood 102, emu-compared 103, original-compar
 - [ ] `112a:24bd` FUN_112a_24bd · depth 11 · 714 B · 124 lines · **untouched**
 - [ ] `112a:1e9e` FUN_112a_1e9e · depth 12 · 741 B · 1 lines · **untouched**
 - [ ] `112a:3873` FUN_112a_3873 · depth 12 · 90 B · 21 lines · **untouched**
-- [ ] `112a:2e01` FUN_112a_2e01 · depth 13 · 956 B · 1 lines · **untouched**
-- [ ] `112a:38f4` FUN_112a_38f4 · depth 14 · 336 B · 1000 lines · **untouched**
+- [ ] `112a:2e01` inferred_verb_popup · depth 13 · 956 B · 1 lines · **understood** — Step 28 (contracts/actors.md): 7-verb popup (DS:562 = verb): left click sets the verb flag (verb0 DS:60E4, verb1 DS:60DA, verb3 DS:60E2) or opens a menu; read only
+- [ ] `112a:38f4` inferred_ingame_key_dispatch · depth 14 · 336 B · 1000 lines · **understood** — Step 28 (contracts/actors.md): scan code dispatch: T -> DS:60E4, G -> DS:60DA, L -> DS:60E2, Tab / right button -> verb popup 112a:2e01; read only
 
 ### Cluster 14ce: 10 functions, 7 understood or later, 3 compared
 
@@ -138,24 +138,24 @@ Current counts: untouched 387, understood 102, emu-compared 103, original-compar
 - [ ] `1617:0103` FUN_1617_0103 · depth 3 · 369 B · 49 lines · **untouched**
 - [ ] `1617:0275` FUN_1617_0275 · depth 3 · 1290 B · 206 lines · **untouched**
 
-### Cluster 168f: 67 functions, 13 understood or later, 4 compared
+### Cluster 168f: 67 functions, 41 understood or later, 27 compared
 
 - [ ] `168f:0000` FUN_168f_0000 · depth 0 · 28 B · 8 lines · **untouched**
-- [ ] `168f:001d` FUN_168f_001d · depth 0 · 39 B · 8 lines · **untouched**
+- [x] `168f:001d` confirmed_swap_words · depth 0 · 39 B · 8 lines · **emu-compared** — Step 28 (contracts/actors.md): swap two words
 - [ ] `168f:0045` FUN_168f_0045 · depth 0 · 67 B · 18 lines · **untouched**
 - [ ] `168f:0089` FUN_168f_0089 · depth 0 · 63 B · 16 lines · **untouched**
 - [ ] `168f:00c9` FUN_168f_00c9 · depth 0 · 60 B · 14 lines · **untouched**
 - [ ] `168f:038b` FUN_168f_038b · depth 0 · 58 B · 16 lines · **untouched**
 - [ ] `168f:03c6` FUN_168f_03c6 · depth 0 · 73 B · 16 lines · **untouched**
 - [ ] `168f:0c0b` inferred_patch_chapter_digits · depth 0 · 90 B · 23 lines · **understood** — writes chapter/10 and chapter%10 as ASCII at +1,+2 of the three name templates. Read, not run
-- [ ] `168f:0f53` FUN_168f_0f53 · depth 0 · 20 B · 7 lines · **untouched**
-- [ ] `168f:108c` FUN_168f_108c · depth 0 · 42 B · 12 lines · **untouched**
-- [ ] `168f:10b7` FUN_168f_10b7 · depth 0 · 36 B · 12 lines · **untouched**
-- [ ] `168f:186c` FUN_168f_186c · depth 0 · 126 B · 1 lines · **untouched**
+- [x] `168f:0f53` confirmed_abs16 · depth 0 · 20 B · 7 lines · **emu-compared** — Step 28 (contracts/actors.md): signed 16-bit abs; exercised by 113b/10dc tests
+- [x] `168f:108c` confirmed_actor_set_dir · depth 0 · 42 B · 12 lines · **emu-compared** — Step 28 (contracts/actors.md): set direction + restart flag unless scripted anim (+6==2)
+- [x] `168f:10b7` confirmed_actor_set_mode · depth 0 · 36 B · 12 lines · **emu-compared** — Step 28 (contracts/actors.md): set mode (0 stand / 4 walk) + restart flag
+- [x] `168f:186c` confirmed_clip_to_target · depth 0 · 126 B · 1 lines · **emu-compared** — Step 28 (contracts/actors.md): never overshoot the target along the walk direction
 - [ ] `168f:18eb` FUN_168f_18eb · depth 0 · 103 B · 25 lines · **untouched**
-- [ ] `168f:1953` FUN_168f_1953 · depth 0 · 129 B · 29 lines · **untouched**
-- [ ] `168f:1b29` FUN_168f_1b29 · depth 0 · 93 B · 20 lines · **untouched**
-- [ ] `168f:1b87` FUN_168f_1b87 · depth 0 · 104 B · 20 lines · **untouched**
+- [x] `168f:1953` confirmed_step_adjust · depth 0 · 129 B · 29 lines · **emu-compared** — Step 28 (contracts/actors.md): walk step bias (DS:2E2A, 2E24, 2E26: always 0 in the CD data)
+- [x] `168f:1b29` confirmed_wall_vertex_fwd · depth 0 · 93 B · 20 lines · **emu-compared** — Step 28 (contracts/actors.md): first walk-area vertex ahead (to the right)
+- [x] `168f:1b87` confirmed_wall_vertex_back · depth 0 · 104 B · 20 lines · **emu-compared** — Step 28 (contracts/actors.md): first walk-area vertex behind (to the left)
 - [ ] `168f:1ef4` FUN_168f_1ef4 · depth 0 · 57 B · 8 lines · **untouched**
 - [ ] `168f:0106` FUN_168f_0106 · depth 1 · 108 B · 23 lines · **untouched**
 - [ ] `168f:0173` FUN_168f_0173 · depth 1 · 126 B · 21 lines · **untouched**
@@ -166,12 +166,12 @@ Current counts: untouched 387, understood 102, emu-compared 103, original-compar
 - [x] `168f:09d2` inferred_decode_text_bytes · depth 1 · 98 B · 21 lines · **emu-compared** — dest[j] -= 0x54*(rel+j+1) (mod 256); run inside 0a97 over all strings
 - [ ] `168f:0cb3` inferred_set_chapter_files · depth 1 · 25 B · 7 lines · **understood** — stores next chapter/scene (DS:2DF4/2DFA) and 168f:0c0b patches the 2 digits of the three file name templates A0n.PAK (DS:422E), D0n.PAK (DS:4232), R0n.CC4 (DS:4236). Read, not run
 - [ ] `168f:0e85` FUN_168f_0e85 · depth 1 · 27 B · 5 lines · **untouched**
-- [ ] `168f:0f3a` FUN_168f_0f3a · depth 1 · 24 B · 6 lines · **untouched**
-- [ ] `168f:10dc` FUN_168f_10dc · depth 1 · 94 B · 24 lines · **untouched**
-- [ ] `168f:113b` FUN_168f_113b · depth 1 · 182 B · 46 lines · **untouched**
-- [ ] `168f:11f2` FUN_168f_11f2 · depth 1 · 26 B · 8 lines · **untouched**
-- [ ] `168f:16ed` FUN_168f_16ed · depth 1 · 172 B · 23 lines · **untouched**
-- [ ] `168f:2031` FUN_168f_2031 · depth 1 · 206 B · 27 lines · **untouched**
+- [x] `168f:0f3a` confirmed_build_floor_line · depth 1 · 24 B · 6 lines · **emu-compared** — Step 28 (contracts/actors.md): DS:2E04 = count, call 2004:047e(41A8 -> 339E)
+- [x] `168f:10dc` confirmed_direction_toward · depth 1 · 94 B · 24 lines · **emu-compared** — Step 28 (contracts/actors.md): 1 N 2 E 3 S 4 W toward a point; 6000/6000
+- [x] `168f:113b` confirmed_actor_face_target · depth 1 · 182 B · 46 lines · **emu-compared** — Step 28 (contracts/actors.md): direction from walk axis flags and target
+- [x] `168f:11f2` confirmed_actor_stop · depth 1 · 26 B · 8 lines · **emu-compared** — Step 28 (contracts/actors.md): walk flags=0, mode 0
+- [x] `168f:16ed` confirmed_exit_rect · depth 1 · 172 B · 23 lines · **emu-compared** — Step 28 (contracts/actors.md): exit row -> rectangle along the floor line
+- [x] `168f:2031` confirmed_mouse_direction · depth 1 · 206 B · 27 lines · **emu-compared** — Step 28 (contracts/actors.md): direction from player (feet-14) to mouse; 6000/6000 (non-negative mouse coords)
 - [ ] `168f:05d4` FUN_168f_05d4 · depth 2 · 397 B · 15 lines · **untouched**
 - [ ] `168f:0762` inferred_random · depth 2 · 27 B · 12 lines · **understood** — n<2 -> 0 else rand() mod n (27b5:0011); used by op 0x4F
 - [ ] `168f:077e` FUN_168f_077e · depth 2 · 327 B · 60 lines · **untouched**
@@ -183,23 +183,23 @@ Current counts: untouched 387, understood 102, emu-compared 103, original-compar
 - [ ] `168f:0c7b` FUN_168f_0c7b · depth 2 · 34 B · 9 lines · **untouched**
 - [ ] `168f:0ea1` FUN_168f_0ea1 · depth 2 · 152 B · 14 lines · **untouched**
 - [ ] `168f:1f9f` FUN_168f_1f9f · depth 2 · 40 B · 15 lines · **untouched**
-- [ ] `168f:0f68` FUN_168f_0f68 · depth 3 · 112 B · 24 lines · **untouched**
+- [x] `168f:0f68` confirmed_actor_set_anim · depth 3 · 112 B · 24 lines · **emu-compared** — Step 28 (contracts/actors.md): frame count, frame 0, anim index, hold flag 0xFF
 - [ ] `168f:1f2e` inferred_depth_list_insert_actors · depth 3 · 68 B · 13 lines · **understood** — Step 22: for each of 11 actor records with +0x1A and +0x32 set calls 168f:08c6(record y, n); not run directly
-- [ ] `168f:2100` FUN_168f_2100 · depth 3 · 718 B · 1 lines · **untouched**
-- [ ] `168f:0fd9` FUN_168f_0fd9 · depth 4 · 178 B · 29 lines · **untouched**
-- [ ] `168f:120d` FUN_168f_120d · depth 4 · 227 B · 42 lines · **untouched**
-- [ ] `168f:12f1` FUN_168f_12f1 · depth 4 · 326 B · 67 lines · **untouched**
-- [ ] `168f:1438` FUN_168f_1438 · depth 5 · 71 B · 14 lines · **untouched**
-- [ ] `168f:1480` FUN_168f_1480 · depth 5 · 216 B · 37 lines · **untouched**
-- [ ] `168f:1bf0` FUN_168f_1bf0 · depth 5 · 206 B · 1 lines · **untouched**
-- [ ] `168f:1cbf` FUN_168f_1cbf · depth 5 · 168 B · 267 lines · **untouched**
-- [ ] `168f:1559` FUN_168f_1559 · depth 6 · 403 B · 58 lines · **untouched**
-- [ ] `168f:1d68` FUN_168f_1d68 · depth 6 · 122 B · 24 lines · **untouched**
+- [ ] `168f:2100` inferred_player_controller · depth 3 · 718 B · 1 lines · **understood** — Step 28 (contracts/actors.md): player input: keyboard direction bits DS:5A04, mouse via 168f:2031, cursor arrows, sets actor 0 mode/direction; read, not run
+- [ ] `168f:0fd9` inferred_actor_init · depth 4 · 178 B · 29 lines · **understood** — Step 28 (contracts/actors.md): zero record, +4 mode, +0x15=4 +0x16=2, +0x1A=0xA; read, not run
+- [x] `168f:120d` confirmed_actor_step_anim · depth 4 · 227 B · 42 lines · **emu-compared** — Step 28 (contracts/actors.md): per-tick frame advance (mode-1 records wait for the step counter)
+- [ ] `168f:12f1` inferred_portrait_anim_step · depth 4 · 326 B · 67 lines · **understood** — Step 28 (contracts/actors.md): actor 10 = talk portrait: same stepping, picks an idle/talk animation when it wraps (comet: updatePortraitAnimation); read, not run
+- [ ] `168f:1438` inferred_step_all_anims · depth 5 · 71 B · 14 lines · **understood** — Step 28 (contracts/actors.md): calls 120d for actors 0..9 in use, then 12f1 for record 10
+- [x] `168f:1480` confirmed_leave_scene · depth 5 · 216 B · 37 lines · **emu-compared** — Step 28 (contracts/actors.md): player hit an exit: set next scene/chapter, walk off screen
+- [x] `168f:1bf0` confirmed_bump_wall · depth 5 · 206 B · 1 lines · **emu-compared** — Step 28 (contracts/actors.md): detour around the walk-area boundary
+- [x] `168f:1cbf` confirmed_bump_rect · depth 5 · 168 B · 267 lines · **emu-compared** — Step 28 (contracts/actors.md): detour around a blocking rectangle, random side
+- [ ] `168f:1559` inferred_find_entry_exit · depth 6 · 403 B · 58 lines · **understood** — Step 28 (contracts/actors.md): after a scene change: find the exit row leading back and place the player; read only
+- [x] `168f:1d68` confirmed_actor_bump · depth 6 · 122 B · 24 lines · **emu-compared** — Step 28 (contracts/actors.md): dispatch on collision class
 - [ ] `168f:1fc8` FUN_168f_1fc8 · depth 6 · 104 B · 21 lines · **untouched**
-- [ ] `168f:19d5` FUN_168f_19d5 · depth 7 · 339 B · 63 lines · **untouched**
-- [ ] `168f:1de3` FUN_168f_1de3 · depth 7 · 186 B · 24 lines · **untouched**
+- [x] `168f:19d5` confirmed_actor_try_move · depth 7 · 339 B · 63 lines · **emu-compared** — Step 28 (contracts/actors.md): one walk step: animation record dx,dy, clip, collision, commit
+- [x] `168f:1de3` confirmed_actor_after_move · depth 7 · 186 B · 24 lines · **emu-compared** — Step 28 (contracts/actors.md): arrival / axis switch / resume saved target
 - [ ] `168f:179a` inferred_scene_change · depth 8 · 174 B · 29 lines · **understood** — cur<-next scene/chapter (DS:2DF6/2DF0 keep the previous), loads the scene's script record (18dd:01f5) and runs 168f:1559(prev scene, prev chapter). Read, not run
-- [ ] `168f:1e9e` FUN_168f_1e9e · depth 8 · 85 B · 17 lines · **untouched**
+- [x] `168f:1e9e` confirmed_move_all_actors · depth 8 · 85 B · 17 lines · **emu-compared** — Step 28 (contracts/actors.md): per-tick mover for the 11 records
 - [ ] `168f:0263` FUN_168f_0263 · depth 9 · 206 B · 27 lines · **untouched**
 - [ ] `168f:1849` inferred_chapter_change · depth 9 · 34 B · 10 lines · **understood** — if DS:2DF4 != -1: 168f:0106, 0c66, 168f:0cb3(next chapter, scene) patches file names, then 168f:179a. Read, not run
 - [ ] `168f:0332` FUN_168f_0332 · depth 10 · 88 B · 15 lines · **untouched**
@@ -208,9 +208,9 @@ Current counts: untouched 387, understood 102, emu-compared 103, original-compar
 - [ ] `168f:0484` FUN_168f_0484 · depth 12 · 163 B · 32 lines · **untouched**
 - [ ] `168f:0ccd` FUN_168f_0ccd · depth 13 · 439 B · 65 lines · **untouched**
 
-### Cluster 18dd: 73 functions, 66 understood or later, 33 compared
+### Cluster 18dd: 73 functions, 68 understood or later, 33 compared
 
-- [ ] `18dd:00ac` FUN_18dd_00ac · depth 0 · 17 B · 4 lines · **untouched**
+- [ ] `18dd:00ac` inferred_actor_record_ptr · depth 0 · 17 B · 4 lines · **understood** — Step 28 (contracts/actors.md): actor n record = DS:2E54 + 0x34*n
 - [x] `18dd:00be` inferred_script_reset · depth 0 · 102 B · 18 lines · **emu-compared** — script record n: start/IP = record base + offset word, owner 0, flags 0x20; run through ops 0x1B/0x1D
 - [ ] `18dd:0125` FUN_18dd_0125 · depth 0 · 46 B · 11 lines · **untouched**
 - [x] `18dd:022a` inferred_script_read_u8 · depth 0 · 23 B · 13 lines · **emu-compared** — read byte at IP, IP++
@@ -272,7 +272,7 @@ Current counts: untouched 387, understood 102, emu-compared 103, original-compar
 - [ ] `18dd:1d49` inferred_show_text · depth 4 · 167 B · 31 lines · **understood** — loads string (table DS:2E16+3, id) into DS:60A2 buffer+4 via 168f:0a97, then measure/show; read, not run
 - [ ] `18dd:21cc` inferred_script_wait_walk · depth 4 · 108 B · 19 lines · **understood** — flag 1: until owner walk status clear
 - [ ] `18dd:2261` inferred_script_wait_speech · depth 4 · 147 B · 28 lines · **understood** — flag 0x40: speech finished handling
-- [ ] `18dd:1308` FUN_18dd_1308 · depth 5 · 162 B · 33 lines · **untouched**
+- [ ] `18dd:1308` inferred_op_walk_axis · depth 5 · 162 B · 33 lines · **understood** — Step 28 (contracts/actors.md): ops 0x04/0x05: walk one coordinate, keep the other; flag 0x01 waits
 - [ ] `18dd:1e18` FUN_18dd_1e18 · depth 5 · 126 B · 22 lines · **untouched**
 - [ ] `18dd:1ff6` inferred_op_36_say · depth 5 · 87 B · 14 lines · **understood** — script opcode 0x36 say (wb): text w spoken by owner (1d49), [60E8]=b
 - [x] `18dd:2489` inferred_run_script · depth 5 · 195 B · 37 lines · **emu-compared** — run one script until it yields; pending waits first, then fetch/dispatch via DS:43B8; whole data segment equal to model (emu_script.py)
@@ -316,28 +316,28 @@ Current counts: untouched 387, understood 102, emu-compared 103, original-compar
 - [ ] `1b34:0caf` FUN_1b34_0caf · depth 8 · 29 B · 10 lines · **untouched**
 - [ ] `1b34:1143` caseD_0 · depth 11 · 673 B · 126 lines · **untouched**
 
-### Cluster 1c9c: 5 functions, 1 understood or later, 0 compared
+### Cluster 1c9c: 5 functions, 5 understood or later, 0 compared
 
-- [ ] `1c9c:004b` FUN_1c9c_004b · depth 0 · 228 B · 52 lines · **untouched**
+- [ ] `1c9c:004b` inferred_reach_rect · depth 0 · 228 B · 52 lines · **understood** — Step 28 (contracts/actors.md): rectangle in front of the player by facing direction (DS:2E5C) used to find the hot spot to act on; read only
 - [ ] `1c9c:000c` inferred_show_text_timed · depth 2 · 62 B · 15 lines · **understood** — shows string with fixed colour 21 and given duration; read, not run
-- [ ] `1c9c:0130` FUN_1c9c_0130 · depth 3 · 196 B · 35 lines · **untouched**
-- [ ] `1c9c:01f5` FUN_1c9c_01f5 · depth 3 · 165 B · 24 lines · **untouched**
-- [ ] `1c9c:029b` FUN_1c9c_029b · depth 4 · 10 B · 5 lines · **untouched**
+- [ ] `1c9c:0130` inferred_hover_hotspot · depth 3 · 196 B · 35 lines · **understood** — Step 28 (contracts/actors.md): hot spot under the reach rectangle: highlight DS:3D40, with arg 1 show its text; read only
+- [ ] `1c9c:01f5` inferred_take_hotspot · depth 3 · 165 B · 24 lines · **understood** — Step 28 (contracts/actors.md): verb flag DS:60DA: type-0 hot spot -> variable 2000+id = 1, hot spot removed, text shown; read only
+- [ ] `1c9c:029b` inferred_look_hotspot · depth 4 · 10 B · 5 lines · **understood** — Step 28 (contracts/actors.md): verb flag DS:60E2: calls 1c9c:0130(1); read only
 
-### Cluster 1cc6: 12 functions, 0 understood or later, 0 compared
+### Cluster 1cc6: 12 functions, 11 understood or later, 10 compared
 
-- [ ] `1cc6:0008` FUN_1cc6_0008 · depth 0 · 43 B · 9 lines · **untouched**
+- [x] `1cc6:0008` confirmed_equal_flags · depth 0 · 43 B · 9 lines · **emu-compared** — Step 28 (contracts/actors.md): bit0 x equal, bit1 y equal; 6000/6000
 - [ ] `1cc6:0170` FUN_1cc6_0170 · depth 0 · 177 B · 25 lines · **untouched**
-- [ ] `1cc6:0222` FUN_1cc6_0222 · depth 0 · 45 B · 13 lines · **untouched**
-- [ ] `1cc6:033e` FUN_1cc6_033e · depth 0 · 181 B · 37 lines · **untouched**
-- [ ] `1cc6:03f4` FUN_1cc6_03f4 · depth 1 · 194 B · 1 lines · **untouched**
-- [ ] `1cc6:04b7` FUN_1cc6_04b7 · depth 1 · 186 B · 1 lines · **untouched**
-- [ ] `1cc6:0572` FUN_1cc6_0572 · depth 1 · 120 B · 29 lines · **untouched**
-- [ ] `1cc6:05eb` FUN_1cc6_05eb · depth 2 · 228 B · 50 lines · **untouched**
-- [ ] `1cc6:0034` FUN_1cc6_0034 · depth 3 · 315 B · 33 lines · **untouched**
-- [ ] `1cc6:06d0` FUN_1cc6_06d0 · depth 3 · 149 B · 27 lines · **untouched**
-- [ ] `1cc6:0250` FUN_1cc6_0250 · depth 4 · 237 B · 43 lines · **untouched**
-- [ ] `1cc6:0766` FUN_1cc6_0766 · depth 6 · 160 B · 20 lines · **untouched**
+- [x] `1cc6:0222` confirmed_save_walk_target · depth 0 · 45 B · 13 lines · **emu-compared** — Step 28 (contracts/actors.md): remember the previous target once
+- [x] `1cc6:033e` confirmed_collide_edges · depth 0 · 181 B · 37 lines · **emu-compared** — Step 28 (contracts/actors.md): walk-area line / screen bottom test -> class 1/2
+- [x] `1cc6:03f4` confirmed_collide_actors · depth 1 · 194 B · 1 lines · **emu-compared** — Step 28 (contracts/actors.md): other active actors (class 6)
+- [x] `1cc6:04b7` confirmed_collide_blocks · depth 1 · 186 B · 1 lines · **emu-compared** — Step 28 (contracts/actors.md): DS:3544 blocking rectangles (class 3)
+- [ ] `1cc6:0572` inferred_hotspot_hit · depth 1 · 120 B · 29 lines · **understood** — Step 28 (contracts/actors.md): DS:32FE rows type 1: 16x16 box around (x,y) vs a rectangle -> 0x500|row; read only
+- [x] `1cc6:05eb` confirmed_collide_exits · depth 2 · 228 B · 50 lines · **emu-compared** — Step 28 (contracts/actors.md): exit rows by side (class 4)
+- [x] `1cc6:0034` confirmed_filter_walk_dest · depth 3 · 315 B · 33 lines · **emu-compared** — Step 28 (contracts/actors.md): clamp target into the walk area (skipped when touching an exit)
+- [x] `1cc6:06d0` confirmed_collide · depth 3 · 149 B · 27 lines · **emu-compared** — Step 28 (contracts/actors.md): combined collision classification
+- [x] `1cc6:0250` confirmed_actor_walk_to · depth 4 · 237 B · 43 lines · **emu-compared** — Step 28 (contracts/actors.md): start a walk; returns 0 if already there
+- [x] `1cc6:0766` confirmed_collide_react · depth 6 · 160 B · 20 lines · **emu-compared** — Step 28 (contracts/actors.md): store class, player exit -> 1480
 
 ### Cluster 1d46: 3 functions, 0 understood or later, 0 compared
 
@@ -433,7 +433,7 @@ Current counts: untouched 387, understood 102, emu-compared 103, original-compar
 - [ ] `1fc3:03a6` FUN_1fc3_03a6 · depth 0 · 105 B · 59 lines · **untouched**
 - [x] `1fc3:000a` confirmed_poly_fill · depth 1 · 562 B · 197 lines · **emu-compared**
 
-### Cluster 2004: 18 functions, 2 understood or later, 2 compared
+### Cluster 2004: 18 functions, 3 understood or later, 3 compared
 
 - [ ] `2004:0008` FUN_2004_0008 · depth 0 · 18 B · 4 lines · **untouched**
 - [ ] `2004:001b` FUN_2004_001b · depth 0 · 61 B · 28 lines · **untouched**
@@ -449,7 +449,7 @@ Current counts: untouched 387, understood 102, emu-compared 103, original-compar
 - [ ] `2004:0382` FUN_2004_0382 · depth 0 · 40 B · 20 lines · **untouched**
 - [ ] `2004:03ab` FUN_2004_03ab · depth 0 · 105 B · 21 lines · **untouched**
 - [x] `2004:0415` confirmed_palette_tint_red · depth 0 · 104 B · 30 lines · **emu-compared** — red -> (R+G+B+100)/4 by level/16, green/blue * (16-level)/16; emu_palette.py identical
-- [ ] `2004:047e` FUN_2004_047e · depth 0 · 105 B · 74 lines · **untouched**
+- [x] `2004:047e` confirmed_floor_line · depth 0 · 105 B · 74 lines · **emu-compared** — Step 28 (contracts/actors.md): polyline -> floor[x] table; quirk: last byte = x1 low byte if last segment vertical; 557/557 incl. all 257 real walk areas
 - [ ] `2004:04e8` FUN_2004_04e8 · depth 0 · 498 B · 155 lines · **untouched**
 - [ ] `2004:06db` FUN_2004_06db · depth 0 · 34 B · 13 lines · int 21 · **untouched**
 - [ ] `2004:0190` FUN_2004_0190 · depth 1 · 71 B · 30 lines · **untouched**
@@ -567,9 +567,9 @@ Current counts: untouched 387, understood 102, emu-compared 103, original-compar
 - [ ] `2315:02af` FUN_2315_02af · depth 1 · 72 B · 19 lines · int 21 · **untouched**
 - [ ] `2315:02f8` FUN_2315_02f8 · depth 1 · 76 B · 19 lines · int 21 · **untouched**
 
-### Cluster 234a: 1 functions, 0 understood or later, 0 compared
+### Cluster 234a: 1 functions, 1 understood or later, 1 compared
 
-- [ ] `234a:000e` FUN_234a_000e · depth 0 · 65 B · 16 lines · **untouched**
+- [x] `234a:000e` confirmed_boxes_overlap · depth 0 · 65 B · 16 lines · **emu-compared** — Step 28 (contracts/actors.md): inclusive rectangle overlap test; 6000/6000 vs model
 
 ### Cluster 234f: 7 functions, 7 understood or later, 4 compared
 
