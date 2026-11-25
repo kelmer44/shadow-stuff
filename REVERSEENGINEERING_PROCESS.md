@@ -755,6 +755,33 @@ but nothing yet has been compared with the real game running.
 
 ---
 
+## Step 29: Who moves the hero? The player controller (25 Nov)
+
+**Question.** When you press an arrow key or hold the mouse button, what exactly happens to the hero? Does the game turn a click into "walk to that spot", or something simpler? And three nearby questions: how is the hero put on the screen when a new scene starts, how does the talking portrait pick its mouth movements, and how does the game decide which object is "in front of" the hero?
+
+**What we did.**
+- Read the routine that runs first in every game tick (it is the "player controller") and the small routines it calls, then looked for every other place in the program that touches the same variables, so each name in my notes is backed by code.
+- Wrote a Python copy from the assembly, then ran the **real** routine in the emulator thousands of times on random inputs: random key combinations, mouse buttons, mouse positions (also absurd ones), locked or unlocked input, menus open or closed, and a random state of the hero. After each run the *whole* working memory of the real code was compared with the copy. The two outside calls that change the mouse cursor were intercepted and their arguments compared too. I did the same for the rest of the group: placing the hero when a scene starts, the portrait animation, setting up a character, the "box in front of the hero", and the code that finds, highlights and picks up objects.
+- To check the test could fail, I broke the copy on purpose in five (and five more) ways, and each time the test noticed.
+- Only afterwards read the old engine's code and compared it, again with numbers.
+
+**What we learned.**
+- **There is no "walk to where I clicked" in the player controller.** The mouse is treated like a set of arrow keys: while the left button is held, the game looks at where the mouse is relative to the hero and picks the dominant direction (up, down, left, right, with a small dead zone), and from then on that is exactly the same as holding that arrow key. Walking to a point only ever happens when a *script* orders it.
+- A key or click first *turns* the hero towards the wanted direction (opposite directions go through a side, for example north to south passes east) and only when he already faces that way does he walk, one animation step per tick.
+- The mouse cursor shows an arrow in the current walking direction while the button is held, and a different picture when text is on screen, a menu is open or the player is locked.
+- When a new scene starts, the game looks for the exit door of the new scene that leads back to where you came from, and puts the hero in the middle of that door; if there is none he appears at a fixed default spot at the bottom centre. Scenes entered from the sides slide in; from top or bottom a flag for the fade is set.
+- The "box in front of the hero" that finds objects depends on which way he faces; the object-name text, the highlight and the pick-up all use this one box. Picking up sets the same game variable that scripts later test.
+- The talking portrait picks a random mouth animation each time the previous one ends, and the same routine contains the **wait that paces the whole game tick** (a surprise: the heartbeat of the game lives inside the portrait routine).
+- The old engine agrees on almost all of it. Two measured differences: the original measures the mouse direction from a point 14 pixels above the hero's feet (about the middle of his body), the old engine from his feet, so about 7% of mouse positions give a different direction; and in the voice-over mode the portrait picks one of three animations numbered 1 to 3, the old engine 0 to 2.
+
+**Dead ends and slips.** My first copy swapped east and south for the cursor pictures: the jump table in the code is not in the order the code appears, and only the whole-memory comparison showed it. The second copy failed for mouse positions beyond the screen where the original mixes signed and unsigned comparisons; I wrote the exact mixture. I also first looked for the verb menu inside this routine; it is not called from here (the key handler opens it), so it stays for later.
+
+**Not certain.** The keyboard interrupt that fills the key variables and the mouse reader were read only partly and not run. The routines called from the scene start (the scrolling transition and the draw helpers) and the cursor drawing were intercepted, not run, so their effect on memory is not covered. Nothing was seen in the running original. Details: `re/contracts/168f_2100.md`, results `re/emu_player_result.txt`, `re/emu_player_more_result.txt`, `re/comet_player_compare_result.txt`.
+
+**What is next.** Read the verb popup and key handler, the keyboard interrupt, and the scene-start helpers; read the zoom effect; then use the verified input and placement in the engine port.
+
+---
+
 ## Template for the next steps
 
 ```

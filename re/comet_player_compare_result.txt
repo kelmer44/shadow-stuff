@@ -1,0 +1,9 @@
+1. mouse direction: original (player y - 14 as the reference point) vs comet (player y): 14619/200000 random mouse positions give a different direction (7.3%)
+   (original, comet) pairs: {(3, 2): 3104, (2, 1): 3079, (4, 1): 3025, (3, 4): 2999, (0, 1): 582, (3, 0): 573, (4, 0): 278, (0, 2): 256, (2, 0): 251, (3, 1): 239, (0, 4): 233}
+   with comet changed to use y - 14: 0/100000 differences
+2. portrait animation pick over all states (talkie mode, counter, speech flag, both random values): {'same': 972, 'differs: talkie picks 1..3 in the original, 0..2 in comet': 36, 'differs: counter 9 in talkie mode 1/2 (never reached: in those modes the counter stays 0)': 48}
+   note: the original adds 1 to the talkie-mode random (rand(3) + 1) and zeroes it when no speech is playing (DS:4626 == 0); comet has no +1
+3. reach box 1c9c:004b vs calcSightRect: 0/100000 different
+4. key bits -> walk direction table DS:4188: identical
+   facing x wanted direction table DS:416E vs comet kMouseDirections: identical
+   mouse steering key bits (dir 1..4 -> 1, 8, 2, 4) vs comet kCursorDirectionToKeyDirections {0,1,8,2,4}: identical (checked by emu_player.py at 6000/6000 against the real code)

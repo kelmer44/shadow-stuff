@@ -8,14 +8,14 @@ Generated from `ledger.json` by `tools/make_checklist.py`. Update with `tools/ma
 | Stage | Count | Share |
 |---|---|---|
 | untouched or later | 593 | 100% |
-| decompiled or later | 255 | 43% |
-| understood or later | 255 | 43% |
-| ported or later | 139 | 23% |
-| emu-compared or later | 139 | 23% |
+| decompiled or later | 258 | 43% |
+| understood or later | 258 | 43% |
+| ported or later | 151 | 25% |
+| emu-compared or later | 151 | 25% |
 | original-compared or later | 1 | 0% |
 | replaced by a ScummVM service | 0 | |
 
-Current counts: untouched 338, understood 116, emu-compared 138, original-compared 1.
+Current counts: untouched 335, understood 107, emu-compared 150, original-compared 1.
 
 ## Game code by cluster (one cluster = one code segment)
 
@@ -43,11 +43,11 @@ Current counts: untouched 338, understood 116, emu-compared 138, original-compar
 - [ ] `1000:02ce` FUN_1000_02ce · depth 7 · 67 B · 37 lines · **untouched**
 - [ ] `1000:0000` entry · depth 16 · 264 B · 262 lines · int 1a,21 · **untouched**
 
-### Cluster 1062: 9 functions, 3 understood or later, 0 compared
+### Cluster 1062: 9 functions, 4 understood or later, 0 compared
 
 - [ ] `1062:007f` FUN_1062_007f · depth 1 · 118 B · 12 lines · **untouched**
 - [ ] `1062:00f6` FUN_1062_00f6 · depth 1 · 52 B · 7 lines · **untouched**
-- [ ] `1062:01a1` FUN_1062_01a1 · depth 2 · 32 B · 7 lines · **untouched**
+- [ ] `1062:01a1` inferred_cursor_show_wrapper · depth 2 · 32 B · 7 lines · **understood** — Step 29: cursor show/hide wrapper (only if DS:5DA8==1 and DS:5DA6 bit0); hooked, args compared
 - [ ] `1062:012b` FUN_1062_012b · depth 4 · 117 B · 24 lines · **untouched**
 - [ ] `1062:005d` FUN_1062_005d · depth 9 · 33 B · 7 lines · **untouched**
 - [ ] `1062:0587` FUN_1062_0587 · depth 10 · 103 B · 13 lines · **untouched**
@@ -138,9 +138,9 @@ Current counts: untouched 338, understood 116, emu-compared 138, original-compar
 - [ ] `1617:0103` FUN_1617_0103 · depth 3 · 369 B · 49 lines · **untouched**
 - [ ] `1617:0275` FUN_1617_0275 · depth 3 · 1290 B · 206 lines · **untouched**
 
-### Cluster 168f: 67 functions, 41 understood or later, 27 compared
+### Cluster 168f: 67 functions, 42 understood or later, 33 compared
 
-- [ ] `168f:0000` FUN_168f_0000 · depth 0 · 28 B · 8 lines · **untouched**
+- [x] `168f:0000` inferred_frame_pace_wait · depth 0 · 28 B · 8 lines · **emu-compared** — Step 29: waits DS:0190 >= 0x23/(DS:2E12+8), clears it; run inside 12f1 test
 - [x] `168f:001d` confirmed_swap_words · depth 0 · 39 B · 8 lines · **emu-compared** — Step 28 (contracts/actors.md): swap two words
 - [ ] `168f:0045` FUN_168f_0045 · depth 0 · 67 B · 18 lines · **untouched**
 - [ ] `168f:0089` FUN_168f_0089 · depth 0 · 63 B · 16 lines · **untouched**
@@ -171,9 +171,9 @@ Current counts: untouched 338, understood 116, emu-compared 138, original-compar
 - [x] `168f:113b` confirmed_actor_face_target · depth 1 · 182 B · 46 lines · **emu-compared** — Step 28 (contracts/actors.md): direction from walk axis flags and target
 - [x] `168f:11f2` confirmed_actor_stop · depth 1 · 26 B · 8 lines · **emu-compared** — Step 28 (contracts/actors.md): walk flags=0, mode 0
 - [x] `168f:16ed` confirmed_exit_rect · depth 1 · 172 B · 23 lines · **emu-compared** — Step 28 (contracts/actors.md): exit row -> rectangle along the floor line
-- [x] `168f:2031` confirmed_mouse_direction · depth 1 · 206 B · 27 lines · **emu-compared** — Step 28 (contracts/actors.md): direction from player (feet-14) to mouse; 6000/6000 (non-negative mouse coords)
+- [x] `168f:2031` confirmed_mouse_direction · depth 1 · 206 B · 27 lines · **emu-compared** — Step 28 (contracts/actors.md): direction from player (feet-14) to mouse; 6000/6000 (non-negative mouse coords) | Step 29: comet-differs: comet uses player y, original y-14 (7.3% of random mouse positions give another direction; comet with y-14: 0/100000 diffs)
 - [ ] `168f:05d4` FUN_168f_05d4 · depth 2 · 397 B · 15 lines · **untouched**
-- [ ] `168f:0762` inferred_random · depth 2 · 27 B · 12 lines · **understood** — n<2 -> 0 else rand() mod n (27b5:0011); used by op 0x4F
+- [x] `168f:0762` inferred_random · depth 2 · 27 B · 12 lines · **emu-compared** — n<2 -> 0 else rand() mod n (27b5:0011); used by op 0x4F | Step 29: run inside the portrait test
 - [ ] `168f:077e` FUN_168f_077e · depth 2 · 327 B · 60 lines · **untouched**
 - [x] `168f:08c6` confirmed_depth_list_insert · depth 2 · 114 B · 18 lines · **emu-compared** — Step 22: sorted insert (key y&0xFF, value actor) after entries with key <= y; emu_scene.py T2 155/155 with random inserts
 - [x] `168f:0939` confirmed_depth_list_seed · depth 2 · 111 B · 21 lines · **emu-compared** — Step 22: DS:34DE/34E0 list seeded with (low byte of y, 0x10) per overlay command; emu_scene.py T2 155/155
@@ -185,15 +185,15 @@ Current counts: untouched 338, understood 116, emu-compared 138, original-compar
 - [ ] `168f:1f9f` FUN_168f_1f9f · depth 2 · 40 B · 15 lines · **untouched**
 - [x] `168f:0f68` confirmed_actor_set_anim · depth 3 · 112 B · 24 lines · **emu-compared** — Step 28 (contracts/actors.md): frame count, frame 0, anim index, hold flag 0xFF
 - [ ] `168f:1f2e` inferred_depth_list_insert_actors · depth 3 · 68 B · 13 lines · **understood** — Step 22: for each of 11 actor records with +0x1A and +0x32 set calls 168f:08c6(record y, n); not run directly
-- [ ] `168f:2100` inferred_player_controller · depth 3 · 718 B · 1 lines · **understood** — Step 28 (contracts/actors.md): player input: keyboard direction bits DS:5A04, mouse via 168f:2031, cursor arrows, sets actor 0 mode/direction; read, not run
-- [ ] `168f:0fd9` inferred_actor_init · depth 4 · 178 B · 29 lines · **understood** — Step 28 (contracts/actors.md): zero record, +4 mode, +0x15=4 +0x16=2, +0x1A=0xA; read, not run
+- [x] `168f:2100` inferred_player_controller · depth 3 · 718 B · 1 lines · **emu-compared** — Step 28 (contracts/actors.md): player input: keyboard direction bits DS:5A04, mouse via 168f:2031, cursor arrows, sets actor 0 mode/direction; read, not run | Step 29: contracts/168f_2100.md. Keys/mouse -> 6098 dir; left button HELD steers like an arrow key (no walk-to-click); turn via 416E then mode 4. emu 6000/6000 x3 seeds whole DS + outside-call log. comet-agrees except mouse reference y (see 2031).
+- [x] `168f:0fd9` inferred_actor_init · depth 4 · 178 B · 29 lines · **emu-compared** — Step 28 (contracts/actors.md): zero record, +4 mode, +0x15=4 +0x16=2, +0x1A=0xA; read, not run | Step 29: emu 6000/6000 whole DS
 - [x] `168f:120d` confirmed_actor_step_anim · depth 4 · 227 B · 42 lines · **emu-compared** — Step 28 (contracts/actors.md): per-tick frame advance (mode-1 records wait for the step counter)
-- [ ] `168f:12f1` inferred_portrait_anim_step · depth 4 · 326 B · 67 lines · **understood** — Step 28 (contracts/actors.md): actor 10 = talk portrait: same stepping, picks an idle/talk animation when it wraps (comet: updatePortraitAnimation); read, not run
+- [x] `168f:12f1` inferred_portrait_anim_step_and_pace · depth 4 · 326 B · 67 lines · **emu-compared** — Step 28 (contracts/actors.md): actor 10 = talk portrait: same stepping, picks an idle/talk animation when it wraps (comet: updatePortraitAnimation); read, not run | Step 29: ends with the frame pacing wait 168f:0000. emu 6000/6000. comet-differs: talkie mode picks rand(3)+1 in original, rand(3) in comet
 - [ ] `168f:1438` inferred_step_all_anims · depth 5 · 71 B · 14 lines · **understood** — Step 28 (contracts/actors.md): calls 120d for actors 0..9 in use, then 12f1 for record 10
 - [x] `168f:1480` confirmed_leave_scene · depth 5 · 216 B · 37 lines · **emu-compared** — Step 28 (contracts/actors.md): player hit an exit: set next scene/chapter, walk off screen
 - [x] `168f:1bf0` confirmed_bump_wall · depth 5 · 206 B · 1 lines · **emu-compared** — Step 28 (contracts/actors.md): detour around the walk-area boundary
 - [x] `168f:1cbf` confirmed_bump_rect · depth 5 · 168 B · 267 lines · **emu-compared** — Step 28 (contracts/actors.md): detour around a blocking rectangle, random side
-- [ ] `168f:1559` inferred_find_entry_exit · depth 6 · 403 B · 58 lines · **understood** — Step 28 (contracts/actors.md): after a scene change: find the exit row leading back and place the player; read only
+- [x] `168f:1559` inferred_find_entry_exit · depth 6 · 403 B · 58 lines · **emu-compared** — Step 28 (contracts/actors.md): after a scene change: find the exit row leading back and place the player; read only | Step 29: emu 6000/6000 whole DS + call log; comet findExitRect agrees (same defaults, last-match direction)
 - [x] `168f:1d68` confirmed_actor_bump · depth 6 · 122 B · 24 lines · **emu-compared** — Step 28 (contracts/actors.md): dispatch on collision class
 - [ ] `168f:1fc8` FUN_168f_1fc8 · depth 6 · 104 B · 21 lines · **untouched**
 - [x] `168f:19d5` confirmed_actor_try_move · depth 7 · 339 B · 63 lines · **emu-compared** — Step 28 (contracts/actors.md): one walk step: animation record dx,dy, clip, collision, commit
@@ -316,15 +316,15 @@ Current counts: untouched 338, understood 116, emu-compared 138, original-compar
 - [ ] `1b34:0caf` FUN_1b34_0caf · depth 8 · 29 B · 10 lines · **untouched**
 - [ ] `1b34:1143` caseD_0 · depth 11 · 673 B · 126 lines · **untouched**
 
-### Cluster 1c9c: 5 functions, 5 understood or later, 0 compared
+### Cluster 1c9c: 5 functions, 5 understood or later, 5 compared
 
-- [ ] `1c9c:004b` inferred_reach_rect · depth 0 · 228 B · 52 lines · **understood** — Step 28 (contracts/actors.md): rectangle in front of the player by facing direction (DS:2E5C) used to find the hot spot to act on; read only
-- [ ] `1c9c:000c` inferred_show_text_timed · depth 2 · 62 B · 15 lines · **understood** — shows string with fixed colour 21 and given duration; read, not run
-- [ ] `1c9c:0130` inferred_hover_hotspot · depth 3 · 196 B · 35 lines · **understood** — Step 28 (contracts/actors.md): hot spot under the reach rectangle: highlight DS:3D40, with arg 1 show its text; read only
-- [ ] `1c9c:01f5` inferred_take_hotspot · depth 3 · 165 B · 24 lines · **understood** — Step 28 (contracts/actors.md): verb flag DS:60DA: type-0 hot spot -> variable 2000+id = 1, hot spot removed, text shown; read only
-- [ ] `1c9c:029b` inferred_look_hotspot · depth 4 · 10 B · 5 lines · **understood** — Step 28 (contracts/actors.md): verb flag DS:60E2: calls 1c9c:0130(1); read only
+- [x] `1c9c:004b` inferred_reach_rect · depth 0 · 228 B · 52 lines · **emu-compared** — Step 28 (contracts/actors.md): rectangle in front of the player by facing direction (DS:2E5C) used to find the hot spot to act on; read only | Step 29: emu 6000/6000; comet calcSightRect agrees 0/100000 diffs
+- [x] `1c9c:000c` inferred_show_text_timed · depth 2 · 62 B · 15 lines · **emu-compared** — shows string with fixed colour 21 and given duration; read, not run | Step 29: emu 6000/6000 (1d03, 0483 hooked)
+- [x] `1c9c:0130` inferred_hover_hotspot · depth 3 · 196 B · 35 lines · **emu-compared** — Step 28 (contracts/actors.md): hot spot under the reach rectangle: highlight DS:3D40, with arg 1 show its text; read only | Step 29: emu 6000/6000 (outside calls hooked)
+- [x] `1c9c:01f5` inferred_take_hotspot · depth 3 · 165 B · 24 lines · **emu-compared** — Step 28 (contracts/actors.md): verb flag DS:60DA: type-0 hot spot -> variable 2000+id = 1, hot spot removed, text shown; read only | Step 29: emu 6000/6000 (outside calls hooked)
+- [x] `1c9c:029b` inferred_look_hotspot · depth 4 · 10 B · 5 lines · **emu-compared** — Step 28 (contracts/actors.md): verb flag DS:60E2: calls 1c9c:0130(1); read only | Step 29: emu 6000/6000
 
-### Cluster 1cc6: 12 functions, 11 understood or later, 10 compared
+### Cluster 1cc6: 12 functions, 11 understood or later, 11 compared
 
 - [x] `1cc6:0008` confirmed_equal_flags · depth 0 · 43 B · 9 lines · **emu-compared** — Step 28 (contracts/actors.md): bit0 x equal, bit1 y equal; 6000/6000
 - [ ] `1cc6:0170` FUN_1cc6_0170 · depth 0 · 177 B · 25 lines · **untouched**
@@ -332,7 +332,7 @@ Current counts: untouched 338, understood 116, emu-compared 138, original-compar
 - [x] `1cc6:033e` confirmed_collide_edges · depth 0 · 181 B · 37 lines · **emu-compared** — Step 28 (contracts/actors.md): walk-area line / screen bottom test -> class 1/2
 - [x] `1cc6:03f4` confirmed_collide_actors · depth 1 · 194 B · 1 lines · **emu-compared** — Step 28 (contracts/actors.md): other active actors (class 6)
 - [x] `1cc6:04b7` confirmed_collide_blocks · depth 1 · 186 B · 1 lines · **emu-compared** — Step 28 (contracts/actors.md): DS:3544 blocking rectangles (class 3)
-- [ ] `1cc6:0572` inferred_hotspot_hit · depth 1 · 120 B · 29 lines · **understood** — Step 28 (contracts/actors.md): DS:32FE rows type 1: 16x16 box around (x,y) vs a rectangle -> 0x500|row; read only
+- [x] `1cc6:0572` inferred_hotspot_hit · depth 1 · 120 B · 29 lines · **emu-compared** — Step 28 (contracts/actors.md): DS:32FE rows type 1: 16x16 box around (x,y) vs a rectangle -> 0x500|row; read only | Step 29: emu 6000/6000
 - [x] `1cc6:05eb` confirmed_collide_exits · depth 2 · 228 B · 50 lines · **emu-compared** — Step 28 (contracts/actors.md): exit rows by side (class 4)
 - [x] `1cc6:0034` confirmed_filter_walk_dest · depth 3 · 315 B · 33 lines · **emu-compared** — Step 28 (contracts/actors.md): clamp target into the walk area (skipped when touching an exit)
 - [x] `1cc6:06d0` confirmed_collide · depth 3 · 149 B · 27 lines · **emu-compared** — Step 28 (contracts/actors.md): combined collision classification
@@ -536,9 +536,9 @@ Current counts: untouched 338, understood 116, emu-compared 138, original-compar
 - [ ] `223e:0303` FUN_223e_0303 · depth 2 · 48 B · 14 lines · int 21 · **untouched**
 - [ ] `223e:0334` FUN_223e_0334 · depth 3 · 48 B · 12 lines · int 33 · **untouched**
 
-### Cluster 2282: 4 functions, 2 understood or later, 0 compared
+### Cluster 2282: 4 functions, 3 understood or later, 0 compared
 
-- [ ] `2282:041b` FUN_2282_041b · depth 0 · 104 B · 42 lines · **untouched**
+- [ ] `2282:041b` inferred_cursor_set_shape · depth 0 · 104 B · 42 lines · **understood** — Step 29: cursor shape select (0xFF none, 0 = far pointer arg copied into the cursor, n = DS:5978 table); hooked, args compared
 - [ ] `2282:0650` FUN_2282_0650 · depth 0 · 56 B · 32 lines · **untouched**
 - [ ] `2282:0485` inferred_cursor_show_hide · depth 1 · 103 B · 18 lines · **understood** — b==0 show at mouse pos, else hide
 - [ ] `2282:04ed` inferred_cursor_install_hooks · depth 2 · 66 B · 12 lines · **understood** — software cursor: pre/post flip hooks 2282:0530/0543

@@ -1,0 +1,2 @@
+168f:2100 player controller: 6000/6000 identical (whole data segment + outside call log), 0 different, seed 7
+coverage: {'inactive': 1954, 'actor updated': 2924, ('cursor', False): 2955, 'show': 3743, ('cursor', True): 788}

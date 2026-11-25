@@ -84,3 +84,4 @@ compared after the fresh read.
   Interrupt sites after repair: DOS `21h` 46 (was 48), `F1h` 7 (was 8), `F0h` 8, others unchanged. Pre-repair export and
   ledger are kept locally (`export_before/`, `ledger_before.json`, ignored) for comparison.
 - Export pitfall: `export_ghidra.py` takes `--out` relative to the current directory; run it from the project root.
+- `tools/player_model.py`, `tools/emu_player.py`, `tools/emu_player_more.py`, `tools/comet_player_compare.py`, `tools/dsrefs.py` (byte scan: which code uses a data-segment word): Step 29, player controller 168f:2100, scene entry 168f:1559, portrait 168f:12f1, reach/hot-spot code. Contract: `contracts/168f_2100.md`.
