@@ -1,0 +1,5 @@
+(a) decode: comet TextResource == ours on 15181 strings; differences on clean strings 0; on the 0 junk tail strings (not real text) differ/unreached
+(b) width   : identical 3000/3000 on real strings (E, D, I, S, T)
+(b) block   : identical 3000/3000 on real strings (E, D, I, S, T)
+(b) measure : identical 9000/9000 on real strings (E, D, I, S, T)
+(c) left-aligned block, original with a non-zero stale word == comet hack(textWidth2 = 1): True

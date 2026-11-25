@@ -123,3 +123,24 @@ D0n.PAK entries come in pairs (even index = 64,000-byte `.RAW`, odd = `.VA2`). T
 
 
 **VA2 sections 2 and 3 (Step 23):** section 2 = animation table (3,229 animations / 23,108 records in the 615 CD files, all exact-fit; parser tools/va2anim.py; record = frame, mode<<14|param, dx, dy; modes: 22,940 plain, 23 morph, 145 scaled, 0 rotated). Section 3 is empty in all 615 CD and 589 floppy files. The per-element 2-byte tail word is still unexplained (the animation entries have one too, 0 in all but one case where it is 0xFF).
+
+## Sound and music (24 Nov 2026, Step 25, contracts/sound.md)
+| item | result |
+|---|---|
+| INT F0h | `ADLIBM.COM` (music, signature `IFGM ADLIB` at vector F0h). Wrappers in module 234f (7), music control in 1d54, unload in 2307:0002. Table of 14 handlers (AH even, 0x00..0x1A) read from the file |
+| INT F1h | sample drivers (`DRV_*.COM`, same 9-entry table: attach 0, unload 2, detach 4, play 6, stop 8, option 0Ah, status 0Eh). Wrappers in module 1fb1 (`1fb1:0036/0052/006e/007c/00b5`, detect `1fb1:0000`) |
+| tick | `234f:0108` = `xor ax,ax; int F0h` is added to the 6-slot hook list of the INT 08h ISR (`236a:00DE`), PIT divisor `DS:59AA` = 0x4DAE = 60.0011 Hz |
+| `MUS.PAK` | CD 15 / floppy 7 / museum 2 entries, `ADLM` songs; 195 tracks parse exactly (bank and tracks fill the file); ops 0-5 only |
+| `SMP.PAK` | CD 94, floppy 30, museum 1: all single-block 8-bit Creative Voice; longest 63,685 bytes |
+| `SHADO_CD.CFG` | existence test only (`1062:01c2`); contents are for something outside the exe. `MUS0.SAV` / `INIT.SAV` are save-game images, not sound |
+| finding | voices 6-8 of melodic songs silent through the game's call sequence (AH=6 then AH=4 clears the melodic flag); unconfirmed in the original |
+
+
+
+## Scene scripts (25 Nov 2026, Step 26, contracts/scripts.md)
+`R00..R09.CC4` entries (84/115/26/1/50/6/23/5/4/10) are **per-scene script records**: u16 offset table (first word/2 = script count) + scripts; loaded by `18dd:01f5` into DS:4216 (max 3000 bytes). Interpreter `18dd:2489` (table DS:43B8, 104 slots), parser `tools/script_parse.py`, check `tools/script_check.py` (`re/script_check_result.txt`): 324 records, **1,835 of 1,835 scripts exact, all end with op 0x02, 6,895 of 6,895 jump targets on instruction starts; Museum 94/94**. `tools/emu_script.py`: the real handlers match the model on 2,653/2,653 random programs (347 skipped, reasons counted). Handlers `18dd:xxxx` are mostly not Ghidra functions; names are in the ledger where functions exist (inferred_op_XX_*), the full address table is in the contract. Language files: **decoded in Step 27** (contracts/text.md, `tools/text_cc4.py`); open: the click flags DS:60E2/60E4, the unused-in-data handlers.
+
+## Text, font and speech drawing (25 Nov, Step 27; contract `contracts/text.md`)
+- `.CC4` language files (`D E I S T`; letter patched from DS:6F3[DS:564], T = French): table of tables, each table = string offsets + sentinel + text obfuscated with `byte - 0x54*(rel+j+1)`; strings are `*` + NUL-terminated lines (max 3 per bubble, no word wrap, no control codes). Loader `168f:0a97` run in Unicorn over **15,181 of 15,181** strings of both installs = `tools/text_cc4.py` (`re/emu_textload_result.txt`). Stale junk tail entries exist (I/S table 8, D table 4 header gap, floppy tables 3/5/7).
+- Font `CTU.PFN` (RES.PAK #0, floppy identical): 74x9 bit strip + big-endian table (4-bit width, 12-bit bit offset). `2529:0014` draw, `2529:018e` width, `1b34:03c2` block (centre/left, 3 lines, pitch DS:45FE = 8), `1b34:0483` measure/duration, `1b34:0563` speech frame (BULLE.VA2 tiles): all `emu-compared` (`tools/emu_text.py`, `re/emu_text_result.txt`; whole 64 KB screen, thousands of random cases + two mutated fonts; the drawing has **no clipping**). Pictures: `tools/render_text.py` (re/renders/text, ignored).
+- Comet: text decoding, width, drawText, drawText3 and setText agree on all real strings (`tools/comet_text_compare.py`, `re/comet_text_compare_result.txt`).

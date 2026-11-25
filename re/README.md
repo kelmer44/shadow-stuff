@@ -5,6 +5,7 @@ Target: `SHADOWCD/SHADOW.EXE`, MS-DOS MZ, real mode, Turbo C 1988 runtime, 134,8
 Findings so far: [TRIAGE.md](TRIAGE.md). Raw tool output: `triage/`.
 
 ## Files
+- `COMET_COMPARISON.md`: verified row-by-row comparison with sev-'s comet engine and the prioritised list of engine changes (Step 24); `tools/comet_compare.py` + `tools/comet_model.py` (comet transcribed to Python as a test fixture) produce `comet_compare_result.txt`.
 - `CHECKLIST.md`: generated from `ledger.json` (`tools/make_checklist.py`); update through `tools/mark.py`, never by hand.
 - `ledger.json`: one row per function (to be generated once the Ghidra program exists). Hand-edited
   fields: `name`, `status`, `engine`, `notes`. Key = Ghidra `seg:off` for the recorded load base.
@@ -23,6 +24,8 @@ Findings so far: [TRIAGE.md](TRIAGE.md). Raw tool output: `triage/`.
 - `tools/disasm.py` (Capstone straight from the file, for code Ghidra has no function for), `tools/emu_raster.py` (primitives vs models in Unicorn), `tools/va2bitmaps.py` (bitmap record format check).
 - `tools/emu_palette.py` (palette/DAC routines in Unicorn with OUT/IN hooks vs models), `tools/render_scene.py` (RAW backgrounds under the four palettes, background + sprite composite).
 - `tools/emu_scene.py` (the real scene-layer routines in Unicorn on every D0n background: copy, bake, depth list, whole frame with actors; `BREAK=1|2` proves it notices wrong models), `tools/render_layers.py` (RAW + overlay, and a full scene with actors in depth order).
+- `tools/voc.py` (Creative Voice parser + WAV export, `test` over every `SMP.PAK`), `tools/adlm.py` (model of the ADLM song format and the ADLIBM sequencer), `tools/emu_adlib.py` (the real `ADLIBM.COM` driver in Unicorn vs the model: events, OPL frequency and instrument registers, the is-playing query; `BREAK=1|2` self-tests), `tools/emu_voc_driver.py` (the real `DRV_BZ.COM` play routine over every sample), `tools/emu_sound_api.py` (the game's own sound wrappers with an INT F0h/F1h hook). `tools/dro_compare.py` (a DOSBox-X `.dro` OPL capture of the running game vs the real driver run). Contract: `contracts/sound.md`.
+- `tools/text_cc4.py` (language-file parser: decode, check of every string), `tools/emu_textload.py` (the real loader `168f:0a97` over all 15,181 strings), `tools/emu_text.py` (real font/text/frame routines vs models, `emu_text_result.txt`), `tools/render_text.py` (font sheet and speech bubbles on real backgrounds), `tools/comet_text_compare.py`. Contract: `contracts/text.md`.
 - `tools/mark.py`, `tools/make_checklist.py`: record a status/name/tier/note change and regenerate the checklist.
 - `tools/export_ghidra.py`, `tools/build_ledger.py`: Ghidra export and ledger (`build_ledger.py` keeps the hand-edited fields `name status engine notes tier`). `ghidra/FixRealModeSwitches.java`: switch repair.
 

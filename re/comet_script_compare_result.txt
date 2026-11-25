@@ -1,0 +1,104 @@
+00 o1_nop                       ref ARG: -        ours: -          -> both nop/unused
+01 o1_actorSetDirection         ref ARG: b        ours: b          -> same ARG sequence
+02 o1_break                     ref ARG: -        ours: -          -> same ARG sequence
+03 o1_jump                      ref ARG: -        ours: R          -> same ARG sequence
+04 o1_actorWalkToX              ref ARG: x        ours: x          -> same ARG sequence
+05 o1_actorWalkToY              ref ARG: b        ours: b          -> same ARG sequence
+06 o1_loop                      ref ARG: -        ours: Rb         -> DIFFERENT
+07 o1_actorSetPosition          ref ARG: xb       ours: xb         -> same ARG sequence
+08 o1_synchronize               ref ARG: b        ours: b          -> same ARG sequence
+09 o1_sleep                     ref ARG: b        ours: b          -> same ARG sequence
+0a o1_if                        ref ARG: IbV      ours: IbVR       -> same ARG sequence
+0b o1_nop                       ref ARG: -        ours: -          -> both nop/unused
+0c o1_nop                       ref ARG: -        ours: -          -> both nop/unused
+0d o1_nop                       ref ARG: -        ours: -          -> both nop/unused
+0e o1_ifHeroInZone              ref ARG: -        ours: xbxbR      -> DIFFERENT
+0f o1_actorWalkToMainActorX     ref ARG: b        ours: b          -> same ARG sequence
+10 o1_actorWalkToMainActorY     ref ARG: b        ours: b          -> same ARG sequence
+11 o1_actorWalkToMainActorXY    ref ARG: bb       ours: bb         -> same ARG sequence
+12 o1_blockInput                ref ARG: b        ours: b          -> same ARG sequence
+13 o1_unblockInput              ref ARG: -        ours: -          -> same ARG sequence
+14 o1_actorSetDirectionToHero   ref ARG: -        ours: -          -> same ARG sequence
+15 o1_selectActor               ref ARG: b        ours: b          -> same ARG sequence
+16 o1_initSceneBounds           ref ARG: -        ours: bN2        -> DIFFERENT
+17 o1_initSceneExits            ref ARG: -        ours: bN5        -> DIFFERENT
+18 o1_nop                       ref ARG: -        ours: -          -> both nop/unused
+19 o1_addSceneObject            ref ARG: bxb      ours: bxb        -> same ARG sequence
+1a o1_endIntroLoop              ref ARG: -        ours: -          -> same ARG sequence
+1b o1_startScript               ref ARG: b        ours: b          -> same ARG sequence
+1c o1_stopScript                ref ARG: b        ours: b          -> same ARG sequence
+1d o1_startMultipleScripts      ref ARG: -        ours: Z          -> same ARG sequence
+1e o1_playCutscene              ref ARG: bb?bb    ours: bbwbbS3    -> DIFFERENT
+1f o1_setVar                    ref ARG: ?V       ours: IV         -> DIFFERENT
+20 o1_incVar                    ref ARG: ?V       ours: IV         -> DIFFERENT
+21 o1_subVar                    ref ARG: ?V       ours: IV         -> DIFFERENT
+22 o1_actorDisableCollisions    ref ARG: -        ours: -          -> same ARG sequence
+23 o1_actorEnableCollisions     ref ARG: -        ours: -          -> same ARG sequence
+24 o1_actorWalkTo               ref ARG: xb       ours: xb         -> same ARG sequence
+25 o1_nop                       ref ARG: -        ours: -          -> same ARG sequence
+26 o1_setPaletteBrightness      ref ARG: b        ours: b          -> same ARG sequence
+27 o1_waitUntilHeroExitZone     ref ARG: -        ours: -          -> same ARG sequence
+28 o1_waitUntilHeroEnterZone    ref ARG: xbxb     ours: xbxb       -> same ARG sequence
+29 o1_actorDelete               ref ARG: -        ours: -          -> same ARG sequence
+2a o1_actorSetClipX             ref ARG: xx       ours: xx         -> same ARG sequence
+2b o1_actorSetClipY             ref ARG: bb       ours: bb         -> same ARG sequence
+2c o1_setSceneNumber            ref ARG: b        ours: b          -> same ARG sequence
+2d o1_setupActorAnim            ref ARG: bb       ours: bb         -> same ARG sequence
+2e o1_nop                       ref ARG: -        ours: b          -> DIFFERENT
+2f o1_setAnimationType          ref ARG: b        ours: b          -> same ARG sequence
+30 o1_heroIncPositionY          ref ARG: -        ours: -          -> same ARG sequence
+31 o1_nop                       ref ARG: -        ours: -          -> both nop/unused
+32 o1_nop                       ref ARG: -        ours: bxb        -> DIFFERENT
+33 o1_setZoom                   ref ARG: xbb      ours: xbb        -> same ARG sequence
+34 o1_setZoomByActor            ref ARG: bb       ours: bb         -> same ARG sequence
+35 o1_startDialog               ref ARG: -        ours: wxbbMENU   -> DIFFERENT
+36 o1_nop                       ref ARG: -        ours: wb         -> DIFFERENT
+37 o1_clearScreen               ref ARG: -        ours: -          -> same ARG sequence
+38 o1_orVar                     ref ARG: ?V       ours: IV         -> DIFFERENT
+39 o1_andVar                    ref ARG: ?V       ours: IV         -> DIFFERENT
+3a o1_loadScene                 ref ARG: x        ours: x          -> same ARG sequence
+3b o1_nop                       ref ARG: -        ours: b          -> DIFFERENT
+3c o1_addBlockingRect           ref ARG: xbxb     ours: bbbb       -> DIFFERENT
+3d o1_ifSpeak                   ref ARG: -        ours: R          -> same ARG sequence
+3e o1_ifSpeakTo                 ref ARG: b        ours: bR         -> same ARG sequence
+3f o1_ifSpeakZone               ref ARG: -        ours: xbxbR      -> DIFFERENT
+40 o1_ifLook                    ref ARG: -        ours: R          -> same ARG sequence
+41 o1_ifLookAt                  ref ARG: b        ours: bR         -> same ARG sequence
+42 o1_ifLookZone                ref ARG: -        ours: xbxbR      -> DIFFERENT
+43 o1_addBeam                   ref ARG: xbxb     ours: xbxb       -> same ARG sequence
+44 o1_removeBlockingRect        ref ARG: xb       ours: bb         -> DIFFERENT
+45 o1_actorSetTextColor         ref ARG: -        ours: b          -> DIFFERENT
+46 o1_actorSetTextPosition      ref ARG: xb       ours: xb         -> same ARG sequence
+47 o1_nop                       ref ARG: -        ours: -          -> both nop/unused
+48 o1_breakLoop                 ref ARG: -        ours: R          -> same ARG sequence
+49 o1_nop                       ref ARG: -        ours: xbxb       -> DIFFERENT
+4a o1_nop                       ref ARG: -        ours: b          -> DIFFERENT
+4b o1_nop                       ref ARG: -        ours: -          -> both nop/unused
+4c o1_nop                       ref ARG: -        ours: b          -> DIFFERENT
+4d o1_playMusic                 ref ARG: b        ours: b          -> same ARG sequence
+4e o1_nop                       ref ARG: -        ours: b          -> DIFFERENT
+4f o1_setRandomValue            ref ARG: b        ours: b          -> same ARG sequence
+50 o1_gotoModule                ref ARG: b        ours: b          -> same ARG sequence
+51 o1_nop                       ref ARG: -        ours: xbxb       -> DIFFERENT
+52 o1_actorTalk                 ref ARG: b?b      ours: bwb        -> DIFFERENT
+53 o1_loadSavegame              ref ARG: -        ours: -          -> same ARG sequence
+54 o1_addSceneItem2             ref ARG: b?b      ours: wxb        -> DIFFERENT
+55 o1_nop                       ref ARG: -        ours: -          -> both nop/unused
+56 o1_waitForKeyPress           ref ARG: -        ours: -          -> same ARG sequence
+57 o1_playActorAnim             ref ARG: -        ours: b          -> DIFFERENT
+58 o1_actorSetAnimNumber        ref ARG: b        ours: b          -> same ARG sequence
+59 o1_actorTalkPortrait         ref ARG: b?bb     ours: bwbb       -> DIFFERENT
+5a o1_initActor                 ref ARG: -        ours: b          -> DIFFERENT
+5b o1_loadActorSprite           ref ARG: b        ours: b          -> same ARG sequence
+5c o1_setActorVisible           ref ARG: b        ours: b          -> same ARG sequence
+5d o1_paletteFadeIn             ref ARG: b        ours: b          -> same ARG sequence
+5e o1_paletteFadeOut            ref ARG: b        ours: b          -> same ARG sequence
+5f o1_nop                       ref ARG: -        ours: bb         -> DIFFERENT
+60 o1_setNarFileIndex           ref ARG: b        ours: b          -> same ARG sequence
+61 o1_ifNearActor               ref ARG: bbb      ours: bbbR       -> same ARG sequence
+62 o1_removeSceneItem           ref ARG: b        ours: b          -> same ARG sequence
+63 o1_playSample                ref ARG: b        ours: b          -> same ARG sequence
+64 o1_playSampleLooping         ref ARG: bb       ours: bb         -> same ARG sequence
+65 o1_setRedPalette             ref ARG: b        ours: b          -> same ARG sequence
+66 o1_setWhitePalette           ref ARG: b        ours: b          -> same ARG sequence
+agree 63, different 31

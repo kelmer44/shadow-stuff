@@ -45,3 +45,5 @@ Not done in this step (to do: how `reference/comet-sev` composes scene pieces an
 - `1b34:0d75` (animation stepping), the animation tables of the sprites (timing, sound, offsets), how actor records get their y and kind (scripts, `168f:1438` -> `168f:120d`, walking), the player's scale by y.
 - `1b34:0f1e`, the MOVSD copy path, scenes with a y outside 0..255 (not checked in the data).
 - Scenes where more than one overlay element beyond 0 is used: the other elements of the scene VA2 (e.g. F00 has 4) are not drawn by this path; who draws them (probably scripted objects, ops that call `1b34:1143`-like routines taking a negative/positive element number) is open.
+
+**Comet comparison (Step 24):** same picture; comet does not bake the overlay but redraws every piece from its depth queue (same order and tie rule; key is the full y instead of y & 0xFF; all 180 overlay pieces have y 0..200). re/COMET_COMPARISON.md row 21.

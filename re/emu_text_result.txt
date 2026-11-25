@@ -1,0 +1,13 @@
+font: first=0x20 height=9 stride=74 table@674 glyph strip 74x9 (= 666 bytes, ends at 674); table entries 223
+  variant font "mutated table entries": width + draw identical 3000/3000 (strings containing a width-0 glyph: 1887)
+  variant font "stride in byte +3": width + draw identical 3000/3000 (strings containing a width-0 glyph: 1892)
+  1b34:0563 frame box: sequence of 207c:0483 calls (element, x, y) identical 3000/3000
+
+  width 2529:018e                                                                            identical 3000/3000
+  draw 2529:0014 (whole 64 KB, random clip window set, ignored)                              identical 3000/3000
+  1b34:0382 one line                                                                         identical 1500/1500
+  1b34:03c2 block mode left stale=4660 (screen + returned y)                                 identical 774/774
+  1b34:03c2 block mode centre (screen + returned y)                                          identical 4429/4429
+  1b34:03c2 block mode left stale=0 (screen + returned y)                                    identical 797/797
+  1b34:0483 measure (6 globals)                                                              identical 3000/3000
+  (2529:0014 cases that drew at least one pixel: 2906; real code reads glyph entries only for chars 0x20..0xFE; no clipping exists in the original, so no clip windows apply)

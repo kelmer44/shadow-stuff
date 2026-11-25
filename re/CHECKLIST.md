@@ -3,19 +3,19 @@
 Generated from `ledger.json` by `tools/make_checklist.py`. Update with `tools/mark.py` (see its docstring); never edit by hand.
 `[x]` means a reference implementation exists (so far the Python tools in `re/tools/`; later the engine C++) **and** it was compared with the original code. The status says how far a function got: untouched < decompiled < understood < ported < emu-compared < original-compared (`replaced` = a ScummVM service covers it). Names: `confirmed_` = two independent proofs, `inferred_` = read from code.
 
-## Overall (game code: 596 functions)
+## Overall (game code: 593 functions)
 
 | Stage | Count | Share |
 |---|---|---|
-| untouched or later | 596 | 100% |
-| decompiled or later | 99 | 16% |
-| understood or later | 99 | 16% |
-| ported or later | 51 | 8% |
-| emu-compared or later | 51 | 8% |
-| original-compared or later | 0 | 0% |
+| untouched or later | 593 | 100% |
+| decompiled or later | 206 | 34% |
+| understood or later | 206 | 34% |
+| ported or later | 104 | 17% |
+| emu-compared or later | 104 | 17% |
+| original-compared or later | 1 | 0% |
 | replaced by a ScummVM service | 0 | |
 
-Current counts: untouched 497, understood 48, emu-compared 51.
+Current counts: untouched 387, understood 102, emu-compared 103, original-compared 1.
 
 ## Game code by cluster (one cluster = one code segment)
 
@@ -43,7 +43,7 @@ Current counts: untouched 497, understood 48, emu-compared 51.
 - [ ] `1000:02ce` FUN_1000_02ce · depth 7 · 67 B · 37 lines · **untouched**
 - [ ] `1000:0000` entry · depth 16 · 264 B · 262 lines · int 1a,21 · **untouched**
 
-### Cluster 1062: 9 functions, 2 understood or later, 0 compared
+### Cluster 1062: 9 functions, 3 understood or later, 0 compared
 
 - [ ] `1062:007f` FUN_1062_007f · depth 1 · 118 B · 12 lines · **untouched**
 - [ ] `1062:00f6` FUN_1062_00f6 · depth 1 · 52 B · 7 lines · **untouched**
@@ -51,11 +51,11 @@ Current counts: untouched 497, understood 48, emu-compared 51.
 - [ ] `1062:012b` FUN_1062_012b · depth 4 · 117 B · 24 lines · **untouched**
 - [ ] `1062:005d` FUN_1062_005d · depth 9 · 33 B · 7 lines · **untouched**
 - [ ] `1062:0587` FUN_1062_0587 · depth 10 · 103 B · 13 lines · **untouched**
-- [ ] `1062:01c2` FUN_1062_01c2 · depth 11 · 964 B · 1 lines · **untouched**
+- [ ] `1062:01c2` inferred_startup_checks · depth 11 · 964 B · 1 lines · **understood** — memory/EMS checks with language messages, existence test of SHADO_CD.CFG (contents never read), 234f:00b3, 230e:0004(60); read, not every branch
 - [ ] `1062:05ef` inferred_init_resident_resources · depth 14 · 996 B · 105 lines · **understood** — contracts/1062_05ef.md; loads RES.PAK 0-9, needs EMS
 - [ ] `1062:09d4` inferred_main · depth 15 · 683 B · 90 lines · **understood** — outline only: contracts/1062_09d4.md
 
-### Cluster 112a: 32 functions, 0 understood or later, 0 compared
+### Cluster 112a: 32 functions, 1 understood or later, 0 compared
 
 - [ ] `112a:0006` FUN_112a_0006 · depth 0 · 21 B · 10 lines · **untouched**
 - [ ] `112a:01f5` FUN_112a_01f5 · depth 0 · 1 B · 25 lines · **untouched**
@@ -70,7 +70,7 @@ Current counts: untouched 497, understood 48, emu-compared 51.
 - [ ] `112a:0979` FUN_112a_0979 · depth 2 · 204 B · 84 lines · **untouched**
 - [ ] `112a:31be` FUN_112a_31be · depth 2 · 291 B · 21 lines · **untouched**
 - [ ] `112a:005a` FUN_112a_005a · depth 3 · 101 B · 15 lines · **untouched**
-- [ ] `112a:0329` FUN_112a_0329 · depth 3 · 119 B · 16 lines · **untouched**
+- [ ] `112a:0329` inferred_select_language_load_ui_text · depth 3 · 119 B · 16 lines · **understood** — patches letter DS:6F3[lang] (T E S D I = French English Spanish German Italian, DS:564) into the CC4 name template DS:423A, loads tables 0 (DS:60D0, 1000 B) and 1 (DS:60C8, 2200 B)
 - [ ] `112a:04c7` FUN_112a_04c7 · depth 3 · 161 B · 21 lines · **untouched**
 - [ ] `112a:1527` FUN_112a_1527 · depth 3 · 686 B · 1 lines · **untouched**
 - [ ] `112a:2184` FUN_112a_2184 · depth 3 · 532 B · 77 lines · **untouched**
@@ -138,7 +138,7 @@ Current counts: untouched 497, understood 48, emu-compared 51.
 - [ ] `1617:0103` FUN_1617_0103 · depth 3 · 369 B · 49 lines · **untouched**
 - [ ] `1617:0275` FUN_1617_0275 · depth 3 · 1290 B · 206 lines · **untouched**
 
-### Cluster 168f: 67 functions, 9 understood or later, 2 compared
+### Cluster 168f: 67 functions, 13 understood or later, 4 compared
 
 - [ ] `168f:0000` FUN_168f_0000 · depth 0 · 28 B · 8 lines · **untouched**
 - [ ] `168f:001d` FUN_168f_001d · depth 0 · 39 B · 8 lines · **untouched**
@@ -163,7 +163,7 @@ Current counts: untouched 497, understood 48, emu-compared 51.
 - [ ] `168f:0528` FUN_168f_0528 · depth 1 · 52 B · 7 lines · **untouched**
 - [ ] `168f:055d` inferred_vector_file_section_entry · depth 1 · 118 B · 12 lines · **understood** — Step 22: (far file, section, index) -> far pointer to an entry of a section of a VA2 file (0 elements, 2 animation tables); used by the layer code
 - [ ] `168f:09a9` FUN_168f_09a9 · depth 1 · 40 B · 6 lines · **untouched**
-- [ ] `168f:09d2` FUN_168f_09d2 · depth 1 · 98 B · 21 lines · **untouched**
+- [x] `168f:09d2` inferred_decode_text_bytes · depth 1 · 98 B · 21 lines · **emu-compared** — dest[j] -= 0x54*(rel+j+1) (mod 256); run inside 0a97 over all strings
 - [ ] `168f:0cb3` inferred_set_chapter_files · depth 1 · 25 B · 7 lines · **understood** — stores next chapter/scene (DS:2DF4/2DFA) and 168f:0c0b patches the 2 digits of the three file name templates A0n.PAK (DS:422E), D0n.PAK (DS:4232), R0n.CC4 (DS:4236). Read, not run
 - [ ] `168f:0e85` FUN_168f_0e85 · depth 1 · 27 B · 5 lines · **untouched**
 - [ ] `168f:0f3a` FUN_168f_0f3a · depth 1 · 24 B · 6 lines · **untouched**
@@ -173,12 +173,12 @@ Current counts: untouched 497, understood 48, emu-compared 51.
 - [ ] `168f:16ed` FUN_168f_16ed · depth 1 · 172 B · 23 lines · **untouched**
 - [ ] `168f:2031` FUN_168f_2031 · depth 1 · 206 B · 27 lines · **untouched**
 - [ ] `168f:05d4` FUN_168f_05d4 · depth 2 · 397 B · 15 lines · **untouched**
-- [ ] `168f:0762` FUN_168f_0762 · depth 2 · 27 B · 12 lines · **untouched**
+- [ ] `168f:0762` inferred_random · depth 2 · 27 B · 12 lines · **understood** — n<2 -> 0 else rand() mod n (27b5:0011); used by op 0x4F
 - [ ] `168f:077e` FUN_168f_077e · depth 2 · 327 B · 60 lines · **untouched**
 - [x] `168f:08c6` confirmed_depth_list_insert · depth 2 · 114 B · 18 lines · **emu-compared** — Step 22: sorted insert (key y&0xFF, value actor) after entries with key <= y; emu_scene.py T2 155/155 with random inserts
 - [x] `168f:0939` confirmed_depth_list_seed · depth 2 · 111 B · 21 lines · **emu-compared** — Step 22: DS:34DE/34E0 list seeded with (low byte of y, 0x10) per overlay command; emu_scene.py T2 155/155
-- [ ] `168f:0a35` FUN_168f_0a35 · depth 2 · 97 B · 10 lines · **untouched**
-- [ ] `168f:0a97` FUN_168f_0a97 · depth 2 · 371 B · 41 lines · **untouched**
+- [ ] `168f:0a35` inferred_load_text_table · depth 2 · 97 B · 10 lines · **understood** — loads a whole table (UI/object names) and decodes with rel 0; read, not run; caller 112a:0329
+- [x] `168f:0a97` inferred_load_text_string · depth 2 · 371 B · 41 lines · **emu-compared** — text loader (table,id,dest far)->len; real code run over all 15,181 strings of both installs = tools/text_cc4.py (emu_textload_result.txt); contracts/text.md
 - [ ] `168f:0c66` FUN_168f_0c66 · depth 2 · 20 B · 6 lines · **untouched**
 - [ ] `168f:0c7b` FUN_168f_0c7b · depth 2 · 34 B · 9 lines · **untouched**
 - [ ] `168f:0ea1` FUN_168f_0ea1 · depth 2 · 152 B · 14 lines · **untouched**
@@ -208,118 +208,118 @@ Current counts: untouched 497, understood 48, emu-compared 51.
 - [ ] `168f:0484` FUN_168f_0484 · depth 12 · 163 B · 32 lines · **untouched**
 - [ ] `168f:0ccd` FUN_168f_0ccd · depth 13 · 439 B · 65 lines · **untouched**
 
-### Cluster 18dd: 73 functions, 8 understood or later, 3 compared
+### Cluster 18dd: 73 functions, 66 understood or later, 33 compared
 
 - [ ] `18dd:00ac` FUN_18dd_00ac · depth 0 · 17 B · 4 lines · **untouched**
-- [ ] `18dd:00be` FUN_18dd_00be · depth 0 · 102 B · 18 lines · **untouched**
+- [x] `18dd:00be` inferred_script_reset · depth 0 · 102 B · 18 lines · **emu-compared** — script record n: start/IP = record base + offset word, owner 0, flags 0x20; run through ops 0x1B/0x1D
 - [ ] `18dd:0125` FUN_18dd_0125 · depth 0 · 46 B · 11 lines · **untouched**
-- [ ] `18dd:022a` FUN_18dd_022a · depth 0 · 23 B · 13 lines · **untouched**
-- [ ] `18dd:0242` FUN_18dd_0242 · depth 0 · 27 B · 13 lines · **untouched**
-- [ ] `18dd:025e` FUN_18dd_025e · depth 0 · 32 B · 7 lines · **untouched**
-- [ ] `18dd:027f` FUN_18dd_027f · depth 0 · 8 B · 7 lines · **untouched**
-- [ ] `18dd:0288` FUN_18dd_0288 · depth 0 · 19 B · 9 lines · **untouched**
-- [ ] `18dd:0323` FUN_18dd_0323 · depth 0 · 96 B · 14 lines · **untouched**
-- [ ] `18dd:03bc` FUN_18dd_03bc · depth 0 · 91 B · 27 lines · **untouched**
+- [x] `18dd:022a` inferred_script_read_u8 · depth 0 · 23 B · 13 lines · **emu-compared** — read byte at IP, IP++
+- [x] `18dd:0242` inferred_script_read_x2 · depth 0 · 27 B · 13 lines · **emu-compared** — read byte, return byte*2 (halved x coordinate)
+- [x] `18dd:025e` inferred_script_read_u16 · depth 0 · 32 B · 7 lines · **emu-compared** — read word at IP, IP += 2
+- [x] `18dd:027f` inferred_script_skip_opcode · depth 0 · 8 B · 7 lines · **emu-compared** — IP++
+- [x] `18dd:0288` inferred_script_jump · depth 0 · 19 B · 9 lines · **emu-compared** — IP = address of the offset word + s16 offset
+- [x] `18dd:0323` inferred_script_var_address · depth 0 · 96 B · 14 lines · **emu-compared** — n<1000: far pointer table DS:3D64; 1000..: DS:3B2A; 2000..: DS:392A (16-bit words)
+- [x] `18dd:03bc` inferred_script_read_immediate · depth 0 · 91 B · 27 lines · **emu-compared** — tag 0C: byte, else word
 - [ ] `18dd:0629` FUN_18dd_0629 · depth 0 · 6 B · 5 lines · **untouched**
-- [ ] `18dd:0f62` FUN_18dd_0f62 · depth 0 · 58 B · 16 lines · **untouched**
+- [x] `18dd:0f62` inferred_find_free_hotspot · depth 0 · 58 B · 16 lines · **emu-compared** — first row of DS:32FE (20 rows of 8) with +2 == 0, else NULL
 - [ ] `18dd:1568` FUN_18dd_1568 · depth 0 · 4 B · 4 lines · **untouched**
-- [ ] `18dd:1ce6` FUN_18dd_1ce6 · depth 0 · 19 B · 8 lines · **untouched**
-- [ ] `18dd:20c8` FUN_18dd_20c8 · depth 0 · 92 B · 21 lines · **untouched**
-- [ ] `18dd:2239` FUN_18dd_2239 · depth 0 · 39 B · 20 lines · **untouched**
+- [x] `18dd:1ce6` inferred_script_player_free · depth 0 · 19 B · 8 lines · **emu-compared** — DS:2E28=0; DS:2E5A 2->0
+- [ ] `18dd:20c8` inferred_script_wait_sync · depth 0 · 92 B · 21 lines · **understood** — flag 8: rendezvous of two scripts
+- [ ] `18dd:2239` inferred_script_wait_sleep · depth 0 · 39 B · 20 lines · **understood** — flag 2: counter at +0xA down to 0
 - [ ] `18dd:000b` inferred_read_indexed_record · depth 1 · 160 B · 21 lines · **understood** — (name, index, dest, size): file header offset table, seek, read. Read, not run
 - [ ] `18dd:0154` FUN_18dd_0154 · depth 1 · 87 B · 19 lines · **untouched**
-- [ ] `18dd:0384` FUN_18dd_0384 · depth 1 · 16 B · 5 lines · **untouched**
+- [x] `18dd:0384` inferred_script_read_var_index · depth 1 · 16 B · 5 lines · **emu-compared** — reads u16 variable number
 - [x] `18dd:0a12` confirmed_fade_palette_group · depth 1 · 98 B · 11 lines · **emu-compared** — scale 16 colours at group*16, wait retrace, DAC 16 colours; emu_palette.py identical
-- [ ] `18dd:0b81` FUN_18dd_0b81 · depth 1 · 60 B · 16 lines · **untouched**
-- [ ] `18dd:0bbe` FUN_18dd_0bbe · depth 1 · 84 B · 16 lines · **untouched**
-- [ ] `18dd:0ef1` FUN_18dd_0ef1 · depth 1 · 112 B · 30 lines · **untouched**
-- [ ] `18dd:0f9d` FUN_18dd_0f9d · depth 1 · 98 B · 27 lines · **untouched**
-- [ ] `18dd:1000` FUN_18dd_1000 · depth 1 · 73 B · 20 lines · **untouched**
-- [ ] `18dd:1116` FUN_18dd_1116 · depth 1 · 57 B · 13 lines · **untouched**
-- [ ] `18dd:1150` FUN_18dd_1150 · depth 1 · 57 B · 13 lines · **untouched**
-- [ ] `18dd:118a` FUN_18dd_118a · depth 1 · 38 B · 13 lines · **untouched**
-- [ ] `18dd:121b` FUN_18dd_121b · depth 1 · 42 B · 9 lines · **untouched**
-- [ ] `18dd:1246` FUN_18dd_1246 · depth 1 · 65 B · 15 lines · **untouched**
-- [ ] `18dd:156d` FUN_18dd_156d · depth 1 · 41 B · 10 lines · **untouched**
-- [ ] `18dd:1597` FUN_18dd_1597 · depth 1 · 68 B · 23 lines · **untouched**
-- [ ] `18dd:15dc` FUN_18dd_15dc · depth 1 · 51 B · 10 lines · **untouched**
-- [ ] `18dd:1722` FUN_18dd_1722 · depth 1 · 283 B · 42 lines · **untouched**
-- [ ] `18dd:1a5e` FUN_18dd_1a5e · depth 1 · 101 B · 24 lines · **untouched**
-- [ ] `18dd:1ac4` FUN_18dd_1ac4 · depth 1 · 112 B · 22 lines · **untouched**
-- [ ] `18dd:1b35` FUN_18dd_1b35 · depth 1 · 203 B · 1 lines · **untouched**
-- [ ] `18dd:1d03` FUN_18dd_1d03 · depth 1 · 69 B · 10 lines · **untouched**
-- [ ] `18dd:204e` FUN_18dd_204e · depth 1 · 59 B · 14 lines · **untouched**
-- [ ] `18dd:218b` FUN_18dd_218b · depth 1 · 64 B · 15 lines · **untouched**
-- [ ] `18dd:22f5` FUN_18dd_22f5 · depth 1 · 66 B · 21 lines · **untouched**
-- [ ] `18dd:0395` FUN_18dd_0395 · depth 2 · 38 B · 7 lines · **untouched**
-- [ ] `18dd:0718` FUN_18dd_0718 · depth 2 · 30 B · 8 lines · **untouched**
-- [ ] `18dd:0879` FUN_18dd_0879 · depth 2 · 30 B · 8 lines · **untouched**
+- [ ] `18dd:0b81` inferred_op_33_zoom · depth 1 · 60 B · 16 lines · **understood** — script opcode 0x33 zoom (xbb): zoom centre [2E1E]=2*x, [2E20]=b, mode [3D46]=b3 (tick calls 2004:0322/02A9/0236 for modes 1/2/3); old!=0 && new==0 -> [3D38]=1
+- [ ] `18dd:0bbe` inferred_op_34_zoom_actor · depth 1 · 84 B · 16 lines · **understood** — script opcode 0x34 zoom_actor (bb): zoom centre = position of actor b; mode [3D46]=b2
+- [x] `18dd:0ef1` inferred_op_17_set_exits · depth 1 · 112 B · 30 lines · **emu-compared** — script opcode 0x17 set_exits (bN5): n=b, then n rows (b,b,b,x,x) -> exit table DS:3090 (8-byte rows); DS:2DFC=n
+- [x] `18dd:0f9d` inferred_script_add_hotspot · depth 1 · 98 B · 27 lines · **emu-compared** — ops 0x19/0x54: fill a free hot-spot row
+- [x] `18dd:1000` inferred_op_62_remove_hotspot · depth 1 · 73 B · 20 lines · **emu-compared** — script opcode 0x62 remove_hotspot (b): DS:32FE rows with id==b and active: clear
+- [x] `18dd:1116` inferred_op_2a_set_actor_2c · depth 1 · 57 B · 13 lines · **emu-compared** — script opcode 0x2A set_actor_2c (xx): actor[+0x2C]=2*b, [+0x2E]=2*b
+- [x] `18dd:1150` inferred_op_2b_set_actor_30 · depth 1 · 57 B · 13 lines · **emu-compared** — script opcode 0x2B set_actor_30 (bb): actor[+0x30]=b, [+0x31]=b
+- [x] `18dd:118a` inferred_op_2c_next_scene · depth 1 · 38 B · 13 lines · **emu-compared** — script opcode 0x2C next_scene (b): DS:2DFA = b (0xFF -> 0xFFFF)
+- [x] `18dd:121b` inferred_op_1c_stop_script · depth 1 · 42 B · 9 lines · **emu-compared** — script opcode 0x1C stop_script (b): script b flags |= 0x20
+- [x] `18dd:1246` inferred_op_1d_start_scripts · depth 1 · 65 B · 15 lines · **emu-compared** — script opcode 0x1D start_scripts (Z): list of script numbers ended by 0xFF: start each
+- [ ] `18dd:156d` inferred_op_4c_op4c · depth 1 · 41 B · 10 lines · **understood** — script opcode 0x4C op4c (b): call 18dd:1568(b) (empty), [3D3E]=1, yield
+- [x] `18dd:1597` inferred_op_06_loop · depth 1 · 68 B · 23 lines · **emu-compared** — script opcode 0x06 loop (Rb): counter[+0xC]++; if < b jump else counter=0 and fall through (djnz style)
+- [ ] `18dd:15dc` inferred_op_07_set_pos · depth 1 · 51 B · 10 lines · **understood** — script opcode 0x07 set_pos (xb): place owner at (2*x, y) (168f:1ef4)
+- [ ] `18dd:1722` inferred_actors_near · depth 1 · 283 B · 42 lines · **understood** — box of actor a vs actor b grown by tolerances; uses 234a:000e (read partly)
+- [x] `18dd:1a5e` inferred_op_3c_add_table_3544 · depth 1 · 101 B · 24 lines · **emu-compared** — script opcode 0x3C add_table_3544 (bbbb): entry (b,b,b,b) appended to DS:3544 (count DS:3542)
+- [x] `18dd:1ac4` inferred_op_44_patch_table_3544 · depth 1 · 112 B · 22 lines · **emu-compared** — script opcode 0x44 patch_table_3544 (bb): for entries (b1,b2): entry[2]=entry[0]
+- [ ] `18dd:1b35` inferred_script_rect_test · depth 1 · 203 B · 1 lines · **understood** — rect args vs player box via 234a:000e (read)
+- [ ] `18dd:1d03` inferred_menu_text_pointer · depth 1 · 69 B · 10 lines · **understood** — text table entry n of the loaded dialogue block (read)
+- [x] `18dd:204e` inferred_op_46_set_actor_1e · depth 1 · 59 B · 14 lines · **emu-compared** — script opcode 0x46 set_actor_1e (xb): owner [+0x1E]=2*x, [+0x20]=b
+- [ ] `18dd:218b` inferred_script_wait_anim · depth 1 · 64 B · 15 lines · **understood** — flag 4: until last animation frame
+- [ ] `18dd:22f5` inferred_script_wait_menu · depth 1 · 66 B · 21 lines · **understood** — flag 0x10: after the choice, IP = stored option IP and jump
+- [x] `18dd:0395` inferred_script_read_var_value · depth 2 · 38 B · 7 lines · **emu-compared** — variable number -> its value
+- [ ] `18dd:0718` inferred_op_2e_jingle · depth 2 · 30 B · 8 lines · **understood** — script opcode 0x2E jingle (b): music jingle b (1d54:0103)
+- [ ] `18dd:0879` inferred_op_4e_music_volume · depth 2 · 30 B · 8 lines · **understood** — script opcode 0x4E music_volume (b): 1d54:000f(b)
 - [x] `18dd:0942` confirmed_palette_fade_in · depth 2 · 207 B · 16 lines · **emu-compared** — levels 0, 0..255 step DS:6096, 255; no retrace wait; DS:6084=0, DS:3D2E=0; emu_palette.py identical
 - [x] `18dd:0a75` confirmed_palette_fade_out · depth 2 · 134 B · 13 lines · **emu-compared** — levels 255 down by DS:6096, then 0; DS:6084=0, DS:3D2E=1; emu_palette.py identical
-- [ ] `18dd:0e30` FUN_18dd_0e30 · depth 2 · 98 B · 1 lines · **untouched**
-- [ ] `18dd:0e93` FUN_18dd_0e93 · depth 2 · 93 B · 1 lines · **untouched**
-- [ ] `18dd:10cf` FUN_18dd_10cf · depth 2 · 70 B · 16 lines · **untouched**
-- [ ] `18dd:1c9f` FUN_18dd_1c9f · depth 2 · 70 B · 15 lines · **untouched**
-- [ ] `18dd:0418` FUN_18dd_0418 · depth 3 · 46 B · 12 lines · **untouched**
-- [ ] `18dd:0737` FUN_18dd_0737 · depth 3 · 145 B · 28 lines · **untouched**
-- [ ] `18dd:07c9` FUN_18dd_07c9 · depth 3 · 132 B · 25 lines · **untouched**
-- [ ] `18dd:1ef6` inferred_op_set_red_palette · depth 3 · 30 B · 8 lines · **understood** — script opcode wrapper: reads one script value, calls 1d54:0211 (comet opcode o1_setRedPalette)
-- [ ] `18dd:1f15` inferred_op_set_white_palette · depth 3 · 30 B · 8 lines · **understood** — script opcode wrapper: reads one script value, calls 1d54:01b4 (comet opcode o1_setWhitePalette)
-- [ ] `18dd:04ca` FUN_18dd_04ca · depth 4 · 51 B · 15 lines · **untouched**
-- [ ] `18dd:04fe` FUN_18dd_04fe · depth 4 · 51 B · 15 lines · **untouched**
-- [ ] `18dd:0532` FUN_18dd_0532 · depth 4 · 51 B · 15 lines · **untouched**
-- [ ] `18dd:0566` FUN_18dd_0566 · depth 4 · 51 B · 15 lines · **untouched**
-- [ ] `18dd:1d49` FUN_18dd_1d49 · depth 4 · 167 B · 31 lines · **untouched**
-- [ ] `18dd:21cc` FUN_18dd_21cc · depth 4 · 108 B · 19 lines · **untouched**
-- [ ] `18dd:2261` FUN_18dd_2261 · depth 4 · 147 B · 28 lines · **untouched**
+- [ ] `18dd:0e30` inferred_op_14_face_player · depth 2 · 98 B · 1 lines · **understood** — script opcode 0x14 face_player (no operands): owner state=0; direction from 168f:10dc toward player; 168f:108c
+- [ ] `18dd:0e93` inferred_op_16_set_walk_area · depth 2 · 93 B · 1 lines · **understood** — script opcode 0x16 set_walk_area (bN2): n=b, then n pairs (x,b) -> DS:41A8; 168f:0f3a
+- [ ] `18dd:10cf` inferred_op_29_actor_release · depth 2 · 70 B · 16 lines · **understood** — script opcode 0x29 actor_release (no operands): owner!=0: [+0x1A]=0; if [+0xB]!=0xFF 168f:0173(actor)
+- [ ] `18dd:1c9f` inferred_op_12_player_control · depth 2 · 70 B · 15 lines · **understood** — script opcode 0x12 player_control (b): b==0: clear [6098], [2E28]=0xF, 168f:11f2(player); else [2E28] |= DS:4570[b]
+- [x] `18dd:0418` inferred_script_read_value · depth 3 · 46 B · 12 lines · **emu-compared** — value operand: tag 0B variable, 0C byte, else word
+- [ ] `18dd:0737` inferred_op_63_sample · depth 3 · 145 B · 28 lines · **understood** — script opcode 0x63 sample (b): play sample b once
+- [ ] `18dd:07c9` inferred_op_64_sample_repeat · depth 3 · 132 B · 25 lines · **understood** — script opcode 0x64 sample_repeat (bb): play sample b1 repeating, b2 loops
+- [ ] `18dd:1ef6` inferred_op_set_red_palette · depth 3 · 30 B · 8 lines · **understood** — script opcode wrapper: reads one script value, calls 1d54:0211 (comet opcode o1_setRedPalette) | script opcode 0x65 red_palette (b): 1d54:0211(b)
+- [ ] `18dd:1f15` inferred_op_set_white_palette · depth 3 · 30 B · 8 lines · **understood** — script opcode wrapper: reads one script value, calls 1d54:01b4 (comet opcode o1_setWhitePalette) | script opcode 0x66 white_palette (b): 1d54:01b4(b)
+- [x] `18dd:04ca` inferred_op_20_add · depth 4 · 51 B · 15 lines · **emu-compared** — script opcode 0x20 add (IV): var += value
+- [x] `18dd:04fe` inferred_op_38_or · depth 4 · 51 B · 15 lines · **emu-compared** — script opcode 0x38 or (IV): var |= value
+- [x] `18dd:0532` inferred_op_39_and · depth 4 · 51 B · 15 lines · **emu-compared** — script opcode 0x39 and (IV): var &= value
+- [x] `18dd:0566` inferred_op_21_sub · depth 4 · 51 B · 15 lines · **emu-compared** — script opcode 0x21 sub (IV): var -= value
+- [ ] `18dd:1d49` inferred_show_text · depth 4 · 167 B · 31 lines · **understood** — loads string (table DS:2E16+3, id) into DS:60A2 buffer+4 via 168f:0a97, then measure/show; read, not run
+- [ ] `18dd:21cc` inferred_script_wait_walk · depth 4 · 108 B · 19 lines · **understood** — flag 1: until owner walk status clear
+- [ ] `18dd:2261` inferred_script_wait_speech · depth 4 · 147 B · 28 lines · **understood** — flag 0x40: speech finished handling
 - [ ] `18dd:1308` FUN_18dd_1308 · depth 5 · 162 B · 33 lines · **untouched**
 - [ ] `18dd:1e18` FUN_18dd_1e18 · depth 5 · 126 B · 22 lines · **untouched**
-- [ ] `18dd:1ff6` FUN_18dd_1ff6 · depth 5 · 87 B · 14 lines · **untouched**
-- [ ] `18dd:2489` FUN_18dd_2489 · depth 5 · 195 B · 37 lines · **untouched**
+- [ ] `18dd:1ff6` inferred_op_36_say · depth 5 · 87 B · 14 lines · **understood** — script opcode 0x36 say (wb): text w spoken by owner (1d49), [60E8]=b
+- [x] `18dd:2489` inferred_run_script · depth 5 · 195 B · 37 lines · **emu-compared** — run one script until it yields; pending waits first, then fetch/dispatch via DS:43B8; whole data segment equal to model (emu_script.py)
 - [ ] `18dd:01ac` inferred_init_scene_scripts · depth 6 · 72 B · 14 lines · **understood** — DS:2E02 = first word / 2 = actor count; 18dd:00be per actor (script pointers), clears state, runs 18dd:2489(0). Read, not run
-- [ ] `18dd:0c13` FUN_18dd_0c13 · depth 6 · 395 B · 81 lines · **untouched**
-- [ ] `18dd:1ebb` FUN_18dd_1ebb · depth 6 · 58 B · 15 lines · **untouched**
-- [ ] `18dd:254d` FUN_18dd_254d · depth 6 · 37 B · 8 lines · **untouched**
+- [ ] `18dd:0c13` inferred_op_35_choice_menu · depth 6 · 395 B · 81 lines · **understood** — script opcode 0x35 choice_menu (wxbbMENU): w -> [60B6], x,b -> [5E58],[5E5A], n=b -> [5E66]; then n x (w text, R target); yield flag 0x10
+- [ ] `18dd:1ebb` inferred_op_52_say_actor · depth 6 · 58 B · 15 lines · **understood** — script opcode 0x52 say_actor (bwb): actor b says text w, talk anim b (1e18)
+- [ ] `18dd:254d` inferred_run_all_scripts · depth 6 · 37 B · 8 lines · **understood** — calls 2489(n) for n = 1..count-1; called from the tick 168f:23cf
 - [ ] `18dd:01f5` inferred_load_scene_script · depth 7 · 52 B · 12 lines · **understood** — reads record DS:2DF8 (scene) of the R0n.CC4 file (DS:4236) into DS:4216 (3000 B) via 18dd:000b, then 18dd:01ac (init actors from it) or 1dbc:056d when loading a save. Read, not run
-- [ ] `18dd:084e` FUN_18dd_084e · depth 11 · 42 B · 13 lines · **untouched**
-- [ ] `18dd:1f34` FUN_18dd_1f34 · depth 13 · 193 B · 30 lines · **untouched**
+- [ ] `18dd:084e` inferred_op_4d_music · depth 11 · 42 B · 13 lines · **understood** — script opcode 0x4D music (b): b==0xFF stop (1d54:002c) else play song b (1d54:006e)
+- [ ] `18dd:1f34` inferred_op_59_dialogue_line · depth 13 · 193 B · 30 lines · **understood** — script opcode 0x59 dialogue_line (bwbb): speech with actor 0xA (see contract)
 
-### Cluster 1b34: 29 functions, 11 understood or later, 5 compared
+### Cluster 1b34: 29 functions, 19 understood or later, 11 compared
 
-- [ ] `1b34:03ab` FUN_1b34_03ab · depth 0 · 22 B · 11 lines · **untouched**
+- [x] `1b34:03ab` confirmed_text_next_line · depth 0 · 22 B · 11 lines · **emu-compared** — pointer after the next NUL
 - [ ] `1b34:077c` FUN_1b34_077c · depth 0 · 17 B · 7 lines · **untouched**
-- [ ] `1b34:0324` FUN_1b34_0324 · depth 1 · 22 B · 5 lines · **untouched**
+- [x] `1b34:0324` confirmed_set_font_colour · depth 1 · 22 B · 5 lines · **emu-compared** — 2529:011f(DS:5E6C, colour)
 - [x] `1b34:033b` confirmed_set_clip_window · depth 1 · 30 B · 7 lines · **emu-compared** — Step 22: (x1,x2,y1,y2) -> 2000:4960 / 2000:4973; exercised in T3 with actor clips
-- [ ] `1b34:0483` FUN_1b34_0483 · depth 1 · 223 B · 47 lines · **untouched**
+- [x] `1b34:0483` confirmed_measure_text_block · depth 1 · 223 B · 47 lines · **emu-compared** — sets DS:5EEE half width, 5EF0 height, 3D52 more-text flag, 60C4/60E8 duration, 5E54 next pos
 - [ ] `1b34:10b9` FUN_1b34_10b9 · depth 1 · 23 B · 5 lines · **untouched**
 - [x] `1b34:035a` confirmed_reset_clip_full · depth 2 · 19 B · 5 lines · **emu-compared** — Step 22: clip 0..319 x 0..199 via 1b34:033b; exercised in T3
-- [ ] `1b34:0382` FUN_1b34_0382 · depth 2 · 40 B · 8 lines · **untouched**
-- [ ] `1b34:0563` FUN_1b34_0563 · depth 2 · 536 B · 44 lines · **untouched**
+- [x] `1b34:0382` confirmed_draw_text_line · depth 2 · 40 B · 8 lines · **emu-compared** — (str far, x, y, colour): set colour then 2529:0014 on DS:59F0
+- [x] `1b34:0563` confirmed_draw_speech_frame · depth 2 · 536 B · 44 lines · **emu-compared** — 8x8 tile frame of BULLE.VA2 (elements 0-8); call sequence of 207c:0483 compared (callee stubbed)
 - [ ] `1b34:0d5c` inferred_get_section_table · depth 2 · 24 B · 5 lines · **understood** — Step 22: wrapper over 168f:055d(file, section 2.., index) | Step 23: = 168f:055d(sprite, section 2, entry)
 - [x] `1b34:0d75` inferred_draw_animation_record · depth 2 · 424 B · 65 lines · **emu-compared** — Step 23: walks an animation record (section 2): mode 0 plain, 1 morph, 2 scaled, 3 rotated; mode 1 run end to end on all real records (224/224); modes 0/2/3 not run
 - [x] `1b34:1504` confirmed_draw_overlay_element0 · depth 2 · 66 B · 10 lines · **emu-compared** — Step 22: draws element 0 of DS:4212 at 0,0 if command count != 0 (the foreground pieces over the RAW holes); emu_scene.py T1 155/155
 - [ ] `1b34:15f4` FUN_1b34_15f4 · depth 2 · 126 B · 22 lines · **untouched**
-- [ ] `1b34:03c2` FUN_1b34_03c2 · depth 3 · 192 B · 40 lines · **untouched**
+- [x] `1b34:03c2` confirmed_draw_text_block · depth 3 · 192 B · 40 lines · **emu-compared** — <=3 lines, centred (mode 0) or left; pitch DS:45FE (8); returns y; no word wrap in the game: line breaks are NULs in the text
 - [ ] `1b34:0ccd` FUN_1b34_0ccd · depth 3 · 121 B · 18 lines · **untouched**
 - [ ] `1b34:0f1e` FUN_1b34_0f1e · depth 3 · 125 B · 26 lines · **untouched**
 - [ ] `1b34:1547` inferred_load_background_raw · depth 3 · 28 B · 7 lines · **understood** — pak_load_entry_into(D0n.PAK DS:4232, entry DS:2E14, DS:5E82) = the 64,000-byte RAW into the background buffer. Read, not run
 - [ ] `1b34:1564` inferred_load_background_overlay · depth 3 · 53 B · 11 lines · **understood** — frees DS:4212, loads entry DS:2E14+1 (the Fnn.VA2 of the pair) into DS:4212. Read, not run
-- [ ] `1b34:0b52` FUN_1b34_0b52 · depth 4 · 348 B · 60 lines · **untouched**
+- [ ] `1b34:0b52` inferred_speech_text_tick · depth 4 · 348 B · 60 lines · **understood** — per-tick speech: frame + centred text at speaker (x, y-height-50), duration DS:60C4, text/voice mode DS:568; read, not run
 - [ ] `1b34:0d47` FUN_1b34_0d47 · depth 4 · 10 B · 5 lines · **untouched**
 - [ ] `1b34:0d52` FUN_1b34_0d52 · depth 4 · 9 B · 5 lines · **untouched**
 - [ ] `1b34:0f9c` inferred_draw_actor · depth 4 · 284 B · 37 lines · **understood** — Step 22: actor record -> element via anim table, own clip, draw_element; run inside T3 (930 frames identical) but the record+6==2 branch (1b34:0d75) and the 0f1e branch were not exercised
 - [ ] `1b34:159a` inferred_load_background · depth 4 · 89 B · 16 lines · **understood** — clear work screen, 1b34:1547 (RAW -> DS:5E82), 1b34:1564 (VA2 -> DS:4212), copy to screen, draw 1b34:1504, redraw. Called by script opcode 0x3A. Read, not run | Step 22: clear, RAW -> DS:5E82, VA2 -> DS:4212, copy to work screen, 1b34:1504 bakes element 0, copy back: the baked buffer is the finished background (contracts/scene_layers.md)
 - [ ] `1b34:0003` inferred_frame_update_palette_fades · depth 5 · 800 B · 91 lines · **understood** — per-frame: swaps palettes at chapter/scene numbers (FLASHBAK/PALI0/CDINTRO/CTU), runs fade-in/out when DS:6084 = 1/2, else present_frame. Read, not run
-- [ ] `1b34:078e` FUN_1b34_078e · depth 5 · 471 B · 58 lines · **untouched**
+- [ ] `1b34:078e` inferred_draw_menu_text · depth 5 · 471 B · 58 lines · **understood** — menu rows (DS:4368, 10 B each) built from DS:5E9A texts, drawn left-aligned with 03c2 mode 1; read, not run
 - [x] `1b34:13e5` confirmed_draw_layers · depth 5 · 286 B · 53 lines · **emu-compared** — Step 22: walks the depth list: actors via 1b34:0f9c, overlay pieces via draw_element / bitmap blit; whole frame identical 930/930 (emu_scene.py T3); the 1b34:0f1e tail was not run
 - [ ] `1b34:0966` FUN_1b34_0966 · depth 7 · 491 B · 43 lines · **untouched**
 - [ ] `1b34:0caf` FUN_1b34_0caf · depth 8 · 29 B · 10 lines · **untouched**
 - [ ] `1b34:1143` caseD_0 · depth 11 · 673 B · 126 lines · **untouched**
 
-### Cluster 1c9c: 5 functions, 0 understood or later, 0 compared
+### Cluster 1c9c: 5 functions, 1 understood or later, 0 compared
 
 - [ ] `1c9c:004b` FUN_1c9c_004b · depth 0 · 228 B · 52 lines · **untouched**
-- [ ] `1c9c:000c` FUN_1c9c_000c · depth 2 · 62 B · 15 lines · **untouched**
+- [ ] `1c9c:000c` inferred_show_text_timed · depth 2 · 62 B · 15 lines · **understood** — shows string with fixed colour 21 and given duration; read, not run
 - [ ] `1c9c:0130` FUN_1c9c_0130 · depth 3 · 196 B · 35 lines · **untouched**
 - [ ] `1c9c:01f5` FUN_1c9c_01f5 · depth 3 · 165 B · 24 lines · **untouched**
 - [ ] `1c9c:029b` FUN_1c9c_029b · depth 4 · 10 B · 5 lines · **untouched**
@@ -345,13 +345,13 @@ Current counts: untouched 497, understood 48, emu-compared 51.
 - [ ] `1d46:007e` FUN_1d46_007e · depth 1 · 55 B · 7 lines · **untouched**
 - [ ] `1d46:00b6` FUN_1d46_00b6 · depth 1 · 56 B · 6 lines · **untouched**
 
-### Cluster 1d54: 17 functions, 3 understood or later, 3 compared
+### Cluster 1d54: 17 functions, 8 understood or later, 5 compared
 
 - [ ] `1d54:0645` FUN_1d54_0645 · depth 0 · 46 B · 12 lines · **untouched**
-- [ ] `1d54:000f` FUN_1d54_000f · depth 1 · 28 B · 6 lines · **untouched**
-- [ ] `1d54:002c` FUN_1d54_002c · depth 1 · 16 B · 5 lines · **untouched**
-- [ ] `1d54:0103` FUN_1d54_0103 · depth 1 · 79 B · 10 lines · **untouched**
-- [ ] `1d54:0153` FUN_1d54_0153 · depth 1 · 79 B · 10 lines · **untouched**
+- [x] `1d54:000f` inferred_music_set_volume · depth 1 · 28 B · 6 lines · **emu-compared** — DS:2E0E=v; command (v,0,0x2000); script op 0x4E; run
+- [x] `1d54:002c` inferred_music_stop · depth 1 · 16 B · 5 lines · **emu-compared** — command (0,0,0x40); script op 0x4D with 0xFF; run
+- [ ] `1d54:0103` inferred_music_jingle · depth 1 · 79 B · 10 lines · **understood** — script op 0x2E: duck volume to 50 then start SFX n; read
+- [ ] `1d54:0153` inferred_music_jingle_loop · depth 1 · 79 B · 10 lines · **understood** — twin of 1d54:0103 with flag 0xA0; no callers
 - [ ] `1d54:03ee` FUN_1d54_03ee · depth 1 · 181 B · 24 lines · **untouched**
 - [ ] `1d54:0614` FUN_1d54_0614 · depth 1 · 48 B · 10 lines · **untouched**
 - [x] `1d54:0674` confirmed_set_palette · depth 1 · 24 B · 5 lines · **emu-compared** — set_dac(p,0,256): the only palette setter the game calls; emu_palette.py identical (also on the 4 real PALs)
@@ -363,9 +363,9 @@ Current counts: untouched 497, understood 48, emu-compared 51.
 - [ ] `1d54:02a1` FUN_1d54_02a1 · depth 4 · 79 B · 16 lines · **untouched**
 - [ ] `1d54:02f1` FUN_1d54_02f1 · depth 4 · 252 B · 42 lines · **untouched**
 - [ ] `1d54:05e6` FUN_1d54_05e6 · depth 4 · 29 B · 6 lines · **untouched**
-- [ ] `1d54:006e` FUN_1d54_006e · depth 10 · 148 B · 24 lines · **untouched**
+- [ ] `1d54:006e` inferred_music_play · depth 10 · 148 B · 24 lines · **understood** — play MUS.PAK entry n only if the query (0,0,0x10) returns -1:-1; query and commands run
 
-### Cluster 1dbc: 10 functions, 0 understood or later, 0 compared
+### Cluster 1dbc: 10 functions, 1 understood or later, 0 compared
 
 - [ ] `1dbc:056d` FUN_1dbc_056d · depth 0 · 122 B · 27 lines · **untouched**
 - [ ] `1dbc:06ab` FUN_1dbc_06ab · depth 0 · 52 B · 12 lines · **untouched**
@@ -376,7 +376,7 @@ Current counts: untouched 497, understood 48, emu-compared 51.
 - [ ] `1dbc:06e0` FUN_1dbc_06e0 · depth 3 · 533 B · 70 lines · **untouched**
 - [ ] `1dbc:0174` FUN_1dbc_0174 · depth 10 · 795 B · 497 lines · **untouched**
 - [ ] `1dbc:08f6` FUN_1dbc_08f6 · depth 10 · 320 B · 42 lines · **untouched**
-- [ ] `1dbc:0490` FUN_1dbc_0490 · depth 11 · 220 B · 24 lines · **untouched**
+- [ ] `1dbc:0490` inferred_insert_disc_handler · depth 11 · 220 B · 24 lines · **understood** — critical-error/open-failure handler at DS:59F8; two-phase; draws message and waits; read
 
 ### Cluster 1e68: 1 functions, 1 understood or later, 1 compared
 
@@ -416,17 +416,14 @@ Current counts: untouched 497, understood 48, emu-compared 51.
 
 - [ ] `1f9e:000b` FUN_1f9e_000b · depth 7 · 291 B · 41 lines · **untouched**
 
-### Cluster 1fb1: 9 functions, 0 understood or later, 0 compared
+### Cluster 1fb1: 6 functions, 6 understood or later, 5 compared
 
-- [ ] `1fb1:0000` FUN_1fb1_0000 · depth 0 · 53 B · 17 lines · int f1 · **untouched**
-- [ ] `1fb1:0036` FUN_1fb1_0036 · depth 0 · 27 B · 11 lines · int f1 · **untouched**
-- [ ] `1fb1:0052` FUN_1fb1_0052 · depth 0 · 27 B · 11 lines · int f1 · **untouched**
-- [ ] `1fb1:006e` FUN_1fb1_006e · depth 0 · 13 B · 11 lines · int f1 · **untouched**
-- [ ] `1fb1:007c` FUN_1fb1_007c · depth 0 · 13 B · 11 lines · int f1 · **untouched**
-- [ ] `1fb1:00b5` FUN_1fb1_00b5 · depth 0 · 13 B · 11 lines · int f1 · **untouched**
-- [ ] `1fb1:00e3` FUN_1fb1_00e3 · depth 0 · 21 B · 7 lines · int 21 · **untouched**
-- [ ] `1fb1:00f9` FUN_1fb1_00f9 · depth 0 · 21 B · 7 lines · int 21 · **untouched**
-- [ ] `1fb1:010f` FUN_1fb1_010f · depth 0 · 26 B · 8 lines · int 21 · **untouched**
+- [ ] `1fb1:0000` inferred_sample_driver_detect · depth 0 · 53 B · 17 lines · int f1 · **understood** — IFGM check on vector F1h, INT F1h AH=0 -> DS:4664; read
+- [x] `1fb1:0036` inferred_sample_play_once · depth 0 · 27 B · 11 lines · int f1 · **emu-compared** — INT F1h AH=6 CX=1 ES:SI=VOC image; run with INT hook
+- [x] `1fb1:0052` inferred_sample_play_repeat · depth 0 · 27 B · 11 lines · int f1 · **emu-compared** — INT F1h AH=6 CX=count; run with INT hook
+- [x] `1fb1:006e` inferred_sample_driver_detach · depth 0 · 13 B · 11 lines · int f1 · **emu-compared** — INT F1h AH=4; run with INT hook
+- [x] `1fb1:007c` inferred_sample_stop · depth 0 · 13 B · 11 lines · int f1 · **emu-compared** — INT F1h AH=8; run with INT hook
+- [x] `1fb1:00b5` inferred_sample_is_playing · depth 0 · 13 B · 11 lines · int f1 · **emu-compared** — INT F1h AH=0Eh, returns driver AX; run with INT hook
 
 ### Cluster 1fc3: 5 functions, 1 understood or later, 1 compared
 
@@ -546,13 +543,13 @@ Current counts: untouched 497, understood 48, emu-compared 51.
 - [ ] `2282:0485` inferred_cursor_show_hide · depth 1 · 103 B · 18 lines · **understood** — b==0 show at mouse pos, else hide
 - [ ] `2282:04ed` inferred_cursor_install_hooks · depth 2 · 66 B · 12 lines · **understood** — software cursor: pre/post flip hooks 2282:0530/0543
 
-### Cluster 2307: 1 functions, 0 understood or later, 0 compared
+### Cluster 2307: 1 functions, 1 understood or later, 0 compared
 
-- [ ] `2307:0002` FUN_2307_0002 · depth 1 · 109 B · 16 lines · int f0,f1 · **untouched**
+- [ ] `2307:0002` inferred_unload_sound_drivers · depth 1 · 109 B · 16 lines · int f0,f1 · **understood** — INT F0h AX=0E00h and INT F1h AX=0200h if IFGM present; called by 15d7:0034
 
-### Cluster 230e: 2 functions, 0 understood or later, 0 compared
+### Cluster 230e: 2 functions, 1 understood or later, 0 compared
 
-- [ ] `230e:0004` FUN_230e_0004 · depth 0 · 46 B · 15 lines · int 21 · **untouched**
+- [ ] `230e:0004` inferred_fps_hook_install · depth 0 · 46 B · 15 lines · int 21 · **understood** — hooks INT 08h to copy frame counter DS:5A1E to DS:59A6 every DS:59A8 interrupts
 - [ ] `230e:0033` FUN_230e_0033 · depth 0 · 23 B · 7 lines · int 21 · **untouched**
 
 ### Cluster 2315: 12 functions, 4 understood or later, 0 compared
@@ -574,27 +571,27 @@ Current counts: untouched 497, understood 48, emu-compared 51.
 
 - [ ] `234a:000e` FUN_234a_000e · depth 0 · 65 B · 16 lines · **untouched**
 
-### Cluster 234f: 7 functions, 0 understood or later, 0 compared
+### Cluster 234f: 7 functions, 7 understood or later, 4 compared
 
-- [ ] `234f:0005` FUN_234f_0005 · depth 0 · 45 B · 11 lines · int f0 · **untouched**
-- [ ] `234f:0033` FUN_234f_0033 · depth 0 · 45 B · 11 lines · int f0 · **untouched**
-- [ ] `234f:0061` FUN_234f_0061 · depth 0 · 81 B · 26 lines · int f0 · **untouched**
-- [ ] `234f:0170` FUN_234f_0170 · depth 0 · 41 B · 11 lines · int f0 · **untouched**
-- [ ] `234f:019a` FUN_234f_019a · depth 0 · 35 B · 11 lines · int f0 · **untouched**
-- [ ] `234f:00b3` FUN_234f_00b3 · depth 2 · 84 B · 18 lines · int f0 · **untouched**
-- [ ] `234f:0111` FUN_234f_0111 · depth 2 · 36 B · 10 lines · int f0 · **untouched**
+- [x] `234f:0005` inferred_music_command · depth 0 · 45 B · 11 lines · int f0 · **emu-compared** — INT F0h AH=0Ah (cx,si,dx); wrapper run in Unicorn with INT hook (tools/emu_sound_api.py); contracts/sound.md
+- [x] `234f:0033` inferred_music_sfx_command · depth 0 · 45 B · 11 lines · int f0 · **emu-compared** — INT F0h AH=0Ch; run with INT hook
+- [ ] `234f:0061` inferred_music_sfx_start · depth 0 · 81 B · 26 lines · int f0 · **understood** — SFX n via AH=0Ch DX=0x4D2 per set bit; read only
+- [x] `234f:0170` inferred_music_load_sfx_bank · depth 0 · 41 B · 11 lines · int f0 · **emu-compared** — INT F0h AH=8, stores far ptr CS:[1..4]; run with INT hook; no callers
+- [x] `234f:019a` inferred_music_load_song · depth 0 · 35 B · 11 lines · int f0 · **emu-compared** — INT F0h AH=6 then AH=4; run with INT hook; AH=4 clears the melodic flag (sound.md 2.3)
+- [ ] `234f:00b3` inferred_music_driver_init · depth 2 · 84 B · 18 lines · int f0 · **understood** — IFGM check on vector F0h, CS:[0]=1, registers tick hook 234f:0108 (236a:016f), AH=2, AH=10h; read
+- [ ] `234f:0111` inferred_music_driver_shutdown · depth 2 · 36 B · 10 lines · int f0 · **understood** — removes tick hook (236a:01c0), AH=4; read
 
-### Cluster 236a: 9 functions, 0 understood or later, 0 compared
+### Cluster 236a: 9 functions, 9 understood or later, 1 compared
 
-- [ ] `236a:0031` FUN_236a_0031 · depth 0 · 25 B · 9 lines · **untouched**
-- [ ] `236a:0186` FUN_236a_0186 · depth 0 · 36 B · 19 lines · **untouched**
-- [ ] `236a:01d5` FUN_236a_01d5 · depth 0 · 44 B · 19 lines · **untouched**
-- [ ] `236a:0202` FUN_236a_0202 · depth 0 · 48 B · 11 lines · **untouched**
-- [ ] `236a:004b` FUN_236a_004b · depth 1 · 145 B · 47 lines · int 21 · **untouched**
-- [ ] `236a:0158` FUN_236a_0158 · depth 1 · 22 B · 5 lines · **untouched**
-- [ ] `236a:016f` FUN_236a_016f · depth 1 · 22 B · 5 lines · **untouched**
-- [ ] `236a:01ab` FUN_236a_01ab · depth 1 · 20 B · 5 lines · **untouched**
-- [ ] `236a:01c0` FUN_236a_01c0 · depth 1 · 20 B · 5 lines · **untouched**
+- [ ] `236a:0031` inferred_timer_set_divisor · depth 0 · 25 B · 9 lines · **understood** — PIT mode 3 divisor from DS:59AA
+- [ ] `236a:0186` inferred_timer_hook_insert · depth 0 · 36 B · 19 lines · **understood** — first free of 6 slots at CS:0x16..
+- [ ] `236a:01d5` inferred_timer_hook_remove_entry · depth 0 · 44 B · 19 lines · **understood** — clears the matching slot
+- [ ] `236a:0202` inferred_timer_restore · depth 0 · 48 B · 11 lines · **understood** — restores INT 08h and the PIT divisor
+- [x] `236a:004b` inferred_timer_install · depth 1 · 145 B · 47 lines · int 21 · **original-compared** — INT 08h ISR 236a:00DE, PIT divisor DS:59AA=0x4DAE = 60.0011 Hz; up to 6 hooks; chains BIOS every 4th | 60 Hz music tick observed: DOSBox-X OPL capture of the intro matches the real driver run, 20/20 key-ons, max 1 ms over 13.7 s (tools/dro_compare.py)
+- [ ] `236a:0158` inferred_timer_hook_add · depth 1 · 22 B · 5 lines · **understood** — adds far hook (list shared with 236a:016f)
+- [ ] `236a:016f` inferred_timer_hook_add_b · depth 1 · 22 B · 5 lines · **understood** — same list; used for the music tick 234f:0108
+- [ ] `236a:01ab` inferred_timer_hook_remove · depth 1 · 20 B · 5 lines · **understood** — no callers
+- [ ] `236a:01c0` inferred_timer_hook_remove_b · depth 1 · 20 B · 5 lines · **understood** — called by 234f:0111
 
 ### Cluster 238d: 1 functions, 0 understood or later, 0 compared
 
@@ -672,12 +669,12 @@ Current counts: untouched 497, understood 48, emu-compared 51.
 
 - [x] `2524:000e` confirmed_rect_outline · depth 1 · 69 B · 13 lines · **emu-compared** — Unicorn 4000/4000
 
-### Cluster 2529: 4 functions, 0 understood or later, 0 compared
+### Cluster 2529: 4 functions, 4 understood or later, 3 compared
 
-- [ ] `2529:0014` FUN_2529_0014 · depth 0 · 195 B · 69 lines · **untouched**
-- [ ] `2529:011f` FUN_2529_011f · depth 0 · 91 B · 19 lines · **untouched**
-- [ ] `2529:017b` FUN_2529_017b · depth 0 · 18 B · 6 lines · **untouched**
-- [ ] `2529:018e` FUN_2529_018e · depth 0 · 67 B · 32 lines · **untouched**
+- [x] `2529:0014` confirmed_font_draw_string · depth 0 · 195 B · 69 lines · **emu-compared** — NO clipping, flat row table at SS:0; whole 64KB compared, 3000 random + 2 mutated fonts
+- [x] `2529:011f` confirmed_font_set · depth 0 · 91 B · 19 lines · **emu-compared** — set font far ptr + colour; parses .PFN header; patches 2529's own code
+- [ ] `2529:017b` inferred_font_set_spacing · depth 0 · 18 B · 6 lines · **understood** — writes the two advance immediates (space 2, gap 1); no caller anywhere
+- [x] `2529:018e` confirmed_font_string_width · depth 0 · 67 B · 32 lines · **emu-compared** — sum(width+1), width 0 -> 3
 
 ### Cluster 2546: 9 functions, 9 understood or later, 4 compared
 
@@ -935,9 +932,12 @@ Current counts: untouched 497, understood 48, emu-compared 51.
 
 ## Runtime (tier `runtime`)
 
-4 functions set aside as C runtime or library code. They are not ported one by one: mark `replaced` when a ScummVM service covers them or `understood` when the game depends on their exact behaviour.
+7 functions set aside as C runtime or library code. They are not ported one by one: mark `replaced` when a ScummVM service covers them or `understood` when the game depends on their exact behaviour.
 
 - [ ] `1000:010d` inferred_c_exit · 31 B · **understood** — Borland C exit(): flushes, then AH=4Ch int 21h (read from asm)
 - [ ] `1000:0395` inferred_far_ptr_add_long · 14 B · **understood** — Borland runtime helper: far pointer DX:AX += long CX:BX, result normalised (read from asm, exercised by the loader emulation)
 - [ ] `1000:03c2` inferred_far_ptr_sub_long · 14 B · **understood** — far pointer minus long, shares code with 0395
 - [ ] `1000:0531` inferred_long_shr · 30 B · **understood** — unsigned 32-bit shift right by CL (DX:AX)
+- [ ] `1fb1:00e3` inferred_dos_set_drive · 21 B · **understood** — INT 21h AH=0Eh
+- [ ] `1fb1:00f9` inferred_dos_get_cwd · 21 B · **understood** — INT 21h AH=47h drive 0
+- [ ] `1fb1:010f` inferred_dos_chdir · 26 B · **understood** — INT 21h AH=3Bh; AX=1 ok / 0 error

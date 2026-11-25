@@ -1,0 +1,149 @@
+== unpack: comet unpack.cpp (Python port) vs pakdec.py and the original decoder (emu_implode: 778/778 CD + 677/677 floppy identical)
+  CD: type-1 entries identical 778, different 0; type-0 (stored) entries not decoded: 106; 38s
+    comet decoder diagnostics over the real data: {'match reaching before the first output byte (window must be zero-filled)': 1631}
+    sensitivity: with the OTHER legal C++ evaluation order of `readBits(distBits) | (decodeSFValue(tree) << distBits)` (unspecified in C++) 0 of 194 sampled entries still decode
+  floppy: type-1 entries identical 677, different 0; type-0 (stored) entries not decoded: 97; 37s
+    comet decoder diagnostics over the real data: {'match reaching before the first output byte (window must be zero-filled)': 1554}
+    sensitivity: with the OTHER legal C++ evaluation order of `readBits(distBits) | (decodeSFValue(tree) << distBits)` (unspecified in C++) 0 of 169 sampled entries still decode
+== pak: comet PakResourceLoader (reads and discards the first dword X, never the X-4 extension bytes; handles type 0 and 1 only) vs 1ecd:000a (contracts/1ecd_000a.md)
+  CD: 884 entries; first dword X values {0: 884}; entry types {1: 778, 0: 106}
+  floppy: 774 entries; first dword X values {0: 773, 4: 1}; entry types {1: 677, 0: 97}
+  CD .CC4 files by comet CC4ResourceLoader logic (record n = [offset n, offset n+1) or to end of file): {'D.CC4': (11, 'offsets increasing, inside the file'), 'E.CC4': (11, 'offsets increasing, inside the file'), 'I.CC4': (11, 'offsets increasing, inside the file'), 'R00.CC4': (84, 'offsets increasing, inside the file'), 'R01.CC4': (115, 'offsets increasing, inside the file'), 'R02.CC4': (26, 'offsets increasing, inside the file'), 'R03.CC4': (1, 'offsets increasing, inside the file'), 'R04.CC4': (50, 'offsets increasing, inside the file'), 'R05.CC4': (6, 'offsets increasing, inside the file'), 'R06.CC4': (23, 'offsets increasing, inside the file'), 'R07.CC4': (5, 'offsets increasing, inside the file'), 'R08.CC4': (4, 'offsets increasing, inside the file'), 'R09.CC4': (10, 'offsets increasing, inside the file'), 'S.CC4': (11, 'offsets increasing, inside the file'), 'T.CC4': (11, 'offsets increasing, inside the file')}
+    .NAR files present: ['D00.NAR', 'D01.NAR', 'D02.NAR', 'D03.NAR', 'D04.NAR', 'D05.NAR', 'D07.NAR']   (comet NarResourceLoader; the original code that reads them is not read: UNKNOWN)
+  floppy .CC4 files by comet CC4ResourceLoader logic (record n = [offset n, offset n+1) or to end of file): {'R00.CC4': (84, 'offsets increasing, inside the file'), 'R01.CC4': (115, 'offsets increasing, inside the file'), 'R02.CC4': (26, 'offsets increasing, inside the file'), 'R03.CC4': (1, 'offsets increasing, inside the file'), 'R04.CC4': (50, 'offsets increasing, inside the file'), 'R05.CC4': (6, 'offsets increasing, inside the file'), 'R06.CC4': (23, 'offsets increasing, inside the file'), 'R07.CC4': (5, 'offsets increasing, inside the file'), 'R08.CC4': (4, 'offsets increasing, inside the file'), 'S.CC4': (8, 'offsets increasing, inside the file')}
+    .NAR files present: none   (comet NarResourceLoader; the original code that reads them is not read: UNKNOWN)
+== format: comet resource.cpp loaders vs va2.py / va2anim.py (verified on every element: contracts/207c_drawing.md)
+  CD: 615 VA2 files, comet loader gives the same elements/commands/points/flags and the same animation tables as ours in 615; problems: none; 10110 elements, 6220 cels, 23108 frame records compared
+  floppy: 589 VA2 files, comet loader gives the same elements/commands/points/flags and the same animation tables as ours in 589; problems: none; 9459 elements, 5793 cels, 21940 frame records compared
+== tail word: comet reads (width, height) as the 2 bytes BEFORE each element = the previous element's tail word (our contract: "meaning unknown, not read by any draw routine")
+  CD: {'single bitmap elements': 4965, 'tail.low == 8 * bitmap width(16px units)': 322, 'tail.low == 0': 4524, 'other': 119}   examples of "other": [('CARTER2.VA', 24, '0x4', 'bitmap w16', 1), ('CARTER2.VA', 26, '0x4', 'bitmap w16', 1), ('CARTER2.VA', 24, '0x4', 'bitmap w16', 1), ('CARTER2.VA', 26, '0x4', 'bitmap w16', 1)]
+  floppy: {'single bitmap elements': 4638, 'tail.low == 8 * bitmap width(16px units)': 289, 'tail.low == 0': 4230, 'other': 119}   examples of "other": [('CARTER2.VA', 24, '0x4', 'bitmap w16', 1), ('CARTER2.VA', 26, '0x4', 'bitmap w16', 1), ('CARTER2.VA', 24, '0x4', 'bitmap w16', 1), ('CARTER2.VA', 26, '0x4', 'bitmap w16', 1)]
+== prims: primitives, comet (ScummVM Graphics::Surface calls + comet clip) vs the REAL routines 24d5:000a, 24d5:023e, 24ff:002a, 2524:000e, 250a:000d, 1fc3:000a
+  line, both ends on screen, full window         identical  2495  different   505  (mean 6.5 pixels in the different ones)  skipped 0  
+       example ((13, 127, 281, 54, 173), (0, 0, 319, 199), 2)
+       example ((21, 90, 249, 136, 61), (0, 0, 319, 199), 4)
+       example ((164, 188, 230, 197, 234), (0, 0, 319, 199), 6)
+  line, ends anywhere (-40..360), full window    identical  1050  different  1950  (mean 70.4 pixels in the different ones)  skipped 0  
+       example ((112, 143, 313, 216, 164), (0, 0, 319, 199), 11)
+       example ((52, 19, 67, 195, 255), (0, 0, 319, 199), 2)
+       example ((54, 75, -27, -29, 207), (0, 0, 319, 199), 20)
+  line, on screen, random clip window (actors)   identical    68  different  2932  (mean 120.4 pixels in the different ones)  skipped 0  
+       example ((109, 105, 318, 191, 38), (19, 44, 201, 148), 131)
+       example ((179, 189, 62, 47, 219), (162, 110, 169, 170), 140)
+       example ((72, 7, 108, 57, 184), (56, 75, 143, 100), 51)
+  line on screen; comet endpoints sorted by x like 24d5:000a identical  1951  different  1049  (mean 7.2 pixels in the different ones)  skipped 0  <- isolates the rounding/tie-break difference from the endpoint order
+       example ((134, 178, 47, 8, 110), (0, 0, 319, 199), 2)
+       example ((118, 1, 107, 25, 120), (0, 0, 319, 199), 2)
+       example ((199, 49, 95, 43, 180), (0, 0, 319, 199), 4)
+  line horizontal or vertical, on screen         identical  3000  different     0  (mean 0.0 pixels in the different ones)  skipped 0  
+  line exactly 45 degrees, on screen             identical  3000  different     0  (mean 0.0 pixels in the different ones)  skipped 0  
+  line with both ends equal (a single point)     identical  3000  different     0  (mean 0.0 pixels in the different ones)  skipped 0  <- original draws nothing
+  pixel, random clip window                      identical  1486  different  1514  (mean 1.0 pixels in the different ones)  skipped 0  
+       example ((260, 112, 22), (59, 67, 135, 174), 1)
+       example ((218, 1, 17), (96, 28, 210, 186), 1)
+       example ((5, 48, 93), (38, 31, 166, 141), 1)
+  hline x1<=x2, half the cases with a window     identical  1686  different  1314  (mean 115.4 pixels in the different ones)  skipped 0  
+       example ((26, 185, 120, 174), (133, 64, 306, 91), 95)
+       example ((285, 33, 296, 199), (82, 45, 236, 148), 12)
+       example ((255, 165, 322, 249), (82, 162, 192, 177), 65)
+  fill_rect x2>x1,y2>y1 (sorted), full window    identical  2981  different    19  (mean 110.4 pixels in the different ones)  skipped 0  
+       example ((17, 199, 184, 217, 160), (0, 0, 319, 199), 168)
+       example ((16, 113, 16, 194, 133), (0, 0, 319, 199), 82)
+       example ((-16, 75, 181, 75, 164), (0, 0, 319, 199), 182)
+  fill_rect sorted, random clip window           identical   125  different  2875  (mean 8044.6 pixels in the different ones)  skipped 0  
+       example ((153, 124, 243, 166, 114), (21, 49, 23, 106), 3913)
+       example ((-5, 133, 242, 136, 102), (10, 33, 63, 149), 756)
+       example ((70, 13, 312, 97, 7), (66, 3, 278, 35), 15848)
+  fill_rect one pixel wide or tall (x1==x2 or y1==y2) identical     0  different  3000  (mean 10.7 pixels in the different ones)  skipped 0  <- original: nothing drawn (strict > test), comet: a line/pixel
+       example ((103, 96, 106, 96, 35), (0, 0, 319, 199), 4)
+       example ((126, 135, 126, 154, 244), (0, 0, 319, 199), 20)
+       example ((290, 37, 290, 52, 186), (0, 0, 319, 199), 16)
+  rectangle outline, full window                 identical  3000  different     0  (mean 0.0 pixels in the different ones)  skipped 0  
+  polygon fill, random clip window (convex + arbitrary) identical  2954  different     0  (mean 0.0 pixels in the different ones)  skipped 46 {"comet reads uninitialised row ('row covered by one edge table)": 46} (skips: rows the original reads from stale tables are not comparable; comet reads uninitialised stack there)
+== rect: through the real handler 207c:0780 (type 5: corners sorted, fill via 24ff:002a, outline 2524:000e) on a synthetic sprite, vs comet AnimationCommand::draw + CometSurface::drawRectangle
+  degenerate (x1==x2 or y1==y2) no outline   identical    0  different  189  (pixels different in total 1640)
+  degenerate (x1==x2 or y1==y2) with outline identical  147  different    0  (pixels different in total 0)
+  proper no outline                          identical  132  different    0  (pixels different in total 0)
+  proper with outline                        identical  132  different    0  (pixels different in total 0)
+== element: whole elements of REAL sprites drawn by the real 207c:0483 vs comet (AnimationElement::draw with comet's CometSurface), flips 0/0x8000/0x2000/0xA000 as parentFlags; full window
+  {'draws': 13793, 'identical': 11387, 'different': 2406, 'pixels_diff': 416847}
+  by frame flip bits given as parentFlags [different, identical]: {'0x8000': [760, 1796], '0xa000': [828, 1606], '0x0': [400, 4070], '0x2000': [418, 3915]}
+  by set of command types reachable in the element (types: 0 nested, 1 bitmap, 4 polygon, 5 rect, 6 lines, 7 pixels, 10 type-10 bitmap)  [different, identical, pixels differing]:
+    {1             } different   789 identical  7621 pixels 296280
+    {0,1           } different     8 identical  1276 pixels 726
+    {0,4,5,6       } different   578 identical   223 pixels 57182
+    {10            } different     0 identical   461 pixels 0
+    {4,5,6         } different   310 identical   140 pixels 16706
+    {4             } different    46 identical   273 pixels 1244
+    {4,6           } different   149 identical    85 pixels 7571
+    {0,10          } different     0 identical   191 pixels 0
+    {4,5           } different   134 identical    37 pixels 8082
+    {6             } different    17 identical   147 pixels 173
+    {0,4,6         } different   105 identical    48 pixels 13706
+    {1,7           } different     0 identical   130 pixels 0
+    {7             } different     0 identical   116 pixels 0
+    {1,4           } different     2 identical   112 pixels 28
+    {4,5,6,7       } different    93 identical    17 pixels 6421
+    {1,6           } different    11 identical    93 pixels 88
+    {0,1,4         } different     3 identical    79 pixels 14
+    {0,4,5         } different    41 identical    30 pixels 1586
+    {0,1,7         } different     0 identical    46 pixels 0
+    {0,1,6         } different    14 identical    20 pixels 14
+    {1,4,5,6       } different    19 identical    14 pixels 1193
+    {0,1,4,5       } different     0 identical    30 pixels 0
+    {0,1,6,7       } different     4 identical    24 pixels 17
+    {0,1,4,5,6     } different    25 identical     3 pixels 2764
+    {1,6,7         } different     1 identical    27 pixels 1
+    {0,4,6,7       } different    14 identical    13 pixels 805
+    {5             } different     0 identical    24 pixels 0
+    {7,10          } different     0 identical    21 pixels 0
+    {0,4,5,6,7     } different    13 identical     5 pixels 976
+    {0,4           } different     7 identical     8 pixels 73
+    {0,1,5         } different     0 identical    14 pixels 0
+    {1,4,6         } different     1 identical    12 pixels 1
+    {4,5,6,10      } different     6 identical     5 pixels 228
+    {5,6           } different     0 identical     8 pixels 0
+    {0,4,5,6,10    } different     8 identical     0 pixels 625
+    {1,4,6,7       } different     1 identical     7 pixels 1
+    {4,6,7         } different     6 identical     0 pixels 328
+    {1,5           } different     0 identical     6 pixels 0
+    {0,6           } different     0 identical     4 pixels 0
+    {0,1,4,7       } different     0 identical     4 pixels 0
+    {0,4,7         } different     0 identical     4 pixels 0
+    {6,7           } different     0 identical     4 pixels 0
+    {5,6,7         } different     0 identical     4 pixels 0
+    {4,5,7         } different     1 identical     1 pixels 14
+  not compared: {'mirrored bitmap record >= 300 bytes (original overruns a work buffer)': 7456, 'original would draw type 10 off screen: type 10 with the first row off screen': 2395, 'original would draw type 10 off screen: type 10 with the first row off screen,type 10 writing outside the 320x200 screen': 701, 'original would draw type 10 off screen: type 10 writing outside the 320x200 screen': 159, 'empty element': 248, 'comet: polygon row from uninitialised stack': 567, 'original would draw type 10 off screen: type 10 writing outside the 320x200 screen,type 10 with the first row off screen': 227, 'our model raised KeyError': 8, 'comet raised IndexError list index out of range': 2}
+   example different draw ('STUBBS0.VA', 10, '0x8000', (216, 171), 112, '1')
+   example different draw ('STUBBS0.VA', 10, '0xa000', (169, 130), 112, '1')
+   example different draw ('WEST0.VA2', 35, '0x8000', (291, 71), 202, '1')
+   example different draw ('WEST0.VA2', 35, '0xa000', (263, 96), 202, '1')
+   example different draw ('WEST0.VA2', 45, '0x8000', (121, 97), 264, '1')
+== flipdata: where in the REAL data the comet-vs-original mirror rule (original: request = param2.bit7 XOR mirror-X flag, then XOR record flag; comet: (flags | param2) bit 7, then XOR record flag) can matter
+  CD: type-1 commands 9850 (with param2 bit 7: 1887); type-0 commands requesting a mirror 127; of those, X-mirrors whose nested element holds a bitmap with param2 bit 7 (the XOR/OR case): 2; animation records with frame flip bits: 0
+  floppy: type-1 commands 8843 (with param2 bit 7: 1810); type-0 commands requesting a mirror 118; of those, X-mirrors whose nested element holds a bitmap with param2 bit 7 (the XOR/OR case): 1; animation records with frame flip bits: 0
+== bitmaps: run-coded bitmap (type 1) isolated: the original 247b:01d6 via 207c:0856 vs comet drawAnimationCelSprite; background filled with colour 200 so transparency shows
+  {'draws': 1250, 'identical': 1250, 'different': 0}   records seen 5266, records containing colour-0 bytes inside runs: 0 (0 such bytes in total)
+  differing draws by path of the ORIGINAL (hclip = horizontally clipped: colour 0 transparent in the original too; noclip-h = fast path copies zeros): {}
+  not compared: {'mirrored record >= 300 bytes (original work-buffer overrun)': 1122, 'no single-bitmap element for this record in the file': 368}
+== type 10: comet drawAnimationCelRle (all 128 command cases transcribed) vs type10.py (verified 763/763 records + 2,680 fuzz streams against the real 210c:0678)
+  bitmap records (CD + floppy, every type-10 file): identical 1496, different 0, not compared {'record taller than 190 rows': 62}  []
+  (fuzz over random streams: emu_type10 has no reusable stream generator; the real records already reach all fragments they use)
+== interp: comet Screen::drawAnimation mode 1 (InterpolatedAnimationElement build + draw; mulValue = maxInterpolationStep as comet passes it) vs the REAL 1e68:000d + 207c:06ad on all 23 real morph records
+  {'records': 23, 'steps': 224}
+  comet as written: mulValue = maxInterpolationStep (1..): different 55, identical 169, pixels differing in total 226943
+  comet draw with the correct factor (step*256/n): different 49, identical 170, pixels differing in total 8112
+  not compared: {'comet polygon row from uninitialised stack': 5}
+  command pairs in the 23 real records whose colours differ between A and B (the original switches A->B colours at the threshold, comet never does): 9 of 219
+== palette: comet Screen::buildPalette / buildRedPalette / setWhitePalette / setFullPalette vs the REAL 2073:000e, 2004:0415, 1d54:01b4, 2546:01ad (port writes recorded)
+  brightness/fade scale ((b*level)>>8): comet identical to 2073:000e in 352 of 352
+  red tint (level 0..16): comet identical to 2004:0415 in 88 of 748; palettes different 660; differing bytes in total 80287 (by channel R/G/B [80287, 0, 0], largest difference 1); examples (level, byte index, rgb in, original, comet): [(1, 9, b'kko', 106, 107), (2, 9, b'kko', 106, 107), (3, 9, b'kko', 106, 107)]
+  white/flash (level 0..16): comet identical to 1d54:01b4 in 748 of 748 (including the wrap of 256 to 0 at level 16)
+  DAC: the original writes b>>2 (6-bit) to the VGA; ScummVM PaletteManager::setPalette takes comet's 8-bit values unchanged. Difference (comet value - what a VGA monitor shows, after the usual 6->8 bit expansion) histogram over b=0..255: {-3: 16, -2: 32, -1: 48, 0: 64, 1: 48, 2: 32, 3: 16}
+== puzzle clipping during slides: the original (14ce:0295 / 14ce:0072: setClipX(120, 215) for rows, setClipY(60, 156) for columns, both INCLUSIVE, drawing through the real 207c:0483) vs comet puzzleMoveTileRow / puzzleMoveTileColumn (setClipX(120, 215) exclusive; column clip commented out)
+  row slides: 96 animation frames (4 rows x 2 directions x 12 steps), frames that differ 96, differing pixels in total 2400
+  column slides: 96 frames, frames that differ 96, differing pixels in total 52735
+== pacing: the original game tick waits in 168f:0000 until the timer counter at SS:[DS:4320] (= DS:0190, incremented by the INT 08h hook of module 236a) reaches 0x23 / (speed + 8); comet waits 100 ms (50 ms in fast mode) in updateGame
+  initial data: DS:2E12 speed = 8, DS:4320 = 0x190, DS:59AA PIT divisor (file data; only readers found) = 0x4dae -> 60.00 Hz
+  speed -> timer ticks the real 168f:0000 waited (counter value at exit) vs 35 // (speed + 8): 0:4/4, 1:3/3, 2:3/3, 3:3/3, 4:2/2, 5:2/2, 6:2/2, 7:2/2, 8:2/2, 9:2/2, 10:1/1, 11:1/1, 12:1/1, 13:1/1, 14:1/1, 15:1/1
+  at the timer rate in the data (60 Hz if the divisor is as stored): ticks/60 s per game tick -> default speed 8: 2 ticks = 33 ms (30 Hz); comet: 100 ms (10 Hz). All values depend on the PIT divisor, which is not written by any instruction (only read), so 60 Hz is an inference.

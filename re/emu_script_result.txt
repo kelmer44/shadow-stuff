@@ -1,0 +1,6 @@
+script interpreter vs model: identical data segment 2653/2653; skipped 347
+  skip: 283 model: step limit
+  skip: 5 table full
+  skip: 4 verb table overflow (real code writes past it)
+  skip: 52 script starts itself (IP then moves to another segment: not 
+  skip: 3 table 3544 overflow

@@ -1,0 +1,7 @@
+CD     D.CC4: real loader identical to text_cc4 on 2337/2337 strings
+CD     E.CC4: real loader identical to text_cc4 on 2337/2337 strings
+CD     I.CC4: real loader identical to text_cc4 on 2338/2338 strings
+CD     S.CC4: real loader identical to text_cc4 on 2338/2338 strings
+CD     T.CC4: real loader identical to text_cc4 on 2347/2347 strings
+floppy S.CC4: real loader identical to text_cc4 on 3484/3484 strings
+total 15181/15181

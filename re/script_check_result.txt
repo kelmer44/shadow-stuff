@@ -1,0 +1,2 @@
+/Users/gabriel/Desktop/ags/SHADOWCD/SHADOW/R0?.CC4 scripts 1835 parse failures 0 jumps 6895 targets not at an instruction start 0 [] last ops {'end': 1835}
+/Users/gabriel/Desktop/ags/SHADOWCD/MUSEE/R0?.CC4 scripts 94 parse failures 0 jumps 161 targets not at an instruction start 0 [] last ops {'end': 94}
