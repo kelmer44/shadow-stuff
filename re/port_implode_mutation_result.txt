@@ -1,0 +1,23 @@
+== mutant implode_order: distance expression evaluated in the other C++ order (high part before the low bits)
+  cases 1,455: identical 0, different 1,455  (bytes differ: 1455)
+    different: CD:A00.PAK:0  bytes differ (first at 12, 17970 bytes)
+    different: CD:A00.PAK:1  bytes differ (first at 5, 22741 bytes)
+    different: CD:A00.PAK:2  bytes differ (first at 33, 15394 bytes)
+    different: CD:A00.PAK:3  bytes differ (first at 33, 19122 bytes)
+    different: CD:A00.PAK:4  bytes differ (first at 29, 19371 bytes)
+  entries where the decoder wrote past the end of the destination buffer: 1061
+    bytes written past the end (sum): 16788
+  entries where the decoder read past the end of the entry (into the next one): 874
+  entries where stream bytes were left unread: 562
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== mutant implode_minlen: minimum match length 3 in both modes
+  cases 1,455: identical 40, different 1,415  (bytes differ: 1415)
+    different: CD:A00.PAK:0  bytes differ (first at 4, 17602 bytes)
+    different: CD:A00.PAK:1  bytes differ (first at 5, 22619 bytes)
+    different: CD:A00.PAK:2  bytes differ (first at 4, 15532 bytes)
+    different: CD:A00.PAK:3  bytes differ (first at 4, 18785 bytes)
+    different: CD:A00.PAK:4  bytes differ (first at 4, 18832 bytes)
+  entries where the decoder wrote past the end of the destination buffer: 1096
+    bytes written past the end (sum): 14376
+  entries where stream bytes were left unread: 1407
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)

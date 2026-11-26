@@ -1,0 +1,2 @@
+== port H1 implode: engine DecompressImplode::decompress (unpack.cpp, unchanged) vs pakdec.py (proven identical to the game's 23dc:0318 by emu_implode_result.txt), every imploded entry of the CD and floppy PAKs
+  cases 1,455: identical 1,455, different 0

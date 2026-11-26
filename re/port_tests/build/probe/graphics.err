@@ -1,0 +1,21 @@
+In file included from /Users/gabriel/Desktop/source/scummvm-shadow/engines/comet/graphics.cpp:23:
+In file included from /Users/gabriel/Desktop/source/scummvm-shadow/engines/comet/graphics.h:26:
+In file included from /Users/gabriel/Desktop/source/scummvm-shadow/engines/comet/resource.h:29:
+In file included from /Users/gabriel/Desktop/source/scummvm-shadow/common/system.h:37:
+In file included from /Users/gabriel/Desktop/source/scummvm-shadow/graphics/opengl/context.h:25:
+/Users/gabriel/Desktop/source/scummvm-shadow/common/singleton.h:82:8: warning: instantiation of variable 'Common::Singleton<Graphics::CursorManager>::_singleton' required here, but no definition is available [-Wundefined-var-template]
+   82 |                 if (!_singleton)
+      |                      ^
+/Users/gabriel/Desktop/source/scummvm-shadow/engines/comet/graphics.cpp:1042:3: note: in instantiation of member function 'Common::Singleton<Graphics::CursorManager>::instance' requested here
+ 1042 |                 CursorMan.replaceCursor((const byte *)cursor->getPixels(), cursor->w, cursor->h, 0, 0, 0);
+      |                 ^
+/Users/gabriel/Desktop/source/scummvm-shadow/graphics/cursorman.h:323:47: note: expanded from macro 'CursorMan'
+  323 | #define CursorMan       (::Graphics::CursorManager::instance())
+      |                                                     ^
+/Users/gabriel/Desktop/source/scummvm-shadow/common/singleton.h:96:12: note: forward declaration of template entity is here
+   96 |         static T *_singleton;
+      |                   ^
+/Users/gabriel/Desktop/source/scummvm-shadow/common/singleton.h:82:8: note: add an explicit instantiation declaration to suppress this warning if 'Common::Singleton<Graphics::CursorManager>::_singleton' is explicitly instantiated in another translation unit
+   82 |                 if (!_singleton)
+      |                      ^
+1 warning generated.

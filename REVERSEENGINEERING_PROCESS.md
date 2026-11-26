@@ -1061,6 +1061,34 @@ Details: `re/contracts/puzzle_screen.md`, `re/contracts/code_word_display.md`, `
 
 ---
 
+## Step 38: Running the new engine's own code against the original's results (30 Nov)
+
+**Question.** Step 37 gave us a list of 88 things to check or change in the ScummVM engine, and said nothing could count as "checked" until we could actually run the engine's C++ and compare it with the original. Can we do that without editing the engine at all, and does the engine's first routine, the one that unpacks the game's archives, really give the right bytes?
+
+**What we did.** First we found out how much of the engine can be compiled on its own, outside ScummVM's big build. We tried fourteen of its source files one by one. All of them compile untouched, which was a pleasant surprise. Compiling is the easy part, though: the trouble is the next step, where the pieces are joined together. The archive unpacker needs almost nothing from the rest of ScummVM. The drawing code needs a few of ScummVM's graphics libraries and also joins up fine. The files that talk to the game's main object (the screen, scripts, actors, text, music) each ask for dozens of things we would have to fake, so they are left for later. A first dead end: joining against ScummVM's common library alone failed on a missing helper that lives in a neighbouring library, and the library's own error handler quits the whole program, so we gave the test a tiny replacement that turns an engine error into a result we can read.
+
+Then we built the plumbing. A Python script writes a list of cases (which archive entry to unpack) together with the bytes the answer must be, taken from our own decoder that was already shown identical to the game's own code. A small C++ program runs the engine's real unpacker on each case, each in its own process so that a crash counts as a result, and writes what came out. A Python script compares and prints how many are identical and how many differ, like our older result files. Last, the rule from earlier steps: for the test to be trusted it has to notice mistakes, so we made two deliberately wrong copies of the unpacker (in our own test folder, never the engine) and checked that the test fails on them.
+
+**What we learned.** The engine's unpacker, untouched, unpacks **all 1,455** compressed entries of the CD and floppy archives correctly. It reads exactly the bytes of each entry and writes nothing past the end of its buffer. Both wrong copies fail: swapping the order in which the two halves of a distance are read breaks all 1,455 entries (so the old note, "zero of 363 sampled entries decode", now holds for every entry), and a wrong minimum match length breaks nearly all. One subtle point: the C++ language does not say in which order that expression is evaluated, yet this compiler happened to choose the right one at every optimisation level we tried. So the engine works here, but its correctness leans on the compiler, and a two-line rewrite remains a good idea.
+
+**Not certain.**
+- Only one compiler was available, so we cannot say what a different one would do with that expression.
+- Only one routine has been run through the harness; the other 87 entries have not moved. The drawing routines (lines, pixels, rectangles) are ready to be added but were deliberately left for the next step rather than half done.
+- The correct answers come from our Python decoder, trusted because it matched the game's own code on exactly these entries earlier; the game itself was not run again.
+- The files that need the game's main object are still untried, so how hard they will be to test is an estimate.
+
+**What is next.** Add the drawing routines as the second kind of case (they need almost no faking), then the text drawing and the tile-based routines. Making the two-line fix to the unpacker is an engine change and stays on the list.
+
+---
+
+## Step 39: engine moved onto a history-preserving branch (26 Nov 2026)
+**Question.**        the original comet history must be kept, so the engine work cannot sit on the flattened import in `scummvm-shadow` branch `shadow`.
+**What we did.**     in `~/Desktop/source/scummvm-shadow`: `shadow-history` = current `scummvm/master` with all 333 of sev's comet commits replayed on top (authors and dates unchanged, no merges); `shadow-adapt` = that plus one commit removing `engines/comet/idb/*.idb` and `demo_sotc.zip`. The earlier API port (commit 2b68898 on `shadow`) was applied to `shadow-adapt` as an uncommitted working-tree change. The old `shadow` and `legacy/comet` branches are untouched. Nothing pushed. The harness in `re/port_tests/` now reads a durable out-of-tree ScummVM build, `~/Desktop/source/scummvm-shadow-build` (env `SCUMMVM_BUILD`; sources still from the checkout, which it never writes); re-run `run.sh` against it: 1,455/1,455 identical at -O0/-O2/-O3, both wrong variants still fail.
+**What we learned.** a replay of a history that has names differing only by case cannot use a normal cherry-pick on macOS; it was done with git plumbing. The port applies unchanged because both trees hold the same comet sources. An interleaved-by-date log is not possible without rewriting all ScummVM history, so it was not done.
+**Not certain.**     build result is recorded in the session summary; the Spanish floppy md5s are still not in the detection table.
+
+---
+
 ## Template for the next steps
 
 ```
