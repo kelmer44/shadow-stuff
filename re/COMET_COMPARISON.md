@@ -1,3 +1,5 @@
+> **The actionable list is now [`re/PORT_WORKLIST.md`](PORT_WORKLIST.md); this file is the evidence log (one section per step), not a to-do list.**
+
 # comet (sev-, branch `comet`) versus what we verified from the original   (Step 24, 24 Nov 2026)
 
 **Method.** The original was verified first (contracts); comet was read second (`reference/comet-sev`, files fetched from GitHub; `puzzle.cpp` and `screen_34f8.*` come from commit 34f821076). For every "different" row the comet logic was transcribed to Python (`re/tools/comet_model.py`, a **test fixture, not evidence**) and run against the **real routines of SHADOW.EXE in Unicorn** (the oracle) by `re/tools/comet_compare.py`. Raw numbers: `re/comet_compare_result.txt`. Where comet calls a ScummVM library routine (`Surface::drawLine/hLine/fillRect/frameRect`) the transcription is of **current ScummVM master** (what a port links against), not of the 2017 library; the line result depends on that.

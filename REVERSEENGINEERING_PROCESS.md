@@ -1042,6 +1042,25 @@ Details: `re/contracts/puzzle_screen.md`, `re/contracts/code_word_display.md`, `
 
 ---
 
+## Step 37: One list of what the engine still needs (30 Nov)
+
+**Question.** The comparison with the old engine had grown into a log with one section per step, some of them correcting earlier ones, and nobody could say in one place what has to change for the new engine to behave like the original. Can we turn it into a single list we can trust, checked against the code the port really has today?
+
+**What we did.** We read the whole comparison log, the project rules and every technical note it points to, and pulled out every finding that said "different", "missing", "unknown", or that was really a choice for the port (how fast the game runs, what to do with the silent music voices, what to do with saved games, and so on). Where a later step corrected an earlier one, the later one won, and the list says which. Then, for each finding, we opened the port's own source files, found the function that does that job and read it, and gave the finding one of four states: the engine already matches, it needs a change, the code is missing, or we cannot tell yet. Because the port is a newer copy than the files the earlier steps compared, we also compared the two copies file by file. Finally we grouped the findings into batches, gave each a size (small, medium, large), noted what depends on what, and wrote down how each batch will be tested: the engine's routines will be run on the same inputs as our Python models and as the original game in the emulator, without changing the engine itself.
+
+**What we learned.** About three quarters of the 88 entries still need action; most are small. Most of the older files are word for word the same as the ones we measured, so those measurements carry over. The surprise was the other direction: the port does contain all the menus and screens (inventory, journal, map, options, puzzle, saving and loading), which the earlier steps believed were absent and so never compared. Reading them turned up new problems that were not in the log: the map can be opened in scenes where it should not, the options screen cannot change the voice mode and overwrites the text speed with the game speed, one script wait freezes the whole game, and the music speed depends on the sound card's sample rate. The big visible gaps are unchanged: the game runs three times too slow, most cut scenes are drawn over nothing, a few script rules read their numbers wrongly, and some drawing is not pixel exact. The list is in `re/PORT_WORKLIST.md`; its Status column (todo, done, verified) is meant to be updated as work proceeds, and the old comparison file is now only the evidence behind it.
+
+**Not certain.**
+- Nothing was run. Every state comes from reading code plus the measurements we already had; "already matches" means read, not tested.
+- "Unknown" means nobody has compared that routine with the original, not that it is wrong.
+- The sizes are rough, and some entries wait for decisions only the user can make (how fast the menus should be paced, how to treat the original's waiting loops, whether to ask before quitting).
+- The floppy version and the museum disc are still outside what we can check, because the floppy program is packed and unread.
+- The test plan has one part we have not tried yet: building the engine so that a test program can drive it frame by frame.
+
+**What is next.** Build the small test harness, settle the three timing decisions, and start with the batch of safety fixes, which are small and need no decision. Each fix moves its entry to "done" and, once its test passes, to "verified".
+
+---
+
 ## Template for the next steps
 
 ```
