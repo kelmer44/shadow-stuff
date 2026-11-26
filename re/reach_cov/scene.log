@@ -1,0 +1,8 @@
+scenes (RAW + paired VA2) tested: 155
+  T0 copy: identical 155/155
+  T1 bake: identical 155/155
+  T2 list: identical 155/155
+  T3 frame: identical 155/155
+  T3 frames where the foreground pieces visibly change the picture (hide part of an actor): 15
+skipped: 0
+mismatches: 0

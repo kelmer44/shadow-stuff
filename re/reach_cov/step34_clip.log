@@ -1,0 +1,2 @@
+seed 1993: 180/180 identical (whole data segment, far memory, ordered call log); MUT=0
+  coverage: {'calls dismiss_text': 180, 'calls draw_anim': 94, 'calls load_into': 43, 'calls play_once': 21, 'calls quit_confirm': 30, 'frame repeated (state != 0 passed back)': 47, 'palette set at first frame': 50, 'runs': 180, 'w=0': 18, 'w=above': 29, 'w=keep': 42, 'w=neg': 48, 'w=scene': 43}

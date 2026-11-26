@@ -1,0 +1,12 @@
+puzzle screen 14ce:0524: 1500/1500 identical (seed 36), 0 different
+   how the runs ended: {'limit': 21, 'ret': 1479}  return values (AX): {0: 1157, 2: 322}
+   runs that took each branch: {'arrow_key_moved': 644, 'clamp_x_hi': 558, 'clamp_x_lo': 629, 'clamp_y_hi': 478, 'clamp_y_lo': 538, 'enter_or_click': 926, 'esc_or_right': 1157, 'hot_arrow': 1330, 'hot_grid': 539, 'hot_high': 127, 'hot_none': 167, 'idle': 966, 'left_button_arrow': 374, 'right_button': 641, 'slide_col_down': 192, 'slide_col_up': 204, 'slide_row_left': 256, 'slide_row_right': 182, 'solved_seen': 530}
+   present calls from inside the slides had these return addresses: ['0x104', '0x20f', '0x30b', '0x3df']
+puzzle screen 14ce:0524: 1500/1500 identical (seed 37), 0 different
+   how the runs ended: {'limit': 36, 'ret': 1464}  return values (AX): {0: 1161, 2: 303}
+   runs that took each branch: {'arrow_key_moved': 636, 'clamp_x_hi': 632, 'clamp_x_lo': 598, 'clamp_y_hi': 441, 'clamp_y_lo': 550, 'enter_or_click': 962, 'esc_or_right': 1161, 'hot_arrow': 1321, 'hot_grid': 537, 'hot_high': 110, 'hot_none': 201, 'idle': 985, 'left_button_arrow': 382, 'right_button': 641, 'slide_col_down': 212, 'slide_col_up': 209, 'slide_row_left': 249, 'slide_row_right': 200, 'solved_seen': 527}
+   present calls from inside the slides had these return addresses: ['0x104', '0x20f', '0x30b', '0x3df']
+puzzle screen 14ce:0524: 1500/1500 identical (seed 38), 0 different
+   how the runs ended: {'limit': 32, 'ret': 1468}  return values (AX): {0: 1118, 2: 350}
+   runs that took each branch: {'arrow_key_moved': 635, 'clamp_x_hi': 579, 'clamp_x_lo': 581, 'clamp_y_hi': 491, 'clamp_y_lo': 519, 'enter_or_click': 958, 'esc_or_right': 1118, 'hot_arrow': 1335, 'hot_grid': 519, 'hot_high': 112, 'hot_none': 188, 'idle': 964, 'left_button_arrow': 362, 'right_button': 618, 'slide_col_down': 206, 'slide_col_up': 216, 'slide_row_left': 231, 'slide_row_right': 187, 'solved_seen': 567}
+   present calls from inside the slides had these return addresses: ['0x104', '0x20f', '0x30b', '0x3df']

@@ -1,0 +1,14 @@
+screen slide primitives 2004:001b/0059/0096/00dd: 60/60 identical, 0 different, seed 7
+  coverage: {'00dd': 14, '001b': 18, '0096': 16, '0059': 12}
+scroll transition 1b34:0ccd/0d47/0d52: 20/20 identical, 0 different, seed 7
+  coverage: {'0d52': 3, 'ccd-1': 5, 'ccd0': 6, 'ccd5': 3, '0d47': 3}
+depth list insert actors 168f:1f2e: 300/300 identical, 0 different, seed 7
+  coverage: {'inserted': 1864}
+background reload 1b34:1547: 300/300 identical, 0 different, seed 7
+  coverage: {}
+cursor 2282:041b/0485/0650/04ed + 1062:01a1: 300/300 identical, 0 different, seed 7
+  coverage: {'hide': 71, 'ff': 34, 'shape0': 40, 'pixels restored': 37, 'install': 36, 'wrapper': 35, 'show': 35, 'shape': 49}
+zoom effect 2004:0322/02a9/0236: 30/30 identical, 0 different, seed 7
+  coverage: {'0322': 18, '02a9': 9, '0236': 3}
+dissolve transition 2004:0190 (consumer of DS:3D5C): 20/20 identical, 0 different, seed 7
+  coverage: {'bytes changed': 1274883}

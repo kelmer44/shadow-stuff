@@ -1,0 +1,890 @@
+[
+ {
+  "addr": "1042:000a",
+  "lin": 66602,
+  "size": 5,
+  "key": "gap:1042a",
+  "reachable": true,
+  "via": "far pointer in the data at image+1d9c2",
+  "refs_to_it": []
+ },
+ {
+  "addr": "1062:0001",
+  "lin": 67105,
+  "size": 92,
+  "key": "gap:10621",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": [
+   "gap:10621"
+  ]
+ },
+ {
+  "addr": "1129:000f",
+  "lin": 70303,
+  "size": 3,
+  "key": "gap:1129f",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "1149:0006",
+  "lin": 70806,
+  "size": 293,
+  "key": "gap:11496",
+  "reachable": true,
+  "via": "executed inside a verified test (part of a function whose ledger size is too small)",
+  "refs_to_it": []
+ },
+ {
+  "addr": "11ce:0005",
+  "lin": 72933,
+  "size": 122,
+  "key": "gap:11ce5",
+  "reachable": true,
+  "via": "executed inside a verified test (part of a function whose ledger size is too small)",
+  "refs_to_it": [
+   "gap:11ce5"
+  ]
+ },
+ {
+  "addr": "11da:000e",
+  "lin": 73134,
+  "size": 115,
+  "key": "gap:11dae",
+  "reachable": true,
+  "via": "executed inside a verified test (part of a function whose ledger size is too small)",
+  "refs_to_it": [
+   "gap:11dae"
+  ]
+ },
+ {
+  "addr": "11e8:0005",
+  "lin": 73349,
+  "size": 18,
+  "key": "gap:11e85",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "11ea:0009",
+  "lin": 73385,
+  "size": 18,
+  "key": "gap:11ea9",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "11ec:000d",
+  "lin": 73421,
+  "size": 18,
+  "key": "gap:11ecd",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "11ef:0001",
+  "lin": 73457,
+  "size": 57,
+  "key": "gap:11ef1",
+  "reachable": true,
+  "via": "executed inside a verified test (part of a function whose ledger size is too small)",
+  "refs_to_it": [
+   "gap:11dae",
+   "gap:11e85",
+   "gap:11ea9",
+   "gap:11ecd"
+  ]
+ },
+ {
+  "addr": "15ef:0009",
+  "lin": 89849,
+  "size": 52,
+  "key": "gap:15ef9",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "15f2:000d",
+  "lin": 89901,
+  "size": 7,
+  "key": "gap:15f2d",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "15f3:0004",
+  "lin": 89908,
+  "size": 16,
+  "key": "gap:15f34",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "1600:0001",
+  "lin": 90113,
+  "size": 10,
+  "key": "gap:16001",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "1607:0008",
+  "lin": 90232,
+  "size": 53,
+  "key": "gap:16078",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "1613:0002",
+  "lin": 90418,
+  "size": 3,
+  "key": "gap:16132",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "1613:0005",
+  "lin": 90421,
+  "size": 9,
+  "key": "gap:16135",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "1617:000c",
+  "lin": 90492,
+  "size": 13,
+  "key": "gap:1617c",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "1619:0008",
+  "lin": 90520,
+  "size": 2,
+  "key": "gap:16198",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "1758:000e",
+  "lin": 95630,
+  "size": 21,
+  "key": "gap:1758e",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "1886:0003",
+  "lin": 100451,
+  "size": 40,
+  "key": "gap:18863",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": [
+   "gap:18863"
+  ]
+ },
+ {
+  "addr": "1c9b:0003",
+  "lin": 117171,
+  "size": 25,
+  "key": "gap:1c9b3",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "1d46:0007",
+  "lin": 119911,
+  "size": 19,
+  "key": "gap:1d467",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "1d57:000d",
+  "lin": 120189,
+  "size": 49,
+  "key": "gap:1d57d",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "1d6e:0003",
+  "lin": 120547,
+  "size": 17,
+  "key": "gap:1d6e3",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "1db4:0004",
+  "lin": 121668,
+  "size": 16,
+  "key": "gap:1db44",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "1dbc:000d",
+  "lin": 121805,
+  "size": 128,
+  "key": "gap:1dbcd",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "1f8c:0000",
+  "lin": 129216,
+  "size": 63,
+  "key": "gap:1f8c0",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": [
+   "gap:1f8c0"
+  ]
+ },
+ {
+  "addr": "1fb9:000a",
+  "lin": 129946,
+  "size": 21,
+  "key": "gap:1fb9a",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "1fbb:0000",
+  "lin": 129968,
+  "size": 21,
+  "key": "gap:1fbb0",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": [
+   "gap:1fbb0"
+  ]
+ },
+ {
+  "addr": "1fbd:0003",
+  "lin": 130003,
+  "size": 16,
+  "key": "gap:1fbd3",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": [
+   "gap:1fbd3"
+  ]
+ },
+ {
+  "addr": "1fbe:0004",
+  "lin": 130020,
+  "size": 15,
+  "key": "gap:1fbe4",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "2003:000f",
+  "lin": 131135,
+  "size": 9,
+  "key": "gap:2003f",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "2019:0009",
+  "lin": 131481,
+  "size": 33,
+  "key": "gap:20199",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "201b:000a",
+  "lin": 131514,
+  "size": 22,
+  "key": "gap:201ba",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": [
+   "gap:20199"
+  ]
+ },
+ {
+  "addr": "21ee:0007",
+  "lin": 138983,
+  "size": 36,
+  "key": "gap:21ee7",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "2205:000e",
+  "lin": 139358,
+  "size": 12,
+  "key": "gap:2205e",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "2206:000a",
+  "lin": 139370,
+  "size": 79,
+  "key": "gap:2206a",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": [
+   "gap:16135",
+   "gap:2206a"
+  ]
+ },
+ {
+  "addr": "220b:0009",
+  "lin": 139449,
+  "size": 30,
+  "key": "gap:220b9",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": [
+   "gap:2206a"
+  ]
+ },
+ {
+  "addr": "220d:000d",
+  "lin": 139485,
+  "size": 33,
+  "key": "gap:220dd",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": [
+   "gap:2206a",
+   "gap:220dd"
+  ]
+ },
+ {
+  "addr": "220f:000e",
+  "lin": 139518,
+  "size": 37,
+  "key": "gap:220fe",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": [
+   "gap:2206a",
+   "gap:220fe"
+  ]
+ },
+ {
+  "addr": "2212:0003",
+  "lin": 139555,
+  "size": 22,
+  "key": "gap:22123",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": [
+   "gap:2206a",
+   "gap:22123"
+  ]
+ },
+ {
+  "addr": "2213:0009",
+  "lin": 139577,
+  "size": 31,
+  "key": "gap:22139",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": [
+   "gap:2206a",
+   "gap:22139"
+  ]
+ },
+ {
+  "addr": "2215:0008",
+  "lin": 139608,
+  "size": 15,
+  "key": "gap:22158",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": [
+   "gap:2206a",
+   "gap:22158"
+  ]
+ },
+ {
+  "addr": "2218:0005",
+  "lin": 139653,
+  "size": 45,
+  "key": "gap:22185",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "221b:0002",
+  "lin": 139698,
+  "size": 29,
+  "key": "gap:221b2",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": [
+   "gap:22185"
+  ]
+ },
+ {
+  "addr": "221e:0008",
+  "lin": 139752,
+  "size": 44,
+  "key": "gap:221e8",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": [
+   "gap:221e8"
+  ]
+ },
+ {
+  "addr": "2221:0004",
+  "lin": 139796,
+  "size": 49,
+  "key": "gap:22214",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": [
+   "gap:22214"
+  ]
+ },
+ {
+  "addr": "2238:0000",
+  "lin": 140160,
+  "size": 44,
+  "key": "gap:22380",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": [
+   "gap:22380"
+  ]
+ },
+ {
+  "addr": "223a:000c",
+  "lin": 140204,
+  "size": 4,
+  "key": "gap:223ac",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": [
+   "gap:22380"
+  ]
+ },
+ {
+  "addr": "2269:0003",
+  "lin": 140947,
+  "size": 21,
+  "key": "gap:22693",
+  "reachable": true,
+  "via": "executed inside a verified test (part of a function whose ledger size is too small)",
+  "refs_to_it": []
+ },
+ {
+  "addr": "226a:0008",
+  "lin": 140968,
+  "size": 11,
+  "key": "gap:226a8",
+  "reachable": true,
+  "via": "executed inside a verified test (part of a function whose ledger size is too small)",
+  "refs_to_it": [
+   "gap:22693"
+  ]
+ },
+ {
+  "addr": "226d:000d",
+  "lin": 141021,
+  "size": 6,
+  "key": "gap:226dd",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "2312:000b",
+  "lin": 143659,
+  "size": 22,
+  "key": "gap:2312b",
+  "reachable": true,
+  "via": "hook / table target 230e:004b",
+  "refs_to_it": []
+ },
+ {
+  "addr": "2314:0001",
+  "lin": 143681,
+  "size": 21,
+  "key": "gap:23141",
+  "reachable": true,
+  "via": "gap:2312b -> 0x23141",
+  "refs_to_it": [
+   "gap:2312b"
+  ]
+ },
+ {
+  "addr": "235f:0008",
+  "lin": 144888,
+  "size": 9,
+  "key": "gap:235f8",
+  "reachable": true,
+  "via": "hook / table target 234f:0108",
+  "refs_to_it": []
+ },
+ {
+  "addr": "2362:0006",
+  "lin": 144934,
+  "size": 58,
+  "key": "gap:23626",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": [
+   "gap:23626"
+  ]
+ },
+ {
+  "addr": "238f:0003",
+  "lin": 145651,
+  "size": 6,
+  "key": "gap:238f3",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "239d:0002",
+  "lin": 145874,
+  "size": 23,
+  "key": "gap:239d2",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "239e:000a",
+  "lin": 145898,
+  "size": 231,
+  "key": "gap:239ea",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": [
+   "gap:239ea",
+   "gap:23b54"
+  ]
+ },
+ {
+  "addr": "23ad:0001",
+  "lin": 146129,
+  "size": 14,
+  "key": "gap:23ad1",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": [
+   "gap:23b54"
+  ]
+ },
+ {
+  "addr": "23ae:0001",
+  "lin": 146145,
+  "size": 10,
+  "key": "gap:23ae1",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "23ae:000b",
+  "lin": 146155,
+  "size": 5,
+  "key": "gap:23aeb",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": [
+   "gap:23ae1"
+  ]
+ },
+ {
+  "addr": "23af:0005",
+  "lin": 146165,
+  "size": 10,
+  "key": "gap:23af5",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "23af:000f",
+  "lin": 146175,
+  "size": 5,
+  "key": "gap:23aff",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": [
+   "gap:23af5"
+  ]
+ },
+ {
+  "addr": "23b0:0006",
+  "lin": 146182,
+  "size": 10,
+  "key": "gap:23b06",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "23b1:0000",
+  "lin": 146192,
+  "size": 9,
+  "key": "gap:23b10",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": [
+   "gap:23b06"
+  ]
+ },
+ {
+  "addr": "23b2:0005",
+  "lin": 146213,
+  "size": 5,
+  "key": "gap:23b25",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "23b3:0009",
+  "lin": 146233,
+  "size": 5,
+  "key": "gap:23b39",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "23b4:000a",
+  "lin": 146250,
+  "size": 10,
+  "key": "gap:23b4a",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "23b5:0004",
+  "lin": 146260,
+  "size": 57,
+  "key": "gap:23b54",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": [
+   "gap:23b54",
+   "gap:23bdc"
+  ]
+ },
+ {
+  "addr": "23b8:000d",
+  "lin": 146317,
+  "size": 79,
+  "key": "gap:23b8d",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": [
+   "gap:239d2",
+   "gap:23b8d",
+   "gap:23bdc"
+  ]
+ },
+ {
+  "addr": "23bd:000c",
+  "lin": 146396,
+  "size": 69,
+  "key": "gap:23bdc",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": [
+   "gap:23b8d",
+   "gap:23bdc",
+   "gap:23c52"
+  ]
+ },
+ {
+  "addr": "23c5:0002",
+  "lin": 146514,
+  "size": 31,
+  "key": "gap:23c52",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "23db:000f",
+  "lin": 146879,
+  "size": 13,
+  "key": "gap:23dbf",
+  "reachable": true,
+  "via": "executed inside a verified test (part of a function whose ledger size is too small)",
+  "refs_to_it": [
+   "gap:23dbf"
+  ]
+ },
+ {
+  "addr": "2436:0009",
+  "lin": 148329,
+  "size": 3,
+  "key": "gap:24369",
+  "reachable": true,
+  "via": "executed inside a verified test (part of a function whose ledger size is too small)",
+  "refs_to_it": [
+   "23dc:0318"
+  ]
+ },
+ {
+  "addr": "24ff:000a",
+  "lin": 151546,
+  "size": 31,
+  "key": "gap:24ffa",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "2536:0007",
+  "lin": 152423,
+  "size": 2,
+  "key": "gap:25367",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "2536:000f",
+  "lin": 152431,
+  "size": 64,
+  "key": "gap:2536f",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "2551:0007",
+  "lin": 152855,
+  "size": 24,
+  "key": "gap:25517",
+  "reachable": true,
+  "via": "hook / table target 2546:00b7",
+  "refs_to_it": []
+ },
+ {
+  "addr": "2559:000b",
+  "lin": 152987,
+  "size": 75,
+  "key": "gap:2559b",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "2648:0002",
+  "lin": 156802,
+  "size": 20,
+  "key": "gap:26482",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "26df:000f",
+  "lin": 159231,
+  "size": 6,
+  "key": "gap:26dff",
+  "reachable": true,
+  "via": "26b4:01da -> 0x26e01",
+  "refs_to_it": [
+   "26b4:01da"
+  ]
+ },
+ {
+  "addr": "2734:000f",
+  "lin": 160591,
+  "size": 6,
+  "key": "gap:2734f",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": [
+   "26e0:0087"
+  ]
+ },
+ {
+  "addr": "2769:0001",
+  "lin": 161425,
+  "size": 18,
+  "key": "gap:27691",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "2780:000e",
+  "lin": 161806,
+  "size": 2,
+  "key": "gap:2780e",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "278b:000f",
+  "lin": 161983,
+  "size": 13,
+  "key": "gap:278bf",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "279c:0000",
+  "lin": 162240,
+  "size": 45,
+  "key": "gap:279c0",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ },
+ {
+  "addr": "27b5:0000",
+  "lin": 162640,
+  "size": 17,
+  "key": "gap:27b50",
+  "reachable": false,
+  "via": "",
+  "refs_to_it": []
+ }
+]

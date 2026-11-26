@@ -32,3 +32,5 @@ A slide animates 12 steps of 2 pixels (24 px) with `2546:0109` between steps, th
 **Not done:** not observed in DOSBox-X; `14ce:0005`, `14ce:0055`, the sound routine is unread (the tile and finger routines and the rasterisers are now read) (hit test, clip setters and flip are now read: contracts/2546_video.md, 207c_drawing.md); the full loop was not emulated.
 
 **Step 24 measurement:** comet's row slide drops the pixel column x = 215 (96/96 frames), its column slide is unclipped (52,735 px over 96 frames); the original clips x 120..215 and y 60..156 inclusive. See re/COMET_COMPARISON.md row 23.
+
+**Note (30 Nov 2026, Step 36):** the "not done: the full loop was not emulated" line above is superseded. The whole screen 14ce:0524 was run against a model: **contracts/puzzle_screen.md** (flow in detail, win and Esc order, how the result reaches the script, comet differences measured). Correction to the flow above: **the win is noticed at the next input and Esc / right button overrides it with 0**; Enter and a left click over an arrow slide with **no wait for release** afterwards.

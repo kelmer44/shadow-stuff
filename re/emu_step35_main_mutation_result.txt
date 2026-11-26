@@ -1,0 +1,10 @@
+emu_step35_main.py MUT=1: CAUGHT by main 1062:09d4 (15 differ)
+emu_step35_main.py MUT=2: CAUGHT by main 1062:09d4 (59 differ)
+emu_step35_main.py MUT=3: CAUGHT by main 1062:09d4 (184 differ)
+emu_step35_main.py MUT=4: CAUGHT by main 1062:09d4 (46 differ)
+emu_step35_main.py MUT=5: CAUGHT by main 1062:09d4 (19 differ)
+emu_step35_main.py MUT=6: CAUGHT by main 1062:09d4 (46 differ)
+emu_step35_main.py MUT=7: CAUGHT by main 1062:09d4 (274 differ)
+emu_step35_main.py MUT=8: CAUGHT by main 1062:09d4 (104 differ)
+emu_step35_main.py MUT=9: CAUGHT by main 1062:09d4 (105 differ)
+emu_step35_main.py: 9 of 9 wrong models caught

@@ -1,0 +1,28 @@
+# Per-frame effects: sparks, lightning, noise rectangle, energy counter, place caption (Step 35)
+
+Nine routines (plus the random generator they share) that nobody had read, all reached every game tick through `1b34:0003` (end of tick, Step 31) or the tick `168f:23cf`.
+Read fresh (Ghidra + `tools/disasm.py`), run for real in Unicorn (`tools/emu_step35_fx.py`, model `tools/step35_fx_model.py`; whole data segment and ordered log of outside calls compared;
+3 seeds x 1500 runs per routine, all identical, `re/emu_step35_fx_result.txt`; wrong models caught: `re/emu_step35_fx_mutation_result.txt`). Outside calls were logging stand-ins: random `168f:0762` (arguments logged), set colour `250a:00c2`, plot `250a:000d`, line `24d5:000a` (all verified before).
+What each effect *is* (spark rain, lightning, TV noise) is inferred from what it draws; the arithmetic is verified.
+
+| routine | role | behaviour |
+|---|---|---|
+| `238d:0004` | random generator for the lightning (not the script generator `168f:0762`) | 32-bit shift register in DS:59B0 (low) / 59B2 (high): 16 times { v = (high<<1) ^ high; carry = bit 14 of v; low = low<<1 + carry; high = high<<1 + old bit 15 of low }; returns the new low word. State 0 stays 0. |
+| `1d54:02a1(x, y, n, countdown)` | **start the sparks** (script native call 1, `18dd:0447`) | origin DS:5E62 := x, DS:5E64 := y; DS:5E68 := n rows; every row respawned (0243); the spark countdown DS:60AC := countdown (the end-of-tick routine counts it down and stops the sparks at 0). |
+| `1d54:0243(row)` | respawn one spark (row = far pointer to an 8-byte row at DS:5EF2..) | x = random(11) + DS:5E62 - 5; y = random(6) + DS:5E64 - 3; vx (+6) = random(3) - 1; vy (+4) = -(random(7) + 1). Row layout: +0 x, +2 y, +4 vy, +6 vx. |
+| `1d54:02f1` | **sparks** per tick (DS:5E68 rows; called while DS:3D58 == 1 and the counter DS:60AC > 0) | colour 0x37. Per row: remember (x, y); x += vx; y += vy; vy += 1 (gravity); if random(10) + 0x8C < y (the spark has fallen past y ~ 140..149): draw the pixel into the **background buffer** (DS:5E82 far pointer is swapped into DS:59F0 for that one plot, so the dot stays on the picture), respawn the row (0243) and take the old position from DS:5E62/5E64; then with chance 1/2 draw a line from the new position to the old one, else a single pixel at the new position. |
+| `1d54:03ee(x1,y1,x2,y2)` | **lightning bolt** | ten segments k = 1..10 from the previous point to point k of the straight line (x1 + (x2-x1)*k/10, same for y) with jitter: the offset adds random&3 - 2 in each axis; colour = random % 7 + 0x90 (0x90..0x96). The first of four random numbers per segment is computed and thrown away. The product (x2-x1)*k is truncated to 16 bits and then divided signed (the `cwd` before `idiv` throws the high word away). |
+| `1d54:04a4` | lightning per tick | for each of DS:3D42 rows at DS:5EF2 (x1 +0, y1 +2, y2 +4, x2 +6) draw a bolt from (x1, y1) to (x2, y2); then DS:3D42 = 0 (one frame only); then the flash value DS:3D3A += DS:3D3C, bouncing between 0x70 and 0x77 (3D3C := -1 above 0x77, := +1 below 0x70). |
+| `1d54:050d(x1,y1,x2,y2)` | **noise rectangle** (TV static / flicker) | only if x1 < x2 and y1 < y2 (signed); colour 1; (w/2 + h) times: a random point inside the rectangle and with chance 1/2 also its four neighbours (a plus shape). |
+| `1d54:05e6` | noise rectangle from variables | DS:60D8 := 0, then `050d(DS:5E4C, 5E4E, 5E50, 5E52)` (the rectangle set by script op 0x49). |
+| `1d54:0614` | energy-like counter per tick | DS:2E6E <= 0: call the empty function `18dd:1568(0)`; else every 512 ticks (low word of the tick counter DS:2E1A & 0x1FF == 0) and while below 99 add 1. Who reads DS:2E6E is **not known**. |
+| `1d54:0645(rec, n)` | subtract with floor | word at rec+0x1A = max(0, word - n) (signed). Called with an actor record. |
+| `112a:03a1(anim, x, y, frame, file)` | **draw one frame of an animation-table entry** (inventory / screens) | entry = section 2 of the vector file via `168f:055d`; byte +1 = number of records n, 8-byte records from +2 (element word at +0, dx at +4, dy at +6). n <= 1: draw element of record 0 at (x, y). Else frame := frame mod n (repeated byte subtraction), draw the element of record `frame` at (x + sum of dx, y + sum of dy) over records 0..frame (16-bit wrap). Drawing via `207c:0483`. |
+| `112a:005a` | **place / date caption** at the bottom | string table 2, entry 0x24 is "ILLSMOUTH 1910" in all five languages: loaded once (when the story counter is 0) into DS:5DB8, drawn centred ((320 - width) / 2) at y = 180 in colour 7 with a shadow; the story variable DS:3B2A + 2*DS:4278 counts the ticks it has been shown. The tick shows it while that counter < 100 and the variable DS:3B2A + 2*DS:4276 == 1. |
+
+Not covered: the callees' own effects (stand-ins), the pixel result on the screen, who triggers each effect in the scripts (the flags DS:3D58 / 3D42 / 60D8 are set by script operations and by the end-of-tick routine, see `end_of_tick.md`), and the meaning of DS:2E6E.
+
+## Puzzle drawing helpers (same harness; the puzzle screen loop `14ce:0524` itself is still not run)
+- `14ce:0005(x, y, xoff, yoff)` draw one board tile: element = word in the board cell DS:0A34 + 12*x + 2*y (6 x 6 words, inner cells 1..4), drawn with `207c:0483` at ((x-1)*24 + xoff + 0x77, (y-1)*24 + yoff + 0x3C) using the picture far pointer DS:5DF2/5DF4.
+- `14ce:0055` draw the finger: element 0x12 at (DS:5DEE, DS:5DF0).
+- `14ce:04b5` draw the whole field: copy `24cb:000e(DS:5E82/5E84, DS:59F0/59F2)`, frame element 0x11 at (0, 0), the 16 inner tiles (x outer loop 1..4, y inner loop 1..4, offsets 0), then the finger.

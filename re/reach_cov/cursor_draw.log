@@ -1,0 +1,2 @@
+pointer drawing 2282:06e7 / 0530 / 0543: 180/180 identical, 0 different, seed 7
+  coverage: {'after': 50, 'screens changed': 93, 'before': 43, 'seq': 44, 'clipped-width draws': 30, 'clipped-height draws': 35, 'timer': 43}

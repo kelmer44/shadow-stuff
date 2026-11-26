@@ -1,0 +1,7 @@
+  234a:000e box overlap            identical 90/90
+  1cc6:0008 equal flags            identical 90/90
+  168f:10dc direction toward       identical 90/90
+  168f:2031 mouse direction        identical 90/90
+  2004:047e + 168f:0f3a floor line  identical data segment 557/557 (257 real walk areas + 300 random polylines; bytes written per run 319..319)
+  ticks of 168f:120d + 168f:1e9e     identical data segment 90/90 runs of 1..8 ticks (real bumps with sound call: 1); skipped: 0
+  coverage (model events in the compared ticks): {'after:arrived': 129, 'after:axis_switch': 35, 'after:walking': 1082, 'bump:0': 38, 'bump:1': 306, 'bump:2': 17, 'bump:3': 24, 'bump:4': 14, 'bump:5': 13, 'bump:6': 11, 'bump:8': 11, 'collide:actor': 2, 'collide:block': 14, 'collide:edge1': 320, 'collide:edge2': 1, 'collide:exit': 1, 'collide:none': 751, 'move:attempt': 1188, 'move:committed': 850}

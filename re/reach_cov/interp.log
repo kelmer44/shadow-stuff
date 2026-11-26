@@ -1,0 +1,5 @@
+real mode-1 records: 23
+builder bytes identical/different: 322/0;  06ad screens identical/different: 322/0 (drew pixels in 72)
+1b34:0d75 end to end (every counter of every record): screens identical/different 224/0; returned counter right/wrong 224/0
+fuzz 100 random pairs (23 with unequal command counts): builder identical/different 2/0; 06ad screens identical/different 2/0 (drew pixels in 1)
+skipped, by reason: {'model unsupported: type 0/1/10 in an interpolated element (handler reads the merged buffer as a sprite)': 82, 'empty merged element (command count 0): 207c:06ad has no zero-count test and loops 65,536 times into garbage (found by running)': 15, 'a command with more than 49 points: overflows the 200-byte scratch buffers at DS:60EC/61B4 (real code corrupts its own variables)': 1}

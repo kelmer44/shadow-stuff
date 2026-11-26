@@ -1,0 +1,25 @@
+data tables: comet hot-spot rectangles == original DS:0A7C table: True
+data tables: comet non-cheat start board == original DS:09EC start board (inner 4 x 4): True
+6000 scripted runs (seed 36); original = tools/step36_puzzle_model.py, comet = runPuzzle transcribed:
+   3642  identical (end, value, slides, events used)
+   1004  same slides, DIFFERENT returned value
+    863  same result and slides, different number of events used
+    491  different slides performed
+example for: same slides, DIFFERENT returned value
+   events (buttons, key, dirs, x, y): [(0, 0, 0, 110, 146), (0, 28, 0, 110, 146), (0, 0, 0, 110, 146), (0, 1, 0, 110, 146)] 
+   original: ('ret', 0) slides [('row', 4, -1)] events used 4
+   comet   : ('ret', 2) slides [('row', 4, -1)] events used 2
+example for: same result and slides, different number of events used
+   events (buttons, key, dirs, x, y): [(0, 0, 0, 155, 164), (0, 28, 0, 155, 164), (0, 57, 0, 155, 164), (0, 1, 0, 155, 164)] 
+   original: ('ret', 2) slides [('col', 2, 1)] events used 3
+   comet   : ('ret', 2) slides [('col', 2, 1)] events used 2
+example for: different slides performed
+   events (buttons, key, dirs, x, y): [(0, 0, 0, 110, 146), (0, 0, 0, 110, 146), (0, 28, 0, 110, 146), (0, 0, 0, 205, 51), (0, 0, 0, 205, 51), (0, 75, 0, 205, 51), (0, 75, 0, 205, 51), (0, 57, 0, 205, 51)] ...
+   original: ('ret', 2) slides [('row', 4, -1)] events used 3
+   comet   : ('ret', 0) slides [('row', 4, -1), ('row', 1, -1), ('row', 1, -1), ('row', 1, -1), ('row', 1, -1), ('row', 1, -1), ('row', 1, -1), ('row', 2, 1)] events used 25
+6000 scripted runs (seed 37); original = tools/step36_puzzle_model.py, comet = runPuzzle transcribed:
+   3690  identical (end, value, slides, events used)
+   1004  same slides, DIFFERENT returned value
+    833  same result and slides, different number of events used
+    473  different slides performed
+example for: same result and slides, different number of events used

@@ -925,6 +925,123 @@ Details: `re/contracts/script_commands.md` (with the complete table of the 104 c
 
 ---
 
+## Step 34: Cut scenes, choice menus, the speech tick and the background loader (28 Nov)
+
+**Question.** Step 33 left four things that had only been read: the cut-scene player (the "effect clip" that 74 script commands call), the drawing of the menus, the routine that shows speech bubbles tick by tick, and the loader that puts a scene's background on the screen. What does each really do, and can we reproduce the cut scenes picture for picture?
+
+**What we did.**
+- **Cut scenes first.** Found the player from the script command that starts it, read its machine code, and counted every use in the game's scripts (74, in 40 different animation files, all from the per-chapter sprite packs). Wrote a copy of the player's logic in Python and ran the **real** player in the emulator with a script of "key presses", "animation finished" answers and so on, comparing the whole working memory and the list of calls to outside routines over 900 random runs.
+- **Then the pictures.** Wrote our own small cut-scene renderer from the drawing pieces verified in earlier steps, and ran the real player with the real drawing code on **every one of the 74 uses**, catching the picture of each frame the player shows. Each frame had to match our renderer pixel for pixel. Rendered contact sheets of all the clips to look at them with our own eyes.
+- **Menus and speech.** The menu that the scripts open for a choice (a column of speech bubbles, or lettered buttons when the game plays voice only), the keys and the mouse that move the selection, the bubble that follows a speaker every tick, and three small drawing leftovers. Each got a Python copy and ran for real in the emulator against it, thousands of random starting situations.
+- **The loader.** Ran the real background loader over all 155 scene backgrounds, twice each, through a pretend DOS that serves the real game files: it loads the picture, loads the foreground-pieces file that goes with it, draws the pieces onto the picture, and optionally recolours part of it. Checked the resulting pictures, memory use and tables.
+- Made deliberately wrong copies (about 40 in all, one fault each) and checked that every one is noticed.
+
+**What we learned.**
+- **A cut scene is a short vector animation, not a film.** One animation step is drawn per game tick (about 30 a second), at the top-left corner of the screen, over a background that is black (13 uses) or **simply the picture already on the screen** (61 uses): a hand turning a key in a lock, someone taking the bat, a body falling, an octopus. Some steps blend smoothly into the next. The player lets the animation repeat as many times as the script says, and a sound can play at one chosen step. Pressing **Return skips** the whole thing; Esc asks "return to DOS?". At the end the scene's plain background is loaded again.
+- The three-byte "sound records" that Step 33 could not explain are now clear: the first byte of the first record is the sound to load, the second byte of each record is the step at which it plays, and the third byte is read and thrown away. The sound is skipped if the sample volume is zero. Real data has at most one record, so nothing else ever matters.
+- The cut-scene player can also give a clip its **own colours** (a palette stored in the file) and put the game's colours back afterwards. The code is there but **not one of the game's files has such a palette**: dead code.
+- All 74 uses came out **identical, pixel for pixel**, in 2,558 frames. Six frames could not be judged (one drawing in one animation depends on leftover memory from an earlier drawing, so even our best copy cannot say what the original puts there) and four frames of one animation name a picture that does not exist; the original draws nothing there, and so do we.
+- **The choice menu** is a stack of speech bubbles, one per answer, with a highlight colour that bounces up and down; moving with the keys also moves the mouse pointer to the middle of the chosen bubble, and the mouse can pick one directly. In voice-only mode the answers are replaced by lettered buttons and the game plays the voice of the answer you are on. The speech bubble routine has three rules for how long the text stays (text only; text with voice keeps the words up while the voice plays; voice only).
+- **The loader does more than load.** It also builds the list of **blocking rectangles** from the foreground pieces of the scene (any piece with some width stops the walking hero), which is how most obstacles exist; and, in the "black screen" state, it recolours the lightest colour of the background into a gradient over the bottom part. Loading and memory use are clean: no memory is left over.
+- A surprise: when the game draws a mirrored bitmap, it **reverses the bitmap's data in memory** and marks it as mirrored, so later draws give the same picture. The picture never changes, but the loaded file does. An engine that mirrors while drawing gets the same pictures.
+- sev-'s old engine (read afterwards) has the same cut-scene structure but **does not take over the screen for the "keep the screen" background** (it has a to-do there), which is how most clips start; it also has no volume check and no sound yet. Its speech bubble rules match ours.
+
+**Dead ends and slips.**
+- My first copy of the player passed the previous animation state to the drawing routine instead of the current one: found at once because the lists of calls disagreed.
+- Several copies of the menu code failed on the first run because of sign handling in my own Python (a number like minus one was treated as a large positive one). I fixed my copy, not the test.
+- The first loader run showed a "different picture" on every scene: the emulator's drawing window was not set to the full screen like the game does before loading. After setting it, all matched.
+- One scene seemed to load a damaged foreground file; it turned out to be the mirrored-bitmap rewriting above, which I then checked is harmless and stable.
+- One wrong copy of the menu code was first **not** noticed because my tests never made the mouse state take its third value; I widened the tests and it was caught.
+- Ghidra has no function at the start of the player (the one it lists begins in the middle of an instruction), so its name lives in the checklist only.
+
+**Not certain.**
+- The pictures behind a "keep the screen" clip were the scene background in the test; in the real game it is whatever was on screen (actors and pointer too). Timing is from the clock rule of Step 32, not measured in the original. Nothing was seen in the running original.
+- The menu and speech tests used stand-ins for the text drawing (verified in Step 27), so the pixels of a bubble were not checked end to end here; positions, sizes and calls were.
+- What the pointing line (colour 7 line near the hero) is for, what two of its variables mean, and the meaning of the gradient colours are inferred, not proven. The old engine was compared by reading only.
+Details: `re/contracts/clip_player.md`, `re/contracts/menu_speech.md`, `re/contracts/background_loader.md`; results `re/emu_step34_clip_result.txt`, `re/emu_step34_clip_real_result.txt`, `re/emu_step34_menu_result.txt`, `re/emu_step34_loader_result.txt`, `re/emu_step34_mutation_result.txt`; pictures in `re/renders/clips/`; comparison in the Step 34 section of `re/COMET_COMPARISON.md`.
+
+**What is next.** Two small unread leaves remain near this area (the clipped line routine and the screen-present routine), and the screen at the moment a clip starts should be checked in the real game. After that the engine port has everything it needs from the verified parts: take the cut-scene player, the loader and the menus from the contracts, using the game tick as the clock.
+
+---
+
+## Step 35: What is really left? Which unread code can the game reach, and can the port start? (29 Nov)
+
+**Question.** After 34 steps the checklist still showed 220 functions as untouched and 52 more as only read, and the user asked, fairly, whether it makes sense to start the engine port with that many left. Not every function matters: some belong to the compiler's own library, some are never called, and some were already running inside tests of their callers. So: which of those 272 does the game ever reach, which of them are real game logic nobody has checked, and does that block the port?
+
+**What we did.**
+- **Built a reachability checker.** It starts at the program's first instruction and follows every way one piece of code can reach another: ordinary calls, jumps, the tables that choose a routine by number (the script command table, the drawing-shape tables, the keyboard tables, the 20 switch tables), the places where a routine's address is stored as a hook (keyboard, timer, mouse pointer, file errors), and the library's exit vectors. I did not trust the existing list of calls only: the checker reads every instruction of every function itself and the two lists were compared (they agree on all but one connection).
+- **Counted the indirect calls properly.** The notes said 9 functions make an indirect call. A complete scan finds 50 such spots in 34 functions. Each was resolved by reading the table or the stored address it uses; the only ones that call no program code at all are two small pieces of code the C library builds on the stack to issue an interrupt, and the jump to the old BIOS handler at the end of two interrupt routines.
+- **Checked the dead code twice.** A function with no caller was also searched for in the whole file with a raw byte scan (near calls, far calls, stored far addresses) in case it is reached from code Ghidra never listed.
+- **Measured what the old tests already cover.** The test programs behind every earlier result file were run again unchanged, with a recorder that notes which routines of the game actually executed (and which were only replaced by stand-ins, which do not count).
+- **Sorted the 272 and wrote it down** in a new file, `re/REACHABILITY.md`: a plain summary, a table per code segment, a priority list, every indirect call with how it was resolved, and a note for each function in the checklist (only notes and the runtime tag were set, never a status without a test).
+- **Then read and ran the most important unread code, same method as before:** the two small leaves named in Step 34 (the screen-present routine and the clipped line routine), the game tick with the scene-change, chapter-change and animation-step routines, the whole main routine, the effects that run every frame (a spark rain, lightning, a flickering noise rectangle, a small counter, a place-and-date caption, an animation-frame helper), the three drawing helpers of the puzzle screen and the music wrappers behind two script commands. Each was read from the machine code, a Python copy was written, and the real routine was run in the emulator against it on thousands of random situations, comparing the whole data memory (and the screen where there is one) and the exact list of calls to outside routines. Then deliberately wrong copies (about 75 in all, one mistake each) were checked to be caught.
+
+**What we learned.**
+- **Of the 272 functions: 98 are compiler runtime or start-up code, 42 are dead, 41 already ran inside verified tests, 30 were read and run in this step, and 61 are reachable and still unverified.** Of those 61, **56 are start-up, shut-down and hardware glue** (CD-ROM check, expanded memory, timer and music-driver hooks, video mode, the start-up error message box, the file wrappers): the port replaces all of it with ScummVM. **Only 5 are real game logic**: the sliding-puzzle screen's main loop (one function, about 1.4 KB; its board logic was checked in Step 18 and its drawing helpers now too) and the secret code-word display (4 small functions that print "Test OK" after the code word).
+- **The dead code is mostly what it looks like**: a second puzzle-style screen, the "insert the game disc" check, a set of file-wrapper variants, a debug "overflow" printer, and sound-driver leftovers. This confirms an old suspicion that the "no CD" message can never appear.
+- **The tick is now fully pinned down.** Every game tick: count, change chapter or scene if asked, draw the background, handle the click flags, run the player controller and all scripts; **if the "open the main menu" flag is set the tick stops there** (nothing is drawn, the click flags are not cleared) and the main routine runs the menu screen; otherwise it draws exit boxes, steps animations, moves actors, draws the layers, runs the speech / menu / voice ticks depending on the mode, shows the place caption while a story counter is below 100, flips the frame and clears the click flags. The scene change is refused (only the player's y is reset) while the player is walking through an exit.
+- **The main routine** has an intro loop (until a flag; Esc, or chapter 0 scene 0, ends it), then an endless loop with two palette swaps for specific scenes, the puzzle hook (a story variable equal to 1 starts the puzzle and stores its result), key handling, one tick, and the menu wait. The only way out is inside called routines (the quit question).
+- **The pointing line is dotted**: the clipped line routine draws two pixels, skips two, and restarts the pattern at the clipped start. For huge coordinates it can crash the real machine (divide fault) or even loop forever; the game never does that, and the test predicted every such case.
+- **Surprises the tests found in my first readings:** the music "effect start" routine **rewrites its own code** (its third argument becomes the immediate value of a later instruction, which is what the sound driver then receives); the loop in it reads its bit mask once, not on every pass; and the screen-present routine never clears the CPU's direction flag, so it relies on it already being clear. The "place caption" is the text "ILLSMOUTH 1910" in all five languages.
+- **The effects**: the spark routine draws sparks that fall under gravity and, when they pass a height around 140-150, leave a permanent dot in the background picture and respawn; the lightning draws ten jagged segments in a band of seven palette colours and lasts one frame; the noise rectangle sprinkles single pixels and small plus shapes in colour 1. What they are *for* in the story is inferred from what they draw.
+
+**Dead ends and slips.**
+- My first reachability result called 22 drawing routines dead. The table that chooses them has 128 rows, not the 12 I had read, because the routine edits its own instruction; once the whole table was resolved they were all reachable.
+- The first run said the dotted-line test failed 1 time in 3000. The failing case turned out to be my harness: a clip window extending above the screen made the routine read the test's own stack as a table. I changed the test, not the code.
+- A divide fault in the emulator left it in a state where the next fault was silently ignored; the test now starts a fresh emulator after every fault.
+- My first model of the music effect loop re-read the mask every pass; the real code jumps back to the test, not to the load. The comparison showed it at once.
+- I first labelled the start-up error box "intro / title screens" before reading what it draws (a centred text box with a bevelled frame).
+- Two small routines Ghidra never listed (one calls a dead function, one loads a sound bank) are unreferenced: they are also dead.
+
+**Not certain.**
+- All of this is static reading plus emulation. Nothing was observed in the running original. A function marked dead is dead as far as every call, jump, pointer and table in the file can say; code built at run time would not show, and the only such code found is the library's stack thunk.
+- The 41 "ran inside verified tests" functions are covered by the whole-memory comparisons of their callers, not by their own contracts. The tick and main-routine tests use stand-ins for everything they call (all verified earlier, except the start-up routines and the puzzle screen).
+- About 5 KB of the code area has no ledger row at all (tables, a few small routines). Nine entry points inside it that reachable code uses were scanned; the rest was not classified one by one.
+- The meaning of the small counter (an energy-like value that counts up every 512 ticks) and what scripts trigger the spark rain are not known.
+- The old engine (sev-'s comet) was not consulted this step: the new findings (tick order, dotted pointing line, the effects, the music wrapper's self-modifying code) have not been compared with it yet.
+Details: `re/REACHABILITY.md`, `re/contracts/step35_present_and_dotted_line.md`, `step35_effects.md`, `step35_tick_main.md`, `step35_music_wrappers.md`; results `re/emu_step35_*_result.txt` and `emu_step35_*_mutation_result.txt`; tools `reach*.py`, `cov_*.py`, `emu_step35*.py`.
+
+**What is next.** Nothing blocks starting the engine port. Port the verified parts using their contracts and use the game tick order from this step as the frame loop. The remaining real game logic is small: read and run the puzzle screen's main loop (1.4 KB) when the port reaches the puzzle, and the code-word display only if the code word is wanted. Decide for the port the fixed times for the busy-wait loops (key release, retrace) and an event-based replacement for them.
+
+---
+
+## Step 36: The last two game-logic gaps, and what was hiding in the unlisted code (30 Nov)
+
+**Question.** Step 35 left five reachable game-logic functions unverified (the sliding-puzzle screen and the secret code-word text display) and said that about 5 KB of the code had no checklist row at all. Can all of that be closed, so that the engine port starts with no unknown game logic behind it?
+
+**What we did.**
+- **The puzzle screen's main loop.** Read it fresh from the machine code and wrote a Python copy. Then ran the real routine in the emulator, this time with the real helpers inside it (the board slides, the hit test, the drawing helpers, the memory copy) and stand-ins only for the things already verified elsewhere (sound, loading, frame flip, waiting for keys). The mouse, keys and buttons were scripted: random boards, random hot-spot tables, random input sequences, plus "directed" sequences that solve the board with one slide, so the win path is really exercised. Compared after every run: the whole data memory, the exact list of calls to the stand-ins, and the answer returned. A run where the player does nothing never ends in the original; the test stops such runs after a fixed number of frames and counts them openly.
+- **The code-word display.** Found how it is reached (typing seven keys, which spell CTHULHU on a US keyboard) and ran the real text routine against a model: random text strings, every special `%` letter the routine knows (number, hex, string, colour, transparency), clip windows, positions that wrap around, and the real "Test OK" call. The two number-to-text helpers got their own random tests.
+- **Wrong models on purpose.** 37 deliberately wrong copies of the puzzle model and 18 of the text model, one mistake each; every one was caught.
+- **The unlisted code.** Listed every stretch of code that had no checklist row, looked for routines inside each one, and asked for every routine whether anything reachable refers to it (calls, jumps, stored far pointers, tables, hooks), and whether a verified test had already run it. Then wrote a row for each real routine and a classification of every stretch.
+- **Compared with the old engine afterwards.** Its puzzle tables are identical to the original's. Its loop is not: it ends the screen right after the solving slide, the original only at the next key press.
+
+**What we learned.**
+- **The puzzle screen works differently from what the first contract said.** The win is noticed at the next input, not after the slide; Esc or the right button at that moment turns the win into a loss; Enter and a left click slide without waiting for the button to be released (holding it slides again); a player who does nothing keeps the screen forever; the puzzle always starts from the data board. The result goes back to the script as 2 (solved) or 0 (given up) through the main routine.
+- **The code word prints "Test OK" in white on black at the top left of the stored background picture**, through a small general text printer that has number, hex and string codes nothing else in the game uses. All of it matches the model now.
+- **No reachable game-logic function is left unverified.** What is still reachable and unverified is start-up, shut-down and hardware glue that ScummVM replaces.
+- **The unlisted code is mostly not code.** Of the 65 stretches: tables and buffers inside code segments (key and mouse tables, the pointer save-under buffer, the bitmap handler table, zero-filled scratch areas), the tails of functions whose checklist size was too small (their code had in fact already run inside earlier tests), 14 reachable routines that simply had no row (most already verified inside other tests), 55 routines nothing refers to (now listed as dead), and the data segment itself.
+- **Several of my first readings were wrong and the tests said so at once:** the text routine's `%B` takes only one byte of its argument; the "transparent" switch only skips background pixels, not set ones; my first puzzle model waited for the buttons after a slide, the original does not.
+
+**Dead ends and slips.**
+- I first believed the code-word text lands at a garbage place, because the table it uses to find the row looked like part of the compiler's copyright text. It is not: the video start-up fills that table at run time, and the test rig does the same. Lesson: before calling a value garbage, find who writes it.
+- The first comparison with the old engine showed hundreds of "differences" that were my own test: the original reads the mouse position at the top of a frame and the buttons later, so a click was paired with the position of the frame before. I changed the scripts so the cursor rests before a click and after an arrow key moves it.
+- Three of my wrong models turned out to be "equivalent" (the change could not show), and one crashed instead of being caught; I rewrote them so they change something observable.
+- A stretch of "unlisted code" next to a function of size 1 was really that function's body: the checklist sizes come from Ghidra, which sometimes stops early. The test coverage recorded in Step 35 showed these pieces had run, which is how they were told apart from dead code.
+- One text test hit the instruction budget: text far above the clip window makes the real routine draw about 32,000 rows. That case is counted and reported, not compared.
+
+**Not certain.**
+- Nothing was observed in the running original. In the real game the mouse and keys change on interrupts, so the test's one-input-per-frame model is an approximation of timing (not of logic).
+- "Dead" means nothing refers to the code; something built at run time would not show.
+- After a column slide the puzzle leaves the drawing window's bottom edge at 320 instead of 199; whether anything later depends on it was not traced.
+- The 55 dead routines were not read.
+- What a script does with the puzzle's answer is in the script data and was not read here.
+Details: `re/contracts/puzzle_screen.md`, `re/contracts/code_word_display.md`, `re/GAPS.md`, `re/REACHABILITY.md`, `re/COMET_COMPARISON.md` (Step 36), results `re/emu_step36_*_result.txt`, `re/comet_puzzle_compare_result.txt`.
+
+**What is next.** Nothing in the reverse engineering blocks the engine port. Port the puzzle with the original win and Esc order and the slide sound; the code word is optional. The open items are all about observation: the running original (DOSBox-X) has still not been used to confirm timing and the dead-code verdicts.
+
+---
+
 ## Template for the next steps
 
 ```

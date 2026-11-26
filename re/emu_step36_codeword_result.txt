@@ -1,0 +1,24 @@
+text(random) 256f:0091: 2000/2000 identical (seed 36), 0 different
+   coverage (runs): {'%B': 298, '%C': 154, '%D': 154, '%F': 149, '%H': 281, '%I': 455, '%L': 171, '%N': 449, '%S': 163, '%U': 162, '%W': 157, 'budget_exceeded_not_compared': 2, 'drew': 462}
+text(game call, "Test OK") 256f:0091: 200/200 identical (seed 36), 0 different picture bytes touched: first 3210 (row 10, column 10), last 5505
+   coverage (runs): {'drew': 200}
+long_to_text 23ce:0056: 2000/2000 identical (seed 36), 0 different
+   coverage (runs): {'neg': 318, 'pos': 1682}
+int_to_text 23ce:0008: 2000/2000 identical (seed 36), 0 different
+   coverage (runs): {'neg': 357, 'pos': 1643}
+text(random) 256f:0091: 2000/2000 identical (seed 37), 0 different
+   coverage (runs): {'%B': 303, '%C': 166, '%D': 149, '%F': 170, '%H': 308, '%I': 421, '%L': 177, '%N': 429, '%S': 142, '%U': 149, '%W': 152, 'budget_exceeded_not_compared': 1, 'drew': 499}
+text(game call, "Test OK") 256f:0091: 200/200 identical (seed 37), 0 different picture bytes touched: first 3210 (row 10, column 10), last 5505
+   coverage (runs): {'drew': 200}
+long_to_text 23ce:0056: 2000/2000 identical (seed 37), 0 different
+   coverage (runs): {'neg': 304, 'pos': 1696}
+int_to_text 23ce:0008: 2000/2000 identical (seed 37), 0 different
+   coverage (runs): {'neg': 384, 'pos': 1616}
+text(random) 256f:0091: 2000/2000 identical (seed 38), 0 different
+   coverage (runs): {'%B': 327, '%C': 178, '%D': 163, '%F': 177, '%H': 309, '%I': 443, '%L': 167, '%N': 442, '%S': 160, '%U': 153, '%W': 162, 'budget_exceeded_not_compared': 2, 'drew': 474}
+text(game call, "Test OK") 256f:0091: 200/200 identical (seed 38), 0 different picture bytes touched: first 3210 (row 10, column 10), last 5505
+   coverage (runs): {'drew': 200}
+long_to_text 23ce:0056: 2000/2000 identical (seed 38), 0 different
+   coverage (runs): {'neg': 303, 'pos': 1697}
+int_to_text 23ce:0008: 2000/2000 identical (seed 38), 0 different
+   coverage (runs): {'neg': 363, 'pos': 1637}

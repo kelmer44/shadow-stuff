@@ -1,0 +1,62 @@
+op 01              60/60 identical (seed 33)   outcomes {'fell': 60}
+op 04              60/60 identical (seed 33)   outcomes {'yielded/other': 25, 'fell': 35}
+op 05              60/60 identical (seed 33)   outcomes {'yielded/other': 36, 'fell': 24}
+op 07              60/60 identical (seed 33)   outcomes {'fell': 60}
+op 0E              60/60 identical (seed 33)   outcomes {'fell': 44, 'jumped': 16}
+op 0F              60/60 identical (seed 33)   outcomes {'fell': 29, 'yielded/other': 31}
+op 10              60/60 identical (seed 33)   outcomes {'yielded/other': 30, 'fell': 30}
+op 11              60/60 identical (seed 33)   outcomes {'yielded/other': 32, 'fell': 28}
+op 12              60/60 identical (seed 33)   outcomes {'fell': 60}
+op 14              60/60 identical (seed 33)   outcomes {'fell': 60}
+op 16              60/60 identical (seed 33)   outcomes {'fell': 60}
+op 1E              60/60 identical (seed 33)   outcomes {'yielded/other': 60}
+op 24              60/60 identical (seed 33)   outcomes {'yielded/other': 22, 'fell': 38}
+op 25              60/60 identical (seed 33)   outcomes {'fell': 60}
+op 26              60/60 identical (seed 33)   outcomes {'fell': 60}
+op 27              60/60 identical (seed 33)   outcomes {'fell': 56, 'yielded/other': 4}
+op 28              60/60 identical (seed 33)   outcomes {'yielded/other': 23, 'fell': 37}
+op 29              60/60 identical (seed 33)   outcomes {'fell': 60}
+op 2D              60/60 identical (seed 33)   outcomes {'fell': 60}
+op 2E              60/60 identical (seed 33)   outcomes {'fell': 60}
+op 30              60/60 identical (seed 33)   outcomes {'fell': 60}
+op 32              60/60 identical (seed 33)   outcomes {'fell': 60}
+op 33              60/60 identical (seed 33)   outcomes {'fell': 60}
+op 34              60/60 identical (seed 33)   outcomes {'fell': 60}
+op 35              60/60 identical (seed 33)   outcomes {'yielded/other': 60}
+op 36              60/60 identical (seed 33)   outcomes {'fell': 60}
+op 3A              60/60 identical (seed 33)   outcomes {'fell': 60}
+op 3E              60/60 identical (seed 33)   outcomes {'jumped': 37, 'fell': 23}
+op 3F              60/60 identical (seed 33)   outcomes {'jumped': 36, 'fell': 24}
+op 41              60/60 identical (seed 33)   outcomes {'jumped': 36, 'fell': 24}
+op 42              60/60 identical (seed 33)   outcomes {'jumped': 41, 'fell': 19}
+op 49              60/60 identical (seed 33)   outcomes {'fell': 60}
+op 4C              60/60 identical (seed 33)   outcomes {'yielded/other': 60}
+op 4D              60/60 identical (seed 33)   outcomes {'fell': 60}
+op 4E              60/60 identical (seed 33)   outcomes {'fell': 60}
+op 4F              60/60 identical (seed 33)   outcomes {'fell': 60}
+op 51              60/60 identical (seed 33)   outcomes {'fell': 60}
+op 52              60/60 identical (seed 33)   outcomes {'yielded/other': 60}
+op 56              60/60 identical (seed 33)   outcomes {'fell': 60}
+op 57              60/60 identical (seed 33)   outcomes {'yielded/other': 60}
+op 58              60/60 identical (seed 33)   outcomes {'fell': 60}
+op 59              60/60 identical (seed 33)   outcomes {'yielded/other': 60}
+op 5A              60/60 identical (seed 33)   outcomes {'fell': 60}
+op 5B              60/60 identical (seed 33)   outcomes {'fell': 60}
+op 5D              60/60 identical (seed 33)   outcomes {'fell': 60}
+op 5E              60/60 identical (seed 33)   outcomes {'fell': 60}
+op 5F              60/60 identical (seed 33)   outcomes {'fell': 60}
+op 60              60/60 identical (seed 33)   outcomes {'fell': 60}
+op 61              60/60 identical (seed 33)   outcomes {'fell': 35, 'jumped': 25}
+op 63              60/60 identical (seed 33)   outcomes {'fell': 60}
+op 64              60/60 identical (seed 33)   outcomes {'fell': 60}
+op 65              60/60 identical (seed 33)   outcomes {'fell': 60}
+op 66              60/60 identical (seed 33)   outcomes {'fell': 60}
+hang 00            3/3 identical (seed 33)
+hang 0B            3/3 identical (seed 33)
+hang 0C            3/3 identical (seed 33)
+hang 0D            3/3 identical (seed 33)
+hang 18            3/3 identical (seed 33)
+hang 31            3/3 identical (seed 33)
+hang 4B            3/3 identical (seed 33)
+hang 67            3/3 identical (seed 33)
+waits (prelude)    60/60 identical (seed 33)

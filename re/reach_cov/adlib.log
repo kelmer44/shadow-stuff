@@ -1,0 +1,2 @@
+is-playing query (-1:-1 when stopped, otherwise a note count): 24 ok / 0 bad
+songs 24: event streams once 24 ok / 0 bad; loop mode 24 ok / 0 bad; note->A0/B0 registers (voices 0-5) 24 ok / 0 bad (2682 notes checked); instrument registers 24 ok / 0 bad (106 instrument events checked); skipped []

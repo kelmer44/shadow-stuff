@@ -1,0 +1,12 @@
+emu_step35_tick.py MUT=1: CAUGHT by step all anims 168f:1438 (600 differ)
+emu_step35_tick.py MUT=2: CAUGHT by chapter change 168f:1849 (150 differ)
+emu_step35_tick.py MUT=3: CAUGHT by scene change 168f:179a (16 differ)
+emu_step35_tick.py MUT=4: CAUGHT by scene change 168f:179a (480 differ)
+emu_step35_tick.py MUT=5: CAUGHT by scene change 168f:179a (480 differ)
+emu_step35_tick.py MUT=6: CAUGHT by game tick 168f:23cf (3 differ)
+emu_step35_tick.py MUT=7: CAUGHT by game tick 168f:23cf (151 differ)
+emu_step35_tick.py MUT=8: CAUGHT by chapter digits 168f:0c0b (124 differ); set chapter files 168f:0cb3 (124 differ)
+emu_step35_tick.py MUT=9: CAUGHT by chapter digits 168f:0c0b (489 differ); set chapter files 168f:0cb3 (489 differ)
+emu_step35_tick.py MUT=10: CAUGHT by set chapter files 168f:0cb3 (600 differ)
+emu_step35_tick.py MUT=11: CAUGHT by clear story tables 168f:09a9 (600 differ)
+emu_step35_tick.py: 11 of 11 wrong models caught

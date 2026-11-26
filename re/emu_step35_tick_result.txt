@@ -1,0 +1,48 @@
+game tick 168f:23cf: 3000/3000 identical (seed 35), 0 different
+   runs in which each outside call happened: {'chapter_change': 1195, 'copy_background': 3000, 'depth_insert': 1505, 'depth_seed': 1505, 'draw_layers': 1505, 'energy': 1505, 'exit_boxes': 1505, 'frame_flip': 1505, 'hint': 133, 'housekeeping': 324, 'hover': 1505, 'look_hotspot': 1477, 'menu_update': 289, 'move_actors': 1505, 'player_controller': 3000, 'run_scripts': 3000, 'scene_change': 1434, 'speech_tick': 449, 'step_anims': 1505, 'take_hotspot': 1524, 'voice_tick': 595}
+scene change 168f:179a: 3000/3000 identical (seed 35), 0 different
+   runs in which each outside call happened: {'actor_stop': 2403, 'cursor': 3000, 'find_entry_exit': 2403, 'free_slots_if_set': 2403, 'load_scene_script': 2403}
+chapter change 168f:1849: 3000/3000 identical (seed 35), 0 different
+   runs in which each outside call happened: {'free_slots_vector': 2293, 'scene_change': 2293, 'set_chapter_files': 2293, 'slots_free_unused': 2293}
+step all anims 168f:1438: 3000/3000 identical (seed 35), 0 different
+   runs in which each outside call happened: {'actor_step_anim': 2996, 'portrait_step': 3000}
+chapter digits 168f:0c0b: 3000/3000 identical (seed 35), 0 different
+   runs in which each outside call happened: {}
+set chapter files 168f:0cb3: 3000/3000 identical (seed 35), 0 different
+   runs in which each outside call happened: {}
+clear story tables 168f:09a9: 3000/3000 identical (seed 35), 0 different
+   runs in which each outside call happened: {'memset': 3000}
+dismiss text 168f:1f9f: 3000/3000 identical (seed 35), 0 different
+   runs in which each outside call happened: {'voice_stop': 3000}
+game tick 168f:23cf: 3000/3000 identical (seed 36), 0 different
+   runs in which each outside call happened: {'chapter_change': 1232, 'copy_background': 3000, 'depth_insert': 1541, 'depth_seed': 1541, 'draw_layers': 1541, 'energy': 1541, 'exit_boxes': 1541, 'frame_flip': 1541, 'hint': 131, 'housekeeping': 314, 'hover': 1541, 'look_hotspot': 1470, 'menu_update': 311, 'move_actors': 1541, 'player_controller': 3000, 'run_scripts': 3000, 'scene_change': 1460, 'speech_tick': 451, 'step_anims': 1541, 'take_hotspot': 1502, 'voice_tick': 611}
+scene change 168f:179a: 3000/3000 identical (seed 36), 0 different
+   runs in which each outside call happened: {'actor_stop': 2378, 'cursor': 3000, 'find_entry_exit': 2378, 'free_slots_if_set': 2378, 'load_scene_script': 2378}
+chapter change 168f:1849: 3000/3000 identical (seed 36), 0 different
+   runs in which each outside call happened: {'free_slots_vector': 2350, 'scene_change': 2350, 'set_chapter_files': 2350, 'slots_free_unused': 2350}
+step all anims 168f:1438: 3000/3000 identical (seed 36), 0 different
+   runs in which each outside call happened: {'actor_step_anim': 2998, 'portrait_step': 3000}
+chapter digits 168f:0c0b: 3000/3000 identical (seed 36), 0 different
+   runs in which each outside call happened: {}
+set chapter files 168f:0cb3: 3000/3000 identical (seed 36), 0 different
+   runs in which each outside call happened: {}
+clear story tables 168f:09a9: 3000/3000 identical (seed 36), 0 different
+   runs in which each outside call happened: {'memset': 3000}
+dismiss text 168f:1f9f: 3000/3000 identical (seed 36), 0 different
+   runs in which each outside call happened: {'voice_stop': 3000}
+game tick 168f:23cf: 3000/3000 identical (seed 37), 0 different
+   runs in which each outside call happened: {'chapter_change': 1208, 'copy_background': 3000, 'depth_insert': 1482, 'depth_seed': 1482, 'draw_layers': 1482, 'energy': 1482, 'exit_boxes': 1482, 'frame_flip': 1482, 'hint': 108, 'housekeeping': 287, 'hover': 1482, 'look_hotspot': 1491, 'menu_update': 289, 'move_actors': 1482, 'player_controller': 3000, 'run_scripts': 3000, 'scene_change': 1516, 'speech_tick': 439, 'step_anims': 1482, 'take_hotspot': 1449, 'voice_tick': 600}
+scene change 168f:179a: 3000/3000 identical (seed 37), 0 different
+   runs in which each outside call happened: {'actor_stop': 2381, 'cursor': 3000, 'find_entry_exit': 2381, 'free_slots_if_set': 2381, 'load_scene_script': 2381}
+chapter change 168f:1849: 3000/3000 identical (seed 37), 0 different
+   runs in which each outside call happened: {'free_slots_vector': 2314, 'scene_change': 2314, 'set_chapter_files': 2314, 'slots_free_unused': 2314}
+step all anims 168f:1438: 3000/3000 identical (seed 37), 0 different
+   runs in which each outside call happened: {'actor_step_anim': 2999, 'portrait_step': 3000}
+chapter digits 168f:0c0b: 3000/3000 identical (seed 37), 0 different
+   runs in which each outside call happened: {}
+set chapter files 168f:0cb3: 3000/3000 identical (seed 37), 0 different
+   runs in which each outside call happened: {}
+clear story tables 168f:09a9: 3000/3000 identical (seed 37), 0 different
+   runs in which each outside call happened: {'memset': 3000}
+dismiss text 168f:1f9f: 3000/3000 identical (seed 37), 0 different
+   runs in which each outside call happened: {'voice_stop': 3000}

@@ -1,0 +1,4 @@
+script interpreter vs model: identical data segment 130/130; skipped 20
+  skip: 18 model: step limit
+  skip: 1 table full
+  skip: 1 verb table overflow (real code writes past it)

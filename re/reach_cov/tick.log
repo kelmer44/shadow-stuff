@@ -1,0 +1,2 @@
+end of tick 1b34:0003: 120/120 identical, 0 different, seed 7
+  outside calls seen: {'f1d54_02f1': 34, 'f1d54_04a4': 86, 'f1d54_05e6': 89, 'cursor': 156, 'dissolve': 17, 'pacing': 120, 'present': 57, 'f1b34_10b9': 92, 'zoom4': 10, 'fade_in': 18, 'zoom2': 9, 'fade_out': 13, 'memmove': 31, 'clear_work': 12, 'set_palette': 14, 'zoom3': 11}

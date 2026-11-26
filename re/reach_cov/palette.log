@@ -1,0 +1,28 @@
+real palette code in Unicorn, port writes recorded with UC_HOOK_INSN (OUT/IN)
+  2546:01ad set_dac (>>2, start, count)          cases    90  identical    90  different 0  not compared 0
+  1d54:0674 set_palette (start 0, 256 colours)   cases    22  identical    22  different 0  not compared 0
+     CTU.PAL max byte 255 (0..255 file range; DAC gets 63, 6-bit max 63), 3C9 writes 768
+     FLASHBAK.PAL max byte 255 (0..255 file range; DAC gets 63, 6-bit max 63), 3C9 writes 768
+     CDINTRO.PAL max byte 255 (0..255 file range; DAC gets 63, 6-bit max 63), 3C9 writes 768
+     PALI0.PAL max byte 255 (0..255 file range; DAC gets 63, 6-bit max 63), 3C9 writes 768
+  real CTU/FLASHBAK/CDINTRO/PALI0 through 1d54:0674 cases     4  identical     4  different 0  not compared 0
+  2073:000e scale_palette ((b*level)>>8)         cases    90  identical    90  different 0  not compared 0
+     note: level 255 gives b*255>>8, so full brightness (0xFF) is NOT an exact copy: 255 -> 254
+  2073:0087 wait_vretrace (reads of port 3DA)    cases    45  identical    45  different 0  not compared 0
+  18dd:0a12 fade_group (scale, vretrace, DAC)    cases    90  identical    90  different 0  not compared 0
+     note: groups 0..15 only: for group >= 16 the DAC start index is cut to one byte (AL), not exercised
+  fade_in 18dd:0942 (levels 0..255 by DS:6096; DS:6084 -> 0, DS:3D2E) cases     7  identical     7  different 0  not compared 0
+     note: no vertical-retrace wait inside the loop (3DA is never read): each step is as fast as the CPU can write 768 DAC bytes
+  fade_out 18dd:0a75 (levels 0..255 by DS:6096; DS:6084 -> 0, DS:3D2E) cases     7  identical     7  different 0  not compared 0
+     note: no vertical-retrace wait inside the loop (3DA is never read): each step is as fast as the CPU can write 768 DAC bytes
+  2004:0415 tint (level 0..16)                   cases    90  identical    90  different 0  not compared 0
+     note: red moves to (R+G+B+100)/4 by level/16; green and blue fade to black by (16-level)/16
+  1d54:0211 tint_and_set (stores level in DS:2E2C) cases     3  identical     3  different 0  not compared 0
+  1d54:01b4 flash (b + ((256-b)/16)*level, level 0..16) cases    90  identical    90  different 0  not compared 0
+     note: at level 16 every byte that is a multiple of 16 (0, 16, ... 240) becomes 256 and wraps to 0; other values reach 241..255 only; see contracts/palette.md
+  dead code: 2546:0186 (AND 3F, 6-bit table) matches model: True;  2546:01f5 (12-bit 0x0RGB words) matches model: True
+  dead code: 2546:01da writes ports [('0x3c8', 3), ('0x2c9', 10), ('0x2c9', 20), ('0x2c9', 30)]  (first 3C8 is right, then port 0x2C9, **not 0x3C9**: a typo in a routine nobody calls)
+  dead code: 2073:0041 (REP OUTSB, 6-bit table): hook saw 13 writes (expected 1 + 12; OUTSB through the hook works)
+  dead code: 2073:0061 (>>2 in place on 256 colours) matches model: True
+  byte scan for `call far` immediates to the dead routines: {'2546:0186': 0, '2546:01f5': 0, '2546:01da': 0, '2073:0041': 0, '2073:0061': 0} (0 everywhere = no direct caller; pointers in tables not excluded)
+TOTAL DIFFERENCES: 0

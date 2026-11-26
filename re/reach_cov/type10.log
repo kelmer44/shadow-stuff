@@ -1,0 +1,2 @@
+{'files': 57, 'records': 763, 'identical': 763, 'different': 0, 'model_error': 0, 'skipped_big': 31}
+fuzz: 2680 identical, 0 different, 320 streams the model rejects (row beyond 199 or no explicit first row); fragment families exercised: 26 of 26

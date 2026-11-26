@@ -1,0 +1,6 @@
+emu_step35_snd.py MUT=1: CAUGHT by music play 1d54:006e (300 differ)
+emu_step35_snd.py MUT=2: CAUGHT by music play 1d54:006e (39 differ)
+emu_step35_snd.py MUT=3: CAUGHT by music jingle 1d54:0103 (300 differ)
+emu_step35_snd.py MUT=4: CAUGHT by sfx start 234f:0061 (184 differ)
+emu_step35_snd.py MUT=5: CAUGHT by sfx start 234f:0061 (184 differ)
+emu_step35_snd.py: 5 of 5 wrong models caught

@@ -1,0 +1,11 @@
+  168f:0fd9 actor init             identical 300/300   (real code raised/skipped: 0)
+  168f:12f1 portrait + pacing      identical 300/300   (real code raised/skipped: 0)
+  1c9c:004b reach box              identical 300/300   (real code raised/skipped: 0)
+  1cc6:0572 hot-spot hit           identical 300/300   (real code raised/skipped: 0)
+  1c9c:0130 hover                  identical 300/300   (real code raised/skipped: 0)
+  1c9c:029b hover+text             identical 300/300   (real code raised/skipped: 0)
+  1c9c:01f5 take                   identical 300/300   (real code raised/skipped: 0)
+  1c9c:000c show name text         identical 300/300   (real code raised/skipped: 0)
+  168f:1559 player placement       identical 300/300   (real code raised/skipped: 0)
+coverage: {'1559: arrival dir 1': 156, '1559: arrival dir 2': 50, '1559: arrival dir 3': 46, '1559: arrival dir 4': 48, '1559: center of an exit': 161, '1559: default spot (0xA0,0xBE)': 139, 'hit': 124, 'hover: hot spot found': 137, 'hover: nothing / locked': 163, 'miss': 176, 'portrait: held': 84, 'portrait: new mouth anim': 104, 'portrait: wrapped': 66, 'take: log 0': 126, 'take: log 2': 174}
+skips: {}

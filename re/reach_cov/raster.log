@@ -1,0 +1,7 @@
+  plot       identical 60/60   (cases that drew something: 17, pixels compared in total: 17)
+  hline      identical 60/60   (cases that drew something: 17, pixels compared in total: 2026)
+  fill_rect  identical 60/60   (cases that drew something: 10, pixels compared in total: 104527)
+  line       identical 60/60   (cases that drew something: 30, pixels compared in total: 2823)
+  outline    identical 60/60   (cases that drew something: 33, pixels compared in total: 9847)
+  polygon (convex) identical 60/60  (drew something in 25; skipped 0 where the model sees uncovered rows)
+  polygon (arbitrary) identical 59/59  (drew something in 51; skipped 1 where the model sees uncovered rows)

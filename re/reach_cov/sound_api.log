@@ -1,0 +1,17 @@
+ok   234f:0005(7,3,0x2000) -> INT F0 AH=0Ah CX=7 SI=3 DX=0x2000, returns the driver DX:AX
+ok   234f:0005 with no driver: no INT, returns DX:AX = FFFF:FFFF
+ok   234f:0033(5,6,0x100) -> INT F0 AH=0Ch (SFX-track command, same register layout)
+ok   234f:019a(_, off, seg) -> INT F0 AH=6 (ES:SI = song, DX = seg) then AH=4
+ok   234f:0170(_, off, seg) -> INT F0 AH=8 (load SFX bank), stores the far pointer in CS:[1..4]
+ok   1d54:000f(90) set music volume -> INT F0 AH=0Ah CX=90 SI=0 DX=0x2000; DS:2E0E = 90
+ok   1d54:002c() stop music -> INT F0 AH=0Ah CX=0 SI=0 DX=0x40
+ok   1fb1:0036(off, seg) play sample once -> INT F1 AH=6 CX=1 ES:SI = sample
+ok   1fb1:0052(off, seg, n) play sample n times -> INT F1 AH=6 CX=n
+ok   1fb1:006e() driver off (detach, at exit) -> INT F1 AH=04
+ok   1fb1:006e() with no sample driver: no INT, returns AX=0
+ok   1fb1:007c() stop the sample -> INT F1 AH=08
+ok   1fb1:007c() with no sample driver: no INT, returns AX=0
+ok   1fb1:00b5() is a sample playing? (returns the driver AX) -> INT F1 AH=0E
+ok   1fb1:00b5() with no sample driver: no INT, returns AX=0
+ok   1fb1:0036 with no sample driver: no INT, AX=0
+0 failure(s)

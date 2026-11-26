@@ -1,0 +1,66 @@
+rng 238d:0004: 1500/1500 identical (seed 35), 0 different
+   coverage: {'rng zero state': 403}
+spark respawn 1d54:0243: 1500/1500 identical (seed 35), 0 different
+sparks 1d54:02f1: 1500/1500 identical (seed 35), 0 different
+   coverage: {'respawns': 0, 'lines': 2599, 'spark plots': 5603, 'respawn calls (4 randoms)': 2972}
+lightning 1d54:03ee: 1500/1500 identical (seed 35), 0 different
+lightning tick 1d54:04a4: 1500/1500 identical (seed 35), 0 different
+   coverage: {'rows': 3046}
+noise rect 1d54:050d: 1500/1500 identical (seed 35), 0 different
+   coverage: {'drawn': 1205, 'refused': 295}
+noise rect vars 1d54:05e6: 1500/1500 identical (seed 35), 0 different
+energy 1d54:0614: 1500/1500 identical (seed 35), 0 different
+   coverage: {'incremented': 272, 'empty-call': 473}
+clamped sub 1d54:0645: 1500/1500 identical (seed 35), 0 different
+   coverage: {'floored': 790}
+hint text 112a:005a: 1500/1500 identical (seed 35), 0 different
+   coverage: {'text loaded': 748}
+sparks start 1d54:02a1: 1500/1500 identical (seed 35), 0 different
+animation frame 112a:03a1: 1500/1500 identical (seed 35), 0 different
+puzzle draw tile 14ce:0005: 1500/1500 identical (seed 35), 0 different
+puzzle finger 14ce:0055: 1500/1500 identical (seed 35), 0 different
+puzzle field 14ce:04b5: 1500/1500 identical (seed 35), 0 different
+rng 238d:0004: 1500/1500 identical (seed 36), 0 different
+   coverage: {'rng zero state': 441}
+spark respawn 1d54:0243: 1500/1500 identical (seed 36), 0 different
+sparks 1d54:02f1: 1500/1500 identical (seed 36), 0 different
+   coverage: {'respawns': 0, 'lines': 2545, 'spark plots': 5486, 'respawn calls (4 randoms)': 2953}
+lightning 1d54:03ee: 1500/1500 identical (seed 36), 0 different
+lightning tick 1d54:04a4: 1500/1500 identical (seed 36), 0 different
+   coverage: {'rows': 3224}
+noise rect 1d54:050d: 1500/1500 identical (seed 36), 0 different
+   coverage: {'drawn': 1201, 'refused': 299}
+noise rect vars 1d54:05e6: 1500/1500 identical (seed 36), 0 different
+energy 1d54:0614: 1500/1500 identical (seed 36), 0 different
+   coverage: {'incremented': 321, 'empty-call': 444}
+clamped sub 1d54:0645: 1500/1500 identical (seed 36), 0 different
+   coverage: {'floored': 770}
+hint text 112a:005a: 1500/1500 identical (seed 36), 0 different
+   coverage: {'text loaded': 762}
+sparks start 1d54:02a1: 1500/1500 identical (seed 36), 0 different
+animation frame 112a:03a1: 1500/1500 identical (seed 36), 0 different
+puzzle draw tile 14ce:0005: 1500/1500 identical (seed 36), 0 different
+puzzle finger 14ce:0055: 1500/1500 identical (seed 36), 0 different
+puzzle field 14ce:04b5: 1500/1500 identical (seed 36), 0 different
+rng 238d:0004: 1500/1500 identical (seed 37), 0 different
+   coverage: {'rng zero state': 440}
+spark respawn 1d54:0243: 1500/1500 identical (seed 37), 0 different
+sparks 1d54:02f1: 1500/1500 identical (seed 37), 0 different
+   coverage: {'respawns': 0, 'lines': 2552, 'spark plots': 5520, 'respawn calls (4 randoms)': 2972}
+lightning 1d54:03ee: 1500/1500 identical (seed 37), 0 different
+lightning tick 1d54:04a4: 1500/1500 identical (seed 37), 0 different
+   coverage: {'rows': 3274}
+noise rect 1d54:050d: 1500/1500 identical (seed 37), 0 different
+   coverage: {'drawn': 1230, 'refused': 270}
+noise rect vars 1d54:05e6: 1500/1500 identical (seed 37), 0 different
+energy 1d54:0614: 1500/1500 identical (seed 37), 0 different
+   coverage: {'incremented': 295, 'empty-call': 459}
+clamped sub 1d54:0645: 1500/1500 identical (seed 37), 0 different
+   coverage: {'floored': 789}
+hint text 112a:005a: 1500/1500 identical (seed 37), 0 different
+   coverage: {'text loaded': 750}
+sparks start 1d54:02a1: 1500/1500 identical (seed 37), 0 different
+animation frame 112a:03a1: 1500/1500 identical (seed 37), 0 different
+puzzle draw tile 14ce:0005: 1500/1500 identical (seed 37), 0 different
+puzzle finger 14ce:0055: 1500/1500 identical (seed 37), 0 different
+puzzle field 14ce:04b5: 1500/1500 identical (seed 37), 0 different

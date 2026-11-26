@@ -109,3 +109,35 @@ Skips are counted in the result file (e.g. mirrored bitmap records >= 300 bytes,
   7. **`0x1E` (effect clip, 74 uses)**: comet's `o1_playCutscene` exists; the original routine `1b34:10d1` was only read (contracts/script_commands.md, "Not certain"): compare comet's cutscene code with that description before trusting either.
 - **What comet does not have (and does not need):** the resource slot manager (`168f:0045..0484`, `1dbc:065e`: ScummVM's allocator replaces it), the script record rebasing (`1dbc:056d`: the engine saves script positions as offsets), the exit wipe (`1dbc:06e0`: an optional visual effect, 30 passes of black spans; contracts/slots_exit.md), the script error screen `18dd:2338` (never called).
 - **Priorities that change:** (a) add the two sign / owner fixes above to the script interpreter port at the same time as the other Step 26 differences; (b) the effect clip player `1b34:10d1` becomes the main open RE item for cut scenes (see the final report of Step 33); (c) nothing in the slot manager or the exit routine needs to be ported except the exit wipe, if wanted.
+
+
+## Step 34 (28 Nov 2026): cut-scene player, choice menu / speech tick, background loader (fresh results in contracts/clip_player.md, menu_speech.md, background_loader.md; comet read afterwards: `reference/comet-sev/shadow.cpp playCutscene`, `script.cpp o1_playCutscene`, `talktext.cpp`)
+Verdicts are by reading comet against the measured original (comet was not run in these tests).
+| Topic | Original (measured) | comet | Verdict | Consequence |
+|---|---|---|---|---|
+| Cut-scene loop | per frame: copy background, draw one record, pacing wait, housekeeping, present, sample trigger, pause, key; morph repeats; Return skips all repetitions; Esc quit question | `playCutscene`: same structure, same Return rule, same repeat-on-morph | **same** | port keeps the structure |
+| Background word 0x7D00 ("keep the screen", **61 of 74 uses**) | copy the displayed screen into the work screen, then draw over it | `TODO: Grab vga screen to work screen` (nothing is copied; the work screen is used as it is) | **different (missing)** | **priority: the engine must grab the shown frame; most clips depend on it** |
+| Sound record bytes | byte 0 of the first record = sample, byte 1 of each record = trigger frame, other bytes dead; played only if sample volume != 0 | reads byte 0 of the first record and byte 1 of the first record; no volume gate; sample TODO; the next record's frame is never read | **same on the data** (no clip has two records); comet lacks the volume gate | implement sample play with the volume gate |
+| Palette (fifth section) | code present, **no shipped file uses it** | TODO | n/a | not needed |
+| End of clip | reload the plain RAW into the background buffer, copy to the work screen | `copyFromScreenResource(_sceneBackgroundResource)` | **same intent** (whether comet's resource already includes the baked pieces is unknown) | check the baked foreground after a clip |
+| Frame pacing in the clip | `168f:0000` per frame and once per repetition (30 Hz default) | `syncUpdate()` per frame | similar | use the game tick |
+| Speech tick | three voice rules, frame + text, position from +0x1E/+0x20 or (x, y - height - 50) | `updateText`: same rules | **same** | keep |
+| Choice menu | bubble per row, bouncing highlight colour 0x16..0x19, keys move the mouse pointer to the row centre, hit boxes rebuilt per draw, voice-only lettered buttons | not compared line by line (`dialog.cpp`) | **unknown** | port from the contract |
+| `1b34:0f1e` | one colour-7 line from the head to (DS:5EEC, 6082) | `drawBeam`: ten random-colour segments | **different effects or unknown** | purpose of DS:5EEC/6082 still to be traced |
+| Foreground boxes | the loader builds the blocking-rectangle table from the overlay pieces (4 bytes each, half width 0 dropped) | not seen in comet's scene loader | **unknown / probably missing** | port the table builder (contracts/background_loader.md) |
+**Priorities that change:** (a) the cut-scene player moves from "unknown" to "verified": port it with the keep-screen background and the volume-gated sample; (b) the blocking-rectangle table must come from the overlay pieces; (c) the colour-15 gradient of the black-screen state is a visible effect comet lacks (meaning of palette entries 0xE0..0xFF still to be checked).
+
+
+## Step 36 (30 Nov 2026): the whole puzzle screen loop and the code-word display (fresh results in contracts/puzzle_screen.md and code_word_display.md; comet read afterwards: `reference/comet-sev/puzzle.cpp`, `grep` for the code word)
+Method: the original screen loop was verified in Unicorn (3 x 1,500 identical runs); comet's `runPuzzle` was then transcribed to Python (`tools/comet_puzzle_compare.py`) and both were run on the same 6,000 scripted input sequences (`comet_puzzle_compare_result.txt`). Verdicts are from that measurement and from reading comet.
+| Topic | Original (measured) | comet | Verdict | Consequence |
+|---|---|---|---|---|
+| 21 hot-spot rectangles, non-cheat start board, clamp 103..231 x 44..171, cell formulas, cursor placement from arrow keys | DS data / code | same numbers (tables compared byte for byte) | **same** | keep |
+| When the win ends the screen | solved is tested at the NEXT input; that input's action runs first | tested right after a slide / click, ends at once | **different** (visible: the solved picture stays until a key press; an Esc then gives 0) | port the original order; 863 + 1,004 of 6,000 scripts differ in events used or return value |
+| Return value | 2 only if solved at an input and no Esc / right button with it; Esc / right button -> 0 | 2 on a solving slide; Esc -> 0 | **different** in the Esc-after-solving case | as above |
+| Slide sound | sample 0x4B played before every slide when DS:2E10 != 0 | TODO | **missing** | play it |
+| Column slide clip | y 60..156 during the animation, then y window reset to 0..320 | commented out ("crashes") | **different** | use the real clip |
+| Start board | the data board, every entry | `PUZZLE_CHEAT` on by default (almost solved) | **different by default** | turn the cheat off |
+| Pacing | retrace wait per present (a slide = 12 frames) | 40 ms sleep per frame | different | use the tick |
+| Code word "CTHULHU" -> "Test OK" in the background picture at (10, 10) | verified | not present | **missing** (debug feature; optional) | add only if wanted |
+**Priorities that change:** (a) the puzzle port gets the original win / Esc order and the sample; (b) the code word is optional. Nothing else in the Step 35 list moves.
