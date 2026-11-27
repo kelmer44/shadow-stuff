@@ -1,0 +1,15 @@
+Scenes: CD 324, floppy 314, shared 314. Geometry identical in 312 of the shared scenes.
+Scenes that differ, by kind of geometry: rects 2
+Per chapter (shared scenes, identical): 0: 84 of 84, 1: 114 of 115, 2: 25 of 26, 3: 1 of 1, 4: 50 of 50, 5: 6 of 6, 6: 23 of 23, 7: 5 of 5, 8: 4 of 4
+CD-only scenes: [(9, 0), (9, 1), (9, 2), (9, 3), (9, 4), (9, 5), (9, 6), (9, 7), (9, 8), (9, 9)]
+Floppy-only scenes: []
+
+== walk differs in 0 scenes: []
+== exits differs in 0 scenes: []
+== rects differs in 2 scenes: [(1, 7), (2, 18)]
+   scene (1, 7)  CD: [(14, (147, 139, 155, 150)), (66, (55, 145, 114, 151)), (66, (57, 144, 69, 150)), (66, (74, 144, 83, 150)), (66, (87, 144, 98, 150)), (66, (102, 144, 112, 150)), (66, (123, 152, 148, 190)), (66, (133, 148, 144, 184))]
+                 floppy: [(14, (147, 139, 155, 150)), (63, (85, 158, 118, 191)), (63, (85, 158, 118, 191)), (66, (55, 145, 114, 151)), (66, (57, 144, 69, 150)), (66, (74, 144, 83, 150)), (66, (87, 144, 98, 150)), (66, (102, 144, 112, 150)), (66, (123, 152
+   scene (2, 18)  CD: [(14, (95, 0, 159, 199))]
+                  floppy: [(14, (95, 0, 159, 199)), (66, (14, 172, 156, 199))]
+== blocks differs in 0 scenes: []
+== hot differs in 0 scenes: []

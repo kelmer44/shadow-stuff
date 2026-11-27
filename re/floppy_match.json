@@ -5,7 +5,7 @@
   "size": 264,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 92,
+  "instr": 93,
   "ratio": 1.0,
   "floppy_offset": 0,
   "candidates": 1
@@ -16,7 +16,7 @@
   "size": 31,
   "status": "understood",
   "tier": "runtime",
-  "instr": 13,
+  "instr": 14,
   "ratio": 1.0,
   "floppy_offset": 269,
   "candidates": 1
@@ -27,7 +27,7 @@
   "size": 66,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 23,
+  "instr": 24,
   "ratio": 1.0,
   "floppy_offset": 303,
   "candidates": 1
@@ -38,7 +38,7 @@
   "size": 44,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 20,
+  "instr": 21,
   "ratio": 1.0,
   "floppy_offset": 370,
   "candidates": 2
@@ -49,7 +49,7 @@
   "size": 31,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 13,
+  "instr": 14,
   "ratio": 1.0,
   "floppy_offset": 431,
   "candidates": 1
@@ -60,7 +60,7 @@
   "size": 249,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 111,
+  "instr": 112,
   "ratio": 1.0,
   "floppy_offset": 464,
   "candidates": 1
@@ -71,7 +71,7 @@
   "size": 39,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 23,
+  "instr": 24,
   "ratio": 1.0,
   "floppy_offset": 606,
   "candidates": 1
@@ -82,7 +82,7 @@
   "size": 67,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 26,
+  "instr": 27,
   "ratio": 1.0,
   "floppy_offset": 718,
   "candidates": 1
@@ -93,7 +93,7 @@
   "size": 130,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 58,
+  "instr": 59,
   "ratio": 1.0,
   "floppy_offset": 786,
   "candidates": 2
@@ -104,7 +104,7 @@
   "size": 14,
   "status": "emu-compared",
   "tier": "runtime",
-  "instr": 6,
+  "instr": 7,
   "ratio": 1.0,
   "floppy_offset": 917,
   "candidates": 2
@@ -115,7 +115,7 @@
   "size": 27,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 12,
+  "instr": 13,
   "ratio": 1.0,
   "floppy_offset": 934,
   "candidates": 1
@@ -126,7 +126,7 @@
   "size": 14,
   "status": "understood",
   "tier": "runtime",
-  "instr": 6,
+  "instr": 7,
   "ratio": 1.0,
   "floppy_offset": 917,
   "candidates": 2
@@ -137,7 +137,7 @@
   "size": 29,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 13,
+  "instr": 14,
   "ratio": 1.0,
   "floppy_offset": 978,
   "candidates": 1
@@ -148,7 +148,7 @@
   "size": 32,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 16,
+  "instr": 17,
   "ratio": 1.0,
   "floppy_offset": 1008,
   "candidates": 1
@@ -159,7 +159,7 @@
   "size": 24,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 15,
+  "instr": 16,
   "ratio": 1.0,
   "floppy_offset": 1041,
   "candidates": 1
@@ -170,7 +170,7 @@
   "size": 161,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 74,
+  "instr": 75,
   "ratio": 1.0,
   "floppy_offset": 1066,
   "candidates": 1
@@ -181,7 +181,7 @@
   "size": 29,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 14,
+  "instr": 15,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -192,7 +192,7 @@
   "size": 30,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 14,
+  "instr": 15,
   "ratio": 1.0,
   "floppy_offset": 1229,
   "candidates": 1
@@ -203,7 +203,7 @@
   "size": 30,
   "status": "understood",
   "tier": "runtime",
-  "instr": 14,
+  "instr": 15,
   "ratio": 1.0,
   "floppy_offset": 1260,
   "candidates": 1
@@ -214,7 +214,7 @@
   "size": 25,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 16,
+  "instr": 17,
   "ratio": 1.0,
   "floppy_offset": 1291,
   "candidates": 1
@@ -225,7 +225,7 @@
   "size": 176,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 76,
+  "instr": 77,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -247,7 +247,7 @@
   "size": 92,
   "status": "untouched",
   "tier": "game",
-  "instr": 34,
+  "instr": 35,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -258,7 +258,7 @@
   "size": 33,
   "status": "untouched",
   "tier": "game",
-  "instr": 13,
+  "instr": 14,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -269,8 +269,8 @@
   "size": 118,
   "status": "untouched",
   "tier": "game",
-  "instr": 42,
-  "ratio": 0.2439,
+  "instr": 43,
+  "ratio": 0.3095,
   "floppy_offset": 18437,
   "candidates": 2
  },
@@ -280,7 +280,7 @@
   "size": 52,
   "status": "untouched",
   "tier": "game",
-  "instr": 19,
+  "instr": 20,
   "ratio": 1.0,
   "floppy_offset": 17285,
   "candidates": 2
@@ -291,7 +291,7 @@
   "size": 117,
   "status": "untouched",
   "tier": "game",
-  "instr": 40,
+  "instr": 41,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -302,7 +302,7 @@
   "size": 32,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 11,
+  "instr": 12,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -313,7 +313,7 @@
   "size": 964,
   "status": "understood",
   "tier": "game",
-  "instr": 370,
+  "instr": 371,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -324,10 +324,10 @@
   "size": 103,
   "status": "untouched",
   "tier": "game",
-  "instr": 35,
-  "ratio": 0,
-  "floppy_offset": null,
-  "candidates": 0
+  "instr": 36,
+  "ratio": 0.5714,
+  "floppy_offset": 14763,
+  "candidates": 1
  },
  {
   "cd": "1062:05ef",
@@ -335,7 +335,7 @@
   "size": 996,
   "status": "understood",
   "tier": "game",
-  "instr": 323,
+  "instr": 324,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -346,7 +346,7 @@
   "size": 683,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 201,
+  "instr": 202,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -357,7 +357,7 @@
   "size": 21,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 6,
+  "instr": 7,
   "ratio": 1.0,
   "floppy_offset": 2227,
   "candidates": 2
@@ -368,7 +368,7 @@
   "size": 61,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 19,
+  "instr": 20,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -379,10 +379,10 @@
   "size": 101,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 42,
-  "ratio": 0.7317,
+  "instr": 43,
+  "ratio": 0.9767,
   "floppy_offset": 2249,
-  "candidates": 2
+  "candidates": 1
  },
  {
   "cd": "112a:00c0",
@@ -390,8 +390,8 @@
   "size": 308,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 111,
-  "ratio": 0.8,
+  "instr": 112,
+  "ratio": 0.982,
   "floppy_offset": 2341,
   "candidates": 1
  },
@@ -401,8 +401,8 @@
   "size": 119,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 37,
-  "ratio": 0.5278,
+  "instr": 38,
+  "ratio": 0.7297,
   "floppy_offset": 2625,
   "candidates": 1
  },
@@ -412,10 +412,10 @@
   "size": 211,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 75,
-  "ratio": 0.9459,
+  "instr": 74,
+  "ratio": 1.0,
   "floppy_offset": 2712,
-  "candidates": 3
+  "candidates": 1
  },
  {
   "cd": "112a:0475",
@@ -423,8 +423,8 @@
   "size": 81,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 28,
-  "ratio": 0.7037,
+  "instr": 29,
+  "ratio": 0.9492,
   "floppy_offset": 2919,
   "candidates": 11
  },
@@ -434,8 +434,8 @@
   "size": 161,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 55,
-  "ratio": 0.6296,
+  "instr": 56,
+  "ratio": 0.7636,
   "floppy_offset": 2995,
   "candidates": 1
  },
@@ -445,8 +445,8 @@
   "size": 428,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 146,
-  "ratio": 0.6483,
+  "instr": 147,
+  "ratio": 0.7329,
   "floppy_offset": 3117,
   "candidates": 1
  },
@@ -456,8 +456,8 @@
   "size": 310,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 107,
-  "ratio": 0.5094,
+  "instr": 108,
+  "ratio": 0.5607,
   "floppy_offset": 3446,
   "candidates": 1
  },
@@ -467,8 +467,8 @@
   "size": 299,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 113,
-  "ratio": 0.7946,
+  "instr": 114,
+  "ratio": 0.9217,
   "floppy_offset": 3658,
   "candidates": 11
  },
@@ -478,10 +478,10 @@
   "size": 204,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 78,
-  "ratio": 0.7273,
+  "instr": 79,
+  "ratio": 0.8481,
   "floppy_offset": 3940,
-  "candidates": 11
+  "candidates": 1
  },
  {
   "cd": "112a:0cac",
@@ -489,8 +489,8 @@
   "size": 1010,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 365,
-  "ratio": 0.4643,
+  "instr": 366,
+  "ratio": 0.5178,
   "floppy_offset": 4591,
   "candidates": 2
  },
@@ -500,8 +500,8 @@
   "size": 1159,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 404,
-  "ratio": 0.1904,
+  "instr": 405,
+  "ratio": 0.1683,
   "floppy_offset": 1736,
   "candidates": 1
  },
@@ -511,8 +511,8 @@
   "size": 686,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 251,
-  "ratio": 0.568,
+  "instr": 249,
+  "ratio": 0.708,
   "floppy_offset": 5855,
   "candidates": 1
  },
@@ -522,8 +522,8 @@
   "size": 1735,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 612,
-  "ratio": 0.3093,
+  "instr": 607,
+  "ratio": 0.3317,
   "floppy_offset": 5855,
   "candidates": 11
  },
@@ -533,7 +533,7 @@
   "size": 741,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 268,
+  "instr": 269,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -544,8 +544,8 @@
   "size": 532,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 207,
-  "ratio": 0.8883,
+  "instr": 208,
+  "ratio": 0.9712,
   "floppy_offset": 7710,
   "candidates": 1
  },
@@ -555,8 +555,8 @@
   "size": 193,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 68,
-  "ratio": 0.1926,
+  "instr": 69,
+  "ratio": 0.2059,
   "floppy_offset": 28318,
   "candidates": 1
  },
@@ -566,7 +566,7 @@
   "size": 97,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 34,
+  "instr": 35,
   "ratio": 0.3333,
   "floppy_offset": 28318,
   "candidates": 1
@@ -577,7 +577,7 @@
   "size": 714,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 269,
+  "instr": 270,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -588,8 +588,8 @@
   "size": 81,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 26,
-  "ratio": 0.96,
+  "instr": 27,
+  "ratio": 1.0,
   "floppy_offset": 8806,
   "candidates": 1
  },
@@ -599,8 +599,8 @@
   "size": 445,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 157,
-  "ratio": 0.8462,
+  "instr": 156,
+  "ratio": 0.9682,
   "floppy_offset": 8886,
   "candidates": 11
  },
@@ -610,9 +610,9 @@
   "size": 1128,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 394,
-  "ratio": 0.5496,
-  "floppy_offset": 8886,
+  "instr": 391,
+  "ratio": 0.5692,
+  "floppy_offset": 9317,
   "candidates": 11
  },
  {
@@ -621,8 +621,8 @@
   "size": 956,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 352,
-  "ratio": 0.49,
+  "instr": 354,
+  "ratio": 0.4901,
   "floppy_offset": 10020,
   "candidates": 1
  },
@@ -632,7 +632,7 @@
   "size": 291,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 105,
+  "instr": 106,
   "ratio": 1.0,
   "floppy_offset": 10541,
   "candidates": 1
@@ -643,8 +643,8 @@
   "size": 1244,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 419,
-  "ratio": 0.6531,
+  "instr": 409,
+  "ratio": 0.701,
   "floppy_offset": 10833,
   "candidates": 1
  },
@@ -654,7 +654,7 @@
   "size": 179,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 54,
+  "instr": 55,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -665,8 +665,8 @@
   "size": 90,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 31,
-  "ratio": 0.9667,
+  "instr": 32,
+  "ratio": 1.0,
   "floppy_offset": 11933,
   "candidates": 1
  },
@@ -676,10 +676,10 @@
   "size": 37,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 13,
-  "ratio": 0.9167,
+  "instr": 14,
+  "ratio": 1.0,
   "floppy_offset": 12022,
-  "candidates": 2
+  "candidates": 1
  },
  {
   "cd": "112a:38f4",
@@ -687,7 +687,7 @@
   "size": 336,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 130,
+  "instr": 131,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -698,7 +698,7 @@
   "size": 18,
   "status": "untouched",
   "tier": "game",
-  "instr": 7,
+  "instr": 8,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -709,7 +709,7 @@
   "size": 18,
   "status": "untouched",
   "tier": "game",
-  "instr": 7,
+  "instr": 8,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -720,7 +720,7 @@
   "size": 18,
   "status": "untouched",
   "tier": "game",
-  "instr": 7,
+  "instr": 8,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -731,8 +731,8 @@
   "size": 79,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 32,
-  "ratio": 0.8387,
+  "instr": 33,
+  "ratio": 0.8182,
   "floppy_offset": 12997,
   "candidates": 1
  },
@@ -742,7 +742,7 @@
   "size": 28,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 8,
+  "instr": 9,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -753,8 +753,8 @@
   "size": 546,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 211,
-  "ratio": 0.7667,
+  "instr": 212,
+  "ratio": 0.7418,
   "floppy_offset": 13071,
   "candidates": 2
  },
@@ -764,8 +764,8 @@
   "size": 436,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 163,
-  "ratio": 0.7622,
+  "instr": 164,
+  "ratio": 0.7515,
   "floppy_offset": 13648,
   "candidates": 1
  },
@@ -776,7 +776,7 @@
   "status": "emu-compared",
   "tier": "game",
   "instr": 41,
-  "ratio": 0.9,
+  "ratio": 0.9512,
   "floppy_offset": 14131,
   "candidates": 1
  },
@@ -786,8 +786,8 @@
   "size": 110,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 40,
-  "ratio": 0.7179,
+  "instr": 41,
+  "ratio": 0.85,
   "floppy_offset": 14233,
   "candidates": 2
  },
@@ -797,7 +797,7 @@
   "size": 1426,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 459,
+  "instr": 460,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -808,10 +808,10 @@
   "size": 53,
   "status": "untouched",
   "tier": "game",
-  "instr": 23,
-  "ratio": 0,
-  "floppy_offset": null,
-  "candidates": 0
+  "instr": 24,
+  "ratio": 1.0,
+  "floppy_offset": 14763,
+  "candidates": 1
  },
  {
   "cd": "14ce:0aed",
@@ -819,8 +819,8 @@
   "size": 636,
   "status": "untouched",
   "tier": "game",
-  "instr": 242,
-  "ratio": 0.7329,
+  "instr": 243,
+  "ratio": 0.8402,
   "floppy_offset": 14812,
   "candidates": 1
  },
@@ -830,7 +830,7 @@
   "size": 820,
   "status": "untouched",
   "tier": "game",
-  "instr": 292,
+  "instr": 293,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -841,7 +841,7 @@
   "size": 36,
   "status": "untouched",
   "tier": "game",
-  "instr": 16,
+  "instr": 17,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -852,7 +852,7 @@
   "size": 10,
   "status": "untouched",
   "tier": "game",
-  "instr": 2,
+  "instr": 3,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -863,7 +863,7 @@
   "size": 329,
   "status": "untouched",
   "tier": "game",
-  "instr": 117,
+  "instr": 118,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -874,7 +874,7 @@
   "size": 75,
   "status": "untouched",
   "tier": "game",
-  "instr": 31,
+  "instr": 32,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -885,7 +885,7 @@
   "size": 97,
   "status": "untouched",
   "tier": "game",
-  "instr": 34,
+  "instr": 35,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -896,8 +896,8 @@
   "size": 90,
   "status": "untouched",
   "tier": "game",
-  "instr": 40,
-  "ratio": 0.4103,
+  "instr": 41,
+  "ratio": 0.4,
   "floppy_offset": 10833,
   "candidates": 1
  },
@@ -907,7 +907,7 @@
   "size": 9,
   "status": "untouched",
   "tier": "game",
-  "instr": 4,
+  "instr": 5,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -918,7 +918,7 @@
   "size": 98,
   "status": "untouched",
   "tier": "game",
-  "instr": 43,
+  "instr": 44,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -929,7 +929,7 @@
   "size": 10,
   "status": "untouched",
   "tier": "game",
-  "instr": 5,
+  "instr": 6,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -940,8 +940,8 @@
   "size": 53,
   "status": "untouched",
   "tier": "game",
-  "instr": 20,
-  "ratio": 0.5263,
+  "instr": 21,
+  "ratio": 0.55,
   "floppy_offset": 5855,
   "candidates": 11
  },
@@ -951,8 +951,8 @@
   "size": 52,
   "status": "untouched",
   "tier": "game",
-  "instr": 19,
-  "ratio": 0.5556,
+  "instr": 20,
+  "ratio": 0.5641,
   "floppy_offset": 5855,
   "candidates": 11
  },
@@ -984,7 +984,7 @@
   "size": 12,
   "status": "untouched",
   "tier": "game",
-  "instr": 5,
+  "instr": 6,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -995,7 +995,7 @@
   "size": 8,
   "status": "untouched",
   "tier": "game",
-  "instr": 4,
+  "instr": 5,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -1006,7 +1006,7 @@
   "size": 8,
   "status": "untouched",
   "tier": "game",
-  "instr": 4,
+  "instr": 5,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -1017,8 +1017,8 @@
   "size": 24,
   "status": "untouched",
   "tier": "game",
-  "instr": 12,
-  "ratio": 0.6667,
+  "instr": 13,
+  "ratio": 0.6429,
   "floppy_offset": 30470,
   "candidates": 3
  },
@@ -1028,7 +1028,7 @@
   "size": 8,
   "status": "untouched",
   "tier": "game",
-  "instr": 4,
+  "instr": 5,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -1039,10 +1039,10 @@
   "size": 13,
   "status": "untouched",
   "tier": "game",
-  "instr": 5,
-  "ratio": 0,
-  "floppy_offset": null,
-  "candidates": 0
+  "instr": 6,
+  "ratio": 1.0,
+  "floppy_offset": 8806,
+  "candidates": 2
  },
  {
   "cd": "1617:0037",
@@ -1050,10 +1050,10 @@
   "size": 127,
   "status": "untouched",
   "tier": "game",
-  "instr": 51,
-  "ratio": 0,
-  "floppy_offset": null,
-  "candidates": 0
+  "instr": 52,
+  "ratio": 1.0,
+  "floppy_offset": 42280,
+  "candidates": 2
  },
  {
   "cd": "1617:00b7",
@@ -1072,7 +1072,7 @@
   "size": 369,
   "status": "untouched",
   "tier": "game",
-  "instr": 131,
+  "instr": 132,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -1083,9 +1083,9 @@
   "size": 1290,
   "status": "untouched",
   "tier": "game",
-  "instr": 459,
-  "ratio": 0.1502,
-  "floppy_offset": 14812,
+  "instr": 460,
+  "ratio": 0.1565,
+  "floppy_offset": 17443,
   "candidates": 2
  },
  {
@@ -1094,7 +1094,7 @@
   "size": 28,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 9,
+  "instr": 10,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -1105,8 +1105,8 @@
   "size": 39,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 15,
-  "ratio": 0.9286,
+  "instr": 16,
+  "ratio": 1.0,
   "floppy_offset": 16170,
   "candidates": 1
  },
@@ -1116,8 +1116,8 @@
   "size": 67,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 25,
-  "ratio": 0.9583,
+  "instr": 26,
+  "ratio": 1.0,
   "floppy_offset": 16208,
   "candidates": 1
  },
@@ -1127,8 +1127,8 @@
   "size": 63,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 22,
-  "ratio": 0.9524,
+  "instr": 23,
+  "ratio": 1.0,
   "floppy_offset": 16274,
   "candidates": 1
  },
@@ -1138,8 +1138,8 @@
   "size": 60,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 19,
-  "ratio": 0.9444,
+  "instr": 20,
+  "ratio": 1.0,
   "floppy_offset": 16336,
   "candidates": 1
  },
@@ -1149,8 +1149,8 @@
   "size": 108,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 36,
-  "ratio": 0.9714,
+  "instr": 37,
+  "ratio": 1.0,
   "floppy_offset": 16395,
   "candidates": 2
  },
@@ -1160,8 +1160,8 @@
   "size": 126,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 49,
-  "ratio": 0.9375,
+  "instr": 50,
+  "ratio": 0.96,
   "floppy_offset": 16502,
   "candidates": 1
  },
@@ -1171,8 +1171,8 @@
   "size": 112,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 39,
-  "ratio": 0.9737,
+  "instr": 40,
+  "ratio": 1.0,
   "floppy_offset": 16625,
   "candidates": 2
  },
@@ -1182,7 +1182,7 @@
   "size": 206,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 68,
+  "instr": 69,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -1193,10 +1193,10 @@
   "size": 88,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 35,
-  "ratio": 0,
-  "floppy_offset": null,
-  "candidates": 0
+  "instr": 36,
+  "ratio": 0.8378,
+  "floppy_offset": 16789,
+  "candidates": 1
  },
  {
   "cd": "168f:038b",
@@ -1204,8 +1204,8 @@
   "size": 58,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 20,
-  "ratio": 0.9474,
+  "instr": 21,
+  "ratio": 1.0,
   "floppy_offset": 16884,
   "candidates": 1
  },
@@ -1215,8 +1215,8 @@
   "size": 73,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 24,
-  "ratio": 0.9565,
+  "instr": 25,
+  "ratio": 1.0,
   "floppy_offset": 16941,
   "candidates": 1
  },
@@ -1226,8 +1226,8 @@
   "size": 115,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 43,
-  "ratio": 0.9286,
+  "instr": 44,
+  "ratio": 1.0,
   "floppy_offset": 17013,
   "candidates": 1
  },
@@ -1237,8 +1237,8 @@
   "size": 163,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 61,
-  "ratio": 0.95,
+  "instr": 62,
+  "ratio": 0.9677,
   "floppy_offset": 17125,
   "candidates": 1
  },
@@ -1248,7 +1248,7 @@
   "size": 52,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 19,
+  "instr": 20,
   "ratio": 1.0,
   "floppy_offset": 17285,
   "candidates": 2
@@ -1259,8 +1259,8 @@
   "size": 118,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 42,
-  "ratio": 0.2439,
+  "instr": 43,
+  "ratio": 0.3095,
   "floppy_offset": 18437,
   "candidates": 2
  },
@@ -1270,8 +1270,8 @@
   "size": 397,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 152,
-  "ratio": 0.9536,
+  "instr": 153,
+  "ratio": 0.9934,
   "floppy_offset": 17443,
   "candidates": 1
  },
@@ -1281,7 +1281,7 @@
   "size": 27,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 12,
+  "instr": 13,
   "ratio": 1.0,
   "floppy_offset": 17825,
   "candidates": 1
@@ -1303,8 +1303,8 @@
   "size": 114,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 43,
-  "ratio": 0.9762,
+  "instr": 44,
+  "ratio": 1.0,
   "floppy_offset": 18177,
   "candidates": 1
  },
@@ -1314,7 +1314,7 @@
   "size": 111,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 39,
+  "instr": 40,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -1325,7 +1325,7 @@
   "size": 40,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 18,
+  "instr": 19,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -1336,8 +1336,8 @@
   "size": 98,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 34,
-  "ratio": 0.9697,
+  "instr": 35,
+  "ratio": 1.0,
   "floppy_offset": 18437,
   "candidates": 1
  },
@@ -1347,8 +1347,8 @@
   "size": 97,
   "status": "understood",
   "tier": "game",
-  "instr": 38,
-  "ratio": 0.8919,
+  "instr": 39,
+  "ratio": 0.962,
   "floppy_offset": 18534,
   "candidates": 1
  },
@@ -1359,9 +1359,9 @@
   "status": "emu-compared",
   "tier": "game",
   "instr": 146,
-  "ratio": 0,
-  "floppy_offset": null,
-  "candidates": 0
+  "ratio": 0.8414,
+  "floppy_offset": 18630,
+  "candidates": 2
  },
  {
   "cd": "168f:0c0b",
@@ -1369,8 +1369,8 @@
   "size": 90,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 31,
-  "ratio": 0.9667,
+  "instr": 32,
+  "ratio": 1.0,
   "floppy_offset": 18974,
   "candidates": 1
  },
@@ -1380,7 +1380,7 @@
   "size": 20,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 6,
+  "instr": 7,
   "ratio": 1.0,
   "floppy_offset": 19063,
   "candidates": 1
@@ -1391,7 +1391,7 @@
   "size": 34,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 10,
+  "instr": 11,
   "ratio": 1.0,
   "floppy_offset": 19084,
   "candidates": 1
@@ -1402,10 +1402,10 @@
   "size": 25,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 11,
+  "instr": 12,
   "ratio": 1.0,
   "floppy_offset": 19138,
-  "candidates": 2
+  "candidates": 1
  },
  {
   "cd": "168f:0ccd",
@@ -1413,8 +1413,8 @@
   "size": 439,
   "status": "untouched",
   "tier": "game",
-  "instr": 154,
-  "ratio": 0.6928,
+  "instr": 155,
+  "ratio": 0.8333,
   "floppy_offset": 19164,
   "candidates": 1
  },
@@ -1424,7 +1424,7 @@
   "size": 27,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 9,
+  "instr": 10,
   "ratio": 1.0,
   "floppy_offset": 19594,
   "candidates": 2
@@ -1435,7 +1435,7 @@
   "size": 152,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 46,
+  "instr": 47,
   "ratio": 1.0,
   "floppy_offset": 19622,
   "candidates": 1
@@ -1446,7 +1446,7 @@
   "size": 24,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 10,
+  "instr": 11,
   "ratio": 1.0,
   "floppy_offset": 19775,
   "candidates": 1
@@ -1457,7 +1457,7 @@
   "size": 20,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 9,
+  "instr": 10,
   "ratio": 1.0,
   "floppy_offset": 19800,
   "candidates": 1
@@ -1468,8 +1468,8 @@
   "size": 112,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 36,
-  "ratio": 0.9143,
+  "instr": 37,
+  "ratio": 0.9459,
   "floppy_offset": 19821,
   "candidates": 2
  },
@@ -1479,7 +1479,7 @@
   "size": 178,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 56,
+  "instr": 57,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -1490,7 +1490,7 @@
   "size": 42,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 14,
+  "instr": 15,
   "ratio": 1.0,
   "floppy_offset": 20100,
   "candidates": 1
@@ -1501,7 +1501,7 @@
   "size": 36,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 12,
+  "instr": 13,
   "ratio": 1.0,
   "floppy_offset": 20143,
   "candidates": 1
@@ -1512,8 +1512,8 @@
   "size": 94,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 38,
-  "ratio": 0.973,
+  "instr": 39,
+  "ratio": 1.0,
   "floppy_offset": 20180,
   "candidates": 1
  },
@@ -1523,8 +1523,8 @@
   "size": 182,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 71,
-  "ratio": 0.9857,
+  "instr": 72,
+  "ratio": 1.0,
   "floppy_offset": 20273,
   "candidates": 1
  },
@@ -1534,7 +1534,7 @@
   "size": 26,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 12,
+  "instr": 13,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -1546,7 +1546,7 @@
   "status": "emu-compared",
   "tier": "game",
   "instr": 78,
-  "ratio": 0.9221,
+  "ratio": 0.9548,
   "floppy_offset": 20480,
   "candidates": 1
  },
@@ -1557,7 +1557,7 @@
   "status": "emu-compared",
   "tier": "game",
   "instr": 113,
-  "ratio": 0.7054,
+  "ratio": 0.7321,
   "floppy_offset": 20702,
   "candidates": 2
  },
@@ -1567,8 +1567,8 @@
   "size": 71,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 26,
-  "ratio": 0.96,
+  "instr": 27,
+  "ratio": 1.0,
   "floppy_offset": 20952,
   "candidates": 1
  },
@@ -1578,8 +1578,8 @@
   "size": 216,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 74,
-  "ratio": 0.8904,
+  "instr": 75,
+  "ratio": 0.9669,
   "floppy_offset": 21022,
   "candidates": 1
  },
@@ -1589,8 +1589,8 @@
   "size": 403,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 138,
-  "ratio": 0.8759,
+  "instr": 133,
+  "ratio": 1.0,
   "floppy_offset": 21235,
   "candidates": 1
  },
@@ -1600,10 +1600,10 @@
   "size": 172,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 62,
-  "ratio": 0,
-  "floppy_offset": null,
-  "candidates": 0
+  "instr": 61,
+  "ratio": 1.0,
+  "floppy_offset": 21627,
+  "candidates": 1
  },
  {
   "cd": "168f:179a",
@@ -1611,7 +1611,7 @@
   "size": 174,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 54,
+  "instr": 55,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -1622,7 +1622,7 @@
   "size": 34,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 13,
+  "instr": 14,
   "ratio": 1.0,
   "floppy_offset": 21943,
   "candidates": 1
@@ -1633,8 +1633,8 @@
   "size": 126,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 48,
-  "ratio": 0.8723,
+  "instr": 49,
+  "ratio": 0.875,
   "floppy_offset": 21978,
   "candidates": 1
  },
@@ -1644,7 +1644,7 @@
   "size": 103,
   "status": "untouched",
   "tier": "game",
-  "instr": 33,
+  "instr": 34,
   "ratio": 1.0,
   "floppy_offset": 22105,
   "candidates": 1
@@ -1655,7 +1655,7 @@
   "size": 129,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 45,
+  "instr": 46,
   "ratio": 1.0,
   "floppy_offset": 22209,
   "candidates": 1
@@ -1666,7 +1666,7 @@
   "size": 339,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 127,
+  "instr": 126,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -1677,8 +1677,8 @@
   "size": 93,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 31,
-  "ratio": 0.9667,
+  "instr": 32,
+  "ratio": 1.0,
   "floppy_offset": 22671,
   "candidates": 1
  },
@@ -1689,7 +1689,7 @@
   "status": "emu-compared",
   "tier": "game",
   "instr": 36,
-  "ratio": 0.9714,
+  "ratio": 1.0,
   "floppy_offset": 22763,
   "candidates": 1
  },
@@ -1699,8 +1699,8 @@
   "size": 206,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 81,
-  "ratio": 0.925,
+  "instr": 82,
+  "ratio": 0.9506,
   "floppy_offset": 22866,
   "candidates": 1
  },
@@ -1710,8 +1710,8 @@
   "size": 168,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 70,
-  "ratio": 0.8696,
+  "instr": 71,
+  "ratio": 0.9504,
   "floppy_offset": 23071,
   "candidates": 1
  },
@@ -1721,7 +1721,7 @@
   "size": 122,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 47,
+  "instr": 48,
   "ratio": 1.0,
   "floppy_offset": 23234,
   "candidates": 1
@@ -1732,8 +1732,8 @@
   "size": 186,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 61,
-  "ratio": 0.9833,
+  "instr": 62,
+  "ratio": 1.0,
   "floppy_offset": 23357,
   "candidates": 1
  },
@@ -1743,8 +1743,8 @@
   "size": 85,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 32,
-  "ratio": 0.9677,
+  "instr": 33,
+  "ratio": 1.0,
   "floppy_offset": 23542,
   "candidates": 1
  },
@@ -1754,7 +1754,7 @@
   "size": 57,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 20,
+  "instr": 21,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -1765,8 +1765,8 @@
   "size": 68,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 23,
-  "ratio": 0.9545,
+  "instr": 24,
+  "ratio": 1.0,
   "floppy_offset": 23680,
   "candidates": 1
  },
@@ -1776,7 +1776,7 @@
   "size": 40,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 10,
+  "instr": 11,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -1787,7 +1787,7 @@
   "size": 104,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 35,
+  "instr": 36,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -1798,7 +1798,7 @@
   "size": 206,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 78,
+  "instr": 79,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -1809,8 +1809,8 @@
   "size": 718,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 240,
-  "ratio": 0.1464,
+  "instr": 241,
+  "ratio": 0.1125,
   "floppy_offset": 18177,
   "candidates": 1
  },
@@ -1820,8 +1820,8 @@
   "size": 283,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 83,
-  "ratio": 0.6951,
+  "instr": 84,
+  "ratio": 0.7108,
   "floppy_offset": 24355,
   "candidates": 1
  },
@@ -1831,10 +1831,10 @@
   "size": 21,
   "status": "untouched",
   "tier": "game",
-  "instr": 11,
-  "ratio": 0,
-  "floppy_offset": null,
-  "candidates": 0
+  "instr": 12,
+  "ratio": 1.0,
+  "floppy_offset": 19119,
+  "candidates": 1
  },
  {
   "cd": "1886:0003",
@@ -1842,7 +1842,7 @@
   "size": 40,
   "status": "untouched",
   "tier": "game",
-  "instr": 12,
+  "instr": 13,
   "ratio": 1.0,
   "floppy_offset": 23767,
   "candidates": 1
@@ -1853,10 +1853,10 @@
   "size": 160,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 60,
-  "ratio": 0,
-  "floppy_offset": null,
-  "candidates": 0
+  "instr": 61,
+  "ratio": 0.85,
+  "floppy_offset": 24549,
+  "candidates": 1
  },
  {
   "cd": "18dd:00ac",
@@ -1864,7 +1864,7 @@
   "size": 17,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 8,
+  "instr": 9,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -1875,8 +1875,8 @@
   "size": 102,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 33,
-  "ratio": 0.9062,
+  "instr": 34,
+  "ratio": 0.9412,
   "floppy_offset": 24714,
   "candidates": 1
  },
@@ -1886,8 +1886,8 @@
   "size": 46,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 15,
-  "ratio": 0.9286,
+  "instr": 16,
+  "ratio": 1.0,
   "floppy_offset": 24813,
   "candidates": 1
  },
@@ -1897,8 +1897,8 @@
   "size": 87,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 32,
-  "ratio": 0.9032,
+  "instr": 31,
+  "ratio": 1.0,
   "floppy_offset": 24858,
   "candidates": 1
  },
@@ -1908,8 +1908,8 @@
   "size": 72,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 30,
-  "ratio": 0.8966,
+  "instr": 31,
+  "ratio": 0.9677,
   "floppy_offset": 24941,
   "candidates": 1
  },
@@ -1919,7 +1919,7 @@
   "size": 52,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 18,
+  "instr": 19,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -1930,7 +1930,7 @@
   "size": 23,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 7,
+  "instr": 8,
   "ratio": 1.0,
   "floppy_offset": 25062,
   "candidates": 4
@@ -1941,7 +1941,7 @@
   "size": 27,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 9,
+  "instr": 10,
   "ratio": 1.0,
   "floppy_offset": 25086,
   "candidates": 4
@@ -1952,8 +1952,8 @@
   "size": 32,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 11,
-  "ratio": 0.9,
+  "instr": 12,
+  "ratio": 1.0,
   "floppy_offset": 25114,
   "candidates": 1
  },
@@ -1963,7 +1963,7 @@
   "size": 8,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 2,
+  "instr": 3,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -1974,10 +1974,10 @@
   "size": 19,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 5,
-  "ratio": 0,
-  "floppy_offset": null,
-  "candidates": 0
+  "instr": 6,
+  "ratio": 1.0,
+  "floppy_offset": 25154,
+  "candidates": 1
  },
  {
   "cd": "18dd:029c",
@@ -1985,8 +1985,8 @@
   "size": 135,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 54,
-  "ratio": 0.8224,
+  "instr": 55,
+  "ratio": 0.8545,
   "floppy_offset": 25174,
   "candidates": 1
  },
@@ -1997,7 +1997,7 @@
   "status": "emu-compared",
   "tier": "game",
   "instr": 38,
-  "ratio": 0.9459,
+  "ratio": 1.0,
   "floppy_offset": 25307,
   "candidates": 1
  },
@@ -2007,8 +2007,8 @@
   "size": 16,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 8,
-  "ratio": 0.8571,
+  "instr": 9,
+  "ratio": 1.0,
   "floppy_offset": 25401,
   "candidates": 2
  },
@@ -2018,8 +2018,8 @@
   "size": 38,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 18,
-  "ratio": 0.9412,
+  "instr": 19,
+  "ratio": 1.0,
   "floppy_offset": 25416,
   "candidates": 1
  },
@@ -2029,8 +2029,8 @@
   "size": 91,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 30,
-  "ratio": 0.9655,
+  "instr": 31,
+  "ratio": 1.0,
   "floppy_offset": 25453,
   "candidates": 1
  },
@@ -2040,8 +2040,8 @@
   "size": 46,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 19,
-  "ratio": 0.9444,
+  "instr": 20,
+  "ratio": 1.0,
   "floppy_offset": 25543,
   "candidates": 1
  },
@@ -2051,10 +2051,10 @@
   "size": 31,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 10,
-  "ratio": 0,
-  "floppy_offset": null,
-  "candidates": 0
+  "instr": 11,
+  "ratio": 1.0,
+  "floppy_offset": 25588,
+  "candidates": 1
  },
  {
   "cd": "18dd:046d",
@@ -2062,10 +2062,10 @@
   "size": 41,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 15,
-  "ratio": 0,
-  "floppy_offset": null,
-  "candidates": 0
+  "instr": 16,
+  "ratio": 1.0,
+  "floppy_offset": 25623,
+  "candidates": 1
  },
  {
   "cd": "18dd:0496",
@@ -2073,8 +2073,8 @@
   "size": 52,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 24,
-  "ratio": 0.9362,
+  "instr": 25,
+  "ratio": 1.0,
   "floppy_offset": 25662,
   "candidates": 5
  },
@@ -2084,8 +2084,8 @@
   "size": 51,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 23,
-  "ratio": 0.9545,
+  "instr": 24,
+  "ratio": 1.0,
   "floppy_offset": 25712,
   "candidates": 5
  },
@@ -2095,8 +2095,8 @@
   "size": 51,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 23,
-  "ratio": 0.9545,
+  "instr": 24,
+  "ratio": 1.0,
   "floppy_offset": 25762,
   "candidates": 5
  },
@@ -2106,8 +2106,8 @@
   "size": 51,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 23,
-  "ratio": 0.9545,
+  "instr": 24,
+  "ratio": 1.0,
   "floppy_offset": 25812,
   "candidates": 5
  },
@@ -2117,8 +2117,8 @@
   "size": 51,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 23,
-  "ratio": 0.9545,
+  "instr": 24,
+  "ratio": 1.0,
   "floppy_offset": 25862,
   "candidates": 5
  },
@@ -2128,7 +2128,7 @@
   "size": 34,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 13,
+  "instr": 14,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -2139,7 +2139,7 @@
   "size": 34,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 13,
+  "instr": 14,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -2150,8 +2150,8 @@
   "size": 75,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 33,
-  "ratio": 0.9538,
+  "instr": 34,
+  "ratio": 1.0,
   "floppy_offset": 25976,
   "candidates": 4
  },
@@ -2161,8 +2161,8 @@
   "size": 67,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 29,
-  "ratio": 0.9474,
+  "instr": 30,
+  "ratio": 1.0,
   "floppy_offset": 26057,
   "candidates": 4
  },
@@ -2172,7 +2172,7 @@
   "size": 20,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 6,
+  "instr": 7,
   "ratio": 1.0,
   "floppy_offset": 26122,
   "candidates": 1
@@ -2183,7 +2183,7 @@
   "size": 54,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 17,
+  "instr": 18,
   "ratio": 1.0,
   "floppy_offset": 26142,
   "candidates": 1
@@ -2194,8 +2194,8 @@
   "size": 90,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 35,
-  "ratio": 0.9565,
+  "instr": 36,
+  "ratio": 1.0,
   "floppy_offset": 26196,
   "candidates": 5
  },
@@ -2205,8 +2205,8 @@
   "size": 30,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 15,
-  "ratio": 0.9286,
+  "instr": 16,
+  "ratio": 1.0,
   "floppy_offset": 26284,
   "candidates": 4
  },
@@ -2216,8 +2216,8 @@
   "size": 145,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 51,
-  "ratio": 0.7,
+  "instr": 52,
+  "ratio": 0.7451,
   "floppy_offset": 26313,
   "candidates": 1
  },
@@ -2227,8 +2227,8 @@
   "size": 132,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 49,
-  "ratio": 0.75,
+  "instr": 50,
+  "ratio": 0.7959,
   "floppy_offset": 26416,
   "candidates": 5
  },
@@ -2238,8 +2238,8 @@
   "size": 42,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 19,
-  "ratio": 0.9444,
+  "instr": 20,
+  "ratio": 1.0,
   "floppy_offset": 26519,
   "candidates": 2
  },
@@ -2249,8 +2249,8 @@
   "size": 30,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 15,
-  "ratio": 0.9286,
+  "instr": 16,
+  "ratio": 1.0,
   "floppy_offset": 26284,
   "candidates": 4
  },
@@ -2260,7 +2260,7 @@
   "size": 22,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 11,
+  "instr": 12,
   "ratio": 1.0,
   "floppy_offset": 26589,
   "candidates": 1
@@ -2271,7 +2271,7 @@
   "size": 14,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 7,
+  "instr": 8,
   "ratio": 1.0,
   "floppy_offset": 26611,
   "candidates": 6
@@ -2282,8 +2282,8 @@
   "size": 95,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 35,
-  "ratio": 0.9118,
+  "instr": 36,
+  "ratio": 0.9444,
   "floppy_offset": 26625,
   "candidates": 9
  },
@@ -2293,8 +2293,8 @@
   "size": 39,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 17,
-  "ratio": 0.9091,
+  "instr": 18,
+  "ratio": 0.8889,
   "floppy_offset": 26716,
   "candidates": 2
  },
@@ -2304,7 +2304,7 @@
   "size": 207,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 60,
+  "instr": 61,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -2315,7 +2315,7 @@
   "size": 98,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 38,
+  "instr": 39,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -2326,10 +2326,10 @@
   "size": 134,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 40,
-  "ratio": 0,
-  "floppy_offset": null,
-  "candidates": 0
+  "instr": 41,
+  "ratio": 0.9756,
+  "floppy_offset": 27044,
+  "candidates": 1
  },
  {
   "cd": "18dd:0afc",
@@ -2337,7 +2337,7 @@
   "size": 20,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 8,
+  "instr": 9,
   "ratio": 1.0,
   "floppy_offset": 27174,
   "candidates": 6
@@ -2348,8 +2348,8 @@
   "size": 43,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 21,
-  "ratio": 0.9268,
+  "instr": 22,
+  "ratio": 1.0,
   "floppy_offset": 27194,
   "candidates": 5
  },
@@ -2359,7 +2359,7 @@
   "size": 20,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 8,
+  "instr": 9,
   "ratio": 1.0,
   "floppy_offset": 27174,
   "candidates": 6
@@ -2371,7 +2371,7 @@
   "status": "emu-compared",
   "tier": "game",
   "instr": 23,
-  "ratio": 0.9091,
+  "ratio": 1.0,
   "floppy_offset": 27255,
   "candidates": 1
  },
@@ -2381,8 +2381,8 @@
   "size": 60,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 25,
-  "ratio": 0.9583,
+  "instr": 26,
+  "ratio": 1.0,
   "floppy_offset": 27302,
   "candidates": 1
  },
@@ -2392,8 +2392,8 @@
   "size": 84,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 33,
-  "ratio": 0.9062,
+  "instr": 34,
+  "ratio": 0.9412,
   "floppy_offset": 27361,
   "candidates": 39
  },
@@ -2404,7 +2404,7 @@
   "status": "emu-compared",
   "tier": "game",
   "instr": 129,
-  "ratio": 0.9453,
+  "ratio": 0.9766,
   "floppy_offset": 27442,
   "candidates": 1
  },
@@ -2414,7 +2414,7 @@
   "size": 11,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 4,
+  "instr": 5,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -2425,7 +2425,7 @@
   "size": 23,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 9,
+  "instr": 10,
   "ratio": 1.0,
   "floppy_offset": 27829,
   "candidates": 6
@@ -2436,7 +2436,7 @@
   "size": 12,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 6,
+  "instr": 7,
   "ratio": 1.0,
   "floppy_offset": 27852,
   "candidates": 1
@@ -2447,7 +2447,7 @@
   "size": 32,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 13,
+  "instr": 14,
   "ratio": 1.0,
   "floppy_offset": 27864,
   "candidates": 1
@@ -2458,8 +2458,8 @@
   "size": 67,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 29,
-  "ratio": 0.9474,
+  "instr": 30,
+  "ratio": 1.0,
   "floppy_offset": 27896,
   "candidates": 4
  },
@@ -2469,8 +2469,8 @@
   "size": 98,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 36,
-  "ratio": 0.9714,
+  "instr": 37,
+  "ratio": 1.0,
   "floppy_offset": 27961,
   "candidates": 5
  },
@@ -2480,8 +2480,8 @@
   "size": 93,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 34,
-  "ratio": 0.9697,
+  "instr": 35,
+  "ratio": 1.0,
   "floppy_offset": 28058,
   "candidates": 1
  },
@@ -2491,8 +2491,8 @@
   "size": 112,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 42,
-  "ratio": 0.9756,
+  "instr": 43,
+  "ratio": 1.0,
   "floppy_offset": 28150,
   "candidates": 2
  },
@@ -2502,8 +2502,8 @@
   "size": 58,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 21,
-  "ratio": 0.95,
+  "instr": 22,
+  "ratio": 1.0,
   "floppy_offset": 28261,
   "candidates": 1
  },
@@ -2513,8 +2513,8 @@
   "size": 98,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 38,
-  "ratio": 0.973,
+  "instr": 39,
+  "ratio": 1.0,
   "floppy_offset": 28318,
   "candidates": 1
  },
@@ -2524,8 +2524,8 @@
   "size": 73,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 26,
-  "ratio": 0.96,
+  "instr": 27,
+  "ratio": 1.0,
   "floppy_offset": 28415,
   "candidates": 2
  },
@@ -2535,7 +2535,7 @@
   "size": 10,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 7,
+  "instr": 8,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -2546,10 +2546,10 @@
   "size": 11,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 7,
-  "ratio": 0,
-  "floppy_offset": null,
-  "candidates": 0
+  "instr": 8,
+  "ratio": 1.0,
+  "floppy_offset": 28496,
+  "candidates": 24
  },
  {
   "cd": "18dd:105f",
@@ -2557,8 +2557,8 @@
   "size": 112,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 42,
-  "ratio": 0.9268,
+  "instr": 43,
+  "ratio": 0.9535,
   "floppy_offset": 28505,
   "candidates": 5
  },
@@ -2568,8 +2568,8 @@
   "size": 70,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 28,
-  "ratio": 0.963,
+  "instr": 29,
+  "ratio": 1.0,
   "floppy_offset": 28613,
   "candidates": 1
  },
@@ -2579,8 +2579,8 @@
   "size": 57,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 25,
-  "ratio": 0.9583,
+  "instr": 26,
+  "ratio": 1.0,
   "floppy_offset": 28682,
   "candidates": 5
  },
@@ -2590,8 +2590,8 @@
   "size": 57,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 25,
-  "ratio": 0.9583,
+  "instr": 26,
+  "ratio": 1.0,
   "floppy_offset": 28738,
   "candidates": 5
  },
@@ -2601,8 +2601,8 @@
   "size": 38,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 16,
-  "ratio": 0.9333,
+  "instr": 17,
+  "ratio": 1.0,
   "floppy_offset": 28794,
   "candidates": 1
  },
@@ -2612,9 +2612,9 @@
   "size": 20,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 8,
+  "instr": 9,
   "ratio": 1.0,
-  "floppy_offset": 27174,
+  "floppy_offset": 28831,
   "candidates": 6
  },
  {
@@ -2623,7 +2623,7 @@
   "size": 11,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 4,
+  "instr": 5,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -2634,7 +2634,7 @@
   "size": 16,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 4,
+  "instr": 5,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -2645,8 +2645,8 @@
   "size": 59,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 27,
-  "ratio": 0.8846,
+  "instr": 28,
+  "ratio": 0.9286,
   "floppy_offset": 28878,
   "candidates": 1
  },
@@ -2656,8 +2656,8 @@
   "size": 42,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 18,
-  "ratio": 0.8235,
+  "instr": 19,
+  "ratio": 0.8947,
   "floppy_offset": 28933,
   "candidates": 39
  },
@@ -2667,8 +2667,8 @@
   "size": 65,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 29,
-  "ratio": 0.8929,
+  "instr": 30,
+  "ratio": 0.9333,
   "floppy_offset": 28972,
   "candidates": 2
  },
@@ -2678,10 +2678,10 @@
   "size": 9,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 5,
-  "ratio": 0,
-  "floppy_offset": null,
-  "candidates": 0
+  "instr": 6,
+  "ratio": 1.0,
+  "floppy_offset": 29034,
+  "candidates": 1
  },
  {
   "cd": "18dd:1291",
@@ -2689,10 +2689,10 @@
   "size": 15,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 5,
-  "ratio": 0,
-  "floppy_offset": null,
-  "candidates": 0
+  "instr": 6,
+  "ratio": 1.0,
+  "floppy_offset": 29043,
+  "candidates": 1
  },
  {
   "cd": "18dd:12a0",
@@ -2700,8 +2700,8 @@
   "size": 104,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 40,
-  "ratio": 0.962,
+  "instr": 41,
+  "ratio": 1.0,
   "floppy_offset": 29058,
   "candidates": 4
  },
@@ -2711,8 +2711,8 @@
   "size": 162,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 57,
-  "ratio": 0.9821,
+  "instr": 58,
+  "ratio": 1.0,
   "floppy_offset": 29160,
   "candidates": 4
  },
@@ -2722,7 +2722,7 @@
   "size": 10,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 7,
+  "instr": 8,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -2733,10 +2733,10 @@
   "size": 11,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 7,
-  "ratio": 0,
-  "floppy_offset": null,
-  "candidates": 0
+  "instr": 8,
+  "ratio": 1.0,
+  "floppy_offset": 28496,
+  "candidates": 24
  },
  {
   "cd": "18dd:13c0",
@@ -2744,8 +2744,8 @@
   "size": 165,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 58,
-  "ratio": 0.9739,
+  "instr": 59,
+  "ratio": 0.9915,
   "floppy_offset": 29339,
   "candidates": 4
  },
@@ -2755,7 +2755,7 @@
   "size": 10,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 7,
+  "instr": 8,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -2766,10 +2766,10 @@
   "size": 11,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 7,
-  "ratio": 0,
-  "floppy_offset": null,
-  "candidates": 0
+  "instr": 8,
+  "ratio": 1.0,
+  "floppy_offset": 28496,
+  "candidates": 24
  },
  {
   "cd": "18dd:147a",
@@ -2777,8 +2777,8 @@
   "size": 165,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 63,
-  "ratio": 0.976,
+  "instr": 64,
+  "ratio": 1.0,
   "floppy_offset": 29520,
   "candidates": 1
  },
@@ -2788,8 +2788,8 @@
   "size": 47,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 22,
-  "ratio": 0.9302,
+  "instr": 23,
+  "ratio": 1.0,
   "floppy_offset": 29688,
   "candidates": 5
  },
@@ -2799,10 +2799,10 @@
   "size": 21,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 11,
+  "instr": 12,
   "ratio": 1.0,
   "floppy_offset": 29733,
-  "candidates": 6
+  "candidates": 1
  },
  {
   "cd": "18dd:156d",
@@ -2810,8 +2810,8 @@
   "size": 41,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 18,
-  "ratio": 0.9412,
+  "instr": 19,
+  "ratio": 1.0,
   "floppy_offset": 29759,
   "candidates": 1
  },
@@ -2821,8 +2821,8 @@
   "size": 68,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 23,
-  "ratio": 0.9545,
+  "instr": 24,
+  "ratio": 1.0,
   "floppy_offset": 29799,
   "candidates": 1
  },
@@ -2832,8 +2832,8 @@
   "size": 51,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 22,
-  "ratio": 0.9524,
+  "instr": 23,
+  "ratio": 1.0,
   "floppy_offset": 29866,
   "candidates": 4
  },
@@ -2843,7 +2843,7 @@
   "size": 30,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 10,
+  "instr": 11,
   "ratio": 1.0,
   "floppy_offset": 29916,
   "candidates": 2
@@ -2854,8 +2854,8 @@
   "size": 244,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 85,
-  "ratio": 0.9822,
+  "instr": 86,
+  "ratio": 1.0,
   "floppy_offset": 29946,
   "candidates": 2
  },
@@ -2865,7 +2865,7 @@
   "size": 283,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 101,
+  "instr": 102,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -2876,7 +2876,7 @@
   "size": 28,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 12,
+  "instr": 13,
   "ratio": 1.0,
   "floppy_offset": 30466,
   "candidates": 1
@@ -2887,10 +2887,10 @@
   "size": 33,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 11,
+  "instr": 12,
   "ratio": 1.0,
   "floppy_offset": 30494,
-  "candidates": 4
+  "candidates": 2
  },
  {
   "cd": "18dd:187b",
@@ -2898,7 +2898,7 @@
   "size": 52,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 18,
+  "instr": 19,
   "ratio": 1.0,
   "floppy_offset": 30527,
   "candidates": 2
@@ -2909,8 +2909,8 @@
   "size": 65,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 28,
-  "ratio": 0.8519,
+  "instr": 29,
+  "ratio": 0.9492,
   "floppy_offset": 30579,
   "candidates": 4
  },
@@ -2920,8 +2920,8 @@
   "size": 84,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 37,
-  "ratio": 0.9589,
+  "instr": 38,
+  "ratio": 1.0,
   "floppy_offset": 30642,
   "candidates": 5
  },
@@ -2931,10 +2931,10 @@
   "size": 33,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 11,
+  "instr": 12,
   "ratio": 1.0,
   "floppy_offset": 30494,
-  "candidates": 4
+  "candidates": 2
  },
  {
   "cd": "18dd:1965",
@@ -2942,7 +2942,7 @@
   "size": 52,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 18,
+  "instr": 19,
   "ratio": 1.0,
   "floppy_offset": 30527,
   "candidates": 2
@@ -2953,8 +2953,8 @@
   "size": 65,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 28,
-  "ratio": 0.8519,
+  "instr": 29,
+  "ratio": 0.9492,
   "floppy_offset": 30579,
   "candidates": 4
  },
@@ -2964,8 +2964,8 @@
   "size": 89,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 36,
-  "ratio": 0.9143,
+  "instr": 35,
+  "ratio": 1.0,
   "floppy_offset": 30872,
   "candidates": 1
  },
@@ -2975,7 +2975,7 @@
   "size": 43,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 18,
+  "instr": 19,
   "ratio": 1.0,
   "floppy_offset": 30956,
   "candidates": 1
@@ -2987,9 +2987,9 @@
   "status": "emu-compared",
   "tier": "game",
   "instr": 41,
-  "ratio": 0.95,
+  "ratio": 1.0,
   "floppy_offset": 30999,
-  "candidates": 3
+  "candidates": 2
  },
  {
   "cd": "18dd:1ac4",
@@ -2998,9 +2998,9 @@
   "status": "emu-compared",
   "tier": "game",
   "instr": 44,
-  "ratio": 0.9535,
+  "ratio": 1.0,
   "floppy_offset": 31098,
-  "candidates": 3
+  "candidates": 2
  },
  {
   "cd": "18dd:1b35",
@@ -3008,8 +3008,8 @@
   "size": 203,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 70,
-  "ratio": 0.9855,
+  "instr": 71,
+  "ratio": 1.0,
   "floppy_offset": 31208,
   "candidates": 2
  },
@@ -3019,7 +3019,7 @@
   "size": 44,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 15,
+  "instr": 16,
   "ratio": 1.0,
   "floppy_offset": 31410,
   "candidates": 1
@@ -3030,8 +3030,8 @@
   "size": 114,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 42,
-  "ratio": 0.9639,
+  "instr": 43,
+  "ratio": 1.0,
   "floppy_offset": 31454,
   "candidates": 1
  },
@@ -3041,8 +3041,8 @@
   "size": 70,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 26,
-  "ratio": 0.96,
+  "instr": 27,
+  "ratio": 1.0,
   "floppy_offset": 31566,
   "candidates": 1
  },
@@ -3052,7 +3052,7 @@
   "size": 19,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 4,
+  "instr": 5,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -3063,10 +3063,10 @@
   "size": 9,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 5,
-  "ratio": 0,
-  "floppy_offset": null,
-  "candidates": 0
+  "instr": 6,
+  "ratio": 1.0,
+  "floppy_offset": 12988,
+  "candidates": 3
  },
  {
   "cd": "18dd:1d03",
@@ -3075,9 +3075,9 @@
   "status": "emu-compared",
   "tier": "game",
   "instr": 25,
-  "ratio": 0,
-  "floppy_offset": null,
-  "candidates": 0
+  "ratio": 1.0,
+  "floppy_offset": 31664,
+  "candidates": 1
  },
  {
   "cd": "18dd:1d49",
@@ -3085,8 +3085,8 @@
   "size": 167,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 58,
-  "ratio": 0.5789,
+  "instr": 59,
+  "ratio": 0.6034,
   "floppy_offset": 31731,
   "candidates": 1
  },
@@ -3096,8 +3096,8 @@
   "size": 39,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 17,
-  "ratio": 0.9091,
+  "instr": 18,
+  "ratio": 0.8889,
   "floppy_offset": 26716,
   "candidates": 2
  },
@@ -3107,8 +3107,8 @@
   "size": 126,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 43,
-  "ratio": 0.9762,
+  "instr": 44,
+  "ratio": 1.0,
   "floppy_offset": 31866,
   "candidates": 1
  },
@@ -3118,10 +3118,10 @@
   "size": 17,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 5,
-  "ratio": 0,
-  "floppy_offset": null,
-  "candidates": 0
+  "instr": 6,
+  "ratio": 1.0,
+  "floppy_offset": 31991,
+  "candidates": 1
  },
  {
   "cd": "18dd:1ea8",
@@ -3129,9 +3129,9 @@
   "size": 19,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 8,
+  "instr": 9,
   "ratio": 0.9412,
-  "floppy_offset": 27829,
+  "floppy_offset": 26611,
   "candidates": 6
  },
  {
@@ -3140,8 +3140,8 @@
   "size": 58,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 25,
-  "ratio": 0.9583,
+  "instr": 26,
+  "ratio": 1.0,
   "floppy_offset": 32022,
   "candidates": 1
  },
@@ -3151,8 +3151,8 @@
   "size": 30,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 15,
-  "ratio": 0.9286,
+  "instr": 16,
+  "ratio": 1.0,
   "floppy_offset": 26284,
   "candidates": 4
  },
@@ -3162,8 +3162,8 @@
   "size": 30,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 15,
-  "ratio": 0.9286,
+  "instr": 16,
+  "ratio": 1.0,
   "floppy_offset": 26284,
   "candidates": 4
  },
@@ -3173,8 +3173,8 @@
   "size": 193,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 74,
-  "ratio": 0.8219,
+  "instr": 75,
+  "ratio": 0.96,
   "floppy_offset": 32137,
   "candidates": 3
  },
@@ -3184,8 +3184,8 @@
   "size": 87,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 38,
-  "ratio": 0.973,
+  "instr": 39,
+  "ratio": 0.9873,
   "floppy_offset": 32319,
   "candidates": 4
  },
@@ -3195,8 +3195,8 @@
   "size": 59,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 26,
-  "ratio": 0.96,
+  "instr": 27,
+  "ratio": 1.0,
   "floppy_offset": 32408,
   "candidates": 5
  },
@@ -3206,10 +3206,10 @@
   "size": 62,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 21,
-  "ratio": 0,
-  "floppy_offset": null,
-  "candidates": 0
+  "instr": 22,
+  "ratio": 1.0,
+  "floppy_offset": 32466,
+  "candidates": 1
  },
  {
   "cd": "18dd:20c8",
@@ -3217,8 +3217,8 @@
   "size": 92,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 28,
-  "ratio": 0.8889,
+  "instr": 29,
+  "ratio": 0.931,
   "floppy_offset": 32527,
   "candidates": 1
  },
@@ -3228,9 +3228,9 @@
   "size": 30,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 10,
+  "instr": 11,
   "ratio": 1.0,
-  "floppy_offset": 29916,
+  "floppy_offset": 32616,
   "candidates": 2
  },
  {
@@ -3239,7 +3239,7 @@
   "size": 17,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 7,
+  "instr": 8,
   "ratio": 1.0,
   "floppy_offset": 32651,
   "candidates": 1
@@ -3250,7 +3250,7 @@
   "size": 34,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 13,
+  "instr": 14,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -3261,10 +3261,10 @@
   "size": 16,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 5,
-  "ratio": 0,
-  "floppy_offset": null,
-  "candidates": 0
+  "instr": 6,
+  "ratio": 1.0,
+  "floppy_offset": 32700,
+  "candidates": 1
  },
  {
   "cd": "18dd:218b",
@@ -3272,8 +3272,8 @@
   "size": 64,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 25,
-  "ratio": 0.9583,
+  "instr": 26,
+  "ratio": 1.0,
   "floppy_offset": 32716,
   "candidates": 3
  },
@@ -3283,8 +3283,8 @@
   "size": 108,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 41,
-  "ratio": 0.775,
+  "instr": 42,
+  "ratio": 0.7805,
   "floppy_offset": 32779,
   "candidates": 3
  },
@@ -3294,7 +3294,7 @@
   "size": 39,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 10,
+  "instr": 11,
   "ratio": 1.0,
   "floppy_offset": 32966,
   "candidates": 1
@@ -3305,8 +3305,8 @@
   "size": 147,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 47,
-  "ratio": 0.9348,
+  "instr": 48,
+  "ratio": 0.9583,
   "floppy_offset": 33006,
   "candidates": 1
  },
@@ -3316,7 +3316,7 @@
   "size": 66,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 20,
+  "instr": 21,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -3327,7 +3327,7 @@
   "size": 337,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 127,
+  "instr": 128,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -3349,8 +3349,8 @@
   "size": 37,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 16,
-  "ratio": 0.9333,
+  "instr": 17,
+  "ratio": 1.0,
   "floppy_offset": 33394,
   "candidates": 1
  },
@@ -3360,8 +3360,8 @@
   "size": 800,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 229,
-  "ratio": 0.25,
+  "instr": 230,
+  "ratio": 0.262,
   "floppy_offset": 33430,
   "candidates": 1
  },
@@ -3371,7 +3371,7 @@
   "size": 22,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 8,
+  "instr": 9,
   "ratio": 1.0,
   "floppy_offset": 33650,
   "candidates": 1
@@ -3382,10 +3382,10 @@
   "size": 30,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 11,
+  "instr": 12,
   "ratio": 1.0,
   "floppy_offset": 33673,
-  "candidates": 2
+  "candidates": 1
  },
  {
   "cd": "1b34:035a",
@@ -3393,7 +3393,7 @@
   "size": 19,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 10,
+  "instr": 11,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -3404,7 +3404,7 @@
   "size": 20,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 11,
+  "instr": 12,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -3415,7 +3415,7 @@
   "size": 40,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 15,
+  "instr": 16,
   "ratio": 1.0,
   "floppy_offset": 33740,
   "candidates": 1
@@ -3426,7 +3426,7 @@
   "size": 22,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 9,
+  "instr": 10,
   "ratio": 1.0,
   "floppy_offset": 33781,
   "candidates": 1
@@ -3437,8 +3437,8 @@
   "size": 192,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 65,
-  "ratio": 0.9844,
+  "instr": 66,
+  "ratio": 1.0,
   "floppy_offset": 33804,
   "candidates": 1
  },
@@ -3448,8 +3448,8 @@
   "size": 223,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 71,
-  "ratio": 0.9857,
+  "instr": 72,
+  "ratio": 1.0,
   "floppy_offset": 33995,
   "candidates": 1
  },
@@ -3459,8 +3459,8 @@
   "size": 536,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 182,
-  "ratio": 0.8729,
+  "instr": 179,
+  "ratio": 0.9944,
   "floppy_offset": 34217,
   "candidates": 1
  },
@@ -3470,7 +3470,7 @@
   "size": 17,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 3,
+  "instr": 4,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -3481,7 +3481,7 @@
   "size": 471,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 161,
+  "instr": 162,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -3492,8 +3492,8 @@
   "size": 491,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 184,
-  "ratio": 0.1639,
+  "instr": 185,
+  "ratio": 0.1793,
   "floppy_offset": 35125,
   "candidates": 1
  },
@@ -3503,8 +3503,8 @@
   "size": 348,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 121,
-  "ratio": 0.6583,
+  "instr": 122,
+  "ratio": 0.6281,
   "floppy_offset": 35206,
   "candidates": 1
  },
@@ -3514,7 +3514,7 @@
   "size": 29,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 10,
+  "instr": 11,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -3525,8 +3525,8 @@
   "size": 121,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 41,
-  "ratio": 0.775,
+  "instr": 42,
+  "ratio": 1.0,
   "floppy_offset": 35436,
   "candidates": 1
  },
@@ -3536,10 +3536,10 @@
   "size": 10,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 6,
-  "ratio": 0,
-  "floppy_offset": null,
-  "candidates": 0
+  "instr": 7,
+  "ratio": 1.0,
+  "floppy_offset": 28487,
+  "candidates": 24
  },
  {
   "cd": "1b34:0d52",
@@ -3547,7 +3547,7 @@
   "size": 9,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 6,
+  "instr": 7,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -3558,10 +3558,10 @@
   "size": 24,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 10,
-  "ratio": 0,
-  "floppy_offset": null,
-  "candidates": 0
+  "instr": 11,
+  "ratio": 1.0,
+  "floppy_offset": 35566,
+  "candidates": 1
  },
  {
   "cd": "1b34:0d75",
@@ -3569,8 +3569,8 @@
   "size": 424,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 153,
-  "ratio": 0.8947,
+  "instr": 149,
+  "ratio": 0.9565,
   "floppy_offset": 35589,
   "candidates": 1
  },
@@ -3580,8 +3580,8 @@
   "size": 125,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 46,
-  "ratio": 0.8444,
+  "instr": 47,
+  "ratio": 1.0,
   "floppy_offset": 36007,
   "candidates": 1
  },
@@ -3591,7 +3591,7 @@
   "size": 284,
   "status": "understood",
   "tier": "game",
-  "instr": 103,
+  "instr": 102,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -3602,7 +3602,7 @@
   "size": 23,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 11,
+  "instr": 12,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -3613,8 +3613,8 @@
   "size": 788,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 248,
-  "ratio": 0.8907,
+  "instr": 249,
+  "ratio": 0.9315,
   "floppy_offset": 36424,
   "candidates": 11
  },
@@ -3624,8 +3624,8 @@
   "size": 673,
   "status": "understood",
   "tier": "game",
-  "instr": 214,
-  "ratio": 0.8967,
+  "instr": 215,
+  "ratio": 0.9346,
   "floppy_offset": 36521,
   "candidates": 1
  },
@@ -3635,8 +3635,8 @@
   "size": 286,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 96,
-  "ratio": 0.9368,
+  "instr": 97,
+  "ratio": 0.9846,
   "floppy_offset": 37173,
   "candidates": 3
  },
@@ -3646,7 +3646,7 @@
   "size": 66,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 25,
+  "instr": 26,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -3657,7 +3657,7 @@
   "size": 28,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 7,
+  "instr": 8,
   "ratio": 1.0,
   "floppy_offset": 37522,
   "candidates": 2
@@ -3668,7 +3668,7 @@
   "size": 53,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 16,
+  "instr": 17,
   "ratio": 1.0,
   "floppy_offset": 37551,
   "candidates": 1
@@ -3679,7 +3679,7 @@
   "size": 89,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 25,
+  "instr": 26,
   "ratio": 1.0,
   "floppy_offset": 37605,
   "candidates": 1
@@ -3690,8 +3690,8 @@
   "size": 126,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 46,
-  "ratio": 0.8667,
+  "instr": 47,
+  "ratio": 0.9892,
   "floppy_offset": 37695,
   "candidates": 1
  },
@@ -3701,10 +3701,10 @@
   "size": 25,
   "status": "untouched",
   "tier": "game",
-  "instr": 12,
-  "ratio": 0,
-  "floppy_offset": null,
-  "candidates": 0
+  "instr": 13,
+  "ratio": 0.8889,
+  "floppy_offset": 37813,
+  "candidates": 3
  },
  {
   "cd": "1c9c:000c",
@@ -3712,8 +3712,8 @@
   "size": 62,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 20,
-  "ratio": 0.95,
+  "instr": 21,
+  "ratio": 0.9524,
   "floppy_offset": 37836,
   "candidates": 1
  },
@@ -3723,8 +3723,8 @@
   "size": 228,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 71,
-  "ratio": 0.9857,
+  "instr": 72,
+  "ratio": 1.0,
   "floppy_offset": 37897,
   "candidates": 1
  },
@@ -3734,8 +3734,8 @@
   "size": 196,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 70,
-  "ratio": 0.8696,
+  "instr": 69,
+  "ratio": 0.9855,
   "floppy_offset": 38124,
   "candidates": 1
  },
@@ -3745,7 +3745,7 @@
   "size": 165,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 63,
+  "instr": 62,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -3756,10 +3756,10 @@
   "size": 10,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 6,
-  "ratio": 0,
-  "floppy_offset": null,
-  "candidates": 0
+  "instr": 7,
+  "ratio": 1.0,
+  "floppy_offset": 28487,
+  "candidates": 24
  },
  {
   "cd": "1cc6:0008",
@@ -3767,8 +3767,8 @@
   "size": 43,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 15,
-  "ratio": 0.9286,
+  "instr": 16,
+  "ratio": 1.0,
   "floppy_offset": 38474,
   "candidates": 1
  },
@@ -3778,8 +3778,8 @@
   "size": 315,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 120,
-  "ratio": 0.9244,
+  "instr": 121,
+  "ratio": 1.0,
   "floppy_offset": 38516,
   "candidates": 1
  },
@@ -3789,8 +3789,8 @@
   "size": 177,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 66,
-  "ratio": 0.9846,
+  "instr": 67,
+  "ratio": 1.0,
   "floppy_offset": 38822,
   "candidates": 1
  },
@@ -3800,7 +3800,7 @@
   "size": 45,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 13,
+  "instr": 14,
   "ratio": 1.0,
   "floppy_offset": 38998,
   "candidates": 1
@@ -3811,7 +3811,7 @@
   "size": 237,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 86,
+  "instr": 87,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -3822,8 +3822,8 @@
   "size": 181,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 61,
-  "ratio": 0.95,
+  "instr": 62,
+  "ratio": 0.9756,
   "floppy_offset": 39274,
   "candidates": 1
  },
@@ -3833,8 +3833,8 @@
   "size": 194,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 65,
-  "ratio": 0.9844,
+  "instr": 66,
+  "ratio": 1.0,
   "floppy_offset": 39453,
   "candidates": 1
  },
@@ -3844,8 +3844,8 @@
   "size": 186,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 66,
-  "ratio": 0.9846,
+  "instr": 67,
+  "ratio": 1.0,
   "floppy_offset": 39646,
   "candidates": 1
  },
@@ -3855,8 +3855,8 @@
   "size": 120,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 41,
-  "ratio": 0.975,
+  "instr": 42,
+  "ratio": 1.0,
   "floppy_offset": 39831,
   "candidates": 1
  },
@@ -3866,8 +3866,8 @@
   "size": 228,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 83,
-  "ratio": 0.9878,
+  "instr": 84,
+  "ratio": 1.0,
   "floppy_offset": 39950,
   "candidates": 1
  },
@@ -3877,8 +3877,8 @@
   "size": 149,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 62,
-  "ratio": 0.9836,
+  "instr": 63,
+  "ratio": 1.0,
   "floppy_offset": 40177,
   "candidates": 1
  },
@@ -3888,7 +3888,7 @@
   "size": 160,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 59,
+  "instr": 56,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -3899,7 +3899,7 @@
   "size": 19,
   "status": "untouched",
   "tier": "game",
-  "instr": 6,
+  "instr": 7,
   "ratio": 1.0,
   "floppy_offset": 40476,
   "candidates": 2
@@ -3910,8 +3910,8 @@
   "size": 71,
   "status": "untouched",
   "tier": "game",
-  "instr": 23,
-  "ratio": 0.9545,
+  "instr": 24,
+  "ratio": 1.0,
   "floppy_offset": 40521,
   "candidates": 1
  },
@@ -3921,7 +3921,7 @@
   "size": 55,
   "status": "untouched",
   "tier": "game",
-  "instr": 21,
+  "instr": 22,
   "ratio": 1.0,
   "floppy_offset": 40591,
   "candidates": 1
@@ -3932,7 +3932,7 @@
   "size": 56,
   "status": "untouched",
   "tier": "game",
-  "instr": 27,
+  "instr": 28,
   "ratio": 1.0,
   "floppy_offset": 40647,
   "candidates": 1
@@ -3943,7 +3943,7 @@
   "size": 28,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 12,
+  "instr": 13,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -3954,7 +3954,7 @@
   "size": 16,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 7,
+  "instr": 8,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -3965,7 +3965,7 @@
   "size": 148,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 57,
+  "instr": 58,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -3976,7 +3976,7 @@
   "size": 79,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 34,
+  "instr": 35,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -3987,7 +3987,7 @@
   "size": 79,
   "status": "understood",
   "tier": "game",
-  "instr": 34,
+  "instr": 35,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -3998,8 +3998,8 @@
   "size": 92,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 33,
-  "ratio": 0.9688,
+  "instr": 34,
+  "ratio": 1.0,
   "floppy_offset": 41079,
   "candidates": 1
  },
@@ -4009,7 +4009,7 @@
   "size": 49,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 16,
+  "instr": 17,
   "ratio": 1.0,
   "floppy_offset": 41170,
   "candidates": 1
@@ -4020,10 +4020,10 @@
   "size": 93,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 34,
-  "ratio": 0,
-  "floppy_offset": null,
-  "candidates": 0
+  "instr": 35,
+  "ratio": 1.0,
+  "floppy_offset": 41220,
+  "candidates": 1
  },
  {
   "cd": "1d54:02a1",
@@ -4031,8 +4031,8 @@
   "size": 79,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 29,
-  "ratio": 0.9643,
+  "instr": 30,
+  "ratio": 1.0,
   "floppy_offset": 41306,
   "candidates": 1
  },
@@ -4042,10 +4042,10 @@
   "size": 252,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 84,
-  "ratio": 0,
-  "floppy_offset": null,
-  "candidates": 0
+  "instr": 85,
+  "ratio": 1.0,
+  "floppy_offset": 41384,
+  "candidates": 1
  },
  {
   "cd": "1d54:03ee",
@@ -4053,8 +4053,8 @@
   "size": 181,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 70,
-  "ratio": 0.9855,
+  "instr": 71,
+  "ratio": 1.0,
   "floppy_offset": 41627,
   "candidates": 1
  },
@@ -4064,8 +4064,8 @@
   "size": 104,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 31,
-  "ratio": 0.9667,
+  "instr": 32,
+  "ratio": 1.0,
   "floppy_offset": 41807,
   "candidates": 1
  },
@@ -4075,8 +4075,8 @@
   "size": 216,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 82,
-  "ratio": 0.9383,
+  "instr": 83,
+  "ratio": 1.0,
   "floppy_offset": 41910,
   "candidates": 1
  },
@@ -4086,7 +4086,7 @@
   "size": 29,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 8,
+  "instr": 9,
   "ratio": 1.0,
   "floppy_offset": 42121,
   "candidates": 1
@@ -4097,8 +4097,8 @@
   "size": 48,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 17,
-  "ratio": 0.9091,
+  "instr": 18,
+  "ratio": 0.9444,
   "floppy_offset": 42164,
   "candidates": 1
  },
@@ -4108,8 +4108,8 @@
   "size": 46,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 16,
-  "ratio": 0.9333,
+  "instr": 17,
+  "ratio": 1.0,
   "floppy_offset": 42212,
   "candidates": 1
  },
@@ -4119,7 +4119,7 @@
   "size": 24,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 11,
+  "instr": 12,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -4130,8 +4130,8 @@
   "size": 49,
   "status": "untouched",
   "tier": "game",
-  "instr": 17,
-  "ratio": 0.9091,
+  "instr": 18,
+  "ratio": 0.9444,
   "floppy_offset": 40743,
   "candidates": 1
  },
@@ -4141,7 +4141,7 @@
   "size": 17,
   "status": "untouched",
   "tier": "game",
-  "instr": 8,
+  "instr": 9,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -4152,7 +4152,7 @@
   "size": 16,
   "status": "untouched",
   "tier": "game",
-  "instr": 7,
+  "instr": 8,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -4163,10 +4163,10 @@
   "size": 128,
   "status": "untouched",
   "tier": "game",
-  "instr": 52,
-  "ratio": 0,
-  "floppy_offset": null,
-  "candidates": 0
+  "instr": 53,
+  "ratio": 1.0,
+  "floppy_offset": 42280,
+  "candidates": 2
  },
  {
   "cd": "1dbc:008d",
@@ -4174,10 +4174,10 @@
   "size": 230,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 105,
-  "ratio": 0,
-  "floppy_offset": null,
-  "candidates": 0
+  "instr": 106,
+  "ratio": 1.0,
+  "floppy_offset": 42398,
+  "candidates": 2
  },
  {
   "cd": "1dbc:0174",
@@ -4185,7 +4185,7 @@
   "size": 795,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 268,
+  "instr": 269,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -4196,7 +4196,7 @@
   "size": 220,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 75,
+  "instr": 76,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -4207,8 +4207,8 @@
   "size": 122,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 44,
-  "ratio": 0.9767,
+  "instr": 45,
+  "ratio": 1.0,
   "floppy_offset": 43072,
   "candidates": 1
  },
@@ -4218,8 +4218,8 @@
   "size": 117,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 40,
-  "ratio": 0.9744,
+  "instr": 41,
+  "ratio": 1.0,
   "floppy_offset": 43193,
   "candidates": 2
  },
@@ -4229,8 +4229,8 @@
   "size": 76,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 25,
-  "ratio": 0.9583,
+  "instr": 26,
+  "ratio": 1.0,
   "floppy_offset": 43309,
   "candidates": 2
  },
@@ -4240,8 +4240,8 @@
   "size": 52,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 20,
-  "ratio": 0.9474,
+  "instr": 21,
+  "ratio": 1.0,
   "floppy_offset": 43384,
   "candidates": 1
  },
@@ -4251,9 +4251,9 @@
   "size": 533,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 205,
-  "ratio": 0.1912,
-  "floppy_offset": 35589,
+  "instr": 206,
+  "ratio": 0.2195,
+  "floppy_offset": 42622,
   "candidates": 4
  },
  {
@@ -4262,8 +4262,8 @@
   "size": 320,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 107,
-  "ratio": 0.8113,
+  "instr": 108,
+  "ratio": 0.8785,
   "floppy_offset": 43958,
   "candidates": 1
  },
@@ -4273,8 +4273,8 @@
   "size": 149,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 60,
-  "ratio": 0.9153,
+  "instr": 61,
+  "ratio": 0.9672,
   "floppy_offset": 44259,
   "candidates": 1
  },
@@ -4284,8 +4284,8 @@
   "size": 1612,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 474,
-  "ratio": 0.9979,
+  "instr": 473,
+  "ratio": 1.0,
   "floppy_offset": 44404,
   "candidates": 1
  },
@@ -4295,8 +4295,8 @@
   "size": 880,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 289,
-  "ratio": 0.8819,
+  "instr": 286,
+  "ratio": 0.9368,
   "floppy_offset": 46015,
   "candidates": 3
  },
@@ -4306,7 +4306,7 @@
   "size": 59,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 23,
+  "instr": 24,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -4317,7 +4317,7 @@
   "size": 95,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 31,
+  "instr": 32,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -4328,8 +4328,8 @@
   "size": 49,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 11,
-  "ratio": 0.9524,
+  "instr": 12,
+  "ratio": 0.9091,
   "floppy_offset": 5483,
   "candidates": 20
  },
@@ -4340,7 +4340,7 @@
   "status": "emu-compared",
   "tier": "game",
   "instr": 92,
-  "ratio": 0.3871,
+  "ratio": 0.4,
   "floppy_offset": 17443,
   "candidates": 2
  },
@@ -4350,7 +4350,7 @@
   "size": 47,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 14,
+  "instr": 15,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -4361,9 +4361,9 @@
   "size": 547,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 193,
-  "ratio": 0.2135,
-  "floppy_offset": 7710,
+  "instr": 194,
+  "ratio": 0.2435,
+  "floppy_offset": 5855,
   "candidates": 11
  },
  {
@@ -4394,7 +4394,7 @@
   "size": 98,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 34,
+  "instr": 35,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -4405,7 +4405,7 @@
   "size": 543,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 204,
+  "instr": 205,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -4416,7 +4416,7 @@
   "size": 108,
   "status": "untouched",
   "tier": "game",
-  "instr": 37,
+  "instr": 38,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -4427,7 +4427,7 @@
   "size": 121,
   "status": "untouched",
   "tier": "game",
-  "instr": 51,
+  "instr": 52,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -4438,7 +4438,7 @@
   "size": 63,
   "status": "untouched",
   "tier": "game",
-  "instr": 30,
+  "instr": 31,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -4449,7 +4449,7 @@
   "size": 35,
   "status": "untouched",
   "tier": "game",
-  "instr": 14,
+  "instr": 15,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -4460,10 +4460,10 @@
   "size": 20,
   "status": "untouched",
   "tier": "game",
-  "instr": 6,
-  "ratio": 0,
-  "floppy_offset": null,
-  "candidates": 0
+  "instr": 7,
+  "ratio": 0.9231,
+  "floppy_offset": 4622,
+  "candidates": 8
  },
  {
   "cd": "1f8c:0078",
@@ -4471,7 +4471,7 @@
   "size": 12,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 2,
+  "instr": 3,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -4482,7 +4482,7 @@
   "size": 25,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 10,
+  "instr": 11,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -4493,7 +4493,7 @@
   "size": 139,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 52,
+  "instr": 53,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -4504,7 +4504,7 @@
   "size": 291,
   "status": "untouched",
   "tier": "game",
-  "instr": 116,
+  "instr": 117,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -4515,7 +4515,7 @@
   "size": 53,
   "status": "understood",
   "tier": "game",
-  "instr": 23,
+  "instr": 24,
   "ratio": 1.0,
   "floppy_offset": 46872,
   "candidates": 1
@@ -4526,7 +4526,7 @@
   "size": 27,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 14,
+  "instr": 15,
   "ratio": 1.0,
   "floppy_offset": 46926,
   "candidates": 1
@@ -4537,7 +4537,7 @@
   "size": 27,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 14,
+  "instr": 15,
   "ratio": 1.0,
   "floppy_offset": 46954,
   "candidates": 1
@@ -4548,10 +4548,10 @@
   "size": 13,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 5,
-  "ratio": 0,
-  "floppy_offset": null,
-  "candidates": 0
+  "instr": 6,
+  "ratio": 1.0,
+  "floppy_offset": 46982,
+  "candidates": 4
  },
  {
   "cd": "1fb1:007c",
@@ -4559,10 +4559,10 @@
   "size": 13,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 5,
-  "ratio": 0,
-  "floppy_offset": null,
-  "candidates": 0
+  "instr": 6,
+  "ratio": 1.0,
+  "floppy_offset": 46982,
+  "candidates": 4
  },
  {
   "cd": "1fb1:00b5",
@@ -4570,10 +4570,10 @@
   "size": 13,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 5,
-  "ratio": 0,
-  "floppy_offset": null,
-  "candidates": 0
+  "instr": 6,
+  "ratio": 1.0,
+  "floppy_offset": 46982,
+  "candidates": 4
  },
  {
   "cd": "1fb1:00e3",
@@ -4581,7 +4581,7 @@
   "size": 21,
   "status": "understood",
   "tier": "runtime",
-  "instr": 15,
+  "instr": 16,
   "ratio": 1.0,
   "floppy_offset": 47091,
   "candidates": 1
@@ -4592,7 +4592,7 @@
   "size": 21,
   "status": "understood",
   "tier": "runtime",
-  "instr": 15,
+  "instr": 16,
   "ratio": 1.0,
   "floppy_offset": 47113,
   "candidates": 1
@@ -4603,7 +4603,7 @@
   "size": 26,
   "status": "understood",
   "tier": "runtime",
-  "instr": 17,
+  "instr": 18,
   "ratio": 1.0,
   "floppy_offset": 47135,
   "candidates": 1
@@ -4614,7 +4614,7 @@
   "size": 21,
   "status": "untouched",
   "tier": "game",
-  "instr": 10,
+  "instr": 11,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -4625,7 +4625,7 @@
   "size": 21,
   "status": "untouched",
   "tier": "game",
-  "instr": 10,
+  "instr": 11,
   "ratio": 1.0,
   "floppy_offset": 47024,
   "candidates": 1
@@ -4636,7 +4636,7 @@
   "size": 16,
   "status": "untouched",
   "tier": "game",
-  "instr": 7,
+  "instr": 8,
   "ratio": 1.0,
   "floppy_offset": 47059,
   "candidates": 1
@@ -4647,7 +4647,7 @@
   "size": 15,
   "status": "untouched",
   "tier": "game",
-  "instr": 12,
+  "instr": 13,
   "ratio": 1.0,
   "floppy_offset": 47076,
   "candidates": 1
@@ -4658,7 +4658,7 @@
   "size": 562,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 243,
+  "instr": 244,
   "ratio": 1.0,
   "floppy_offset": 47162,
   "candidates": 1
@@ -4669,7 +4669,7 @@
   "size": 122,
   "status": "untouched",
   "tier": "game",
-  "instr": 64,
+  "instr": 65,
   "ratio": 1.0,
   "floppy_offset": 47725,
   "candidates": 1
@@ -4680,7 +4680,7 @@
   "size": 123,
   "status": "untouched",
   "tier": "game",
-  "instr": 65,
+  "instr": 66,
   "ratio": 1.0,
   "floppy_offset": 47848,
   "candidates": 1
@@ -4691,7 +4691,7 @@
   "size": 113,
   "status": "untouched",
   "tier": "game",
-  "instr": 59,
+  "instr": 60,
   "ratio": 1.0,
   "floppy_offset": 47972,
   "candidates": 2
@@ -4702,7 +4702,7 @@
   "size": 105,
   "status": "untouched",
   "tier": "game",
-  "instr": 54,
+  "instr": 55,
   "ratio": 1.0,
   "floppy_offset": 48086,
   "candidates": 2
@@ -4713,9 +4713,9 @@
   "size": 9,
   "status": "untouched",
   "tier": "game",
-  "instr": 6,
+  "instr": 7,
   "ratio": 1.0,
-  "floppy_offset": 47839,
+  "floppy_offset": 48191,
   "candidates": 4
  },
  {
@@ -4724,7 +4724,7 @@
   "size": 18,
   "status": "untouched",
   "tier": "game",
-  "instr": 11,
+  "instr": 12,
   "ratio": 1.0,
   "floppy_offset": 48200,
   "candidates": 1
@@ -4735,7 +4735,7 @@
   "size": 61,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 34,
+  "instr": 35,
   "ratio": 1.0,
   "floppy_offset": 48219,
   "candidates": 1
@@ -4746,7 +4746,7 @@
   "size": 60,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 34,
+  "instr": 35,
   "ratio": 1.0,
   "floppy_offset": 48281,
   "candidates": 1
@@ -4757,7 +4757,7 @@
   "size": 70,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 35,
+  "instr": 36,
   "ratio": 1.0,
   "floppy_offset": 48342,
   "candidates": 2
@@ -4768,7 +4768,7 @@
   "size": 72,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 36,
+  "instr": 37,
   "ratio": 1.0,
   "floppy_offset": 48413,
   "candidates": 2
@@ -4779,7 +4779,7 @@
   "size": 50,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 23,
+  "instr": 24,
   "ratio": 1.0,
   "floppy_offset": 48486,
   "candidates": 1
@@ -4790,7 +4790,7 @@
   "size": 71,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 39,
+  "instr": 40,
   "ratio": 1.0,
   "floppy_offset": 48592,
   "candidates": 1
@@ -4801,7 +4801,7 @@
   "size": 32,
   "status": "untouched",
   "tier": "game",
-  "instr": 20,
+  "instr": 21,
   "ratio": 1.0,
   "floppy_offset": 48664,
   "candidates": 1
@@ -4812,7 +4812,7 @@
   "size": 60,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 32,
+  "instr": 33,
   "ratio": 1.0,
   "floppy_offset": 48697,
   "candidates": 1
@@ -4823,7 +4823,7 @@
   "size": 114,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 53,
+  "instr": 54,
   "ratio": 1.0,
   "floppy_offset": 48758,
   "candidates": 1
@@ -4834,7 +4834,7 @@
   "size": 120,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 60,
+  "instr": 61,
   "ratio": 1.0,
   "floppy_offset": 48873,
   "candidates": 2
@@ -4845,7 +4845,7 @@
   "size": 95,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 45,
+  "instr": 46,
   "ratio": 1.0,
   "floppy_offset": 48994,
   "candidates": 2
@@ -4856,7 +4856,7 @@
   "size": 40,
   "status": "untouched",
   "tier": "game",
-  "instr": 24,
+  "instr": 22,
   "ratio": 1.0,
   "floppy_offset": 49090,
   "candidates": 1
@@ -4867,7 +4867,7 @@
   "size": 105,
   "status": "untouched",
   "tier": "game",
-  "instr": 51,
+  "instr": 40,
   "ratio": 1.0,
   "floppy_offset": 49131,
   "candidates": 1
@@ -4878,7 +4878,7 @@
   "size": 104,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 53,
+  "instr": 44,
   "ratio": 1.0,
   "floppy_offset": 49237,
   "candidates": 1
@@ -4889,7 +4889,7 @@
   "size": 105,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 59,
+  "instr": 60,
   "ratio": 1.0,
   "floppy_offset": 49342,
   "candidates": 1
@@ -4900,7 +4900,7 @@
   "size": 498,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 205,
+  "instr": 206,
   "ratio": 1.0,
   "floppy_offset": 49448,
   "candidates": 2
@@ -4911,7 +4911,7 @@
   "size": 34,
   "status": "untouched",
   "tier": "game",
-  "instr": 23,
+  "instr": 24,
   "ratio": 1.0,
   "floppy_offset": 49947,
   "candidates": 1
@@ -4922,7 +4922,7 @@
   "size": 55,
   "status": "untouched",
   "tier": "game",
-  "instr": 25,
+  "instr": 26,
   "ratio": 1.0,
   "floppy_offset": 48537,
   "candidates": 1
@@ -4933,7 +4933,7 @@
   "size": 50,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 31,
+  "instr": 32,
   "ratio": 1.0,
   "floppy_offset": 49982,
   "candidates": 1
@@ -4944,7 +4944,7 @@
   "size": 31,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 16,
+  "instr": 17,
   "ratio": 1.0,
   "floppy_offset": 50033,
   "candidates": 1
@@ -4955,7 +4955,7 @@
   "size": 37,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 23,
+  "instr": 21,
   "ratio": 1.0,
   "floppy_offset": 50065,
   "candidates": 1
@@ -4966,7 +4966,7 @@
   "size": 17,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 9,
+  "instr": 10,
   "ratio": 1.0,
   "floppy_offset": 50103,
   "candidates": 1
@@ -4977,7 +4977,7 @@
   "size": 55,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 13,
+  "instr": 14,
   "ratio": 1.0,
   "floppy_offset": 51155,
   "candidates": 2
@@ -4988,7 +4988,7 @@
   "size": 55,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 13,
+  "instr": 14,
   "ratio": 1.0,
   "floppy_offset": 51155,
   "candidates": 2
@@ -5032,7 +5032,7 @@
   "size": 146,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 78,
+  "instr": 79,
   "ratio": 1.0,
   "floppy_offset": 51821,
   "candidates": 1
@@ -5054,7 +5054,7 @@
   "size": 67,
   "status": "untouched",
   "tier": "game",
-  "instr": 26,
+  "instr": 27,
   "ratio": 1.0,
   "floppy_offset": 52032,
   "candidates": 1
@@ -5065,7 +5065,7 @@
   "size": 42,
   "status": "untouched",
   "tier": "game",
-  "instr": 14,
+  "instr": 15,
   "ratio": 1.0,
   "floppy_offset": 52100,
   "candidates": 1
@@ -5076,7 +5076,7 @@
   "size": 41,
   "status": "untouched",
   "tier": "game",
-  "instr": 13,
+  "instr": 14,
   "ratio": 1.0,
   "floppy_offset": 52143,
   "candidates": 1
@@ -5087,7 +5087,7 @@
   "size": 60,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 17,
+  "instr": 18,
   "ratio": 1.0,
   "floppy_offset": 52185,
   "candidates": 1
@@ -5098,7 +5098,7 @@
   "size": 93,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 31,
+  "instr": 32,
   "ratio": 1.0,
   "floppy_offset": 52246,
   "candidates": 1
@@ -5109,7 +5109,7 @@
   "size": 61,
   "status": "untouched",
   "tier": "game",
-  "instr": 21,
+  "instr": 22,
   "ratio": 1.0,
   "floppy_offset": 52340,
   "candidates": 1
@@ -5131,7 +5131,7 @@
   "size": 106,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 49,
+  "instr": 50,
   "ratio": 1.0,
   "floppy_offset": 54072,
   "candidates": 2
@@ -5142,7 +5142,7 @@
   "size": 106,
   "status": "understood",
   "tier": "game",
-  "instr": 49,
+  "instr": 50,
   "ratio": 1.0,
   "floppy_offset": 54072,
   "candidates": 2
@@ -5153,7 +5153,7 @@
   "size": 113,
   "status": "untouched",
   "tier": "game",
-  "instr": 38,
+  "instr": 39,
   "ratio": 1.0,
   "floppy_offset": 54286,
   "candidates": 4
@@ -5164,7 +5164,7 @@
   "size": 113,
   "status": "untouched",
   "tier": "game",
-  "instr": 38,
+  "instr": 39,
   "ratio": 1.0,
   "floppy_offset": 54400,
   "candidates": 4
@@ -5175,7 +5175,7 @@
   "size": 123,
   "status": "untouched",
   "tier": "game",
-  "instr": 43,
+  "instr": 44,
   "ratio": 1.0,
   "floppy_offset": 54514,
   "candidates": 1
@@ -5186,7 +5186,7 @@
   "size": 123,
   "status": "untouched",
   "tier": "game",
-  "instr": 43,
+  "instr": 44,
   "ratio": 1.0,
   "floppy_offset": 54638,
   "candidates": 1
@@ -5197,7 +5197,7 @@
   "size": 78,
   "status": "untouched",
   "tier": "game",
-  "instr": 28,
+  "instr": 27,
   "ratio": 1.0,
   "floppy_offset": 54762,
   "candidates": 1
@@ -5208,7 +5208,7 @@
   "size": 78,
   "status": "untouched",
   "tier": "game",
-  "instr": 28,
+  "instr": 27,
   "ratio": 1.0,
   "floppy_offset": 54841,
   "candidates": 1
@@ -5219,7 +5219,7 @@
   "size": 84,
   "status": "untouched",
   "tier": "game",
-  "instr": 31,
+  "instr": 30,
   "ratio": 1.0,
   "floppy_offset": 54920,
   "candidates": 1
@@ -5230,7 +5230,7 @@
   "size": 53,
   "status": "untouched",
   "tier": "game",
-  "instr": 19,
+  "instr": 18,
   "ratio": 1.0,
   "floppy_offset": 55005,
   "candidates": 1
@@ -5241,7 +5241,7 @@
   "size": 53,
   "status": "untouched",
   "tier": "game",
-  "instr": 19,
+  "instr": 18,
   "ratio": 1.0,
   "floppy_offset": 55059,
   "candidates": 1
@@ -5252,7 +5252,7 @@
   "size": 70,
   "status": "untouched",
   "tier": "game",
-  "instr": 25,
+  "instr": 26,
   "ratio": 1.0,
   "floppy_offset": 55113,
   "candidates": 1
@@ -5263,7 +5263,7 @@
   "size": 70,
   "status": "untouched",
   "tier": "game",
-  "instr": 25,
+  "instr": 26,
   "ratio": 1.0,
   "floppy_offset": 55184,
   "candidates": 1
@@ -5274,7 +5274,7 @@
   "size": 78,
   "status": "untouched",
   "tier": "game",
-  "instr": 28,
+  "instr": 25,
   "ratio": 1.0,
   "floppy_offset": 55255,
   "candidates": 1
@@ -5285,7 +5285,7 @@
   "size": 21,
   "status": "untouched",
   "tier": "game",
-  "instr": 8,
+  "instr": 9,
   "ratio": 1.0,
   "floppy_offset": 55334,
   "candidates": 1
@@ -5296,7 +5296,7 @@
   "size": 113,
   "status": "untouched",
   "tier": "game",
-  "instr": 38,
+  "instr": 39,
   "ratio": 1.0,
   "floppy_offset": 55356,
   "candidates": 4
@@ -5307,7 +5307,7 @@
   "size": 113,
   "status": "untouched",
   "tier": "game",
-  "instr": 38,
+  "instr": 39,
   "ratio": 1.0,
   "floppy_offset": 55470,
   "candidates": 4
@@ -5318,7 +5318,7 @@
   "size": 123,
   "status": "untouched",
   "tier": "game",
-  "instr": 43,
+  "instr": 44,
   "ratio": 1.0,
   "floppy_offset": 55584,
   "candidates": 1
@@ -5329,7 +5329,7 @@
   "size": 123,
   "status": "untouched",
   "tier": "game",
-  "instr": 43,
+  "instr": 44,
   "ratio": 1.0,
   "floppy_offset": 55708,
   "candidates": 1
@@ -5340,7 +5340,7 @@
   "size": 78,
   "status": "untouched",
   "tier": "game",
-  "instr": 28,
+  "instr": 27,
   "ratio": 1.0,
   "floppy_offset": 55832,
   "candidates": 1
@@ -5351,7 +5351,7 @@
   "size": 78,
   "status": "untouched",
   "tier": "game",
-  "instr": 28,
+  "instr": 27,
   "ratio": 1.0,
   "floppy_offset": 55911,
   "candidates": 1
@@ -5373,7 +5373,7 @@
   "size": 53,
   "status": "untouched",
   "tier": "game",
-  "instr": 19,
+  "instr": 18,
   "ratio": 1.0,
   "floppy_offset": 56075,
   "candidates": 1
@@ -5384,7 +5384,7 @@
   "size": 53,
   "status": "untouched",
   "tier": "game",
-  "instr": 19,
+  "instr": 18,
   "ratio": 1.0,
   "floppy_offset": 56129,
   "candidates": 1
@@ -5395,7 +5395,7 @@
   "size": 70,
   "status": "untouched",
   "tier": "game",
-  "instr": 25,
+  "instr": 26,
   "ratio": 1.0,
   "floppy_offset": 56183,
   "candidates": 1
@@ -5406,7 +5406,7 @@
   "size": 70,
   "status": "untouched",
   "tier": "game",
-  "instr": 25,
+  "instr": 26,
   "ratio": 1.0,
   "floppy_offset": 56254,
   "candidates": 1
@@ -5417,7 +5417,7 @@
   "size": 78,
   "status": "untouched",
   "tier": "game",
-  "instr": 28,
+  "instr": 25,
   "ratio": 1.0,
   "floppy_offset": 56325,
   "candidates": 1
@@ -5428,7 +5428,7 @@
   "size": 10,
   "status": "untouched",
   "tier": "game",
-  "instr": 3,
+  "instr": 4,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -5450,8 +5450,8 @@
   "size": 121,
   "status": "untouched",
   "tier": "game",
-  "instr": 46,
-  "ratio": 0.1556,
+  "instr": 47,
+  "ratio": 0.1522,
   "floppy_offset": 56414,
   "candidates": 1
  },
@@ -5461,7 +5461,7 @@
   "size": 138,
   "status": "untouched",
   "tier": "game",
-  "instr": 61,
+  "instr": 62,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -5472,7 +5472,7 @@
   "size": 28,
   "status": "untouched",
   "tier": "game",
-  "instr": 10,
+  "instr": 11,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -5483,7 +5483,7 @@
   "size": 24,
   "status": "understood",
   "tier": "game",
-  "instr": 12,
+  "instr": 13,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -5494,7 +5494,7 @@
   "size": 48,
   "status": "untouched",
   "tier": "game",
-  "instr": 12,
+  "instr": 13,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -5505,7 +5505,7 @@
   "size": 78,
   "status": "untouched",
   "tier": "game",
-  "instr": 27,
+  "instr": 28,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -5516,7 +5516,7 @@
   "size": 78,
   "status": "untouched",
   "tier": "game",
-  "instr": 26,
+  "instr": 27,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -5527,7 +5527,7 @@
   "size": 22,
   "status": "understood",
   "tier": "game",
-  "instr": 6,
+  "instr": 7,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -5538,7 +5538,7 @@
   "size": 60,
   "status": "untouched",
   "tier": "game",
-  "instr": 18,
+  "instr": 19,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -5549,8 +5549,8 @@
   "size": 23,
   "status": "untouched",
   "tier": "game",
-  "instr": 17,
-  "ratio": 0.6857,
+  "instr": 18,
+  "ratio": 0.7027,
   "floppy_offset": 57471,
   "candidates": 23
  },
@@ -5560,7 +5560,7 @@
   "size": 74,
   "status": "untouched",
   "tier": "game",
-  "instr": 21,
+  "instr": 22,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -5571,7 +5571,7 @@
   "size": 93,
   "status": "untouched",
   "tier": "game",
-  "instr": 25,
+  "instr": 26,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -5582,7 +5582,7 @@
   "size": 48,
   "status": "untouched",
   "tier": "game",
-  "instr": 14,
+  "instr": 15,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -5593,7 +5593,7 @@
   "size": 8,
   "status": "untouched",
   "tier": "game",
-  "instr": 4,
+  "instr": 5,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -5604,7 +5604,7 @@
   "size": 13,
   "status": "untouched",
   "tier": "game",
-  "instr": 7,
+  "instr": 8,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -5615,7 +5615,7 @@
   "size": 12,
   "status": "understood",
   "tier": "game",
-  "instr": 5,
+  "instr": 6,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -5626,7 +5626,7 @@
   "size": 18,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 8,
+  "instr": 9,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -5637,8 +5637,8 @@
   "size": 223,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 100,
-  "ratio": 0.9293,
+  "instr": 96,
+  "ratio": 0.9263,
   "floppy_offset": 58366,
   "candidates": 1
  },
@@ -5648,7 +5648,7 @@
   "size": 41,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 25,
+  "instr": 26,
   "ratio": 1.0,
   "floppy_offset": 58605,
   "candidates": 1
@@ -5659,7 +5659,7 @@
   "size": 48,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 20,
+  "instr": 21,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -5670,7 +5670,7 @@
   "size": 48,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 20,
+  "instr": 21,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -5681,7 +5681,7 @@
   "size": 14,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 7,
+  "instr": 8,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -5692,7 +5692,7 @@
   "size": 13,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 5,
+  "instr": 6,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -5703,8 +5703,8 @@
   "size": 43,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 17,
-  "ratio": 0.9375,
+  "instr": 18,
+  "ratio": 0.8824,
   "floppy_offset": 58754,
   "candidates": 1
  },
@@ -5714,8 +5714,8 @@
   "size": 59,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 17,
-  "ratio": 0.9697,
+  "instr": 18,
+  "ratio": 0.9412,
   "floppy_offset": 58848,
   "candidates": 1
  },
@@ -5725,7 +5725,7 @@
   "size": 64,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 20,
+  "instr": 21,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -5736,7 +5736,7 @@
   "size": 24,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 15,
+  "instr": 16,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -5748,7 +5748,7 @@
   "status": "emu-compared",
   "tier": "game",
   "instr": 41,
-  "ratio": 0.8,
+  "ratio": 0.775,
   "floppy_offset": 64415,
   "candidates": 1
  },
@@ -5758,7 +5758,7 @@
   "size": 103,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 38,
+  "instr": 39,
   "ratio": 1.0,
   "floppy_offset": 64497,
   "candidates": 1
@@ -5769,7 +5769,7 @@
   "size": 66,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 24,
+  "instr": 25,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -5780,10 +5780,10 @@
   "size": 19,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 5,
-  "ratio": 0,
-  "floppy_offset": null,
-  "candidates": 0
+  "instr": 6,
+  "ratio": 1.0,
+  "floppy_offset": 64658,
+  "candidates": 1
  },
  {
   "cd": "2282:0543",
@@ -5791,7 +5791,7 @@
   "size": 60,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 19,
+  "instr": 20,
   "ratio": 1.0,
   "floppy_offset": 64677,
   "candidates": 1
@@ -5802,7 +5802,7 @@
   "size": 53,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 15,
+  "instr": 16,
   "ratio": 1.0,
   "floppy_offset": 64737,
   "candidates": 1
@@ -5813,8 +5813,8 @@
   "size": 156,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 44,
-  "ratio": 0.8966,
+  "instr": 45,
+  "ratio": 0.8989,
   "floppy_offset": 64790,
   "candidates": 1
  },
@@ -5824,7 +5824,7 @@
   "size": 56,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 21,
+  "instr": 22,
   "ratio": 1.0,
   "floppy_offset": 64946,
   "candidates": 1
@@ -5835,8 +5835,8 @@
   "size": 94,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 36,
-  "ratio": 0.9859,
+  "instr": 32,
+  "ratio": 0.9677,
   "floppy_offset": 65003,
   "candidates": 1
  },
@@ -5846,7 +5846,7 @@
   "size": 175,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 45,
+  "instr": 46,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -5857,7 +5857,7 @@
   "size": 188,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 78,
+  "instr": 79,
   "ratio": 1.0,
   "floppy_offset": 65284,
   "candidates": 1
@@ -5868,10 +5868,10 @@
   "size": 109,
   "status": "understood",
   "tier": "game",
-  "instr": 45,
-  "ratio": 0,
-  "floppy_offset": null,
-  "candidates": 0
+  "instr": 46,
+  "ratio": 0.4222,
+  "floppy_offset": 15396,
+  "candidates": 1
  },
  {
   "cd": "230e:0004",
@@ -5879,7 +5879,7 @@
   "size": 46,
   "status": "understood",
   "tier": "game",
-  "instr": 22,
+  "instr": 23,
   "ratio": 1.0,
   "floppy_offset": 56430,
   "candidates": 1
@@ -5890,7 +5890,7 @@
   "size": 23,
   "status": "untouched",
   "tier": "game",
-  "instr": 12,
+  "instr": 13,
   "ratio": 1.0,
   "floppy_offset": 56477,
   "candidates": 1
@@ -5901,7 +5901,7 @@
   "size": 43,
   "status": "understood",
   "tier": "game",
-  "instr": 19,
+  "instr": 20,
   "ratio": 1.0,
   "floppy_offset": 56501,
   "candidates": 1
@@ -5912,7 +5912,7 @@
   "size": 42,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 24,
+  "instr": 25,
   "ratio": 1.0,
   "floppy_offset": 56544,
   "candidates": 1
@@ -5923,7 +5923,7 @@
   "size": 222,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 123,
+  "instr": 124,
   "ratio": 1.0,
   "floppy_offset": 56587,
   "candidates": 1
@@ -5934,7 +5934,7 @@
   "size": 124,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 56,
+  "instr": 54,
   "ratio": 1.0,
   "floppy_offset": 56814,
   "candidates": 2
@@ -5945,7 +5945,7 @@
   "size": 124,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 56,
+  "instr": 54,
   "ratio": 1.0,
   "floppy_offset": 56939,
   "candidates": 2
@@ -5956,7 +5956,7 @@
   "size": 10,
   "status": "untouched",
   "tier": "game",
-  "instr": 6,
+  "instr": 7,
   "ratio": 1.0,
   "floppy_offset": 57064,
   "candidates": 1
@@ -5967,7 +5967,7 @@
   "size": 19,
   "status": "untouched",
   "tier": "game",
-  "instr": 8,
+  "instr": 9,
   "ratio": 1.0,
   "floppy_offset": 57075,
   "candidates": 1
@@ -5978,7 +5978,7 @@
   "size": 25,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 17,
+  "instr": 18,
   "ratio": 1.0,
   "floppy_offset": 57095,
   "candidates": 1
@@ -5989,10 +5989,10 @@
   "size": 50,
   "status": "untouched",
   "tier": "game",
-  "instr": 31,
+  "instr": 32,
   "ratio": 1.0,
   "floppy_offset": 57121,
-  "candidates": 1
+  "candidates": 2
  },
  {
   "cd": "2315:027a",
@@ -6002,8 +6002,8 @@
   "tier": "game",
   "instr": 32,
   "ratio": 1.0,
-  "floppy_offset": 57172,
-  "candidates": 1
+  "floppy_offset": 57121,
+  "candidates": 2
  },
  {
   "cd": "2315:02af",
@@ -6011,7 +6011,7 @@
   "size": 72,
   "status": "untouched",
   "tier": "game",
-  "instr": 39,
+  "instr": 40,
   "ratio": 1.0,
   "floppy_offset": 57225,
   "candidates": 2
@@ -6022,9 +6022,9 @@
   "size": 76,
   "status": "untouched",
   "tier": "game",
-  "instr": 41,
+  "instr": 40,
   "ratio": 1.0,
-  "floppy_offset": 57298,
+  "floppy_offset": 57225,
   "candidates": 2
  },
  {
@@ -6033,7 +6033,7 @@
   "size": 24,
   "status": "untouched",
   "tier": "game",
-  "instr": 16,
+  "instr": 17,
   "ratio": 1.0,
   "floppy_offset": 57375,
   "candidates": 1
@@ -6044,7 +6044,7 @@
   "size": 65,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 38,
+  "instr": 39,
   "ratio": 1.0,
   "floppy_offset": 57400,
   "candidates": 1
@@ -6055,7 +6055,7 @@
   "size": 45,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 26,
+  "instr": 27,
   "ratio": 1.0,
   "floppy_offset": 57471,
   "candidates": 2
@@ -6066,7 +6066,7 @@
   "size": 45,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 26,
+  "instr": 27,
   "ratio": 1.0,
   "floppy_offset": 57471,
   "candidates": 2
@@ -6077,7 +6077,7 @@
   "size": 81,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 38,
+  "instr": 39,
   "ratio": 1.0,
   "floppy_offset": 57563,
   "candidates": 1
@@ -6088,8 +6088,8 @@
   "size": 84,
   "status": "understood",
   "tier": "game",
-  "instr": 38,
-  "ratio": 0.88,
+  "instr": 39,
+  "ratio": 0.8831,
   "floppy_offset": 57645,
   "candidates": 1
  },
@@ -6099,7 +6099,7 @@
   "size": 9,
   "status": "understood",
   "tier": "game",
-  "instr": 7,
+  "instr": 8,
   "ratio": 1.0,
   "floppy_offset": 57730,
   "candidates": 1
@@ -6110,8 +6110,8 @@
   "size": 36,
   "status": "understood",
   "tier": "game",
-  "instr": 19,
-  "ratio": 0.7568,
+  "instr": 20,
+  "ratio": 0.7692,
   "floppy_offset": 57739,
   "candidates": 2
  },
@@ -6121,7 +6121,7 @@
   "size": 41,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 21,
+  "instr": 22,
   "ratio": 1.0,
   "floppy_offset": 57834,
   "candidates": 1
@@ -6132,7 +6132,7 @@
   "size": 35,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 21,
+  "instr": 22,
   "ratio": 1.0,
   "floppy_offset": 57876,
   "candidates": 2
@@ -6143,7 +6143,7 @@
   "size": 58,
   "status": "untouched",
   "tier": "game",
-  "instr": 29,
+  "instr": 30,
   "ratio": 1.0,
   "floppy_offset": 57776,
   "candidates": 2
@@ -6154,7 +6154,7 @@
   "size": 25,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 13,
+  "instr": 14,
   "ratio": 1.0,
   "floppy_offset": 58953,
   "candidates": 1
@@ -6165,8 +6165,8 @@
   "size": 145,
   "status": "original-compared",
   "tier": "game",
-  "instr": 67,
-  "ratio": 0.5303,
+  "instr": 68,
+  "ratio": 0.5373,
   "floppy_offset": 58979,
   "candidates": 1
  },
@@ -6176,7 +6176,7 @@
   "size": 122,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 53,
+  "instr": 54,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -6187,8 +6187,8 @@
   "size": 22,
   "status": "understood",
   "tier": "game",
-  "instr": 16,
-  "ratio": 0.7273,
+  "instr": 17,
+  "ratio": 0.7429,
   "floppy_offset": 57095,
   "candidates": 23
  },
@@ -6198,8 +6198,8 @@
   "size": 22,
   "status": "understood",
   "tier": "game",
-  "instr": 16,
-  "ratio": 0.7273,
+  "instr": 17,
+  "ratio": 0.7429,
   "floppy_offset": 57095,
   "candidates": 23
  },
@@ -6209,7 +6209,7 @@
   "size": 36,
   "status": "understood",
   "tier": "game",
-  "instr": 17,
+  "instr": 18,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -6220,8 +6220,8 @@
   "size": 20,
   "status": "understood",
   "tier": "game",
-  "instr": 14,
-  "ratio": 0.7333,
+  "instr": 15,
+  "ratio": 0.75,
   "floppy_offset": 57375,
   "candidates": 23
  },
@@ -6231,8 +6231,8 @@
   "size": 20,
   "status": "understood",
   "tier": "game",
-  "instr": 14,
-  "ratio": 0.7333,
+  "instr": 15,
+  "ratio": 0.75,
   "floppy_offset": 57375,
   "candidates": 23
  },
@@ -6242,7 +6242,7 @@
   "size": 44,
   "status": "understood",
   "tier": "game",
-  "instr": 20,
+  "instr": 21,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -6253,7 +6253,7 @@
   "size": 48,
   "status": "understood",
   "tier": "game",
-  "instr": 25,
+  "instr": 26,
   "ratio": 1.0,
   "floppy_offset": 59147,
   "candidates": 1
@@ -6275,7 +6275,7 @@
   "size": 92,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 49,
+  "instr": 50,
   "ratio": 1.0,
   "floppy_offset": 59292,
   "candidates": 2
@@ -6286,7 +6286,7 @@
   "size": 23,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 14,
+  "instr": 15,
   "ratio": 1.0,
   "floppy_offset": 59385,
   "candidates": 1
@@ -6297,7 +6297,7 @@
   "size": 67,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 34,
+  "instr": 35,
   "ratio": 1.0,
   "floppy_offset": 59409,
   "candidates": 2
@@ -6308,7 +6308,7 @@
   "size": 29,
   "status": "untouched",
   "tier": "game",
-  "instr": 12,
+  "instr": 13,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -6319,7 +6319,7 @@
   "size": 23,
   "status": "untouched",
   "tier": "game",
-  "instr": 14,
+  "instr": 15,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -6330,7 +6330,7 @@
   "size": 245,
   "status": "untouched",
   "tier": "game",
-  "instr": 106,
+  "instr": 113,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -6341,7 +6341,7 @@
   "size": 15,
   "status": "untouched",
   "tier": "game",
-  "instr": 11,
+  "instr": 12,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -6352,7 +6352,7 @@
   "size": 15,
   "status": "untouched",
   "tier": "game",
-  "instr": 11,
+  "instr": 12,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -6363,7 +6363,7 @@
   "size": 19,
   "status": "untouched",
   "tier": "game",
-  "instr": 13,
+  "instr": 14,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -6374,7 +6374,7 @@
   "size": 215,
   "status": "untouched",
   "tier": "game",
-  "instr": 107,
+  "instr": 108,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -6385,7 +6385,7 @@
   "size": 31,
   "status": "untouched",
   "tier": "game",
-  "instr": 13,
+  "instr": 14,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -6396,8 +6396,8 @@
   "size": 118,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 44,
-  "ratio": 0.9767,
+  "instr": 45,
+  "ratio": 1.0,
   "floppy_offset": 59634,
   "candidates": 1
  },
@@ -6407,7 +6407,7 @@
   "size": 77,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 37,
+  "instr": 38,
   "ratio": 1.0,
   "floppy_offset": 59752,
   "candidates": 1
@@ -6418,7 +6418,7 @@
   "size": 128,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 63,
+  "instr": 64,
   "ratio": 1.0,
   "floppy_offset": 59830,
   "candidates": 1
@@ -6429,7 +6429,7 @@
   "size": 8,
   "status": "untouched",
   "tier": "game",
-  "instr": 4,
+  "instr": 5,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -6440,7 +6440,7 @@
   "size": 641,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 234,
+  "instr": 226,
   "ratio": 1.0,
   "floppy_offset": 60013,
   "candidates": 1
@@ -6451,7 +6451,7 @@
   "size": 104,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 49,
+  "instr": 50,
   "ratio": 1.0,
   "floppy_offset": 60655,
   "candidates": 1
@@ -6462,7 +6462,7 @@
   "size": 656,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 248,
+  "instr": 228,
   "ratio": 1.0,
   "floppy_offset": 60760,
   "candidates": 1
@@ -6473,8 +6473,8 @@
   "size": 799,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 269,
-  "ratio": 0.7276,
+  "instr": 266,
+  "ratio": 0.7678,
   "floppy_offset": 61420,
   "candidates": 3
  },
@@ -6485,7 +6485,7 @@
   "status": "untouched",
   "tier": "game",
   "instr": 112,
-  "ratio": 0.7568,
+  "ratio": 0.8559,
   "floppy_offset": 62238,
   "candidates": 3
  },
@@ -6495,7 +6495,7 @@
   "size": 18,
   "status": "understood",
   "tier": "game",
-  "instr": 7,
+  "instr": 8,
   "ratio": 1.0,
   "floppy_offset": 62940,
   "candidates": 2
@@ -6506,7 +6506,7 @@
   "size": 18,
   "status": "understood",
   "tier": "game",
-  "instr": 7,
+  "instr": 8,
   "ratio": 1.0,
   "floppy_offset": 62940,
   "candidates": 2
@@ -6517,7 +6517,7 @@
   "size": 822,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 354,
+  "instr": 344,
   "ratio": 1.0,
   "floppy_offset": 62978,
   "candidates": 1
@@ -6528,7 +6528,7 @@
   "size": 23,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 15,
+  "instr": 16,
   "ratio": 1.0,
   "floppy_offset": 63802,
   "candidates": 1
@@ -6539,7 +6539,7 @@
   "size": 48,
   "status": "untouched",
   "tier": "game",
-  "instr": 25,
+  "instr": 26,
   "ratio": 1.0,
   "floppy_offset": 63826,
   "candidates": 1
@@ -6550,7 +6550,7 @@
   "size": 81,
   "status": "untouched",
   "tier": "game",
-  "instr": 40,
+  "instr": 41,
   "ratio": 1.0,
   "floppy_offset": 65472,
   "candidates": 1
@@ -6561,7 +6561,7 @@
   "size": 563,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 229,
+  "instr": 230,
   "ratio": 1.0,
   "floppy_offset": 65554,
   "candidates": 2
@@ -6572,7 +6572,7 @@
   "size": 104,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 40,
+  "instr": 41,
   "ratio": 1.0,
   "floppy_offset": 66118,
   "candidates": 1
@@ -6583,7 +6583,7 @@
   "size": 31,
   "status": "untouched",
   "tier": "game",
-  "instr": 13,
+  "instr": 14,
   "ratio": 1.0,
   "floppy_offset": 66226,
   "candidates": 2
@@ -6594,7 +6594,7 @@
   "size": 144,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 59,
+  "instr": 60,
   "ratio": 1.0,
   "floppy_offset": 66258,
   "candidates": 2
@@ -6605,7 +6605,7 @@
   "size": 69,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 28,
+  "instr": 29,
   "ratio": 1.0,
   "floppy_offset": 66405,
   "candidates": 2
@@ -6616,7 +6616,7 @@
   "size": 68,
   "status": "untouched",
   "tier": "game",
-  "instr": 28,
+  "instr": 29,
   "ratio": 1.0,
   "floppy_offset": 66475,
   "candidates": 2
@@ -6627,7 +6627,7 @@
   "size": 41,
   "status": "untouched",
   "tier": "game",
-  "instr": 20,
+  "instr": 21,
   "ratio": 1.0,
   "floppy_offset": 66544,
   "candidates": 1
@@ -6638,10 +6638,10 @@
   "size": 11,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 5,
-  "ratio": 0,
-  "floppy_offset": null,
-  "candidates": 0
+  "instr": 6,
+  "ratio": 1.0,
+  "floppy_offset": 66586,
+  "candidates": 1
  },
  {
   "cd": "2516:000e",
@@ -6649,7 +6649,7 @@
   "size": 71,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 35,
+  "instr": 32,
   "ratio": 1.0,
   "floppy_offset": 66598,
   "candidates": 3
@@ -6671,7 +6671,7 @@
   "size": 85,
   "status": "understood",
   "tier": "game",
-  "instr": 42,
+  "instr": 39,
   "ratio": 1.0,
   "floppy_offset": 66735,
   "candidates": 3
@@ -6682,7 +6682,7 @@
   "size": 69,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 22,
+  "instr": 23,
   "ratio": 1.0,
   "floppy_offset": 66822,
   "candidates": 1
@@ -6693,7 +6693,7 @@
   "size": 195,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 87,
+  "instr": 83,
   "ratio": 1.0,
   "floppy_offset": 66908,
   "candidates": 1
@@ -6704,7 +6704,7 @@
   "size": 91,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 40,
+  "instr": 41,
   "ratio": 1.0,
   "floppy_offset": 67175,
   "candidates": 1
@@ -6715,7 +6715,7 @@
   "size": 18,
   "status": "understood",
   "tier": "game",
-  "instr": 7,
+  "instr": 8,
   "ratio": 1.0,
   "floppy_offset": 67267,
   "candidates": 2
@@ -6726,7 +6726,7 @@
   "size": 67,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 34,
+  "instr": 32,
   "ratio": 1.0,
   "floppy_offset": 67286,
   "candidates": 1
@@ -6737,7 +6737,7 @@
   "size": 64,
   "status": "untouched",
   "tier": "game",
-  "instr": 27,
+  "instr": 28,
   "ratio": 1.0,
   "floppy_offset": 67111,
   "candidates": 1
@@ -6748,7 +6748,7 @@
   "size": 176,
   "status": "understood",
   "tier": "game",
-  "instr": 58,
+  "instr": 59,
   "ratio": 1.0,
   "floppy_offset": 67358,
   "candidates": 1
@@ -6759,7 +6759,7 @@
   "size": 24,
   "status": "understood",
   "tier": "game",
-  "instr": 17,
+  "instr": 18,
   "ratio": 1.0,
   "floppy_offset": 67535,
   "candidates": 1
@@ -6770,7 +6770,7 @@
   "size": 16,
   "status": "understood",
   "tier": "game",
-  "instr": 11,
+  "instr": 12,
   "ratio": 1.0,
   "floppy_offset": 67559,
   "candidates": 1
@@ -6781,7 +6781,7 @@
   "size": 24,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 13,
+  "instr": 14,
   "ratio": 1.0,
   "floppy_offset": 67576,
   "candidates": 1
@@ -6792,7 +6792,7 @@
   "size": 15,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 8,
+  "instr": 9,
   "ratio": 1.0,
   "floppy_offset": 67601,
   "candidates": 1
@@ -6803,7 +6803,7 @@
   "size": 49,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 24,
+  "instr": 25,
   "ratio": 1.0,
   "floppy_offset": 67617,
   "candidates": 1
@@ -6814,7 +6814,7 @@
   "size": 38,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 23,
+  "instr": 24,
   "ratio": 1.0,
   "floppy_offset": 67742,
   "candidates": 1
@@ -6825,7 +6825,7 @@
   "size": 44,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 26,
+  "instr": 24,
   "ratio": 1.0,
   "floppy_offset": 67781,
   "candidates": 1
@@ -6836,7 +6836,7 @@
   "size": 26,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 13,
+  "instr": 14,
   "ratio": 1.0,
   "floppy_offset": 67826,
   "candidates": 1
@@ -6847,7 +6847,7 @@
   "size": 61,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 32,
+  "instr": 30,
   "ratio": 1.0,
   "floppy_offset": 67853,
   "candidates": 1
@@ -6858,7 +6858,7 @@
   "size": 75,
   "status": "untouched",
   "tier": "game",
-  "instr": 40,
+  "instr": 32,
   "ratio": 1.0,
   "floppy_offset": 67667,
   "candidates": 1
@@ -6869,7 +6869,7 @@
   "size": 65,
   "status": "untouched",
   "tier": "game",
-  "instr": 17,
+  "instr": 18,
   "ratio": 1.0,
   "floppy_offset": 67915,
   "candidates": 1
@@ -6880,7 +6880,7 @@
   "size": 25,
   "status": "untouched",
   "tier": "game",
-  "instr": 7,
+  "instr": 8,
   "ratio": 1.0,
   "floppy_offset": 67981,
   "candidates": 1
@@ -6891,7 +6891,7 @@
   "size": 64,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 26,
+  "instr": 27,
   "ratio": 1.0,
   "floppy_offset": 68023,
   "candidates": 1
@@ -6902,7 +6902,7 @@
   "size": 8,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 3,
+  "instr": 4,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -6913,7 +6913,7 @@
   "size": 8,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 3,
+  "instr": 4,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -6924,7 +6924,7 @@
   "size": 18,
   "status": "untouched",
   "tier": "game",
-  "instr": 7,
+  "instr": 8,
   "ratio": 1.0,
   "floppy_offset": 67267,
   "candidates": 2
@@ -6935,7 +6935,7 @@
   "size": 29,
   "status": "untouched",
   "tier": "game",
-  "instr": 17,
+  "instr": 18,
   "ratio": 1.0,
   "floppy_offset": 68123,
   "candidates": 1
@@ -6946,7 +6946,7 @@
   "size": 98,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 50,
+  "instr": 51,
   "ratio": 1.0,
   "floppy_offset": 68153,
   "candidates": 1
@@ -6957,7 +6957,7 @@
   "size": 83,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 43,
+  "instr": 42,
   "ratio": 1.0,
   "floppy_offset": 68252,
   "candidates": 1
@@ -6968,7 +6968,7 @@
   "size": 530,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 251,
+  "instr": 249,
   "ratio": 1.0,
   "floppy_offset": 68336,
   "candidates": 1
@@ -6979,7 +6979,7 @@
   "size": 56,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 24,
+  "instr": 25,
   "ratio": 1.0,
   "floppy_offset": 68866,
   "candidates": 1
@@ -7012,7 +7012,7 @@
   "size": 20,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 10,
+  "instr": 11,
   "ratio": 1.0,
   "floppy_offset": 69024,
   "candidates": 1
@@ -7023,7 +7023,7 @@
   "size": 103,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 31,
+  "instr": 32,
   "ratio": 1.0,
   "floppy_offset": 69045,
   "candidates": 1
@@ -7034,7 +7034,7 @@
   "size": 175,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 56,
+  "instr": 57,
   "ratio": 1.0,
   "floppy_offset": 69149,
   "candidates": 1
@@ -7045,7 +7045,7 @@
   "size": 109,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 38,
+  "instr": 39,
   "ratio": 1.0,
   "floppy_offset": 69325,
   "candidates": 2
@@ -7056,7 +7056,7 @@
   "size": 101,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 36,
+  "instr": 37,
   "ratio": 1.0,
   "floppy_offset": 69435,
   "candidates": 2
@@ -7067,7 +7067,7 @@
   "size": 270,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 100,
+  "instr": 101,
   "ratio": 1.0,
   "floppy_offset": 69537,
   "candidates": 1
@@ -7078,7 +7078,7 @@
   "size": 141,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 58,
+  "instr": 59,
   "ratio": 1.0,
   "floppy_offset": 69808,
   "candidates": 1
@@ -7089,7 +7089,7 @@
   "size": 70,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 25,
+  "instr": 26,
   "ratio": 1.0,
   "floppy_offset": 69952,
   "candidates": 1
@@ -7100,7 +7100,7 @@
   "size": 122,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 41,
+  "instr": 42,
   "ratio": 1.0,
   "floppy_offset": 70023,
   "candidates": 1
@@ -7111,7 +7111,7 @@
   "size": 31,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 15,
+  "instr": 16,
   "ratio": 1.0,
   "floppy_offset": 70146,
   "candidates": 1
@@ -7122,7 +7122,7 @@
   "size": 28,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 14,
+  "instr": 15,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7133,7 +7133,7 @@
   "size": 17,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 9,
+  "instr": 10,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7144,8 +7144,8 @@
   "size": 364,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 144,
-  "ratio": 0.1189,
+  "instr": 145,
+  "ratio": 0.1389,
   "floppy_offset": 41627,
   "candidates": 1
  },
@@ -7155,7 +7155,7 @@
   "size": 76,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 34,
+  "instr": 35,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7166,7 +7166,7 @@
   "size": 75,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 33,
+  "instr": 34,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7177,8 +7177,8 @@
   "size": 141,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 49,
-  "ratio": 0.3125,
+  "instr": 50,
+  "ratio": 0.3137,
   "floppy_offset": 33673,
   "candidates": 2
  },
@@ -7188,8 +7188,8 @@
   "size": 112,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 49,
-  "ratio": 0.3125,
+  "instr": 50,
+  "ratio": 0.3265,
   "floppy_offset": 69435,
   "candidates": 3
  },
@@ -7199,7 +7199,7 @@
   "size": 44,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 20,
+  "instr": 21,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7210,7 +7210,7 @@
   "size": 23,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 11,
+  "instr": 12,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7221,7 +7221,7 @@
   "size": 321,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 108,
+  "instr": 109,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7232,8 +7232,8 @@
   "size": 48,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 21,
-  "ratio": 0.4545,
+  "instr": 22,
+  "ratio": 0.4783,
   "floppy_offset": 68866,
   "candidates": 1
  },
@@ -7243,7 +7243,7 @@
   "size": 37,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 17,
+  "instr": 18,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7254,7 +7254,7 @@
   "size": 20,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 8,
+  "instr": 9,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7265,7 +7265,7 @@
   "size": 196,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 87,
+  "instr": 88,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7276,7 +7276,7 @@
   "size": 31,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 15,
+  "instr": 16,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7287,7 +7287,7 @@
   "size": 357,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 131,
+  "instr": 132,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7298,7 +7298,7 @@
   "size": 75,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 32,
+  "instr": 33,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7309,7 +7309,7 @@
   "size": 44,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 18,
+  "instr": 19,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7320,7 +7320,7 @@
   "size": 129,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 63,
+  "instr": 64,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7331,7 +7331,7 @@
   "size": 44,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 22,
+  "instr": 23,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7342,8 +7342,8 @@
   "size": 31,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 15,
-  "ratio": 0.7143,
+  "instr": 16,
+  "ratio": 0.7333,
   "floppy_offset": 70282,
   "candidates": 3
  },
@@ -7353,8 +7353,8 @@
   "size": 42,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 19,
-  "ratio": 0.5556,
+  "instr": 20,
+  "ratio": 0.5789,
   "floppy_offset": 70282,
   "candidates": 3
  },
@@ -7364,7 +7364,7 @@
   "size": 65,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 37,
+  "instr": 38,
   "ratio": 1.0,
   "floppy_offset": 70178,
   "candidates": 1
@@ -7375,7 +7375,7 @@
   "size": 26,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 16,
+  "instr": 17,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7386,7 +7386,7 @@
   "size": 49,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 25,
+  "instr": 26,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7397,7 +7397,7 @@
   "size": 40,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 23,
+  "instr": 24,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7408,7 +7408,7 @@
   "size": 37,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 20,
+  "instr": 21,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7419,7 +7419,7 @@
   "size": 37,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 21,
+  "instr": 22,
   "ratio": 1.0,
   "floppy_offset": 70244,
   "candidates": 1
@@ -7430,7 +7430,7 @@
   "size": 30,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 13,
+  "instr": 14,
   "ratio": 1.0,
   "floppy_offset": 70282,
   "candidates": 1
@@ -7441,7 +7441,7 @@
   "size": 83,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 43,
+  "instr": 44,
   "ratio": 1.0,
   "floppy_offset": 70313,
   "candidates": 1
@@ -7452,7 +7452,7 @@
   "size": 31,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 13,
+  "instr": 14,
   "ratio": 1.0,
   "floppy_offset": 70397,
   "candidates": 1
@@ -7463,7 +7463,7 @@
   "size": 32,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 16,
+  "instr": 17,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7474,7 +7474,7 @@
   "size": 231,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 81,
+  "instr": 82,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7485,10 +7485,10 @@
   "size": 35,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 17,
-  "ratio": 0,
-  "floppy_offset": null,
-  "candidates": 0
+  "instr": 18,
+  "ratio": 0.5556,
+  "floppy_offset": 42257,
+  "candidates": 1
  },
  {
   "cd": "26b4:0000",
@@ -7496,7 +7496,7 @@
   "size": 30,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 13,
+  "instr": 14,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7507,7 +7507,7 @@
   "size": 417,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 148,
+  "instr": 149,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7518,7 +7518,7 @@
   "size": 24,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 14,
+  "instr": 15,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7529,8 +7529,8 @@
   "size": 229,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 92,
-  "ratio": 0.2088,
+  "instr": 93,
+  "ratio": 0.2065,
   "floppy_offset": 69808,
   "candidates": 1
  },
@@ -7540,7 +7540,7 @@
   "size": 40,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 24,
+  "instr": 25,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7551,7 +7551,7 @@
   "size": 18,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 7,
+  "instr": 8,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7562,7 +7562,7 @@
   "size": 12,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 7,
+  "instr": 8,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7573,7 +7573,7 @@
   "size": 38,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 20,
+  "instr": 21,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7584,7 +7584,7 @@
   "size": 1224,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 454,
+  "instr": 453,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7595,8 +7595,8 @@
   "size": 17,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 7,
-  "ratio": 0.9231,
+  "instr": 8,
+  "ratio": 0.8889,
   "floppy_offset": 19594,
   "candidates": 2
  },
@@ -7606,7 +7606,7 @@
   "size": 158,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 49,
+  "instr": 50,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7617,7 +7617,7 @@
   "size": 119,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 39,
+  "instr": 40,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7628,7 +7628,7 @@
   "size": 228,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 72,
+  "instr": 73,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7639,7 +7639,7 @@
   "size": 203,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 68,
+  "instr": 69,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7650,7 +7650,7 @@
   "size": 73,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 28,
+  "instr": 29,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7661,7 +7661,7 @@
   "size": 15,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 8,
+  "instr": 9,
   "ratio": 1.0,
   "floppy_offset": 70429,
   "candidates": 1
@@ -7672,7 +7672,7 @@
   "size": 18,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 10,
+  "instr": 11,
   "ratio": 1.0,
   "floppy_offset": 70445,
   "candidates": 1
@@ -7683,7 +7683,7 @@
   "size": 8,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 4,
+  "instr": 5,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7694,7 +7694,7 @@
   "size": 15,
   "status": "understood",
   "tier": "runtime",
-  "instr": 8,
+  "instr": 9,
   "ratio": 1.0,
   "floppy_offset": 70482,
   "candidates": 1
@@ -7705,7 +7705,7 @@
   "size": 328,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 114,
+  "instr": 115,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7716,7 +7716,7 @@
   "size": 32,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 17,
+  "instr": 18,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7727,7 +7727,7 @@
   "size": 114,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 55,
+  "instr": 56,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7738,7 +7738,7 @@
   "size": 11,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 5,
+  "instr": 6,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7749,7 +7749,7 @@
   "size": 13,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 7,
+  "instr": 8,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7760,7 +7760,7 @@
   "size": 17,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 9,
+  "instr": 10,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7771,7 +7771,7 @@
   "size": 16,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 9,
+  "instr": 10,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7782,8 +7782,8 @@
   "size": 51,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 22,
-  "ratio": 0.5581,
+  "instr": 23,
+  "ratio": 0.5455,
   "floppy_offset": 17443,
   "candidates": 2
  },
@@ -7793,7 +7793,7 @@
   "size": 156,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 64,
+  "instr": 65,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7804,8 +7804,8 @@
   "size": 45,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 19,
-  "ratio": 0.6,
+  "instr": 20,
+  "ratio": 0.5854,
   "floppy_offset": 17443,
   "candidates": 2
  },
@@ -7815,8 +7815,8 @@
   "size": 99,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 48,
-  "ratio": 0.2128,
+  "instr": 49,
+  "ratio": 0.2292,
   "floppy_offset": 1291,
   "candidates": 1
  },
@@ -7826,7 +7826,7 @@
   "size": 164,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 67,
+  "instr": 68,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7837,7 +7837,7 @@
   "size": 41,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 17,
+  "instr": 18,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7848,8 +7848,8 @@
   "size": 43,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 23,
-  "ratio": 0.3636,
+  "instr": 24,
+  "ratio": 0.3478,
   "floppy_offset": 70313,
   "candidates": 1
  },
@@ -7859,7 +7859,7 @@
   "size": 17,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 8,
+  "instr": 9,
   "ratio": 1.0,
   "floppy_offset": 70498,
   "candidates": 1
@@ -7870,7 +7870,7 @@
   "size": 39,
   "status": "emu-compared",
   "tier": "game",
-  "instr": 12,
+  "instr": 13,
   "ratio": 1.0,
   "floppy_offset": 70515,
   "candidates": 1
@@ -7881,7 +7881,7 @@
   "size": 28,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 12,
+  "instr": 13,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7892,7 +7892,7 @@
   "size": 55,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 24,
+  "instr": 25,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7903,7 +7903,7 @@
   "size": 57,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 29,
+  "instr": 30,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7914,7 +7914,7 @@
   "size": 374,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 251,
+  "instr": 255,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0
@@ -7925,7 +7925,7 @@
   "size": 746,
   "status": "untouched",
   "tier": "runtime",
-  "instr": 511,
+  "instr": 514,
   "ratio": 0,
   "floppy_offset": null,
   "candidates": 0

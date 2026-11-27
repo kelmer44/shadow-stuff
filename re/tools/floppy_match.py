@@ -8,7 +8,9 @@ with difflib. Ghidra addresses are seg:off with the load segment 0x1000 (image o
 Output: re/floppy_match.json and re/floppy_match.txt.  Usage: re/.venv/bin/python re/tools/floppy_match.py"""
 import json, re, struct, sys, difflib, collections
 from pathlib import Path
-import capstone
+import capstone, sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import skel as SK
 
 RE = Path(__file__).resolve().parents[1]
 CD = Path('/Users/gabriel/Desktop/ags/SHADOWCD/SHADOW.EXE')
@@ -24,13 +26,9 @@ def load(p):
 
 
 def skeleton(md, code, off, maxn):
-    out = []; pos = off
-    for _ in range(maxn):
-        ins = next(md.disasm(code[pos:pos + 16], 0, 1), None)
-        if ins is None: out.append('??'); pos += 1; continue
-        out.append(ins.mnemonic + ' ' + NUM.sub('N', ins.op_str)); pos += ins.size
-        if ins.mnemonic in ('ret', 'retf', 'iret') and maxn > 100: break
-    return out, pos
+    """first `maxn` tokens at `off` (normalised, see skel.py); returns (tokens, end offset approximated)"""
+    toks = SK.tokens(code, off, maxn * 6 + 16)
+    return toks[:maxn], off
 
 
 def main():
@@ -48,20 +46,12 @@ def main():
         if o < 0 or o + r['size_bytes'] > len(cd): continue
         full, end = skeleton(md, cd, o, 100000) if False else (None, None)
         # CD skeleton over exactly the function's bytes
-        sk = []; pos = o; stop = o + r['size_bytes']
-        while pos < stop:
-            ins = next(md.disasm(cd[pos:pos + 16], 0, 1), None)
-            if ins is None: sk.append('??'); pos += 1; continue
-            sk.append(ins.mnemonic + ' ' + NUM.sub('N', ins.op_str)); pos += ins.size
+        sk = SK.tokens(cd, o, r['size_bytes'] + 1)
         key = '|'.join(sk[:KEY])
         cands = idx.get(key, []) or idx6.get('|'.join(sk[:6]), [])
         best = None
         for c in cands:
-            fsk = []; pos = c; stop2 = c + r['size_bytes'] + 64
-            while len(fsk) < len(sk) + 8 and pos < len(fl):
-                ins = next(md.disasm(fl[pos:pos + 16], 0, 1), None)
-                if ins is None: fsk.append('??'); pos += 1; continue
-                fsk.append(ins.mnemonic + ' ' + NUM.sub('N', ins.op_str)); pos += ins.size
+            fsk = SK.tokens(fl, c, r['size_bytes'] + 80)
             ratio = max(difflib.SequenceMatcher(None, sk, fsk[:n], autojunk=False).ratio() for n in (len(sk) - 2, len(sk) - 1, len(sk), len(sk) + 1, len(sk) + 2) if n > 0)
             if best is None or ratio > best[0]: best = (ratio, c, fsk)
         row = dict(cd=r['addr'], name=r.get('name') or r.get('ghidra_name'), size=r['size_bytes'], status=r.get('status'), tier=r.get('tier'), instr=len(sk))

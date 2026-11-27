@@ -32,7 +32,8 @@ The floppy game is the **same engine, an earlier build**: same modules, same scr
 
 ## 3. Code (measured: `tools/floppy_compare_code.py`, `tools/floppy_match.py`; results `floppy_compare_code.txt`, `floppy_match.txt`)
 - Functions: CD ledger 736, floppy (Ghidra, `floppy_functions.json`) 418. The floppy is 96 KB against 135 KB.
-- Each CD function was compared with the floppy by its instruction skeleton (numbers ignored): **game code: 229 same, 150 tweaked (>= 0.9), 85 changed (0.6 to 0.9), 167 absent** (no match above 0.6 anywhere in the floppy). Runtime library code: 41 same, 1 tweaked, 2 changed, 61 absent (CD-only library pieces). 41 floppy functions have no CD counterpart (`floppy_compare_code.json`, `floppy_only`).
+- **Compiler note (Step 61):** the floppy was built for the 80186 (`push imm`, `leave`, `imul r,r,imm`, shifts by a count) and the CD for the 8086, so the same C code has different instruction forms. `tools/skel.py` rewrites those forms to the 8086 ones before comparing; the first version of this comparison (Step 56) did not and showed 229 / 150 / 85 / 167. The numbers above are the corrected ones.
+- Each CD function was compared with the floppy by its instruction skeleton (numbers ignored): **game code (631 functions): 360 same, 72 tweaked (>= 0.9), 59 changed (0.6 to 0.9), 140 absent** (no match above 0.6 anywhere in the floppy). Runtime library code: 41 same, 2 changed, 62 absent (CD-only library pieces). 34 floppy functions have no CD counterpart (`floppy_compare_code.json`, `floppy_only`).
 - Caveat: 'absent' means missing **or** rewritten beyond recognition; Ghidra's function list for the floppy is auto-analysis only (script opcode handlers are not separate functions), so each absent function needs a look before it is called CD-only.
 - Absent from the floppy, by area (CD names from the ledger):
   - **Voice and memory**: all of the voice player (`1f04:*`, EMS paging `1f04:000b`, `2238`), the NAR file handling and the 'No Sample for the following Text' box.
@@ -55,36 +56,32 @@ The floppy game is the **same engine, an earlier build**: same modules, same scr
 4. **Features to read before porting (floppy-specific)**: the menu screens (main, save, load, options, inventory, journal), the puzzle, the frame flip / transition code, music start and jingle, save file format and the exit.
 5. **Floppy-only content to look at**: `PRO.TEK` (A05), the floppy-only song and sample, the 12 changed backgrounds and 4 changed sprites (are they older art or different scenes?).
 
-## 6. Suggested order of the floppy reading
-1. Menus and the in-game key dispatch (everything the player touches), then the save file (`INIT` / `ctu0.sav`).
-2. The puzzle screen and the frame flip.
-3. Music and sound start (what the floppy plays and when), the timer module.
-4. Scene data differences beyond sound (walk areas, exits, hotspots) and the changed art.
-5. Start-up and the main loop (what a floppy start does in order, without detection).
+## 6. Reading status (updated in Step 67)
+Read (sections 8 to 17): player controller and keys, key dispatcher, map gate, main menu, options, pacing, save and load and the save file, puzzle and the copy protection, frame flip, music and sound, start-up and main loop, verb popup, script commands, dialogue and choice menu, scene data, the 34 floppy-only functions, inventory, journal and the quit question.
+Not read: the options screen's 3-position row (what the value 0 to 2 changes), the installer program `INFO.CC1` (language and sound card choice; out of scope for ScummVM), and the CD-only chapter 9 content (not on the floppy).
 
-## 8. Read so far (Step 57; all READ in Ghidra / disassembly, none run)
+## 8. Read so far (Steps 57, 58, 61; all READ in Ghidra / disassembly, none run except the pacing routine)
 Floppy menu module is `108b` (CD `112a`); its functions line up with the CD's one to one, in the same order.
 | Floppy | CD | Finding |
 |---|---|---|
 | `108b:2977` key dispatcher (158 B, CD 336 B) | `112a:38f4` | Same keys and same actions: Tab = verb popup, T = talk, U = use item, I = journal, O = inventory, P = pause, Enter = dismiss text, D = main menu, G = take, L = look, M = map. **Missing on the floppy: the code word ("Test OK") and the right-button-as-Tab translation.** It ends with the same wait for all keys released. |
 | `108b:2547` map gate | `112a:37bf` | **Same scene ranges** (chapter 0: scenes 0 to 0x16, 0x1E to 0x34, 0x3C to 0x52; chapter 6: 0 to 0x16) and the same story-variable tests. Missing: the stop-sample call and the speech-playing test (no voice). |
 | `108b:13f5` main menu (377 B, CD 741 B) | `112a:1e9e` | Same four entries and keys: S save, L load, T options, X quit (`1a52:015e`); arrows move the selection with wrap, Esc cancels, Enter selects; the selection is remembered. No mouse movement, no sound stop. |
-| `108b:113f` options (694 B, CD 1,735 B) | `112a:17d6` | **Six rows, different from the CD's five:** music volume, sample volume (both 0 to 15, stored x8), a **3-position row** (stored as 2 minus value), a **0 to 15 "speed" row** (default 13), a **save drive letter A to Z** (default C, used by the save and load screens, written at start-up), and a **5-way language row** using availability flags. **No voice-mode row.** Initial values: music 127, sample 127, speed 13, language 2 (Spanish). |
-| `13f2:1fa3` frame pacing (CD `168f:0000`) | | **Different mechanism, now RUN and settled (Step 58, `tools/emu_floppy_pace.py`, `emu_floppy_pace_result.txt`).** The CD waits a fixed number of timer interrupts per tick. The floppy regulates a **target frame rate**: the present routine (`2071:0111`) waits for one vertical retrace and counts a frame; a timer hook installed with period 60 copies the count once a second (so `DS:4180` = frames in the last second); the pacing routine compares it with the speed row (`DS:23D6`, 0 to 15, default 13) and, when they differ by more than 1 and the measurement changed, lengthens or shortens a delay by one retrace (`DS:32F8`, starts at 5), then waits that many retraces. Timer 60.0011 Hz (same divisor 19,886 as the CD), retrace 70.086 Hz in mode 13h. The real routine equals the model on 3,000 of 3,000 states (a wrong model differs on 532 of 1,500). |
+| `108b:113f` options (694 B, CD 1,735 B) | `112a:17d6` | **Six rows, different from the CD's five:** music volume, sample volume (both 0 to 15, stored x8), a **3-position row** (stored as 2 minus value), a **0 to 15 "speed" row** (default 13), a **save drive letter A to Z** (default = the drive the game runs from, used by the save and load screens), and a **5-way language row** using availability flags. **No voice-mode row.** Initial values: music 127, sample 127, speed 13, language 2 (Spanish). |
+| `13f2:1fa3` frame pacing (CD `168f:0000`) | | **Different mechanism, RUN and settled (Step 58, corrected in Step 61; `tools/emu_floppy_pace.py`, `emu_floppy_pace_result.txt`).** The CD waits a fixed number of timer interrupts per tick. The floppy regulates a **target frame rate**: the present routine (`2071:0111`, used by menus, the puzzle and the title) waits for one vertical retrace and counts a frame (the game tick's own present `1bc4:0159` counts a frame but does not wait: see section 11); a timer hook installed with period 60 copies the count once a second (so `DS:4180` = frames in the last second); the pacing routine compares it with the speed row (`DS:23D6`, 0 to 15, default 13) and, when they differ by more than 1 and the measurement changed, lengthens or shortens a delay by one retrace (`DS:32F8`, starts at 5), then waits that many retraces. Timer 60.0011 Hz (same divisor 19,886 as the CD), retrace 70.086 Hz in mode 13h. The real routine equals the model on 3,000 of 3,000 states (a wrong model differs on 532 of 1,500). |
 | `13f2:1e9c` controller | `168f:2100` | No mouse; click flag = Enter or the 0x80 key bit (Step 55). |
 
 Consequences for the port (inferred):
-- **Game speed (rows P007, P008, decision D11) cannot be taken from the CD's table**, but the result lands in the same place. On a machine fast enough that only the waits count, the floppy's ticks per second for speed row 0 to 15 are 2.0, 2.8, 3.9, 4.7, 5.8, 6.4, 7.0, 7.8, 8.8, 8.8, 10.0, 11.7, 11.7, 13.9, 14.0, 14.0 (closed-loop simulation with the real regulator logic). **The default (13) gives about 14 ticks a second**, the same as the roughly 14 a second measured in the CD capture and close to the CD's speed 0 (15). The floppy cannot go faster than about 14 because the delay stops shrinking once it is within one frame of the target. On a slow 1992 PC the regulator adapts to what the machine manages.
-- For the engine on the floppy: a game tick every 1 / 70.086 s times (1 + delay), where the delay follows the rule above; the simple option is a fixed rate from the table above for the chosen speed row.
+- **Game speed (rows P007, P008, decision D11) cannot be taken from the CD's table**, but the result lands in the same place. On a machine fast enough that only the waits count, the floppy's ticks per second for speed row 0 to 15 are 2.0, 2.8, 3.9, 4.7, 5.8, 6.4, 7.0, 7.8, 8.8, 10.0, 10.0, 11.7, 11.7, 13.8, 14.0, 14.0 (closed-loop simulation with the real regulator logic). **The default (13) gives about 14 ticks a second (13.8)**, the same as the roughly 14 a second measured in the CD capture and close to the CD's speed 0 (15). The floppy cannot go faster than about 14 because the delay stops shrinking once it is within one frame of the target. On a slow 1992 PC the regulator adapts to what the machine manages.
+- For the engine on the floppy: a game tick every `delay` retraces, i.e. delay / 70.086 s (Step 61 correction: Step 58 had counted one retrace more); the simple option is a fixed rate from the table above for the chosen speed row.
 - The options screen of a floppy build needs its own rows (3-position row, drive letter, no voice mode); the engine's drive-letter row has no equivalent in ScummVM and can be dropped or hidden.
 - The code word and right-click-as-Tab belong to the CD only.
 - The map gate fix (chapter and scene ranges) is common to both.
-- Not read yet: the frame flip, the verb popup, inventory and journal (these matched the CD's well, ratios 0.7 to 0.95, so they are probably small changes), music start, start-up.
 
 ## 9. Saved games on the floppy (Step 59; read in Ghidra + the real `INIT.SAV` decoded with `tools/floppy_sav.py`)
 | | CD | Floppy |
 |---|---|---|
-| File | `CTU<n>.SAV`, n = 0 to 9, in `C:\INFOGRAM\SHADOW.CD\` (drive letter from the options) | `<drive>:ctu<n>.sav`, **n = 0 to 9, drive letter chosen in the options row (default C), current directory** |
+| File | `CTU<n>.SAV`, n = 0 to 9, in `C:\INFOGRAM\SHADOW.CD\` (drive letter from the options) | `<drive>:ctu<n>.sav`, **n = 0 to 9, drive letter chosen in the options row (default: the drive the game runs from), current directory** |
 | Size and layout | 3,966 bytes: signature `NED\0` (4), name (30), block of 15 words from `DS:055C` (30), state 3,902 bytes `DS:2DEE..3D2B` | **3,960 bytes: name (30), block of 15 words from `DS:0094` (30), state 3,900 bytes `DS:23B2..32ED`; no signature** |
 | Scrambling | state byte i XOR `(5 * (i + 1)) & 0xFF` | **the same** |
 | What counts as a save | first 4 bytes are `NED\0` | **any existing file**: the slot scan just reads 30 bytes as the name; slot scan returns "no drive" when the drive letter is B and the BIOS reports no second floppy |
@@ -112,11 +109,126 @@ Consequences for the port (inferred):
 | Result | stored into the story variable (2 solved, 0 given up) | stored the same way (`DS:30EE[DS:3832]`), then the background is reloaded |
 So **the engine's current behaviour (ends right after the slide) is the floppy's, not the CD's**; row P055 (win noticed at the next input) is a CD rule only.
 
-**The copy protection (`139a:0284`; CD `14ce:0aed`, dead there).** The floppy main loop (`1052:01a8`) runs it after the title loop and before play: "ENCUENTRA LA PLAZA: <letter> <number>" (find the square) with a 3 x 3 grid of star pictures from the floppy-only sprite `PRO.TEK` (`A05.PAK`); the two rounds are called "Primera Constelacion" and "Segunda Constelacion". The player has to pick the constellation printed at that map reference in the **paper manual**; the program checks the chosen cell, allows three wrong tries in a row per round, and if the third fails it calls `13f2:0240` (the program ends). **A ScummVM floppy build should skip it** (nobody has the manual; ScummVM does this for other games too).
+**The copy protection (`139a:0284`; CD `14ce:0aed`, dead there).** The floppy main loop (`1052:01a8`) runs it after the title loop and before play: "ENCUENTRA LA PLAZA: <letter> <number>" (find the square) with a 3 x 3 grid of star pictures from the floppy-only sprite `PRO.TEK` (`A05.PAK`); the two rounds are called "Primera Constelacion" and "Segunda Constelacion". The player has to pick the constellation printed at that map reference in the **paper manual**; the program checks the chosen cell, allows three wrong tries in a row per round, and if the third fails it calls `13f2:0240` (a clean shutdown: the program ends). **A ScummVM floppy build should skip it** (nobody has the manual; ScummVM does this for other games too).
 - **Correction to an earlier note**: Step 35 called `14ce:0aed` / `14ce:0d6a` on the CD a "second puzzle, dead code". It is this protection screen, which the CD keeps but never calls (the CD is its own protection).
 - The map reference shown is a letter 'A' + (0 to 10) and a number 1 to 16 (`DS:4988`, `DS:498A`), the symbol sheet is 11 x 16 cells (`DS:03CC` per row, 44 bytes a cell); the other eight cells get random other symbols.
 
-## 7. Not yet done
-- No floppy routine has been run in Unicorn yet (the decoder `tools/cc1.py` and the loader emulation `tools/emu_tatou.py` are the only things run).
-- The 41 floppy-only functions and the 'absent' list have not been looked at one by one.
-- Floppy `TATOU.COM` install and disc-change behaviour (`CONFIG.TAT`: five disc prompts, `ctus.cc1`) is out of scope for ScummVM but unread.
+## 11. The frame flip (Step 61; read, not run)
+Floppy `1829:0006` (220 bytes) against the CD's `1b34:0003` (800 bytes). Called at the end of every game tick, after the place caption and before the energy counter, as on the CD.
+| Step | CD | Floppy |
+|---|---|---|
+| spark fade counter (`DS:3318`, counter `DS:4BE4`) -> sparks tick | yes | **same** (`19f0:02a8`, skeleton 0.91) |
+| lightning (`DS:3304`) | yes | **same** (`19f0:044f`) |
+| noise rectangle (`DS:4C12`) | yes | **same** (`19f0:0589`, identical) |
+| clear the work screen to black (`DS:3300`) | yes | **same** (`1829:0ba3`) |
+| **special palettes** for chapters 9, 5 and 0 (the CD's intro / flash-back palette swaps) | yes | **absent**: the floppy has no palette section in the flip |
+| dissolve transition (`DS:331C`, no zoom, no fade) | with the cursor hidden and shown around it | **same dissolve** (`1bc4:0190`, identical), **no cursor handling** |
+| pacing | `168f:0000` | `13f2:1fa3` (the regulator, section 8) |
+| fade in / out (`DS:4BC2` = 1 / 2) | `18dd:0942` / `18dd:0A75` with cursor hidden | `15fe:08a1` / `15fe:09c4` (same job; instruction forms differ) |
+| zoom 2x / 3x / 4x (`DS:3308` = 1 / 2 / 3, centre `DS:23E2`, `DS:23E4`) | `2004:0322` / `02A9` / `0236` | **same** (`1bc4:0322` / `02A9` / `0236`, identical) |
+| plain present (zoom mode 0) | `2546:0109`: waits for a retrace, copies, counts a frame | `1bc4:0159`: **copies the screen and counts a frame, no retrace wait**; the pacing routine has already done all the waiting |
+- **The floppy tick therefore waits `delay` retraces, not `delay + 1`** (the Step 58 simulation was corrected; the table in section 8 changed in the 9 and 10 rows and 13).
+- Palette swaps for the CD's chapters 9, 5 and 0 do not exist on the floppy: the floppy has no chapter 9, and its chapter 5 and 0 palettes are set elsewhere (not read).
+- The instruction-form differences (80186 against 8086) explain why fades and some effects looked "changed" in the first comparison.
+
+## 12. Music and sound (Step 62; code read, data measured)
+**Same machinery.** The drivers are byte-identical (`ADLIBM.COM` and the eight sample drivers), the game's wrappers are identical (CD `234f` = floppy `1e07`, CD `1fb1` = floppy `1b71`), and the commands are the same: set volume (store, then command 0x2000), stop (0x40), play (check nothing plays with 0x10, stop, load the song from `MUS.PAK`, start with 0x80, set the volume), jingle (duck the volume to 0x32, play the effect). The music tick is the same 60.0011 Hz timer hook; the floppy writes the hook straight into the timer interrupt's slot (`DS:418A`), the CD registers it through the timer module: same effect. A failed song load ends the program on both (floppy `13f2:0240`, CD exit code 9). Because `ADLIBM.COM` is identical, **the "hardware voices 6 to 8 stay silent in melodic songs" limit applies to the floppy too** (the faithful-music decision covers both).
+**Different content (measured, `MUS.PAK`, `SMP.PAK`, `R0n.CC4`):**
+| | CD | Floppy |
+|---|---|---|
+| Songs | 15 (indices 0 to 14) | **7 (indices 0 to 6)** |
+| Identical songs | | indices 0, 1, 2, 3 and 6 equal the CD's 0, 1, 2, 3 and 6 |
+| **Different meaning of a number** | index 4 = `SHAD5.ADD` (1,090 B), index 5 = `SHAD6.ADD` (5,450 B) | **index 4 = `SHADOW5.AD` (2,216 B, floppy only), index 5 = `SHADOW6.AD` (1,331 B), which is the CD's index 13**: song numbers 4 and 5 are not the same music on the two versions |
+| Music commands in scripts | 641 in 218 scenes | **105 in 81 scenes** |
+| Songs the scripts use | 0 (92 times), 1 (134), 2 (120), 3 (13), 4 (2), 5 (7), **6 (130), 7 (6), 8 (105)**, 11, 13, stop 255 (30) | 0 (21), 1 (16), 2 (40), 3 (11), 4 (1), 5 (6), 6 (1), stop 255 (9) |
+| Scenes with music in both | 78 | identical command lists in only 41; in the others the CD script issues several commands in a row (for example 0, 1, 2, 6) where the floppy plays one (1) |
+| Samples (`SMP.PAK`) | 94 | 30: **27 sit at the same index with identical content**; floppy 19, 20 and 28 are different samples |
+| Sample plays in scripts | 1,005 (repeat: 17) | 141 (repeat: 11) |
+| Jingle op (0x2E) | not used | not used |
+- The CD uses songs 6, 7 and 8 and many more scenes: the extra music is ambience added for the CD (inferred). The several music commands in a row in CD scripts are probably conditional on story state; not decoded.
+- Sample plays: the CD's sample op has extra code around it (a flag test and an extra call), probably voice-over handling; the floppy's is the plain play.
+- **For the engine**: both versions use their own `MUS.PAK` and scripts, so loading songs by index from the version's own archive is correct as it is; nothing has to be remapped unless files of the two versions are mixed. The floppy simply has fewer songs and samples (a script that asks for a missing one must not crash).
+- Not done: which of the 7 floppy songs are melodic (affected by the silent voices) was not checked; the floppy's chapter-wise song plan was not tabulated.
+
+## 13. Start-up and the main loop (Step 63; read, not run)
+Floppy `1052:000d` (init), `1052:00b2` (resident resources), `1052:01a8` (main loop); CD `1062:01c2` (checks), `1062:05ef` (resources), `1062:09d4` (main).
+**Start-up, floppy:**
+1. **Configuration comes from the launcher, not from the game.** `TATOU.COM` leaves a pointer to a configuration block (the image of `CONFIG.TAT`) in interrupt vector 0x97 (`0000:025C`). The game reads from it the **language** (byte +10 into `DS:009C`; the shipped value 2 = Spanish), a byte at +9 into `DS:23CE` (never read afterwards) and a **sound flag** at +0x24: if zero the sample volume is set to 0. The language and sound card are therefore chosen in the installer's configuration menu (`INFO.CC1`) and stored in `CONFIG.TAT`.
+2. Subsystems, in order: video (`2094:000b`: 64,320-byte work screen, display at `A000:0000`, VGA mode, **timer installed at 60 Hz** `1e62:0043`, screen cleared and presented), keyboard (`1e23:02ed`), music driver (`1e07:00bd`), frame-rate hook (`1dc6:000e(60)`).
+3. **Save drive = the DOS drive the game runs from** (`INT 21h AH=19h` into `DS:00DA`), not a fixed C.
+4. Resident resources: the first entry of `RES.PAK` (the one bundle) gives seven far pointers (fonts, sprite sheets, palette ...); a 768-byte palette buffer is copied; **the first scene is set to chapter 5, scene 0** (`DS:4936` = 5, `DS:4934` = 0) and the UI texts are loaded for the language.
+**Not on the floppy (the CD's 964-byte check routine does these):** CD-drive detection and `cd shadow` directory change, video-card detection (CGA, EGA, Hercules, MCGA, Tandy, VGA), EMS and memory checks (256 / 560 KB messages in four languages), joystick calibration, the sound-card menu, the `SHADO_CD.CFG` file, the voice-mode setup (`DS:0568 := 1`), the key table clear and install (so the floppy's static key table stays live, section 4).
+**Main routine, floppy:**
+| | CD | Floppy |
+|---|---|---|
+| First scene | chapter 9, scene 0 (the CD intro `CDINTRO`) | **chapter 5, scene 0** |
+| Intro loop | until `DS:3D60`: Esc sets it, Enter dismisses text, P pauses, **or the game reaches chapter 0 scene 0**; one tick per pass | until `DS:3320`: Esc sets it, Enter dismisses text, P pauses; one tick per pass. **No "chapter 0 scene 0" exit rule**; the only other writer of the flag was not found (probably a script op, as on the CD) |
+| After the intro | if chapter 5: next scene := 2; if chapter 9: next scene := 9 | **copy protection (section 10)**; on failure the program shuts down cleanly (`13f2:0240`: frees memory, removes the timer, keyboard and music hooks, restores the video mode); then **next scene := 2** |
+| Main loop | forever: palette swaps at chapter 7 scene 1 and chapter 2 scene 0x16; puzzle when the story variable is 1; key dispatch when no menu, no text, chapter != 3 and the two flags are clear (else Enter dismisses text); tick; "open menu" flag runs the load screen until it returns non-zero, stops the music; fix selected item | **the same, step for step** (the palette swaps are done here, not in the flip) |
+- So after the intro the **floppy game starts at chapter 5, scene 2** (as the CD does through its rule for chapter 5), with no CD intro and no chapter 9.
+- The "open the main menu" flag (`DS:330C`) makes the main loop run the **load screen** repeatedly until a game is loaded, as on the CD; the save and load screens test it to decide whether `Init.sav` is the fallback (section 9).
+- **What the engine needs for the floppy:** language fixed to the installed one (Spanish on the shipped data), no voice, no CD, no mouse, no hardware menus, the first scene chapter 5 scene 0, the protection skipped, save drive irrelevant.
+
+## 14. The verb popup (Step 64; read, not run)
+Floppy `108b:1e74` (521 bytes) against the CD's `112a:2e01` (956 bytes); the verb bar redraw is `108b:0303` (CD `112a:04c7`).
+| | CD | Floppy |
+|---|---|---|
+| Opened by | Tab or the right mouse button | **Tab** (no mouse) |
+| The seven verbs, in order | T talk, G take, U use item, L look, O inventory, **M map**, D main menu | T talk, G take, U use item, L look, O inventory, **I journal**, D main menu |
+| Left / right arrow | previous / next verb, wrapping 0 <-> 6 | **the same** (no mouse pointer to move along) |
+| Enter | the highlighted verb | **the same** |
+| Direct keys | T, G, L set the talk / take / look flag, select the verb, redraw, close; U uses the item (always closes); O, M, D open their screen and **the popup closes when the screen returns non-zero** | T, G, L the same; U the same; **O, I, D** open their screen (inventory `1bb5`, journal `18b9`, main menu `13f5`) and the popup closes when the screen returns non-zero. **No M key in the popup** |
+| Leaving | Esc, Tab or the right button | **Esc only** (Tab pressed again does nothing) |
+| Mouse | hover selects a verb, left click on a verb acts | none |
+| Opening / closing | stop sample, hide / show cursor, saves the screen twice, background reloaded at the end | saves the screen twice and reloads the background at the end (`1829:1002`); no sample stop, no cursor |
+| Drawing | verb bar element 0, then element verb + 1, then the highlighted item | **the same** (`1c3c:0483` elements 0 and verb + 1, then the highlighted item at the same place, `0xC4, 0x0E`) |
+| Item no longer present | the CD reselects item 0, or hangs forever if item 0 is also gone (never reached in play) | **the floppy drops the selection** (selected item := none) |
+| Quirk kept | the redraws in the key branches pass one argument to a two-argument routine (stale value) | **the same quirk** |
+- Selected verb is `DS:009A`, selected item `DS:0096`, the item flags start at `DS:2EEE`; they correspond to the CD's `DS:0562`, `DS:055E` and `DS:392A` (the saved-game block word order is the same, section 9).
+- **Consequence for the engine:** the verb popup of a floppy build has the journal as verb 5 where the CD has the map; the map is reachable by the M key only (and the journal by the I key as well). The CD popup's mouse handling does not exist on the floppy.
+
+## 15. Script commands, dialogue and choice menu (Step 65; handlers compared by code, menu and text read, not run; `tools/floppy_opcodes.py`, `floppy_opcodes.txt`)
+**The interpreter and its 104 command slots.** Floppy `15fe:21df` (CD `18dd:2489`): same design, a table of 104 far pointers at `DS:38A6` (CD `DS:43B8`), script records of 0x16 bytes, and the same prelude: the six wait flags are tested in the order 8, 2, 1, 4, 0x10, 0x40 (rendezvous, sleep, animation, walk, menu, speech), then the command loop.
+Slot by slot, handler skeletons (with the 80186 / 8086 forms normalised): **73 identical, 11 and 12 different only in instruction forms (`mul` against `imul`, `xor ax,ax` against `mov ax,0`), 7 dead "hang" slots that are the same slots on both versions (0x00, 0x0B, 0x0C, 0x0D, 0x18, 0x31, 0x4B), 1 apparent difference (slot 0x05) that is a function boundary artefact.** Real logic differences, all small:
+| Slot | Command | Floppy difference |
+|---|---|---|
+| 0x63, 0x64 | sample play, sample play with repeat | the CD's versions are 146 and 133 bytes (flag test for a playing sample or voice, extra call); the floppy's are 103 bytes and plain |
+| 0x35 | choice menu | no voice bookkeeping and no calls to the wait-for-release and menu-drawing routines inside the handler |
+| 0x36 | say | one extra store (a variable set) |
+| 0x60 | set text table | one call fewer (the CD's extra call is probably the language / voice setup) |
+| 0x3E, 0x41 | actor near the hero tests | one extra constant load (not a logic change we can see) |
+So **the floppy scripts run on the same command set with the same operand layouts**, which is why the CD's parser reads every floppy script; what differs is the scenes' content (section 2) and the voice code. The speech, walk, animation and actor helpers the commands call also match (ratios 0.9 to 0.99).
+
+**Dialogue text.** Floppy tick routine `1829:07c5` (CD `1b34:0caf` with its voice-mode switch): **no voice-mode byte**. If text is up (`DS:3312`) it runs the speech tick `1829:06f6`, if a choice menu is up (`DS:3316`) the menu update `1829:06a5`. The speech tick is the CD's without voice: same bubble position (`+0x1E/+0x20`, else x and y minus the text height minus 0x32), same frame and text drawing, duration counter `DS:4BFE` counted down, then "more text follows" (`DS:3314`) or the text state reset. No "keep the text alive while a sample plays".
+**Dismiss text / accept choice** `13f2:1de3` (CD has two routines, `168f:1f9f` and `168f:1fc8`): Enter shortens the remaining duration to 1 **only after the first three ticks** (a small debounce, the CD sets it at once); if a choice menu is up it is closed with the highlighted entry and the key release is awaited. No right-click.
+**Choice menu (script command 0x35):** handler `15fe:0b52` builds the same entry table (text id, text pointer, jump pointer, 10 bytes an entry), sets the menu flag and yields. Update `1829:06a5`: **keys only**: up (bit 1) moves the highlight up, down (bit 2) moves it down (not past the last entry), each move waits for key release and restarts the colour animation (`DS:330E := 0x4F`). Drawing `1829:0522`: the title text above, then each row with a frame and text, **the highlighted row's colour bounces between 0x16 and 0x19 (when the menu colour byte is 0x19) or alternates between the colour and 0x9F every other tick**, exactly as on the CD. **Not on the floppy:** the mouse (pointer warp to the new row, hit boxes `DS:4368`, click to accept), the voice-only lettered buttons (voice mode 2), the voice sample on choosing (voice mode 1).
+- **Engine consequence:** the floppy build needs the CD's text and menu behaviour with voice and mouse switched off, plus the debounce on Enter in text.
+
+## 16. Scene data: geometry and script logic (Step 66; measured, `tools/floppy_compare_scenes.py` and the script scan; not run)
+**Geometry** (walk areas, exit tables, zone rectangles, blocking rectangles, hot spots, from the static script scan, `floppy_compare_scenes.txt`): the CD has 324 scenes and the floppy 314 (the CD's extra 10 are all chapter 9). **In 312 of the 314 shared scenes the geometry is identical**: same walk areas, same exits (to the same scenes), same blocking rectangles and hot spots. The two exceptions are three click rectangles that exist only on the floppy: scene (1, 7) has two extra "if the player clicks inside this rectangle" tests at (85, 158, 118, 191), and scene (2, 18) one at (14, 172, 156, 199). **So the rooms, walking and exits are the same game.**
+**Script logic.** Comparing the command sequences scene by scene, once the sound commands (samples, music, jingle) and the flow and timing commands (random, sleep, if, jump, end, start / stop script, set owner) are removed:
+- **249 of the 314 shared scenes are identical**, so the game logic there is the same.
+- **65 scenes differ** (listed below). What the CD adds in them is mostly actor housekeeping and presentation: releases and animation waits (41 and 39), set position (23), fades out (21), loops, variable sets. What the floppy has that the CD does not is small: walk commands (36), exit tables (10), player free / control (9), a few "say actor" lines (6).
+- The 65 scenes with a logic difference, and the commands that differ in each, are listed in `re/floppy_scene_logic_diff.txt` (generated by `tools/floppy_compare_scenes.py`).
+**What the CD adds everywhere (seen in scene (0,13))**: (1) **sound-effect plays** before animations (`63(255) 63(73)`: stop, then play sample 73), and (2) **a random music selector script per scene**: the scene's first script starts one more script (`1b(12)`) that sleeps, draws a random number (`4f(10)`) and picks one of several tracks with a chain of ifs (`4d(0)`, `4d(1)`, `4d(2)`, `4d(6)`). The floppy plays one fixed track from one of its scripts (`4d(1)`). That is the source of the CD's extra random, if, sleep and start-script commands counted in section 2, and of the several music commands in a row in section 12.
+- **For the engine**: the floppy build can use the CD's scene logic unchanged: only the sound and music commands and a few dozen scenes differ. The CD's random music is faithful CD behaviour; the floppy has none.
+- **Not done**: the 65 differing scenes were not read one by one; the three floppy-only click rectangles were not looked at in context.
+
+## 17. The floppy-only functions and the remaining screens (Step 67; read, not run)
+Of the 34 floppy functions with no CD counterpart (`floppy_compare_code.json`, `floppy_only`): **22 are the floppy's own versions of routines already read** (start-up and main loop `1052:*`, the menu module `108b:*` save / load / options / main menu / key dispatcher / verb popup / name editor, the puzzle `132c:*`, the controller, pacing and dismiss routines `13f2:*`, the flip and the text / menu routines `1829:*`, the jingle `19f0:00dc`). The rest:
+| Routine | What it is |
+|---|---|
+| `108b:1bb5` inventory (703 B, CD 1,128 B) | **Same screen without the mouse**: the list is built from the item flags (`DS:2EEE`, entries with a flag of 1 or more); up / down move the selection with scrolling after the first 5 rows (10 rows visible); **U** marks the item "in use" (flag 2, any other flag 2 returns to 1) and closes; **Enter** chooses it without marking; **Esc** cancels; an empty list shows the empty page and any key closes it. **The same 400,000-iteration busy loop as the CD** paces the arrow-key repeat (CPU-speed dependent; the engine should use a fixed time, row P010). Returns 1 if an item was chosen. |
+| `108b:18b9` journal (253 B, CD 714 B) | **Same screen without the mouse**: the number of unlocked pages is the story variable at `DS:30EE + 2 * DS:3822`; left / right turn the page (with the page-turn and text-fade routines), Enter or Esc close; opened from the key I and from verb 5 of the popup. |
+| `1a52:015e` "return to DOS" question (281 B, CD `1dbc:0174` 795 B) | Draws a framed box with text table 0 entry 0 ("¿VOLVER A DOS (S/N)?" in Spanish) and waits for one key. **The yes key depends on the language `DS:009C`: 0 = O, 1 = Y, 2 = S, 3 = J, 4 = O** (scan codes 0x18, 0x15, 0x1F, 0x24, 0x18); **any other key cancels**. Yes calls the clean shutdown `13f2:0240`: the random exit wipe (`1a52:048b`, same as the CD's `1dbc:06e0`), hooks removed, video mode restored. **No "thank you" text**: the CD's exit routine (`168f:0263`, "Thank You for playing ...") has no floppy counterpart and the floppy has no such string. The floppy was built for five languages even though only Spanish ships. |
+| `108b:2754` + `108b:266a`, `1e85:0005`, `1e76:0002` | **A variable editor, dead code**: it loads `..\freg\vardef.txt` (variable names, up to 12 characters each), shows the story variables `DS:30EE...` in three pages of 60 with their values, lets a button press add or subtract 1 from the variable under the cursor, Esc leaves. **Nothing calls it**; the CD does not have it (a development tool left in the floppy). |
+| `19f0:0122` | the jingle with repeat (the CD's `1d54:0153`): no caller. |
+| `1b83:036d` | a polygon edge clipper (library code, drawing helper). |
+| strings `Perso:%d Life:%d`, `.Life1=%d`, `NO MEMORY FREE !!` | debug text with no code referring to it. |
+**The CD functions with no floppy match** (140 game functions in section 3) are now accounted for: hardware and memory set-up, CD audio, EMS, voice, the mouse and its cursor timer, the code word, the CD intro palettes (all CD-only), plus the screens whose floppy versions are different routines described in sections 8 to 15 (menus, puzzle, controller, flip, popup, quit question). The pause screen, the exit wipe, the file-error hook, the slot loader and the resource reload match the CD's (ratios 0.94 to 1.0).
+- **For the engine**: nothing to port from the dead code; the quit question's yes key is language-dependent (a Spanish floppy build uses S); the inventory's key-repeat time and the journal behave as on the CD.
+
+## 18. Not yet done
+- **Run, not just read**: only the launcher's unpacking and the pacing routine were run in Unicorn. The rest of sections 8 to 17 comes from the disassembly and from comparisons; the controller, key table, menus, save routines and puzzle could each be run against a model the way the CD's were.
+- The 65 scenes whose logic differs (`floppy_scene_logic_diff.txt`) and the three floppy-only click rectangles were not read in context.
+- The 3-position options row, `DS:23CE` (written, never read) and the installer `INFO.CC1` / `TATOU.COM` configuration and disc-change behaviour are unread.

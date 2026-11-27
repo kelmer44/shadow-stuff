@@ -1261,6 +1261,65 @@ Then we built the plumbing. A Python script writes a list of cases (which archiv
 
 ---
 
+## Step 61: the floppy frame flip, and two corrections (27 Nov 2026)
+**Question.**        how does the floppy's end-of-tick routine differ from the CD's `1b34:0003`?
+**What we did.**     read the floppy flip `1829:0006` (found as the call just before the energy counter in the floppy tick `13f2:2003`) and compared it step by step with the CD contract (`contracts/end_of_tick.md`); checked which callees match the CD ones.
+**What we learned.** same order and same effects (sparks, lightning, noise rectangle, black fill, dissolve, fades, 2x / 3x / 4x zoom); the floppy lacks the CD's special palette swaps for chapters 9, 5 and 0 and the cursor hide / show around dissolve, fade and zoom. The plain present (`1bc4:0159`) copies the screen and counts a frame **without waiting for a retrace**.
+**Corrections.**    (1) **Step 58**: because the tick's present does not wait, a floppy game tick waits `delay` retraces, not `delay + 1`; `tools/emu_floppy_pace.py` corrected and rerun (real routine still 3,000 of 3,000; the speed table changed at rows 9 and 10 (10.0 instead of 8.8) and 13 (13.8): 2.0, 2.8, 3.9, 4.7, 5.8, 6.4, 7.0, 7.8, 8.8, 10.0, 10.0, 11.7, 11.7, 13.8, 14.0, 14.0; the default is still about 14 a second). (2) **Step 56**: the floppy was compiled for the 80186 and the CD for the 8086 (`push imm`, `leave`, `imul r,r,imm`, shifts by a count), which made many same-logic functions look different. New `tools/skel.py` normalises those forms; the counts for the CD's 631 game functions are now 360 same, 72 tweaked, 59 changed, 140 absent (before: 229, 150, 85, 167). `re/FLOPPY_ANALYSIS.md` updated; new `tools/floppy_merge.py` combines the two passes.
+**Not certain.**     read, not run; where the floppy sets the chapter 5 and 0 palettes was not found; the fade routines were only seen to differ in instruction forms, not compared step by step.
+
+---
+
+## Step 62: floppy music and sound (27 Nov 2026)
+**Question.**        how does the floppy play music and sound compared with the CD?
+**What we did.**     paired the CD music and sound functions with the floppy's (`1d54` / `234f` / `1fb1` against `19f0` / `1e07` / `1b71`), read the floppy set-volume, stop, play and jingle routines (`19f0:0000`, `0018`, `0057`, `00dc`), diffed the driver init, shutdown and sample op, compared `MUS.PAK` and `SMP.PAK` entry by entry (hash, index), counted and compared the script music, sample and jingle ops (`R0n.CC4` parsed with the CD parser). Results in section 12 of `re/FLOPPY_ANALYSIS.md`.
+**What we learned.** the sound machinery is the same (identical drivers and wrappers, same commands, same 60 Hz tick, hook slot written directly instead of through the timer module), so the faithful-music limit (voices 6 to 8) applies to the floppy too. The content differs: 7 songs against 15, and **song numbers 4 and 5 mean different music** (floppy 4 is floppy-only, floppy 5 is the CD's 13); scripts have 105 music commands in 81 scenes against 641 in 218, with the CD often issuing several in a row where the floppy plays one; 27 of the floppy's 30 samples are at the same index as identical CD samples (19, 20, 28 differ); sample plays 141 against 1,005.
+**Not certain.**     read, not run; which floppy songs are melodic was not checked; the CD's multi-command music sequences were not decoded (probably conditional); the extra code in the CD's sample op was only seen as a diff.
+**Port note.**       nothing to change for the floppy's music path; a floppy build must tolerate fewer songs and samples.
+
+---
+
+## Step 63: floppy start-up and main loop (27 Nov 2026)
+**Question.**        what does the floppy do from the first instruction to the game loop, and what from the CD's much larger start-up is missing?
+**What we did.**     read the floppy init `1052:000d`, resources `1052:00b2`, main routine `1052:01a8`, video init `2094:000b`, the shutdown `13f2:0240` and the default-drive routine `2132:0029`; looked for what writes the configuration pointer (`TATOU.COM` sets interrupt vector 0x97, byte layout checked against `CONFIG.TAT`); compared with the CD main-loop contract (`step35_tick_main.md`, `1062_09d4.md`). Results in section 13 of `re/FLOPPY_ANALYSIS.md`; section 6 now lists the reading status.
+**What we learned.** configuration (language, sound flag) comes from the launcher through vector 0x97 instead of a config file and hardware menus; the floppy has no CD, EMS, video-card, joystick or memory-check code; the save drive is the current drive; the first scene is chapter 5 scene 0 (the CD starts at chapter 9); the intro loop is the CD's minus the chapter-0 exit rule; after the intro comes the copy protection and then next scene 2; the main loop is the CD's step for step (palette swaps included), and the "open menu" flag runs the load screen until a game loads.
+**Not certain.**     read, not run; the only other writer of the intro-done flag and of the open-menu flag (script ops) was not located in the floppy; `DS:23CE` is written and never read; the installer `INFO.CC1` was not read; the exact meaning of the 3-position options row is still open.
+
+---
+
+## Step 64: the floppy verb popup (27 Nov 2026)
+**Question.**        how does the floppy's verb popup differ from the CD's?
+**What we did.**     read the floppy popup `108b:1e74` (disassembly; the decompiler failed), its two jump tables (keys `0x1C..0x26`, verbs 0 to 6) and the verb bar redraw `108b:0303`, and compared them with the CD contract (`contracts/input_layer.md`, `112a:2e01`, `112a:04c7`). Result in section 14 of `re/FLOPPY_ANALYSIS.md` (the closing section is now 15).
+**What we learned.** same layout and logic, keyboard only: Tab opens it, left / right move the highlighted verb with wrap, Enter acts, Esc leaves, T / G / L set the flags and close, U / O / I / D act and close when the opened screen returns non-zero. **The seventh-but-one verb differs: the floppy has the journal (I) where the CD has the map (M).** No mouse, no cursor handling, no sample stop. The redraw of a no-longer-present item drops the selection (the CD reselects or hangs). The stale-argument quirk of the key branches is in both.
+**Not certain.**     read, not run; the exact picture shown for verb 5 (journal or map icon) was not looked at; the return value of the popup (the last callee's AX) was not traced.
+
+---
+
+## Step 65: floppy script commands, dialogue text and choice menu (27 Nov 2026)
+**Question.**        do the floppy's script commands, text and choice menu behave like the CD's?
+**What we did.**     new `tools/floppy_opcodes.py`: read the 104-slot handler tables of both programs (CD `DS:43B8`, floppy `DS:38A6`, found from the floppy interpreter `15fe:21df`), cut each handler at the next known function start and compared the normalised skeletons slot by slot (`floppy_opcodes.txt`); looked at the few real differences. Read the floppy text tick `1829:07c5` / `06f6`, the choice-menu handler `15fe:0b52`, update `1829:06a5`, drawing `1829:0522` and the dismiss / accept routine `13f2:1de3`, against `contracts/menu_speech.md`. Results in section 15 of `re/FLOPPY_ANALYSIS.md` (the closing section is now 16).
+**What we learned.** 73 of 104 slots are identical, 23 differ only in instruction forms, 7 are the same dead hang slots, so the command set and operand layouts are the same; real differences are the sample commands (CD adds voice checks) and small voice-related changes in the choice-menu, say and text-table commands. The floppy text and menu code is the CD's with voice and mouse removed: no voice-mode switch, keys only (up, down, Enter), the same colour animation and layout, no hit boxes, no lettered voice menu; Enter in text shortens the duration only after the first three ticks.
+**Not certain.**     handlers compared by skeleton, not run; slot 0x05 showed a boundary artefact (checked by hand, same logic); the one-store difference in command 0x36 and the call missing in 0x60 were not followed to their targets.
+
+---
+
+## Step 66: floppy scene data against the CD (27 Nov 2026)
+**Question.**        do the floppy's rooms (walk areas, exits, blocking rectangles, hot spots) and scene scripts match the CD's, beyond sound?
+**What we did.**     new `tools/floppy_compare_scenes.py` (geometry per scene from `scene_geom.py`, script position ignored, `floppy_compare_scenes.txt`); compared the command sequences per scene with the sound, music, random, sleep, flow and owner commands removed; dumped scene (0,13) of both versions side by side. Results in section 16 of `re/FLOPPY_ANALYSIS.md` (closing section now 17).
+**What we learned.** geometry is identical in 312 of the 314 shared scenes (the two exceptions are three floppy-only click rectangles in scenes (1,7) and (2,18)); the game logic is identical in 249 of 314 scenes and differs slightly in 65 (the CD adds actor housekeeping and fades; the floppy has a few more walk, exit and player-control commands). What the CD adds everywhere is sound effects and **a random music selector script per scene** (a started script that draws a random number and picks one of several tracks), which explains the CD's extra random / if / sleep / start-script commands and its several music commands in a row; the floppy plays one fixed track.
+**Not certain.**     static scan (every conditional branch counts); the 65 differing scenes and the three floppy-only rectangles were not read in context; the full list of the 65 differing scenes with the commands that differ is `re/floppy_scene_logic_diff.txt`.
+**Port note.**       the floppy build can share the CD's scene logic.
+
+---
+
+## Step 67: floppy-only functions, inventory, journal and the quit question (27 Nov 2026)
+**Question.**        what are the 34 floppy functions with no CD counterpart, and how do the floppy inventory and journal behave?
+**What we did.**     listed `floppy_only` from the code comparison and sorted them: 22 are the floppy's own versions of routines already read; decompiled the rest (`108b:1bb5` inventory, `108b:18b9` journal, `1a52:015e` quit question, `108b:2754` and `108b:266a`, `1e85:0005`, `1e76:0002`, `19f0:0122`, `1b83:036d`), checked who calls them and the unreferenced debug strings, and checked the exit routine matches (`1a52:048b` against `1dbc:06e0`). Results in section 17 of `re/FLOPPY_ANALYSIS.md`; section 6 now shows what is read; the closing section is 18.
+**What we learned.** inventory and journal are the CD's screens without the mouse (the same 400,000-iteration key-repeat busy loop); the quit question's yes key depends on the language (O, Y, S, J, O for languages 0 to 4) and any other key cancels, then a clean shutdown with the same random wipe as the CD and **no thank-you text**; the floppy contains a **dead variable editor** (reads `..\freg\vardef.txt`, shows and edits the story variables) plus a dead jingle-with-repeat and unreferenced debug strings (`Perso:%d Life:%d`, `.Life1=%d`, `NO MEMORY FREE !!`). The CD functions with no floppy match are all CD-only features or screens whose floppy versions are different routines described earlier.
+**Not certain.**     read, not run; the quit question was cut off by the decompiler, the key list was read from the disassembly; the variable editor's callers were looked for by cross-reference only (a call through a pointer would not show).
+
+---
+
 ## Template for the next steps
 
 ```

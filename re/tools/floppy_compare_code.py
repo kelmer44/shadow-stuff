@@ -6,7 +6,9 @@ Classes: same (ratio 1.0), tweaked (>= 0.9), changed (>= 0.6), then CD-only and 
 Output: re/floppy_compare_code.json and re/floppy_compare_code.txt.   Usage: re/.venv/bin/python re/tools/floppy_compare_code.py"""
 import collections, difflib, json, re, struct
 from pathlib import Path
-import capstone
+import capstone, sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import skel
 
 RE = Path(__file__).resolve().parents[1]
 CD = Path('/Users/gabriel/Desktop/ags/SHADOWCD/SHADOW.EXE'); FL = RE / 'floppy' / 'SHADOW.EXE'
@@ -17,13 +19,8 @@ def load(p):
     d = p.read_bytes(); h = struct.unpack_from('<14H', d, 0); return d[h[4] * 16:]
 
 
-def skel(md, img, seg, off, size):
-    o = (seg - 0x1000) * 16 + off; out = []; pos = o
-    while pos < o + size and pos < len(img):
-        ins = next(md.disasm(img[pos:pos + 16], 0, 1), None)
-        if ins is None: out.append('??'); pos += 1; continue
-        out.append(ins.mnemonic + ' ' + NUM.sub('N', ins.op_str)); pos += ins.size
-    return out
+def skel_of(md, img, seg, off, size):
+    return skel.tokens(img, (seg - 0x1000) * 16 + off, size)
 
 
 def main():
@@ -32,9 +29,9 @@ def main():
     cdf = [r for r in json.load(open(RE / 'ledger.json')) if r['size_bytes'] >= 4]
     flf = [r for r in json.load(open(RE / 'floppy_functions.json')) if r['size'] >= 4]
     for r in cdf:
-        r['sk'] = skel(md, cdi, int(r['seg'], 16), int(r['off'], 16), r['size_bytes'] + 1)   # the ledger size excludes the last byte (the final ret)
+        r['sk'] = skel_of(md, cdi, int(r['seg'], 16), int(r['off'], 16), r['size_bytes'] + 1)   # the ledger size excludes the last byte (the final ret)
     for r in flf:
-        s, o = r['addr'].split(':'); r['sk'] = skel(md, fli, int(s, 16), int(o, 16), r['size'])
+        s, o = r['addr'].split(':'); r['sk'] = skel_of(md, fli, int(s, 16), int(o, 16), r['size'])
     for r in cdf + flf: r['bag'] = collections.Counter(r['sk'])
     pairs = []
     for i, a in enumerate(cdf):
