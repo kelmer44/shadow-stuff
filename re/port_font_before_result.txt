@@ -1,0 +1,14 @@
+== port H1 font: engine FontResource::drawText BEFORE the P004 fix
+  cases 3,000: identical 576, different 2,424  (N pixels differ: 1360, N bytes written outside the N,N-byte screen: 1064)
+    different: font:left:1  16 pixels differ (166 expected, 182 drawn)
+    different: font:right:2  18 pixels differ (87 expected, 105 drawn)
+    different: font:top:3  4 bytes written outside the 64,000-byte screen
+    different: font:bottom:4  115 bytes written outside the 64,000-byte screen
+    different: font:corner:5  184 pixels differ (39 expected, 223 drawn); 93 bytes written outside the 64,000-byte screen
+  font         bottom identical   38/ 428
+  font         corner identical    0/ 428
+  font         inside identical  429/ 429
+  font         left  identical    0/ 429
+  font         outside identical  101/ 428
+  font         right identical    5/ 429
+  font         top   identical    3/ 429

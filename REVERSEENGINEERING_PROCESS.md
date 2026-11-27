@@ -1089,6 +1089,97 @@ Then we built the plumbing. A Python script writes a list of cases (which archiv
 
 ---
 
+## Step 40: harness gets its drawing kind (row P001, 26 Nov 2026)
+**Question.**        can the engine's own drawing code be run against the original's, the way the implode decoder was in Step 38?
+**What we did.**     `re/port_tests/`: new case kind `draw` (C++ `src/kind_draw.cpp`, generator `gen/gen_draw.py`, judge in `gen/compare.py`), run through `run.sh` with the unchanged `graphics.cpp`. The expected screens are the original's routines run in Unicorn (the same `Real` harness as Step 19/24). 2,092 cases; three wrong variants of graphics.cpp as mutation check (`port_draw_mutation_result.txt`).
+**What we learned.** engine vs original, whole screen compared: pixel, hline and rect outline identical with the full screen (100/100); polygon 589/592; line 32/100 full and 9/200 windowed; fill rect 27/100 and 12/200; every primitive except the polygon ignores the clip window. This confirms the Step 24 findings on the C++ itself (not on a transcription) and adds one: 3 of 200 windowed convex polygons draw one extra pixel. A first version of the kind had a dangling pointer (caught by the compiler warning, fixed).
+**Not certain.**     results are for Apple clang on arm64; polygons with stale rows in the original (8 cases) are dropped; the stand-in `comet.h` for the files that need the engine class is not written (it comes with the first row that needs it); P012-P014 stay `todo` (numbers added to the P001 row).
+
+---
+
+## Step 41: first engine fix, P002 implode decoder (26 Nov 2026)
+**Question.**        the decoder joined two bit reads in one expression whose evaluation order C++ leaves open; make it order-proof and prove nothing else changed.
+**What we did.**     `scummvm-shadow/engines/comet/unpack.cpp`: the low distance bits are read into a variable, then the coded high part (two statements, comment in the code). The harness mutant `implode_order` now patches the new text. Full `run.sh` again.
+**What we learned.** the changed engine decodes all 1,455 imploded PAK entries identically to the original-proven decoder at -O0/-O2/-O3; the wrong order still decodes 0/1,455 and the other 5 mutants are still caught. P002 -> verified. The change is staged in the engine checkout, not committed.
+**Not certain.**     Apple clang only (no other compiler available here).
+
+---
+
+## Step 42: P003 PAK entry header, engine fix and the PAK case kind (26 Nov 2026)
+**Question.**        the engine ignores the extension block the original skips before an entry's record; real data never has one longer than 0 bytes, so nothing shows the difference. Prove it, fix it, prove the fix.
+**What we did.**     `re/port_tests/`: case kind `pak` (`src/kind_pak.cpp` runs the engine's `PakResourceLoader::load` unchanged, serving files through a tiny archive; `gen/gen_pak.py`). Cases: every entry of every PAK on the CD and the floppy (1,658) plus 14 synthetic stored entries in a synthetic PAK with extension blocks of 0, 4, 8, 12, 40, 100 and 400 bytes, whose expected data is what the ORIGINAL loader returns (Unicorn, `tools/emu_loader.py`; designed so its pointer fix-up has nothing to convert). Harness plumbing: stand-ins for the audio codec symbols (`src/codec_stubs.cpp`), `resourcemgr` and `resource` added to the compiled engine files, and a runner fix (flush after every case: forked children copied the output buffer and garbled result lines). Engine: `resourcemgr.cpp` skips `headerSize - 4` bytes when the first dword is above 4.
+**What we learned.** before the fix the engine handled all 1,658 real entries and lost its place on all 10 synthetic ones with an extension of 8 bytes or more (crash); after it 1,672/1,672 are identical. Two mutants (skip X instead of X-4, no skip) are caught. P003 -> verified. Staged in the engine checkout, not committed.
+**Not certain.**     no imploded synthetic entries (no real one decodes to a leading zero dword, which the original's own pointer fix-up needs to stay out of the way); the original's step 8 (leading offset table turned into far pointers) is not replicated or tested: the engine never did it; Apple clang only.
+
+---
+
+## Step 43: P004 font drawing clipped to the screen, engine fix and the font case kind (26 Nov 2026)
+**Question.**        the engine's `FontResource::drawText` writes `(x+w) + (y+h)*320` with no bounds check into a 64,000-byte buffer; the original has no clipping either but draws into a 64 KB segment. How wrong is the engine at the edges, and does a clip fix it without touching anything inside the screen?
+**What we did.**     `re/port_tests/`: case kind `font` (`src/kind_font.cpp`, `gen/gen_font.py`): the engine's real `FontResource` loaded from the real font (RES.PAK entry 0) draws 3,000 real strings (lines of the CD language files) into a 320x200 buffer between two guard areas of 16 KB, at positions inside the screen and across each edge and corner, and far outside. Expected: for the 429 `inside` cases the ORIGINAL routine 2529:0014 run in Unicorn (the same cases also proved the ideal drawing model equals the original); for the others the ideal drawing clipped to the screen. Engine: `resource.cpp` skips every pixel outside 0..319 x 0..199.
+**What we learned.** before the fix only 576 of 3,000 cases were identical: all `inside` ones, nearly none across an edge (text running off the right or left edge reappeared on the neighbouring row, text over the top or bottom wrote outside the buffer: 1,064 cases wrote outside the 64,000 bytes); after it 3,000/3,000. Two mutants (row 200 written, column -1 written) are caught. P004 -> verified. This needed no stand-in `comet.h`: `FontResource` is self-contained.
+**Not certain.**     it is a design decision, not a copy of the original: the original wraps and spills (undefined past its row table), the port drops. The callers `Screen::drawText` / `drawTextOutlined` are not run; Apple clang only.
+
+---
+
+## Step 44: P005 bounds in the bitmap and polygon drawing, engine fix and the rle case kind (26 Nov 2026)
+**Question.**        `drawAnimationCelRle` keeps 200 raw row pointers and writes runs with no bounds; `drawFilledPolygonBody` indexes two 200-entry tables with the raw y and reads entries it never wrote. How far does that reach, and does bounding it change anything inside the screen?
+**What we did.**     `re/port_tests/`: a guarded screen (`src/guarded.h`: the 64,000 pixel bytes inside a 128 KB marker arena on each side; the draw kind now reports writes outside too), case kind `rle` (`src/kind_rle.cpp`, `gen/gen_rle.py`) on all 794 type-10 records of the CD sprite files (centred: the original routine 210c:0678 in Unicorn is the oracle and the decoder model tools/type10.py is checked against it; edge positions: the model with writes outside the buffer dropped; tall records), and 150 polygons given to the engine with a clip window of -200..519 x -200..399 (`poly_big`; expected = the same edge walk without a clipping stage, screen-clipped). Engine: `graphics.cpp` as described in the worklist row.
+**What we learned.** before: 639 of 1,588 edge placements wrote outside the screen (pixels inside the screen were already right), 119 of the 150 oversized-clip polygons crashed; after: 2,382/2,382 and 150/150. The 3 windowed convex polygons that drew one extra pixel in Step 40 were the same stale-table read: polygons are now 592/592. Four mutants (no upper bound, no lower bound, polygon table without the row bound, and the earlier ones) caught. P005 -> verified. Staged in the engine checkout, not committed.
+**Status (same day).** parked by decision: the engine change was undone (saved as `re/patches/P005_bounds_graphics.patch`), P005 is back to `todo` and described in the 'Parked items' note at the end of the worklist; the harness kinds stay. Reason: with the real game files it is a robustness fix, not a crash fix (centred draws never wrote outside; whether the game places type-10 bitmaps off screen is not measured).
+**Not certain.**     CD records only (the floppy executable is packed, no original to compare); a row beyond the 200 cursors is ignored where the original would read past its table; a row that only one polygon edge reaches draws nothing where the original draws stale data; Apple clang only.
+
+---
+
+## Step 45: P007 game tick and P008 screen presenting (decision D1 = 70 Hz) (26 Nov 2026)
+**Question.**        the engine runs the game logic at a fixed 10 ticks a second and presents every screen at 10 frames a second; the original ticks 15 / 20 / 30 / 60 times a second by the game speed and presents at the vertical retrace. What exactly is the rule, and does the engine's arithmetic reproduce it?
+**What we did.**     engine (staged, not committed): new `comet/pacing.h` (pure functions), `shadow.cpp` (`updateGame`, `syncUpdate`, three `delayMillis(20)` after `updateGame()` removed), `comet.h` / `comet.cpp` (`_gameSpeed` initialised from config `game_speed`, registered default 8; `_retraceBase`). Harness: case kind `pace` (`src/kind_pace.cpp`, `gen/gen_pace.py`): the ORIGINAL wait routine 168f:0000 run in Unicorn with the counter raised once per loop poll gives the interrupts per game tick for speed 0..40; milliseconds from the PIT divisor in the game's data; the 70 Hz retrace clock compared with an independent step-by-step definition; four mutants. Build change: `build.sh` handles header-only mutants and skips mutants of code that only exists with a parked patch.
+**What we learned.** original: 4, 3, 3, 3, 2 (x6), 1 (x6) timer interrupts per game tick for speed 0..15, speed >= 28 does not wait; the engine's `pacing.h` agrees on 653/653 cases, the four wrong variants are caught. Two engine facts found on the way: `_gameSpeed` was never initialised and the config default `game_speed` was 2 (original default 8), and the game loop polled every 20 ms, which would have made a 30 Hz tick run at 25 Hz.
+**Not certain.**     the loops themselves (`updateGame`, `syncUpdate`, `Screen::update`) are not run by the harness (they need the engine class and a real clock): P007 and P008 are `done`, not `verified`; tick length is rounded to whole milliseconds (33 instead of 33.3 ms at 30 Hz, 0.5 ms either way); the 70 Hz is a decision (D1), the original machine's retrace rate is not measured; `delayMillis` still sleeps in the ScummVM way (the host's timer granularity applies).
+
+---
+
+## Step 46: P062 song tick follows the 60.0011 Hz timer, not the mixer rate (26 Nov 2026)
+**Question.**        after Step 45 the user heard the game and the music too fast. The music code was untouched by Step 45: is the music tick wrong on its own?
+**What we did.**     read `music.cpp`: the song advances every `musicSync / 4 = 375` output samples, so its speed depends on the mixer rate (117.6 ticks a second at 44,100 Hz). Added `pacingMusicTickSamples` to `comet/pacing.h` and used it in `MusicPlayer::readBuffer`; harness `pace` cases for it (56, mixer rates 8,000 to 96,000 Hz, up to 3,600,000 ticks; expected = exact integer arithmetic with the game's PIT divisor) and two mutants. Also read the CD's own start state: `INIT.SAV` gives game speed 8 (DS:2E12), as the data image does.
+**What we learned.** the music tempo was about 1.96x too fast at the usual 44,100 Hz output: P062, an old bug, not an effect of the speed change. The arithmetic is now exact for every mixer rate. The game speed default 8 (30 ticks a second) is what the original uses on a fast machine; whether that feels too fast on a modern machine is a judgement the user raised (open). Whether the floppy build has other timing is unknown: its executable is packed and unread (P064).
+**Not certain.**     not heard on a real playback; the other half of the "too fast" complaint (the game tick, P007) is open: default speed 8 = 30 Hz is faithful for a machine that can keep up, a 1994 PC may well have run slower.
+
+---
+
+## Step 47: game speed default under discussion; the speed slider now saves (26 Nov 2026)
+**Question.**        the user finds the game at the original's default speed (8 = 30 ticks a second) unnaturally fast, faster than in DOSBox, in both the CD and the floppy version.
+**What we did.**     only one engine line, unstaged: the options screen stored the game speed under the config key `text_speed`; it now stores `game_speed` (part (b) of row P054). Nothing else; the default speed is open.
+**What we learned.** the original's tick is a maximum (the wait never catches up), so a machine or DOSBox setting that cannot finish a frame in 33 ms plays slower; how slow DOSBox plays this game was never measured. Only four speeds exist: 0 = 15 ticks a second, 1..3 = 20, 4..9 = 30, 10..15 = 60.
+**Result (same day).** the user: the far-left speed (0) feels like DOSBox. Measured: `dosbox/capture/tatou_001.avi` (DOSBox-X, `cycles=max`, 640x400 at 70.086 frames a second = the mode 13h retrace, 42.4 s of the intro) analysed with the new `tools/video_tick_rate.py` (ffmpeg frame hashes): the picture changes 562 times = 13.2 a second on average, 5 retraces (71.3 ms = 14.0 Hz) being by far the most common interval (348 of 562), range 10 to 16 a second by scene. So even without a CPU limit the game cannot reach its 30-tick ceiling: it is frame-time bound, and speed 0 (15 a second) is the nearest setting. Decision D11 closed: default speed 0, one constant `kPacingDefaultGameSpeed` (`pacing.h`) used by the constructor, the config default and the options screen's default button. Result in `re/dosbox_tick_rate_result.txt`.
+**Lesson recorded.** Step 45 treated the wait routine's ceiling (30 ticks a second at speed 8) as the actual rate and said so; the routine itself says it never catches up, so the rate depends on how long a frame takes, which was only measured later (this step). The tick RULE stays verified; what the game really did per second was an assumption until the capture. Not yet checked: which speed the DOSBox session ran at (read DS:2E12 in the DOSBox-X debugger), other scenes (walking, cut scenes).
+**Not certain.**     the DOSBox rate varies by scene (10 to 16 a second in this capture) while the port ticks at a fixed 15; only the intro was recorded; the original on a 1994 PC would be slower still; a scene-dependent rate was not attempted.
+
+---
+
+## Step 48: trust table (26 Nov 2026)
+**Question.**        after the speed episode the user asked to feel confident in the decisions: what exactly is each change backed by?
+**What we did.**     wrote `re/TRUST_TABLE.md`: for every row marked done or verified (P001 to P008, P062, the config key fix, the version names) what it was compared against (original in Unicorn, proven model, exact arithmetic, reading only, judgement), case and mutant counts, assumptions, what was never run, and what would raise confidence; the 15 rows marked `done` by reading since Step 37 are listed as unverified; five mistakes of this session are listed; the stale P001 row text was fixed. Checked on the way: the map-gate `&&` fix is in the committed engine.
+**What we learned.** the rows with a real oracle (P002 to P004) are solid; the rows about timing and feel (P007, P008, P062 and the default speed) are only as good as their arithmetic plus judgement; the biggest gap is that eight engine files cannot be run by the harness yet.
+**Not certain.**     the table is my own summary: a reader should check the numbers against the result files it names.
+
+---
+
+## Step 49: the harness runs the real engine (H2) and the first routine through it (26 Nov 2026)
+**Question.**        eight engine files (script, actor, input, screen, scene, talktext, dialog, music) could not be run by the harness. How do we run them without writing a stand-in for the engine class?
+**What we did.**     found that ScummVM's own headless backend (`backends/platform/null/null.cpp`, used by its unit tests) gives a working system, so the REAL, unchanged `CometEngine` can run in the harness: `re/port_tests/build_h2.sh` links all engine files and the ScummVM libraries into a second runner (`port_h2`); `src/h2/` holds the fixture and generated stand-ins for libraries no test calls (FreeType, libpng, libjpeg, fribidi, SDL_net, RetroWave, plugin managers); flags now include `-DHAVE_CONFIG_H` (the first attempt crashed because the system object had another layout without it) and both build scripts rebuild everything when flags change. First kind: `text3`, the engine's `Screen::drawText3` against the original block routine `1b34:03c2`, font loaded by the engine's own resource manager from `RES.PAK`, 1,500 cases.
+**What we learned.** centred 600/600, left aligned 300/300, centred with width-0 glyphs 300/300 identical to the original; left aligned with the original's stale stack word 0: 0/300 (the original draws nothing, the engine always draws; the dialog choice list is the only caller: a design decision). Test-setup lessons: (1) the first expectation differed because the original's font routine patches its own code on first use, fixed by warming it up like the game does, and the generator now checks every expectation against the validated model; (2) one mutant (a space counts 2 in the text width) was NOT noticed, because the real text has no glyph of width 0: a dedicated group with control codes was added and the mutant is now caught. Nothing in the engine changed in this step; all H1 results are unchanged after the flag change.
+**Not certain.**     one kind only; a test builds the parts of the engine it needs (screen, resource manager) itself, not the full `run()`; the null backend has no real graphics or sound; the harness still uses one compiler.
+
+---
+
+## Step 50: P027 and P028, script operand rules, run through the real engine (27 Nov 2026)
+**Question.**        two script commands read their operands differently from the original (P027: op 0x11 offsets are signed bytes; P028: op 0x61 tests the script's owner, not the hero). Reproduce on the real engine, fix, prove.
+**What we did.**     new H2 kind `scriptop` (`src/h2/kind_scriptop.cpp`, `gen/gen_scriptop.py`): random game states run by the original interpreter in Unicorn (Step 33 tools), the same state copied into the real engine's actors, scene floor table and a script object, and the engine's own handler called. 1,500 states per op. Engine: two one-line fixes in `script.cpp` (working tree, not staged: the music fix is still staged and waiting). Five mutants (unsigned x, unsigned y, hero instead of owner, left clamp, proximity box).
+**What we learned.** before the fixes: op 0x11 473/1,500 identical, op 0x61 1,035/1,500; after: 3,000/3,000. The engine's clamp (`superFilterWalkDestXY`) and its rectangle test (`isActorNearActor`) also agree with the original on these states. All five mutants are caught. P027 and P028 -> verified.
+**Not certain.**     states are random (not game replays); only the destination of op 0x11 and the branch of op 0x61 are compared, not the walk itself or the yield; the engine's `startWalking` early return when the actor is already at the target is not compared (those cases are dropped).
+
+---
+
 ## Template for the next steps
 
 ```

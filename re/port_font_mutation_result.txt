@@ -1,0 +1,30 @@
+== mutant font_clipbottom: row 200 is written
+  cases 3,000: identical 2,416, different 584  (N bytes written outside the N,N-byte screen: 584)
+    different: font:bottom:4  22 bytes written outside the 64,000-byte screen
+    different: font:corner:5  5 bytes written outside the 64,000-byte screen
+    different: font:bottom:11  38 bytes written outside the 64,000-byte screen
+    different: font:corner:12  38 bytes written outside the 64,000-byte screen
+    different: font:bottom:18  3 bytes written outside the 64,000-byte screen
+  font         bottom identical   38/ 428
+  font         corner identical  234/ 428
+  font         inside identical  429/ 429
+  font         left  identical  429/ 429
+  font         outside identical  428/ 428
+  font         right identical  429/ 429
+  font         top   identical  429/ 429
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== mutant font_clipleft: column -1 is written
+  cases 3,000: identical 2,630, different 370  (N pixels differ: 361, N bytes written outside the N,N-byte screen: 9)
+    different: font:left:1  2 pixels differ (166 expected, 168 drawn)
+    different: font:left:15  3 pixels differ (221 expected, 224 drawn)
+    different: font:left:22  7 pixels differ (173 expected, 180 drawn)
+    different: font:left:29  2 pixels differ (33 expected, 35 drawn)
+    different: font:left:36  6 pixels differ (1 expected, 7 drawn)
+  font         bottom identical  428/ 428
+  font         corner identical  326/ 428
+  font         inside identical  429/ 429
+  font         left  identical  167/ 429
+  font         outside identical  422/ 428
+  font         right identical  429/ 429
+  font         top   identical  429/ 429
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)

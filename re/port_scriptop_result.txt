@@ -1,0 +1,4 @@
+== port H2 scriptop: the real engine's handlers for script ops 0x11 and 0x61 (script.cpp, scene.cpp, actor.cpp) on 1,500 random game states each, against the ORIGINAL interpreter 18dd:2489 with its real handlers run in Unicorn (the Step 33 harness; the Step 33 model agrees with it on every state)
+  cases 3,000: identical 3,000, different 0
+  scriptop     op11  identical 1500/1500
+  scriptop     op61  identical 1500/1500

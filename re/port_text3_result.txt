@@ -1,0 +1,11 @@
+== port H2 text3: the real engine's Screen::drawText3 (screen.cpp, unchanged; font loaded by the engine's own resource manager from RES.PAK) on 1,500 text blocks of real game lines (centred, left aligned, and with control codes of width 0), against the ORIGINAL block routine 1b34:03c2 run in Unicorn; group left_zero = mode 1 with the original's stale stack word 0 (original draws nothing, engine always draws: known, a design decision)
+  cases 1,500: identical 1,200, different 300  (N pixels differ: 300)
+    different: text3:left_zero:3  617 pixels differ (0 expected, 617 drawn); returned y 138, expected 114
+    different: text3:left_zero:8  538 pixels differ (0 expected, 538 drawn); returned y 183, expected 159
+    different: text3:left_zero:13  696 pixels differ (0 expected, 696 drawn); returned y 19, expected 3
+    different: text3:left_zero:18  632 pixels differ (0 expected, 632 drawn); returned y 51, expected 27
+    different: text3:left_zero:23  395 pixels differ (0 expected, 395 drawn); returned y 39, expected 15
+  text3        centre identical  600/ 600
+  text3        left_nonzero identical  300/ 300
+  text3        left_zero identical    0/ 300
+  text3        zerowidth identical  300/ 300

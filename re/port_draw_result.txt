@@ -1,0 +1,22 @@
+== port H1 draw: engine CometSurface primitives (graphics.cpp, unchanged) vs the original routines of SHADOW.EXE run in Unicorn (tools/emu_raster.py): pixel, hline, line, fill rect, rect outline, polygon, each with the full screen and with a smaller clip window
+  cases 2,242: identical 1,158, different 1,084  (pixels differ: 965, crash: 119)
+    different: line:full:0  pixels differ (2 of 217 expected, 217 drawn)
+    different: fillrect:full:0  pixels differ (1122 of 0 expected, 1122 drawn)
+    different: plot:win:1  pixels differ (1 of 0 expected, 1 drawn)
+    different: hline:win:1  pixels differ (8 of 60 expected, 68 drawn)
+    different: line:win:1  pixels differ (194 of 26 expected, 188 drawn)
+  fillrect     full  identical   27/ 100
+  fillrect     win   identical   12/ 200
+  hline        full  identical  100/ 100
+  hline        win   identical   61/ 200
+  line         full  identical   32/ 100
+  line         win   identical    9/ 200
+  outline      full  identical  100/ 100
+  outline      win   identical   15/ 200
+  plot         full  identical  100/ 100
+  plot         win   identical   86/ 200
+  poly_any     full  identical   97/  97
+  poly_any     win   identical  195/ 195
+  poly_big     big   identical   27/ 150  (engine crashed or failed in 119)
+  poly_convex  full  identical  100/ 100
+  poly_convex  win   identical  197/ 200

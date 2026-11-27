@@ -1,0 +1,46 @@
+== H2 mutant text3_clamp: right clamp 317 instead of 316
+  cases 1,500: identical 1,497, different 3  (N pixels differ: 3)
+    different: text3:centre:440  168 pixels differ (290 expected, 290 drawn)
+    different: text3:centre:445  358 pixels differ (635 expected, 635 drawn)
+    different: text3:centre:446  312 pixels differ (193 expected, 193 drawn)
+  text3        centre identical  597/ 600
+  text3        left_nonzero identical  300/ 300
+  text3        left_zero identical    0/ 300
+  text3        zerowidth identical  300/ 300
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== H2 mutant text3_left: left clamp 2 instead of 3
+  cases 1,500: identical 1,495, different 5  (N pixels differ: 5)
+    different: text3:centre:226  397 pixels differ (660 expected, 659 drawn)
+    different: text3:zerowidth:464  258 pixels differ (512 expected, 512 drawn)
+    different: text3:centre:985  300 pixels differ (402 expected, 402 drawn)
+    different: text3:zerowidth:1134  342 pixels differ (519 expected, 519 drawn)
+    different: text3:centre:1450  260 pixels differ (474 expected, 474 drawn)
+  text3        centre identical  597/ 600
+  text3        left_nonzero identical  300/ 300
+  text3        left_zero identical    0/ 300
+  text3        zerowidth identical  298/ 300
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== H2 mutant text3_pitch: line advance 9 instead of 8
+  cases 1,500: identical 300, different 1,200  (N pixels differ: 877, returned y N, expected N: 323)
+    different: text3:centre:0  156 pixels differ (494 expected, 494 drawn); returned y 127, expected 125
+    different: text3:centre:1  72 pixels differ (197 expected, 197 drawn); returned y 56, expected 54
+    different: text3:left_nonzero:2  344 pixels differ (511 expected, 511 drawn); returned y 174, expected 171
+    different: text3:zerowidth:4  returned y 25, expected 24
+    different: text3:centre:5  298 pixels differ (501 expected, 501 drawn); returned y 75, expected 73
+  text3        centre identical    0/ 600
+  text3        left_nonzero identical    0/ 300
+  text3        left_zero identical    0/ 300
+  text3        zerowidth identical    0/ 300
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== H2 mutant text3_width: a space counts 2 in the text width
+  cases 1,500: identical 1,392, different 108  (N pixels differ: 108)
+    different: text3:zerowidth:4  298 pixels differ (184 expected, 184 drawn)
+    different: text3:zerowidth:14  524 pixels differ (514 expected, 514 drawn)
+    different: text3:zerowidth:29  498 pixels differ (506 expected, 506 drawn)
+    different: text3:zerowidth:34  542 pixels differ (709 expected, 709 drawn)
+    different: text3:zerowidth:44  355 pixels differ (708 expected, 707 drawn)
+  text3        centre identical  600/ 600
+  text3        left_nonzero identical  300/ 300
+  text3        left_zero identical    0/ 300
+  text3        zerowidth identical  192/ 300
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)

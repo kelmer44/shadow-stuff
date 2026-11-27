@@ -1,0 +1,66 @@
+== mutant pace_speed: tick length uses gameSpeed + 7
+  cases 709: identical 704, different 5  (q N, expected N: 5)
+    different: pace:tick:0  q 5, expected 4
+    different: pace:tick:1  q 4, expected 3
+    different: pace:tick:4  q 3, expected 2
+    different: pace:tick:10  q 2, expected 1
+    different: pace:tick:28  q 1, expected 0
+  pace         music identical   56/  56
+  pace         retrace identical  612/ 612
+  pace         tick  identical   36/  41
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== mutant pace_round: tick milliseconds cut off instead of rounded
+  cases 709: identical 687, different 22  (ms N, expected N: 22)
+    different: pace:tick:0  ms 66, expected 67
+    different: pace:tick:1  ms 49, expected 50
+    different: pace:tick:2  ms 49, expected 50
+    different: pace:tick:3  ms 49, expected 50
+    different: pace:tick:10  ms 16, expected 17
+  pace         music identical   56/  56
+  pace         retrace identical  612/ 612
+  pace         tick  identical   19/  41
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== mutant pace_retrace: next retrace rounded down
+  cases 709: identical 190, different 519  (next retrace N, expected N: 519)
+    different: pace:retrace:0  next retrace 14, expected 15
+    different: pace:retrace:1  next retrace 14, expected 15
+    different: pace:retrace:2  next retrace 14, expected 15
+    different: pace:retrace:3  next retrace 14, expected 15
+    different: pace:retrace:4  next retrace 28, expected 29
+  pace         music identical   56/  56
+  pace         retrace identical   93/ 612
+  pace         tick  identical   41/  41
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== mutant pace_retrace_rate: retrace clock at 60 Hz
+  cases 709: identical 190, different 519  (next retrace N, expected N: 519)
+    different: pace:retrace:0  next retrace 17, expected 15
+    different: pace:retrace:1  next retrace 17, expected 15
+    different: pace:retrace:2  next retrace 17, expected 15
+    different: pace:retrace:3  next retrace 17, expected 15
+    different: pace:retrace:4  next retrace 17, expected 29
+  pace         music identical   56/  56
+  pace         retrace identical   93/ 612
+  pace         tick  identical   41/  41
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== mutant pace_music_nocarry: left-over sample part dropped between song ticks
+  cases 709: identical 653, different 56  (samples N, expected N: 46, carry N, expected N: 10)
+    different: pace:music:8000:1  carry 0, expected 394794
+    different: pace:music:8000:2  carry 0, expected 789588
+    different: pace:music:8000:60  samples 7980, expected 7999
+    different: pace:music:8000:61  samples 8113, expected 8133
+    different: pace:music:8000:600  samples 79800, expected 79998
+  pace         music identical    0/  56
+  pace         retrace identical  612/ 612
+  pace         tick  identical   41/  41
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== mutant pace_music_fixed: fixed 375 samples per song tick (the engine before the fix)
+  cases 709: identical 653, different 56  (samples N, expected N: 56)
+    different: pace:music:8000:1  samples 375, expected 133
+    different: pace:music:8000:2  samples 750, expected 266
+    different: pace:music:8000:60  samples 22500, expected 7999
+    different: pace:music:8000:61  samples 22875, expected 8133
+    different: pace:music:8000:600  samples 225000, expected 79998
+  pace         music identical    0/  56
+  pace         retrace identical  612/ 612
+  pace         tick  identical   41/  41
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)

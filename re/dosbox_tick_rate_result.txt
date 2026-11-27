@@ -1,0 +1,18 @@
+/Users/gabriel/Desktop/source/shadow-stuff/dosbox/capture/tatou_001.avi: 640x400, 2973 video frames at 70.086 per second = 42.4 s; picture changes 562 times = 13.2 per second on average
+run lengths in video frames (how long the picture stays the same), most common first: [(5, 348), (2, 65), (6, 48), (4, 41), (1, 32), (8, 6), (7, 6), (36, 2)]
+most common run = 5 frames = 71.3 ms = 14.0 picture changes per second
+    0.0-  3.0 s:  10.7 picture changes per second
+    3.0-  6.0 s:  13.3 picture changes per second
+    6.0-  9.0 s:  11.3 picture changes per second
+    9.0- 12.0 s:  13.3 picture changes per second
+   12.0- 15.0 s:  14.7 picture changes per second
+   15.0- 18.0 s:  14.7 picture changes per second
+   18.0- 21.0 s:  12.7 picture changes per second
+   21.0- 24.0 s:  14.0 picture changes per second
+   24.0- 27.0 s:  13.3 picture changes per second
+   27.0- 30.0 s:  13.7 picture changes per second
+   30.0- 33.0 s:  15.7 picture changes per second
+   33.0- 36.0 s:  13.7 picture changes per second
+   36.0- 39.0 s:  13.7 picture changes per second
+   39.0- 41.9 s:   9.7 picture changes per second
+   41.9- 42.4 s:  12.7 picture changes per second

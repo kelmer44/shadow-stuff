@@ -1,0 +1,9 @@
+== port H1 font: engine FontResource::drawText (resource.cpp) on 3,000 real strings: inside the screen (the original routine 2529:0014 in Unicorn is the oracle) and across each edge (expected = the same drawing clipped to the screen), with a guard area around the buffer
+  cases 3,000: identical 3,000, different 0
+  font         bottom identical  428/ 428
+  font         corner identical  428/ 428
+  font         inside identical  429/ 429
+  font         left  identical  429/ 429
+  font         outside identical  428/ 428
+  font         right identical  429/ 429
+  font         top   identical  429/ 429

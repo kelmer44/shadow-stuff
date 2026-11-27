@@ -1,0 +1,10 @@
+== port H1 rle: engine drawAnimationCelRle BEFORE the P005 fix
+  cases 2,382: identical 1,743, different 639  (N bytes written outside the screen: 639)
+    different: rle:edge:A00.PAK:5:0:-97:-33  2243 bytes written outside the screen
+    different: rle:edge:A00.PAK:5:0:296:66  10221 bytes written outside the screen
+    different: rle:edge:A00.PAK:5:1:257:192  560 bytes written outside the screen
+    different: rle:edge:A00.PAK:5:1:-22:198  874 bytes written outside the screen
+    different: rle:edge:A00.PAK:5:2:40:201  1008 bytes written outside the screen
+  rle          centre identical  763/ 763
+  rle          edge  identical  949/1588
+  rle          tall  identical   31/  31

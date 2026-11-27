@@ -1,0 +1,5 @@
+== port H1 pace: engine pacing.h (header only, unchanged): timer interrupts and milliseconds per game tick for speed 0..40 against the ORIGINAL wait routine 168f:0000 run in Unicorn, the next retrace of a 70 Hz clock (decision D1) against an independent step-by-step definition, and the output samples used by song ticks at mixer rates 8,000..96,000 Hz against exact integer arithmetic with the game's PIT divisor
+  cases 709: identical 709, different 0
+  pace         music identical   56/  56
+  pace         retrace identical  612/ 612
+  pace         tick  identical   41/  41

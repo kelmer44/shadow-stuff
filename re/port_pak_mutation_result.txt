@@ -1,0 +1,20 @@
+== mutant pak_skipx: extension block skipped by X bytes instead of X-4
+  cases 1,672: identical 1,662, different 10  (crash: 10)
+    different: synth:X8:t0:4  crash
+    different: synth:X8:t0:5  crash
+    different: synth:X12:t0:6  crash
+    different: synth:X12:t0:7  crash
+    different: synth:X40:t0:8  crash
+  pak          real  identical 1658/1658
+  pak          synth identical    4/  14  (engine crashed or failed in 10)
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== mutant pak_noskip: extension block not skipped (the engine before the P003 fix)
+  cases 1,672: identical 1,662, different 10  (crash: 10)
+    different: synth:X8:t0:4  crash
+    different: synth:X8:t0:5  crash
+    different: synth:X12:t0:6  crash
+    different: synth:X12:t0:7  crash
+    different: synth:X40:t0:8  crash
+  pak          real  identical 1658/1658
+  pak          synth identical    4/  14  (engine crashed or failed in 10)
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)

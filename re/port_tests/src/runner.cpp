@@ -66,6 +66,19 @@ static std::string line(const std::string &id, const std::string &status, const 
 
 static std::string runOne(const Case &c) {
 	std::string id = c.has("id") ? c.str("id") : "?";
+	if (getenv("PORT_NOFORK")) {                  // debugging: run the case in this process (a crash then crashes the runner, which a debugger can catch)
+		std::string status = "ok";
+		Result r;
+		try {
+			std::map<std::string, KindFn>::iterator k = kinds().find(c.str("kind"));
+			if (k == kinds().end()) throw std::runtime_error("unknown kind " + c.str("kind"));
+			k->second(c, r);
+		} catch (std::exception &e) {
+			status = "error";
+			r.set("msg", std::string(e.what()).substr(0, 120));
+		}
+		return line(id, status, r);
+	}
 	int fd[2];
 	if (pipe(fd) != 0) { perror("pipe"); exit(2); }
 	fflush(stdout);
@@ -129,6 +142,7 @@ int main(int argc, char **argv) {
 			if (eq != std::string::npos) c.kv[tok.substr(0, eq)] = tok.substr(eq + 1);
 		}
 		fprintf(out, "%s\n", runOne(c).c_str());
+		fflush(out);   // a forked child that exits through exit() must not flush a copy of a half-written buffer
 		n++;
 	}
 	fclose(out);

@@ -1,0 +1,9 @@
+== scriptop BEFORE any fix
+  cases 3,000: identical 1,508, different 1,492  (destination: 1027, jumped, expected fell: 391, fell, expected jumped: 74)
+    different: op11:0  destination (183, 199), expected (3, 101)
+    different: op61:0  jumped, expected fell
+    different: op11:1  destination (296, 199), expected (274, 153)
+    different: op11:2  destination (303, 199), expected (151, 173)
+    different: op11:3  destination (280, 199), expected (172, 140)
+  scriptop     op11  identical  473/1500
+  scriptop     op61  identical 1035/1500

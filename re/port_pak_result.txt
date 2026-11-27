@@ -1,0 +1,4 @@
+== port H1 pak: engine PakResourceLoader::load (resourcemgr.cpp) on every entry of the CD and floppy PAKs, plus synthetic PAKs whose entry header has an extension block (the original loader 1ecd:000a, run in Unicorn, is the oracle for those)
+  cases 1,672: identical 1,672, different 0
+  pak          real  identical 1658/1658
+  pak          synth identical   14/  14

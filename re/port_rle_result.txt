@@ -1,0 +1,10 @@
+== port H1 rle: engine CometSurface::drawAnimationCelRle (graphics.cpp) on every type-10 bitmap record of the CD sprite files: centred (the original routine 210c:0678 in Unicorn is the oracle) and at random positions that put part of the bitmap off the screen (expected = the decoder model with writes outside the 64,000-byte screen dropped), with a guard area around the screen
+  cases 2,382: identical 1,743, different 639  (N bytes written outside the screen: 639)
+    different: rle:edge:A00.PAK:5:0:-97:-33  2243 bytes written outside the screen
+    different: rle:edge:A00.PAK:5:0:296:66  10221 bytes written outside the screen
+    different: rle:edge:A00.PAK:5:1:257:192  560 bytes written outside the screen
+    different: rle:edge:A00.PAK:5:1:-22:198  874 bytes written outside the screen
+    different: rle:edge:A00.PAK:5:2:40:201  1008 bytes written outside the screen
+  rle          centre identical  763/ 763
+  rle          edge  identical  949/1588
+  rle          tall  identical   31/  31

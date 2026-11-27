@@ -1,0 +1,50 @@
+== H2 mutant scriptop_unsignedx: op 0x11 x offset unsigned
+  cases 3,000: identical 2,252, different 748  (destination: 748)
+    different: op11:0  destination (183, 148), expected (3, 101)
+    different: op11:1  destination (296, 138), expected (274, 153)
+    different: op11:2  destination (303, 199), expected (151, 173)
+    different: op11:3  destination (280, 140), expected (172, 140)
+    different: op11:4  destination (296, 199), expected (66, 93)
+  scriptop     op11  identical  752/1500
+  scriptop     op61  identical 1500/1500
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== H2 mutant scriptop_unsignedy: op 0x11 y offset unsigned
+  cases 3,000: identical 2,438, different 562  (destination: 562)
+    different: op11:0  destination (3, 199), expected (3, 101)
+    different: op11:1  destination (274, 199), expected (274, 153)
+    different: op11:3  destination (172, 199), expected (172, 140)
+    different: op11:4  destination (66, 199), expected (66, 93)
+    different: op11:7  destination (6, 199), expected (6, 181)
+  scriptop     op11  identical  938/1500
+  scriptop     op61  identical 1500/1500
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== H2 mutant scriptop_hero: op 0x61 tests the hero, not the owner
+  cases 3,000: identical 2,535, different 465  (jumped, expected fell: 391, fell, expected jumped: 74)
+    different: op61:0  jumped, expected fell
+    different: op61:3  jumped, expected fell
+    different: op61:4  jumped, expected fell
+    different: op61:7  jumped, expected fell
+    different: op61:8  jumped, expected fell
+  scriptop     op11  identical 1500/1500
+  scriptop     op61  identical 1035/1500
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== H2 mutant scriptop_clamp: left clamp deltaX instead of deltaX + 1
+  cases 3,000: identical 2,790, different 210  (destination: 210)
+    different: op11:0  destination (2, 199), expected (3, 101)
+    different: op11:7  destination (5, 186), expected (6, 181)
+    different: op11:13  destination (9, 147), expected (10, 148)
+    different: op11:16  destination (32, 165), expected (33, 165)
+    different: op11:17  destination (12, 195), expected (13, 195)
+  scriptop     op11  identical 1290/1500
+  scriptop     op61  identical 1500/1500
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== H2 mutant scriptop_near: proximity box one pixel wider
+  cases 3,000: identical 2,992, different 8  (fell, expected jumped: 8)
+    different: op61:387  fell, expected jumped
+    different: op61:433  fell, expected jumped
+    different: op61:571  fell, expected jumped
+    different: op61:630  fell, expected jumped
+    different: op61:680  fell, expected jumped
+  scriptop     op11  identical 1500/1500
+  scriptop     op61  identical 1492/1500
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
