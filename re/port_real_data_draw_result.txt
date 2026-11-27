@@ -1,0 +1,6 @@
+# How much of the real game data does the drawing fix touch? (Step 52, 27 Nov 2026; gen/gen_realdraw.py + gen/compare_real.py)
+615 sprite files of the CD: 113,838 line segments (polylines and polygon outlines), 3,012 rectangles.
+227 line segments are a single point; 1,045 are longer than the test draws from the screen centre (150 x 90) and were left out; 5,580 distinct line vectors cover the other 112,566 segments.
+3,012 rectangle commands, of which 10 have zero width or height (the original draws nothing for them; the engine before the change drew a line or point).
+engine BEFORE (committed HEAD): 886 of 5,580 distinct line shapes differ from the original; 19,771 of 112,566 real line segments (17.6 %)
+engine NOW (working tree, P012 to P014): 0 of 5,580 distinct line shapes differ from the original; 0 of 112,566 real line segments (0.0 %)

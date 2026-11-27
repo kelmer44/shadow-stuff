@@ -1,0 +1,10 @@
+== H2 kind=portrait: engine talk-portrait animation choice vs original (before fix)
+  cases 264: identical 240, different 24  (engine gives ['N: 24)
+    different: m1s0p0c9  engine gives ['0:0'], original ['0:10']
+    different: m1s0p1c9  engine gives ['1:0'], original ['1:10']
+    different: m1s0p2c9  engine gives ['2:0'], original ['2:10']
+    different: m1s0p3c9  engine gives ['3:0'], original ['3:10']
+    different: m1s1p0c0  engine gives ['0:0', '1:0', '2:0'], original ['1:0', '2:0', '3:0']
+  portrait     mode0 identical   88/  88
+  portrait     mode1 identical   76/  88
+  portrait     mode2 identical   76/  88

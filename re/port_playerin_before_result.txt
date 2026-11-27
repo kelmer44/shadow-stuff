@@ -1,0 +1,10 @@
+== H2 kind=playerin: engine input layer vs original player controller (before fixes)
+  cases 3,000: identical 1,279, different 1,721  (arrow N, expected N; walk N, expected N; mdir N, expected N: 642, click N, expected N: 404, arrow N, expected N: 186, arrow N, expected N; walk N, expected N; click N, expected N; mdir N, expected N: 179, arrow N, expected N; click N, expected N: 75, arrow N, expected N; walk N, expected N: 67, arrow N, expected N; walk N, expected N; click N, expected N: 55, click N, expected N; mdir N, expected N: 53, mdir N, expected N: 36, arrow N, expected N; mdir N, expected N: 20, arrow N, expected N; click N, expected N; mdir N, expected N: 4)
+    different: p0  arrow 1, expected 9
+    different: p1  arrow 1, expected 4; walk 1, expected 4; mdir 1, expected 4
+    different: p3  click 1, expected 0
+    different: p10  arrow 8, expected 10; click 1, expected 0
+    different: p11  arrow 4, expected 5; click 1, expected 0
+  playerin     keys  identical  160/ 965
+  playerin     locked identical  349/ 719
+  playerin     mouse identical  770/1316

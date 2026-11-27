@@ -1,0 +1,5 @@
+== H2 kind=playerin: engine input layer vs original player controller
+  cases 3,000: identical 3,000, different 0
+  playerin     keys  identical  965/ 965
+  playerin     locked identical  719/ 719
+  playerin     mouse identical 1316/1316

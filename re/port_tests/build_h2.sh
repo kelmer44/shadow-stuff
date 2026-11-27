@@ -22,7 +22,7 @@ ENGINE=(actor animationmgr comet comet_gui console dialog graphics input invento
 for f in $ENGINE; do
   [[ $B/obj/$f.o -nt $SV/engines/comet/$f.cpp && $B/obj/$f.o -nt $SV/engines/comet/pacing.h ]] || g++ $FL -c $SV/engines/comet/$f.cpp -o $B/obj/$f.o
 done
-HARNESS=(h2_stubs lib_stubs fixture kind_engine kind_text3 kind_scriptop)
+HARNESS=(h2_stubs lib_stubs fixture kind_engine kind_text3 kind_scriptop kind_playerin kind_portrait)
 for f in $HARNESS; do
   [[ $B/obj/$f.o -nt $HERE/src/h2/$f.cpp && $B/obj/$f.o -nt $HERE/src/h2/fixture.h && $B/obj/$f.o -nt $HERE/src/harness.h ]] || g++ $FL -c $HERE/src/h2/$f.cpp -o $B/obj/$f.o
 done

@@ -1,66 +1,206 @@
 == mutant draw_plot: putPixel accepts x == 320
-  cases 2,242: identical 2,241, different 1  (pixels differ: 1)
-    different: plot:win:88  pixels differ (1 of 0 expected, 1 drawn)
-  fillrect     full  identical   27/ 100
-  fillrect     win   identical   12/ 200
+  cases 2,822: identical 2,786, different 36  (pixels differ: 36)
+    different: plot:edge:1:0  pixels differ (1 of 0 expected, 1 drawn)
+    different: plot:edge:2:0  pixels differ (1 of 0 expected, 1 drawn)
+    different: plot:edge:9:0  pixels differ (1 of 0 expected, 1 drawn)
+    different: plot:edge:14:0  pixels differ (1 of 0 expected, 1 drawn)
+    different: plot:edge:15:0  pixels differ (1 of 0 expected, 1 drawn)
+  fillrect     edge  identical  145/ 145
+  fillrect     full  identical  100/ 100
+  fillrect     win   identical  200/ 200
+  hline        edge  identical  145/ 145
   hline        full  identical  100/ 100
-  hline        win   identical   61/ 200
-  line         full  identical   32/ 100
-  line         win   identical    9/ 200
+  hline        win   identical  200/ 200
+  line         full  identical  100/ 100
+  line         win   identical  200/ 200
   outline      full  identical  100/ 100
-  outline      win   identical   15/ 200
+  outline      win   identical  200/ 200
+  plot         edge  identical  254/ 290
   plot         full  identical  100/ 100
-  plot         win   identical   85/ 200
+  plot         win   identical  200/ 200
   poly_any     full  identical   97/  97
   poly_any     win   identical  195/ 195
-  poly_big     big   identical   27/ 150  (engine crashed or failed in 119)
+  poly_big     big   identical   17/ 150  (engine crashed or failed in 128)
   poly_convex  full  identical  100/ 100
-  poly_convex  win   identical  197/ 200
+  poly_convex  win   identical  199/ 200
   mutation verdict: FAILED as it must (the harness notices the wrong variant)
 == mutant draw_polyclip: polygon right clip at the exclusive edge
-  cases 2,242: identical 2,071, different 171  (pixels differ: 171)
+  cases 2,822: identical 2,677, different 145  (pixels differ: 145)
     different: poly_any:full:3  pixels differ (117 of 30081 expected, 30054 drawn)
-    different: poly_any:win:11  pixels differ (23 of 1541 expected, 1554 drawn)
-    different: poly_any:win:13  pixels differ (105 of 3286 expected, 3367 drawn)
-    different: poly_any:win:14  pixels differ (70 of 2234 expected, 2304 drawn)
+    different: poly_any:win:11  pixels differ (20 of 1541 expected, 1551 drawn)
+    different: poly_any:win:13  pixels differ (87 of 3286 expected, 3349 drawn)
+    different: poly_any:win:14  pixels differ (1 of 2234 expected, 2235 drawn)
     different: poly_convex:full:15  pixels differ (5 of 35 expected, 40 drawn)
-  fillrect     full  identical   27/ 100
-  fillrect     win   identical   12/ 200
+  fillrect     edge  identical  145/ 145
+  fillrect     full  identical  100/ 100
+  fillrect     win   identical  200/ 200
+  hline        edge  identical  145/ 145
   hline        full  identical  100/ 100
-  hline        win   identical   61/ 200
-  line         full  identical   32/ 100
-  line         win   identical    9/ 200
+  hline        win   identical  200/ 200
+  line         full  identical  100/ 100
+  line         win   identical  200/ 200
   outline      full  identical  100/ 100
-  outline      win   identical   15/ 200
+  outline      win   identical  200/ 200
+  plot         edge  identical  290/ 290
   plot         full  identical  100/ 100
-  plot         win   identical   86/ 200
+  plot         win   identical  200/ 200
   poly_any     full  identical   58/  97
-  poly_any     win   identical   98/ 195
-  poly_big     big   identical   27/ 150  (engine crashed or failed in 119)
+  poly_any     win   identical  117/ 195
+  poly_big     big   identical   17/ 150  (engine crashed or failed in 128)
   poly_convex  full  identical   86/ 100
-  poly_convex  win   identical  176/ 200
+  poly_convex  win   identical  185/ 200
   mutation verdict: FAILED as it must (the harness notices the wrong variant)
 == mutant draw_polyerr: polygon edge error starts at 0
-  cases 2,242: identical 1,864, different 378  (pixels differ: 378)
+  cases 2,822: identical 2,449, different 373  (pixels differ: 373)
     different: poly_any:full:0  pixels differ (139 of 12905 expected, 12906 drawn)
     different: poly_convex:full:3  pixels differ (30 of 179 expected, 179 drawn)
     different: poly_any:full:3  pixels differ (187 of 30081 expected, 30088 drawn)
     different: poly_any:win:4  pixels differ (28 of 638 expected, 638 drawn)
     different: poly_convex:win:5  pixels differ (64 of 6826 expected, 6780 drawn)
-  fillrect     full  identical   27/ 100
-  fillrect     win   identical   12/ 200
+  fillrect     edge  identical  145/ 145
+  fillrect     full  identical  100/ 100
+  fillrect     win   identical  200/ 200
+  hline        edge  identical  145/ 145
   hline        full  identical  100/ 100
-  hline        win   identical   61/ 200
-  line         full  identical   32/ 100
-  line         win   identical    9/ 200
+  hline        win   identical  200/ 200
+  line         full  identical  100/ 100
+  line         win   identical  200/ 200
   outline      full  identical  100/ 100
-  outline      win   identical   15/ 200
+  outline      win   identical  200/ 200
+  plot         edge  identical  290/ 290
   plot         full  identical  100/ 100
-  plot         win   identical   86/ 200
+  plot         win   identical  200/ 200
   poly_any     full  identical    0/  97
   poly_any     win   identical   72/ 195
-  poly_big     big   identical    5/ 150  (engine crashed or failed in 119)
+  poly_big     big   identical    0/ 150  (engine crashed or failed in 128)
   poly_convex  full  identical    8/ 100
-  poly_convex  win   identical  153/ 200
+  poly_convex  win   identical  155/ 200
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== mutant draw_hline_win: horizontal line ignores the right edge of the window
+  cases 2,822: identical 2,698, different 124  (pixels differ: 124)
+    different: outline:win:5  pixels differ (68 of 128 expected, 196 drawn)
+    different: outline:win:14  pixels differ (83 of 32 expected, 115 drawn)
+    different: outline:win:16  pixels differ (89 of 156 expected, 245 drawn)
+    different: outline:win:17  pixels differ (38 of 125 expected, 163 drawn)
+    different: outline:win:19  pixels differ (14 of 51 expected, 65 drawn)
+  fillrect     edge  identical  145/ 145
+  fillrect     full  identical  100/ 100
+  fillrect     win   identical  200/ 200
+  hline        edge  identical   95/ 145
+  hline        full  identical  100/ 100
+  hline        win   identical  174/ 200
+  line         full  identical  100/ 100
+  line         win   identical  199/ 200
+  outline      full  identical  100/ 100
+  outline      win   identical  153/ 200
+  plot         edge  identical  290/ 290
+  plot         full  identical  100/ 100
+  plot         win   identical  200/ 200
+  poly_any     full  identical   97/  97
+  poly_any     win   identical  195/ 195
+  poly_big     big   identical   17/ 150  (engine crashed or failed in 128)
+  poly_convex  full  identical  100/ 100
+  poly_convex  win   identical  199/ 200
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== mutant draw_line_err: line error starts at 0
+  cases 2,822: identical 2,729, different 93  (pixels differ: 93)
+    different: line:full:0  pixels differ (216 of 217 expected, 217 drawn)
+    different: line:full:3  pixels differ (146 of 147 expected, 147 drawn)
+    different: line:full:6  pixels differ (112 of 120 expected, 120 drawn)
+    different: line:full:12  pixels differ (172 of 174 expected, 174 drawn)
+    different: line:full:15  pixels differ (226 of 228 expected, 228 drawn)
+  fillrect     edge  identical  145/ 145
+  fillrect     full  identical  100/ 100
+  fillrect     win   identical  200/ 200
+  hline        edge  identical  145/ 145
+  hline        full  identical  100/ 100
+  hline        win   identical  200/ 200
+  line         full  identical   41/ 100
+  line         win   identical  166/ 200
+  outline      full  identical  100/ 100
+  outline      win   identical  200/ 200
+  plot         edge  identical  290/ 290
+  plot         full  identical  100/ 100
+  plot         win   identical  200/ 200
+  poly_any     full  identical   97/  97
+  poly_any     win   identical  195/ 195
+  poly_big     big   identical   17/ 150  (engine crashed or failed in 128)
+  poly_convex  full  identical  100/ 100
+  poly_convex  win   identical  199/ 200
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== mutant draw_line_collapse: collapsed line drawn as a point
+  cases 2,822: identical 2,820, different 2  (pixels differ: 2)
+    different: line:win:127  pixels differ (1 of 0 expected, 1 drawn)
+    different: line:win:151  pixels differ (1 of 0 expected, 1 drawn)
+  fillrect     edge  identical  145/ 145
+  fillrect     full  identical  100/ 100
+  fillrect     win   identical  200/ 200
+  hline        edge  identical  145/ 145
+  hline        full  identical  100/ 100
+  hline        win   identical  200/ 200
+  line         full  identical  100/ 100
+  line         win   identical  198/ 200
+  outline      full  identical  100/ 100
+  outline      win   identical  200/ 200
+  plot         edge  identical  290/ 290
+  plot         full  identical  100/ 100
+  plot         win   identical  200/ 200
+  poly_any     full  identical   97/  97
+  poly_any     win   identical  195/ 195
+  poly_big     big   identical   17/ 150  (engine crashed or failed in 128)
+  poly_convex  full  identical  100/ 100
+  poly_convex  win   identical  199/ 200
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== mutant draw_rect_strict: one pixel wide rectangles are filled
+  cases 2,822: identical 2,766, different 56  (pixels differ: 56)
+    different: fillrect:full:87  pixels differ (129 of 0 expected, 129 drawn)
+    different: fillrect:edge:3:3  pixels differ (64 of 0 expected, 64 drawn)
+    different: fillrect:edge:5:3  pixels differ (187 of 0 expected, 187 drawn)
+    different: fillrect:edge:6:3  pixels differ (1 of 0 expected, 1 drawn)
+    different: fillrect:edge:8:3  pixels differ (229 of 0 expected, 229 drawn)
+  fillrect     edge  identical   90/ 145
+  fillrect     full  identical   99/ 100
+  fillrect     win   identical  200/ 200
+  hline        edge  identical  145/ 145
+  hline        full  identical  100/ 100
+  hline        win   identical  200/ 200
+  line         full  identical  100/ 100
+  line         win   identical  200/ 200
+  outline      full  identical  100/ 100
+  outline      win   identical  200/ 200
+  plot         edge  identical  290/ 290
+  plot         full  identical  100/ 100
+  plot         win   identical  200/ 200
+  poly_any     full  identical   97/  97
+  poly_any     win   identical  195/ 195
+  poly_big     big   identical   17/ 150  (engine crashed or failed in 128)
+  poly_convex  full  identical  100/ 100
+  poly_convex  win   identical  199/ 200
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== mutant draw_frame_right: right side of the outline one pixel left
+  cases 2,822: identical 2,712, different 110  (pixels differ: 110)
+    different: outline:full:0  pixels differ (252 of 720 expected, 720 drawn)
+    different: outline:full:3  pixels differ (68 of 170 expected, 170 drawn)
+    different: outline:win:4  pixels differ (58 of 58 expected, 58 drawn)
+    different: outline:full:6  pixels differ (232 of 516 expected, 516 drawn)
+    different: outline:win:8  pixels differ (112 of 56 expected, 56 drawn)
+  fillrect     edge  identical  145/ 145
+  fillrect     full  identical  100/ 100
+  fillrect     win   identical  200/ 200
+  hline        edge  identical  145/ 145
+  hline        full  identical  100/ 100
+  hline        win   identical  200/ 200
+  line         full  identical  100/ 100
+  line         win   identical  200/ 200
+  outline      full  identical   21/ 100
+  outline      win   identical  169/ 200
+  plot         edge  identical  290/ 290
+  plot         full  identical  100/ 100
+  plot         win   identical  200/ 200
+  poly_any     full  identical   97/  97
+  poly_any     win   identical  195/ 195
+  poly_big     big   identical   17/ 150  (engine crashed or failed in 128)
+  poly_convex  full  identical  100/ 100
+  poly_convex  win   identical  199/ 200
   mutation verdict: FAILED as it must (the harness notices the wrong variant)
 mutant poly_noguard skipped (needs an engine patch that is not applied)

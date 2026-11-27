@@ -43,8 +43,13 @@ typeset -A DT
 DT[draw_plot]="mutant draw_plot: putPixel accepts x == 320"
 DT[draw_polyclip]="mutant draw_polyclip: polygon right clip at the exclusive edge"
 DT[draw_polyerr]="mutant draw_polyerr: polygon edge error starts at 0"
+DT[draw_hline_win]="mutant draw_hline_win: horizontal line ignores the right edge of the window"
+DT[draw_line_err]="mutant draw_line_err: line error starts at 0"
+DT[draw_line_collapse]="mutant draw_line_collapse: collapsed line drawn as a point"
+DT[draw_rect_strict]="mutant draw_rect_strict: one pixel wide rectangles are filled"
+DT[draw_frame_right]="mutant draw_frame_right: right side of the outline one pixel left"
 DT[poly_noguard]="mutant poly_noguard: polygon edge table written without the row bound"
-for m in draw_plot draw_polyclip draw_polyerr poly_noguard; do
+for m in draw_plot draw_polyclip draw_polyerr draw_hline_win draw_line_err draw_line_collapse draw_rect_strict draw_frame_right poly_noguard; do
   [[ -x build/port_h1_mut_$m ]] || { echo "mutant $m skipped (needs an engine patch that is not applied)" | tee -a $RE/port_draw_mutation_result.txt; continue; }
   ./build/port_h1_mut_$m build/cases/draw.cases build/results/draw_mut_$m.res
   python3 -I gen/compare.py draw build/results/draw_mut_$m.res "$DT[$m]" --expect-fail --baseline build/results/draw.res \
@@ -110,6 +115,7 @@ for m in font_clipbottom font_clipleft; do
 done
 set +e
 
+if [[ -f ${SCUMMVM_SHADOW:-/Users/gabriel/Desktop/source/scummvm-shadow}/engines/comet/pacing.h ]]; then
 # ---- pacing arithmetic (kind=pace): engine pacing.h vs the original wait routine 168f:0000 in Unicorn (game tick) and an independent 70 Hz retrace clock
 [[ -e build/cases/pace.cases ]] || $RE/.venv/bin/python gen/gen_pace.py
 ./build/port_h1 build/cases/pace.cases build/results/pace.res
@@ -132,6 +138,8 @@ for m in pace_speed pace_round pace_retrace pace_retrace_rate pace_music_nocarry
     | tee -a $RE/port_pace_mutation_result.txt
 done
 set +e
+
+fi
 
 # ---- H2: the REAL engine (every engine file, unchanged) on ScummVM's null backend: kind=text3, Screen::drawText3 vs the original block routine 1b34:03c2
 ./build_h2.sh mutants

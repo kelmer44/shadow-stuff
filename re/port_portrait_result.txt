@@ -1,0 +1,5 @@
+== H2 kind=portrait: engine talk-portrait animation choice vs original
+  cases 264: identical 264, different 0
+  portrait     mode0 identical   88/  88
+  portrait     mode1 identical   88/  88
+  portrait     mode2 identical   88/  88

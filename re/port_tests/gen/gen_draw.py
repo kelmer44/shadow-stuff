@@ -4,7 +4,7 @@ Each case is one call of a rasteriser primitive on an empty 320x200 screen. Expe
 Unicorn (tools/emu_raster.py `Real`, same set-up as the video init leaves: SS == DS, clip window in DS:0192..0198), stored sparse
 (only the non-zero pixels: u32 = offset << 8 | value, little endian). Cases where the Python model of the polygon routine sees rows the
 original leaves stale are dropped, as emu_raster.py does.
-Two groups per primitive: `full` = clip window is the whole screen, `win` = a random smaller window (the engine's primitives other than the
+Plus an `edge` group (pixel, horizontal line, fill rectangle exactly at and one pixel outside the window edges). Two groups per primitive: `full` = clip window is the whole screen, `win` = a random smaller window (the engine's primitives other than the
 polygon ignore a window, so `win` shows where it matters).
 Run with the project venv (needs unicorn):  re/.venv/bin/python gen/gen_draw.py <SHADOW.EXE> [rounds]
 """
@@ -65,6 +65,7 @@ def main(exe, rounds):
             elif prim == 'line':
                 real.run(0x24D5, 0x000A, (x1, y1, x2, y2, colour))
             elif prim == 'fillrect':
+                x1, x2 = sorted((x1, x2)); y1, y2 = sorted((y1, y2))      # the rectangle command (207c:0780) sorts the corners before it calls the primitive
                 real.run(0x24FF, 0x002A, (x1, y1, x2, y2, colour))
             elif prim == 'outline':
                 x1, x2 = sorted((x1, x2)); y1, y2 = sorted((y1, y2)); real.run(0x2524, 0x000E, (x1, y1, x2, y2, colour))
@@ -78,6 +79,23 @@ def main(exe, rounds):
             exp = sparse(real.screen())
             w.add(f'{prim}:{group}:{n}', 'draw', exp, prim=prim, group=group, cx1=clip[0], cy1=clip[1], cx2=clip[2], cy2=clip[3],
                   x1=x1, y1=y1, x2=x2, y2=y2, colour=colour, pts=pts or '-')
+    # boundary cases: points, horizontal lines and rectangles exactly at and one pixel outside the edges of a random window (random positions almost never hit these)
+    for n in range(150):
+        a, b = sorted((rnd.randrange(2, 318), rnd.randrange(2, 318))); c, d = sorted((rnd.randrange(2, 198), rnd.randrange(2, 198)))
+        if b - a < 3 or d - c < 3: continue
+        clip = (a, c, b, d); colour = rnd.randrange(1, 256)
+        mx, my = rnd.randrange(a, b + 1), rnd.randrange(c, d + 1)
+        jobs = [('plot', rnd.choice((a - 1, a, b, b + 1)), my, 0, 0), ('plot', mx, rnd.choice((c - 1, c, d, d + 1)), 0, 0),
+                ('hline', rnd.choice((a - 3, a - 1, a, a + 1)), rnd.choice((c - 1, c, d, d + 1, my)), rnd.choice((b - 1, b, b + 1, b + 3)), 0),
+                ('fillrect', rnd.choice((a - 2, a - 1, a, b - 1, b)), rnd.choice((c - 2, c - 1, c, d - 1, d)), rnd.choice((a, a + 1, b, b + 1, b + 2)), rnd.choice((c, c + 1, d, d + 1, d + 2)))]
+        for k, (prim, x1, y1, x2, y2) in enumerate(jobs):
+            real.setup(clip)
+            if prim == 'plot': real.run(0x250A, 0x00C2, (colour,)); real.run(0x250A, 0x000D, (x1, y1))
+            elif prim == 'hline': real.run(0x24D5, 0x023E, (x1, y1, x2, colour))
+            else:
+                x1, x2 = sorted((x1, x2)); y1, y2 = sorted((y1, y2)); real.run(0x24FF, 0x002A, (x1, y1, x2, y2, colour))
+            w.add(f'{prim}:edge:{n}:{k}', 'draw', sparse(real.screen()), prim=prim, group='edge', cx1=clip[0], cy1=clip[1], cx2=clip[2], cy2=clip[3],
+                  x1=x1, y1=y1, x2=x2, y2=y2, colour=colour, pts='-')
     # polygons handed to the engine with a clip window much larger than the screen (-200..519 x -200..399): vertices off the screen are not
     # clipped away, so the edge tables are indexed with raw y values. No original run (it overflows its own table the same way); expected = ideal_poly.
     for n in range(150):

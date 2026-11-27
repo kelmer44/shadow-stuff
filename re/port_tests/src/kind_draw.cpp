@@ -1,6 +1,11 @@
 // kind=draw : run one rasteriser primitive of the engine (CometSurface in graphics.cpp, unchanged) on an empty 320x200 screen and
 // compare the whole screen with the expected one (the original routine run in Unicorn; stored sparse: u32 = offset << 8 | value).
 // The engine is called the way the game code calls it: putPixel, hLine, drawLine, fillRect, frameRect, drawFilledPolygon(.., 0xFF).
+// PORT_DUMP=<dir>: also write the finished 320x200 screen of each case to <dir>/<case id>.raw (for looking at pictures; the tests do not use it)
+#include <stdio.h>
+#include <stdlib.h>
+#include <string>
+#define FORBIDDEN_SYMBOL_ALLOW_ALL
 #include "harness.h"
 #include "guarded.h"
 #include <stdlib.h>
@@ -44,6 +49,11 @@ static void kindDraw(const Case &c, Result &r) {
 		want[v >> 8] = v & 255;
 	}
 	const uint8_t *got = guarded.pixels();
+	if (const char *dumpDir = getenv("PORT_DUMP")) {
+		std::string path = std::string(dumpDir) + "/" + c.str("id") + ".raw";
+		for (size_t i = 0; i < path.size(); i++) if (path[i] == ':') path[i] = '_';
+		if (FILE *f = fopen(path.c_str(), "wb")) { fwrite(got, 1, 320 * 200, f); fclose(f); }
+	}
 	long long ndiff = 0, nwant = 0, ngot = 0;
 	for (int i = 0; i < 320 * 200; i++) {
 		if (want[i]) nwant++;

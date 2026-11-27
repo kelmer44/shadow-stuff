@@ -119,7 +119,26 @@ def judge_scriptop(case, res, blob):
     return True, ''
 
 
-JUDGES = {'scriptop': judge_scriptop, 'text3': judge_text3, 'pace': judge_pace, 'rle': judge_rle, 'implode': judge_implode, 'draw': judge_draw, 'pak': judge_pak, 'font': judge_font}
+def judge_playerin(case, res, blob):
+    if res is None:
+        return False, 'no result'
+    if res['status'] != 'ok':
+        return False, res['status'] + (': ' + res['msg'] if 'msg' in res else '')
+    why = [f"{k} {res[k]}, expected {case['exp_' + k]}" for k in ('arrow', 'walk', 'click', 'mdir', 'mwalk') if int(res[k]) != int(case['exp_' + k])]
+    return (False, '; '.join(why)) if why else (True, '')
+
+
+def judge_portrait(case, res, blob):
+    if res is None:
+        return False, 'no result'
+    if res['status'] != 'ok':
+        return False, res['status'] + (': ' + res['msg'] if 'msg' in res else '')
+    got, exp = set(res['seen'].split(';')), set(case['exp'].split(';'))
+    if got == exp: return True, ''
+    return False, 'engine gives %s, original %s' % (sorted(got), sorted(exp))
+
+
+JUDGES = {'portrait': judge_portrait, 'playerin': judge_playerin, 'scriptop': judge_scriptop, 'text3': judge_text3, 'pace': judge_pace, 'rle': judge_rle, 'implode': judge_implode, 'draw': judge_draw, 'pak': judge_pak, 'font': judge_font}
 
 
 def main():
@@ -145,7 +164,7 @@ def main():
             blobs[bp] = Path(bp).read_bytes()
         res = results.get(c['id'])
         ok, why = JUDGES[c['kind']](c, res, blobs.get(bp))
-        if c['kind'] in ('draw', 'pak', 'font', 'rle', 'pace', 'text3', 'scriptop'):
+        if c['kind'] in ('draw', 'pak', 'font', 'rle', 'pace', 'text3', 'scriptop', 'playerin', 'portrait'):
             g = groups.setdefault((c.get('prim', c['kind']), c.get('group', c.get('sub'))), [0, 0, 0])
             g[0 if ok else 1] += 1
             if res and res['status'] != 'ok': g[2] += 1

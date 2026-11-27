@@ -39,9 +39,12 @@ class CaseWriter:
         self.blob = open(self.blob_path, 'wb')
         self.off = 0
         self.n = 0
+        self.ids = set()
         self.f.write('# port_tests case file v1: tab-separated key=value; expected bytes in ' + self.blob_path.name + '\n')
 
     def add(self, id, kind, expected=None, **kw):
+        assert id not in self.ids, 'duplicate case id ' + str(id)     # results are matched to cases by id
+        self.ids.add(id)
         fields = [('id', id), ('kind', kind)] + list(kw.items())
         if expected is not None:
             fields += [('exp_file', str(self.blob_path)), ('exp_off', self.off), ('exp_len', len(expected)),

@@ -25,4 +25,10 @@ __pycache__/
 .vscode/
 *.swp
 re/annotated/
-re/renders/
+re/renders/*
+# the comparison pictures kept as proof (PROOF_line_fix.md): game-derived, tracked on purpose
+!re/renders/line_fix.png
+!re/renders/rect_fix.png
+
+# harness build output: binaries, objects, generated cases and expected blobs, results (re-made by re/port_tests/run.sh)
+re/port_tests/build/

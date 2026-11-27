@@ -28,11 +28,13 @@ ENGINE=(unpack graphics resourcemgr resource)
 for f in $ENGINE; do
   [[ $B/obj/$f.o -nt $SV/engines/comet/$f.cpp ]] || g++ $FL -c $SV/engines/comet/$f.cpp -o $B/obj/$f.o
 done
-for f in stubs codec_stubs runner kind_implode kind_draw kind_pak kind_font kind_rle kind_pace; do
+KINDLIST=(kind_implode kind_draw kind_pak kind_font kind_rle)
+if [[ -f $SV/engines/comet/pacing.h ]]; then KINDLIST+=(kind_pace); else echo "note: pacing.h is not in the engine checkout (stashed?): the pace tests are skipped"; fi
+for f in stubs codec_stubs runner $KINDLIST; do
   [[ $B/obj/$f.o -nt $HERE/src/$f.cpp && $B/obj/$f.o -nt $HERE/src/harness.h && $B/obj/$f.o -nt $SV/engines/comet/pacing.h && $B/obj/$f.o -nt $HERE/src/guarded.h ]] || g++ $FL -c $HERE/src/$f.cpp -o $B/obj/$f.o
 done
 
-KINDS=(kind_implode kind_draw kind_pak kind_font kind_rle kind_pace)
+KINDS=($KINDLIST)
 link() {  # link <output> <kind and engine objects...>
   local out=$1; shift
   g++ $B/obj/stubs.o $B/obj/codec_stubs.o $B/obj/runner.o "$@" $LIBS -o $out
