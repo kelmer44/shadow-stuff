@@ -1,0 +1,12 @@
+== H2 mutant quitkey_anykey: every key but Esc answers yes in Spanish
+  cases 200: identical 162, different 38  (engine yes=N, original yes=N: 38)
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== H2 mutant quitkey_enter: Enter also answers yes
+  cases 200: identical 199, different 1  (engine yes=N, original yes=N: 1)
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== H2 mutant quitkey_italian: Italian answers yes with S (the CD's rule) instead of O
+  cases 200: identical 198, different 2  (engine yes=N, original yes=N: 2)
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== H2 mutant quitkey_swap: English uses the Spanish key
+  cases 200: identical 198, different 2  (engine yes=N, original yes=N: 2)
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)

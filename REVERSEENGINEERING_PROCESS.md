@@ -1320,6 +1320,70 @@ Then we built the plumbing. A Python script writes a list of cases (which archiv
 
 ---
 
+## Step 68: the floppy worklist (27 Nov 2026)
+**Question.**        turn the floppy analysis into an actionable list for the engine.
+**What we did.**     wrote `re/FLOPPY_WORKLIST.md`: 38 rows (F001 to F038) in the format of `PORT_WORKLIST.md`, each with the finding (and its section in `FLOPPY_ANALYSIS.md`), what the engine does now **with the file and line where I looked**, the action, how to verify and a size. Checked the engine's floppy branches first (`isFloppy()` uses in `comet.cpp`, `comet_gui.cpp`, `dialog.cpp`, `input.cpp`, `talktext.cpp`, `shadow.cpp`), the engine's use of the UI text tables, and measured one fact for the list: the floppy scripts only use sample indices 0 to 29 of the 30 samples the floppy has. Counts: 10 rows `matches`, 22 `todo`, 2 gated by a decision, 4 `design`, none verified. Five decisions are listed (protection, speed model, original saves, odd key-table entries, language row).
+**What we learned.** the engine already has most of the floppy path from the old comet engine (start at chapter 5 scene 0, the one-bundle resource load, no mouse, no voice mode, options rows); real gaps are the click flag (still the CD's old arrow clause) and the key table (no diagonals, no space bit), the verb popup (journal in place of the map), the quit question, the tick rate model, the Enter debounce in text, and the chapter 9 shortcut in the boot path.
+**Not certain.**     the "engine now" cells are from reading a few places, not the whole engine; rows marked `matches` are matches by reading only; the rows for the options screen, the verb popup, the map screen, the choice menu and the first-scene palettes say what to read, not what the engine does.
+
+---
+
+## Step 69: floppy rig and the floppy input group, rows F011 / F012 (27 Nov 2026)
+**Question.**        build the oracle for the floppy (rows F036 / F037) and use it on the first floppy rows: the click flag and the key table.
+**What we did.**     `tools/floppy_rig.py`: the floppy program loaded with its relocations in Unicorn, far calls with word arguments, hardware interrupts with a scripted port 0x60, stubbed callees. First runs: the real floppy keyboard interrupt (`1e23:01ce`: arrows 1 2 4 8, space adds 0x80 and a button bit, Enter sets the last key and its release clears it, arrow releases do not) and the real controller (`13f2:1e9c`). `gen/gen_playerin_floppy.py` writes 3,000 cases (key sequences, lock mask, menu flag); `kind_playerin.cpp` got a `floppy` flag and the floppy key tokens. Engine (`input.cpp`, `input.h`, working tree): keypad 8 / 2 / 4 / 6 count as arrows (both versions: same scan codes); on the floppy Home, PgUp, End, PgDn (and keypad 7, 9, 1, 3) are two-bit diagonals and space is the action bit; a new "last key" that direction keys (and on the floppy space and the modifiers) do not replace, as in the original; the floppy click flag is Enter or space (not blocked, no menu); wait loops count a held space. Eight floppy mutants.
+**What we learned.** before: 253 of 3,000 floppy states identical; after: 3,000 of 3,000; all 8 floppy mutants and the 7 CD mutants caught; CD input cases still 3,000 of 3,000, portrait 264 and script ops 3,000 unchanged. The last-key rule also corrects the CD (Enter held while an arrow is pressed). **Harness bug found:** `build_h2.sh` tracked only each object's own `.cpp`, so after the header change `input.h` the other objects kept the old class layout and cases crashed or gave garbage; it now rebuilds on any engine header change. Generator note: the floppy controller reads a copy of the last key made by the key dispatcher each loop (`DS:4BF8`), made by hand in the generator.
+**Not certain.**     the odd key-table scans (decision D-F4) and the Ins / Del button keys are not modelled; the ISR's translation flag (`DS:41E2`, letters only) is left at 0; the actor part of the controller is stubbed, not compared; the engine's handling of held space in the GUI screens beyond the wait loops was not read.
+
+---
+
+## Step 70: floppy dismiss text, quit question and verb popup (rows F027, F022, F019) (27 Nov 2026)
+**Question.**        run the three floppy rows against the real floppy routines, fix what differs.
+**What we did.**     rig: `stub` can leave a value in AX and call a function, new `on(seg, off, fn)` hook. Three new H2 kinds, each with the original from the real floppy routine in Unicorn and the engine's own code on the other side. **dismiss**: `13f2:1de3` against `TalkText::stopText` (2,000 states). **quitkey**: `1a52:015e` (drawing stubbed, the key arriving where it waits) against a new `GuiMainMenu::isQuitYesKey` (200 combinations). **popup**: `108b:1e74` (screens, redraw, present stubbed; one frame of input) against two new static functions `GuiCommandBar::moveSelection` and `keyAction`, into which the popup's decisions were moved (560 combinations). Engine (working tree, not committed): `talktext.cpp` (debounce `<`), `comet_gui.cpp` / `comet_gui.h` (floppy quit question with the language's yes key and the original's box colours; popup helpers; verb 5 is the journal with key I on the floppy and the map with M on the CD; Tab leaves the popup on the CD only; a verb key stays highlighted). 15 new mutants.
+**What we learned.** the engine cut the text one tick early (192 of 2,000 states: `<=` where the original has `<`); the popup test would have caught the selection-persistence bug (the engine did not keep the pressed verb highlighted: the mutant for it differs on 168 of 560); the quit question's yes key is language-dependent and only that key answers yes. Results: dismiss 2,000/2,000, quitkey 200/200, popup 560/560, all mutants caught; regression: playerin CD 3,000, playerin floppy 3,000, portrait 264, script ops 3,000.
+**Not certain.**     the question box and its flow, the popup loop and drawing, and the screens it opens were written from the disassembly and not run; the Italian floppy yes key (O) is as the floppy code has it, the CD's contract says S, so the helper is floppy-only; the CD popup gets the same persistence and key rules from its contract (read, not run); the CD still quits at once (row P053).
+
+---
+
+## Step 71: floppy puzzle (row F023) (27 Nov 2026)
+**Question.**        does the engine's floppy puzzle behave like the floppy's own loop `132c:0566`?
+**What we did.**     read the loop and its slides in the floppy program; the engine's board rules and the per-frame decisions were moved into static functions (`GuiPuzzle::slideRowTiles`, `slideColumnTiles`, `isSolvedBoard`, `applyDirectionBits`, `enterAction`, `floppyFrameStep`) and run against the real floppy routines in Unicorn (new H2 kind `puzzle`, generator `gen_puzzle.py`, 5 mutants). `Input` gained `getLastKey`, `getKeyDirection` and `waitForButtonRelease`. The H2 fixture got virtual time and scripted key events.
+**What we learned.** the engine differed in three ways (one key per frame instead of every held direction bit, no repeat while a key is held, no wait for Enter's release); fixed; 403 of 403 games identical, 5 of 5 mutants caught; the other H2 kinds unchanged (popup 560, quitkey 200, dismiss 2,000, portrait 264, playerin 3,000 and floppy 3,000, script ops 3,000; text3 shows its known 300 left_zero differences).
+**Not certain.**     the loop itself, the finger drawing and the frame timing of the floppy puzzle are not run; the CD puzzle path was only refactored (slides moved into static helpers), checked by reading.
+
+---
+
+## Step 72: engine changes parked, analysis first (27 Nov 2026)
+**Question.**        the engine fixes of Steps 62-71 went into the working tree without being asked for; the plan is to finish the floppy analysis first.
+**What we did.**     saved the uncommitted diff of `engines/comet` as `re/pending_engine/floppy_engine_changes.patch`, restored the engine tree to its committed state, listed the changes by row in a new section of `FLOPPY_WORKLIST.md`, and took the tests that need the new functions (`popup`, `quitkey`, `puzzle`) out of the H2 build.
+**What we learned.** the patch mixes floppy-only changes, shared behaviour and a refactor of the CD puzzle in the same files; they have to be separated when it is applied.
+**Not certain.**     the floppy/CD split of each hunk was listed from memory; the status cells of F011, F012, F019, F022, F023 and F027 still say "verified", meaning verified with the patch applied.
+
+---
+
+## Step 73: floppy options screen (row F018) (27 Nov 2026)
+**Question.**        what are the six rows of the floppy options screen, and what does the unidentified 3-position row do?
+**What we did.**     read the options routine, its drawing, the language apply and the key release wait in the floppy program, found the readers of `DS:23DC` (Ghidra references) and read `1829:023b`; compared with the CD's options and text duration code and with the engine's options code. Nothing was run and the engine was not changed.
+**What we learned.** the 3-position row is the text speed, stored as 2 minus the shown value, so the engine's gauge is mirrored for both versions (new CD row P089); the floppy text minimum is 50, the CD's 100 (new floppy row F039); the floppy waits for key release after every frame (one step per press); the engine writes the game speed to the text speed key (P090); the language row only moves to available languages. Written up as section 19 of `FLOPPY_ANALYSIS.md`.
+**Not certain.**     everything is from the disassembly; the message `108b:037d(9)`, the drawing routine's other branches and the language loading in `13f2:0946` were not read; the mirrored direction needs a run of the CD options routine or a play test.
+
+---
+
+## Step 74: floppy map screen (row F024) (27 Nov 2026)
+**Question.**        how does the floppy's map screen differ from the CD's and from the engine's floppy branch?
+**What we did.**     read `108b:21a1` in the floppy program, took its three tables and the five story-variable numbers from the data segment, compared them with the engine's tables and with the CD routine `112a:32e2` and the existing rows P006 / P052. Nothing was run, the engine was not changed.
+**What we learned.** the tables and the screen's logic equal the CD's; the floppy reads the same story variables 2 to 6 as the CD, while the engine's floppy branch reads 89, 114, 61 and 92 (a real engine error for the chapter change, scene shift and the special scene); cursor movement is per frame with held bits and test-then-step limits; rectangles are strict. Section 20 of `FLOPPY_ANALYSIS.md`.
+**Not certain.**     the drawing, the saved-background copy and the text routines were read only as calls; the contents of the story variables during play were not checked; whether the engine's 89 / 114 / 61 / 92 came from some other mapping is unknown (they match nothing in the floppy's own code).
+
+---
+
+## Step 75: floppy choice menu (row F026) (27 Nov 2026)
+**Question.**        does the engine's floppy choice menu behave like the floppy's?
+**What we did.**     read the menu start handler `15fe:0b52`, the tick `1829:06a5`, the drawing `1829:0522`, the Enter handling `13f2:1de3` with its two callers in the main loop, and compared with `Dialog::start/update/drawTextBubbles`; read the initial colour data from the program image; scanned every 0x35 command in all floppy and CD scenes (script parser) for the intro text rule. Nothing was run and the engine was not changed.
+**What we learned.** the engine matches in layout, colours, Up / Down and the unused intro bubble (201 of 201 floppy menus, 199 of 199 CD menus have the intro text equal to the first entry); the only difference is that the floppy waits for the Enter key to be released when it accepts a choice. Section 21 of `FLOPPY_ANALYSIS.md`.
+**Not certain.**     the drawing helper routines (bubble `1829:0319`, text `1829:017c`) were read only as calls; the colour sequence and the selection were not run against the engine; the effect of the missing wait on the next script (click flag) was not played.
+
+---
+
 ## Template for the next steps
 
 ```

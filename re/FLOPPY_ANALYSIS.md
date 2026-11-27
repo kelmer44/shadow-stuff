@@ -231,4 +231,40 @@ Of the 34 floppy functions with no CD counterpart (`floppy_compare_code.json`, `
 ## 18. Not yet done
 - **Run, not just read**: only the launcher's unpacking and the pacing routine were run in Unicorn. The rest of sections 8 to 17 comes from the disassembly and from comparisons; the controller, key table, menus, save routines and puzzle could each be run against a model the way the CD's were.
 - The 65 scenes whose logic differs (`floppy_scene_logic_diff.txt`) and the three floppy-only click rectangles were not read in context.
-- The 3-position options row, `DS:23CE` (written, never read) and the installer `INFO.CC1` / `TATOU.COM` configuration and disc-change behaviour are unread.
+- The options screen was read in Step 73 (section 19: the 3-position row is the text speed); `DS:23CE` (written once at start-up, never read) and the installer `INFO.CC1` / `TATOU.COM` configuration and disc-change behaviour are unread.
+
+## 19. The options screen (Step 73, row F018; read from the disassembly, nothing run)
+**Routine** `108b:113f` (called from the main menu's T), drawing `108b:0e2f`, language apply `108b:0191`, key release wait `108b:0003`. Working copies of the six values are edited in the loop and written to the game's variables only when Enter ends the screen.
+
+| Row | Shown value | Stored in | Notes |
+|---|---|---|---|
+| 0 music volume | 0 to 15 | `DS:23D2` = value x 8 | the music volume routine `1e07:000f` is called every frame with value x 8 (live), and again on accept |
+| 1 sample volume | 0 to 15 | `DS:23D4` = value x 8 | |
+| 2 **text speed** (the "3-position row") | 0 to 2, gauge 30 pixels per step | `DS:23DC` = 2 - shown | read by `1829:023b`: stored 0 halves the text time, 1 leaves it, 2 adds half; so the LEFT position is the slow one |
+| 3 speed | 0 to 15, gauge 4 pixels per step | `DS:23D6` | the frame-rate target of the pacing routine (default 13) |
+| 4 drive letter | A to Z (0 to 25) | `DS:00DA` | changing it makes the routine show message 9 and return "not accepted" |
+| 5 language | 0 to 4, only languages whose flag `DS:0219+n` is non-zero | `DS:009C` | applied by `108b:0191` (falls back to the default `DS:00EA` when unavailable, else loads the language texts); moving right stops at 4 and skips unavailable ones, moving left stops at 0 (no wrap) |
+
+Keys (from the key-state byte `DS:41C4`, bits 1 up, 2 down, 4 left, 8 right, and the last key `DS:41C8`): Up / Down change the row with wrap (0 to 5); Left / Right change the selected row's value, clamped; Enter (scan 0x1C) accepts, Esc (scan 1) cancels. The selected row is kept in `DS:0220` between visits. After every frame the routine waits until the key state, last key and button word are all zero (`108b:0003`), so a held key moves one step only.
+
+**Text time** (same finding, `1829:023b`, the floppy's `measure text block`): per line add width / 4 to a total, and the total is at least **50** (the CD: 100); then the speed rule above. The text speed does not change anything else.
+
+**Differences to the engine (read):** (1) text-speed direction mirrored, a CD finding too (P089); (2) one step per key press on every row (the engine repeats on four rows); (3) language row rules; (4) drive row hidden; (5) the 50 versus 100 minimum (F039); (6) a plain engine bug in the same routine, the game speed written to the text speed key (P090). The row set and order, the wrap of Up / Down, Enter and Esc match.
+
+## 20. The map screen (Step 74, row F024; read from the disassembly and the data tables, nothing run)
+**Routine** `108b:21a1` (CD `112a:32e2`), opened by the map gate `108b:2547`. Local copies of three tables are taken from the data segment: 23 pointer positions (`DS:0230`, x y words), 10 place rectangles (`DS:028C`, x1 y1 x2 y2) and 10 exits (`DS:02DC`, module and scene); the 10 place names are strings 40 to 49 of text table 2 (`13f2:09a6`). All three tables equal the engine's. The statuses come from story variables whose numbers are stored at `DS:3824` (2: unlocked places, one bit per place), `DS:3826` (3), `DS:3828` (4), `DS:382A` (5), `DS:382C` (6): the CD's variables; the story variables start at `DS:30EE`.
+
+Per frame: copy the saved background, then the held direction bits `DS:41C4` move the cursor 8 pixels each (diagonals move both axes), with the limits tested before the step: right while x < 268 (`0x10C`), left while x > 82, up while y > 68, down while y < 186. The place rectangles are tested with strict inequalities and only for unlocked bits. The cursor is the icon 0x33; over an unlocked place the name is drawn instead, 6 pixels above the cursor with the outline colours 0x77 / 0x78, pushed left so it ends at x 283. Esc (last key scan 1) leaves; Enter (scan 0x1C) over a place stores module and scene into `DS:23B8` / `DS:23BE`: module + 6 when variable 3 is 1, otherwise scene + 30 x (variable 4 - 1) when variable 4 >= 2; scene 36 when the start place is 7 or 8, variable 5 is 2, variable 6 is 0 and the place is not 4, 6 or 7. Either way the routine returns 1 after waiting for the keys to be released (`108b:0003`). The start position is the point of `scene % 30`.
+
+**Differences to the engine (read):** the floppy branch of `GuiTownMap::run` uses the wrong story variables (89, 114, 61, 92 for 3 to 6); once per key event instead of per frame, no diagonals; hard clamps instead of test-then-step limits; inclusive rectangles (P052); entries 23 to 29 of the point table read past the end in the engine, and on into the rectangle table in the original (P006). The map gate's scene ranges were already checked (section 8).
+
+## 21. The choice menu (Step 75, row F026; read from the disassembly and a scan of the scripts, nothing run)
+**Start** `15fe:0b52` (script command 0x35): reads the intro text id, the position (x byte, doubled; y byte) and the entry count (at most 5 occur), builds a 10-byte entry per option (text id, text pointer, jump pointer) from text table `DS:23DA` + 3, sets the menu flag `DS:3316` and the selection `DS:4BEC` to 0, and does not wait for any key. The intro text id is cleared when it equals the first entry's id; this is the case in all 201 floppy menus (CD: 199 of 199), so the intro bubble code (`1829:0522` when `DS:4BF0` is not -1) never runs.
+
+**Each tick** `1829:06a5` (called from `1829:07c5` while the menu flag is set): Up (arrow word `DS:4BF6` bit 1) moves the selection up when above 0, Down (bit 2) moves it down when below the last entry, each followed by the wait for all keys released (`108b:0003`); a change sets the colour counter `DS:330E` to 0x4F; then `1829:0522` draws every entry (a bubble of padding 4 around it, the text, a line step of 8). The base colour is `DS:2434` (0x16 when that is 0x19). The selected entry: when `DS:2434` is 0x19 the colour is `DS:330E`, which then moves by `DS:3310` between 0x16 and 0x19 (the data starts at 0x4F and -1, and keeps its values from one menu to the next); otherwise the colour is `DS:2434` on the ticks where the text colour flag `DS:330A` bit 0 is set, else 0x9F.
+
+**Accepting:** not in the menu code. The play loop (`1052:01a8` area) tests the last key for Enter (scan 0x1C, space does not count) and calls `13f2:1de3`, which also does the text shortening of F027; there, when the menu flag is set it is cleared and the routine waits until the last key is 0 (released). The script resumes and jumps through the selected entry.
+
+**Not on the floppy:** the mouse (hit boxes, pointer warp, click), the lettered voice menu, the voice sample on choosing.
+
+**Differences to the engine (read):** the wait for Enter's release after accepting is missing in the engine's floppy path; everything listed above under layout, colours and Up / Down matches the engine.

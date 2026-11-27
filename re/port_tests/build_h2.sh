@@ -17,14 +17,17 @@ FL=(-std=c++11 -g -O1 -DHAVE_CONFIG_H -fno-operator-names -DMACOSX -DPOSIX -DHAS
 echo "$FL" > $B/flags.new
 cmp -s $B/flags.new $B/flags.cur 2>/dev/null || { find $B/obj -name '*.o' -delete 2>/dev/null; mv $B/flags.new $B/flags.cur; }
 
+# any engine header newer than an object forces a rebuild of that object (a class layout change must reach every file that includes it)
+NEWEST_H=$(ls -t $SV/engines/comet/*.h | head -1)
+
 # every engine file except the plugin glue (metaengine, detection), unchanged
 ENGINE=(actor animationmgr comet comet_gui console dialog graphics input inventory music resource resourcemgr saveload scene screen script shadow talktext unpack)
 for f in $ENGINE; do
-  [[ $B/obj/$f.o -nt $SV/engines/comet/$f.cpp && $B/obj/$f.o -nt $SV/engines/comet/pacing.h ]] || g++ $FL -c $SV/engines/comet/$f.cpp -o $B/obj/$f.o
+  [[ $B/obj/$f.o -nt $SV/engines/comet/$f.cpp && $B/obj/$f.o -nt $NEWEST_H ]] || g++ $FL -c $SV/engines/comet/$f.cpp -o $B/obj/$f.o
 done
-HARNESS=(h2_stubs lib_stubs fixture kind_engine kind_text3 kind_scriptop kind_playerin kind_portrait)
+HARNESS=(h2_stubs lib_stubs fixture kind_engine kind_text3 kind_scriptop kind_playerin kind_portrait kind_dismiss)
 for f in $HARNESS; do
-  [[ $B/obj/$f.o -nt $HERE/src/h2/$f.cpp && $B/obj/$f.o -nt $HERE/src/h2/fixture.h && $B/obj/$f.o -nt $HERE/src/harness.h ]] || g++ $FL -c $HERE/src/h2/$f.cpp -o $B/obj/$f.o
+  [[ $B/obj/$f.o -nt $HERE/src/h2/$f.cpp && $B/obj/$f.o -nt $HERE/src/h2/fixture.h && $B/obj/$f.o -nt $HERE/src/harness.h && $B/obj/$f.o -nt $NEWEST_H ]] || g++ $FL -c $HERE/src/h2/$f.cpp -o $B/obj/$f.o
 done
 [[ $B/obj/runner.o -nt $HERE/src/runner.cpp ]] || g++ $FL -c $HERE/src/runner.cpp -o $B/obj/runner.o
 [[ $B/obj/codec_stubs.o -nt $HERE/src/codec_stubs.cpp ]] || g++ $FL -c $HERE/src/codec_stubs.cpp -o $B/obj/codec_stubs.o

@@ -1,0 +1,3 @@
+== H2 kind=puzzle: engine floppy puzzle frame rules (GuiPuzzle::floppyFrameStep + board slides) vs the real floppy puzzle loop 132c:0566 with its real slides
+  cases 403: identical 403, different 0
+  puzzle       frames identical  403/ 403

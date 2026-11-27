@@ -1,0 +1,18 @@
+== H2 mutant popup_enter: Enter does nothing
+  cases 560: identical 532, different 28  (act -N, expected N: 28)
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== H2 mutant popup_inv: O selects the use verb
+  cases 560: identical 532, different 28  (sel N, expected N; act N, expected N: 28)
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== H2 mutant popup_map: the floppy popup has no journal key (the CD's rule)
+  cases 560: identical 532, different 28  (sel N, expected N; act -N, expected N: 24, act -N, expected N: 4)
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== H2 mutant popup_nopersist: a verb key does not become the highlighted verb (the engine before F019)
+  cases 560: identical 392, different 168  (sel N, expected N: 168)
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== H2 mutant popup_nowrap: the highlight stops at the ends instead of wrapping
+  cases 560: identical 521, different 39  (sel N, expected N: 36, sel N, expected N; act N, expected N: 3)
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== H2 mutant popup_tab: Tab leaves the popup on the floppy
+  cases 560: identical 532, different 28  (act -N, expected -N: 28)
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)

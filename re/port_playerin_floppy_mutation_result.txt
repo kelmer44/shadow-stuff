@@ -1,0 +1,24 @@
+== H2 mutant playerin_f_arrowclause: the floppy click flag counts any unblocked arrow state (the engine before F011)
+  cases 3,000: identical 982, different 2,018  (click N, expected N: 2018)
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== H2 mutant playerin_f_arrowlast: an arrow press replaces the last key (Enter is forgotten)
+  cases 3,000: identical 2,884, different 116  (click N, expected N: 116)
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== H2 mutant playerin_f_lock: the space bit ignores the input lock
+  cases 3,000: identical 2,973, different 27  (click N, expected N: 27)
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== H2 mutant playerin_f_menu: the space bit counts while a choice menu is up
+  cases 3,000: identical 2,989, different 11  (click N, expected N: 11)
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== H2 mutant playerin_f_nodiag: Home is only 'up', not up + left
+  cases 3,000: identical 2,679, different 321  (arrow N, expected N; walk N, expected N: 169, arrow N, expected N: 151, arrow N, expected N; walk N, expected N; click N, expected N: 1)
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== H2 mutant playerin_f_nokp: keypad 8 is not 'up'
+  cases 3,000: identical 2,842, different 158  (arrow N, expected N; walk N, expected N: 88, arrow N, expected N: 59, click N, expected N: 8, arrow N, expected N; click N, expected N: 3)
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== H2 mutant playerin_f_nospace: the space bar never sets the action bit
+  cases 3,000: identical 2,705, different 295  (click N, expected N: 295)
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== H2 mutant playerin_f_release: releasing one direction key clears all of them
+  cases 3,000: identical 2,699, different 301  (arrow N, expected N; walk N, expected N: 181, arrow N, expected N: 115, arrow N, expected N; walk N, expected N; click N, expected N: 3, arrow N, expected N; click N, expected N: 2)
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)

@@ -1,0 +1,45 @@
+== H2 mutant puzzle_onebit
+  cases 403: identical 220, different 183  (row N, expected N; board N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N, expected N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N: 94, board N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N, expected N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N: 46, row N, expected N: 40, row N, expected N; col N, expected N; ret N, expected N; board N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N, expected N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N: 2, col N, expected N; ret N, expected N; board N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N, expected N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N: 1)
+    different: r0  row 0, expected 1; board 0,0,0,0,0,0,0,0,4,10,15,0,11,13,12,5,11,13,0,8,1,2,6,0,0,3,7,9,14,0,0,0,0,0,0,0, expected 0,0,0,0,0,0,0,0,4,10,15,0,0,5,11,13,12,0,0,8,1,2,6,0,0,3,7,9,14,0,0,0,0,0,0,0
+    different: r2  row 0, expected 1; board 0,0,0,0,0,0,0,4,10,15,0,4,0,5,11,13,12,0,0,8,1,2,6,0,0,3,7,9,14,0,0,0,0,0,0,0, expected 0,0,0,0,0,0,0,0,4,10,15,0,0,5,11,13,12,0,0,8,1,2,6,0,0,3,7,9,14,0,0,0,0,0,0,0
+    different: r3  board 0,0,0,0,0,0,0,0,4,10,15,0,5,11,13,12,5,11,8,1,2,6,8,1,0,3,7,9,14,0,0,0,0,0,0,0, expected 0,0,0,0,0,0,0,0,4,10,15,0,5,11,13,12,5,11,0,8,1,2,6,0,0,3,7,9,14,0,0,0,0,0,0,0
+    different: r4  board 0,0,0,0,0,0,5,4,8,12,5,4,1,14,9,13,1,5,10,7,2,6,10,14,0,0,11,15,3,0,0,5,0,0,0,0, expected 0,5,0,0,0,0,14,4,8,12,14,4,1,7,9,13,1,5,10,0,2,6,10,14,0,5,11,15,3,0,0,14,0,0,0,0
+    different: r9  row 0, expected 1; board 0,4,0,0,0,0,0,1,8,12,0,4,0,2,5,9,13,0,0,15,6,10,14,0,0,4,3,7,11,0,0,1,0,0,0,0, expected 0,1,4,0,0,0,0,2,5,8,12,0,0,15,6,9,13,0,0,0,3,10,14,0,0,1,4,7,11,0,0,2,5,0,0,0
+  puzzle       frames identical  220/ 403
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== H2 mutant puzzle_solved
+  cases 403: identical 354, different 49  (ret N, expected N: 14, row N, expected N; ret N, expected N; board N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N, expected N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N: 8, row N, expected N; col N, expected N; ret N, expected N; board N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N, expected N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N: 8, col N, expected N; ret N, expected N; board N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N, expected N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N: 5, row N, expected N; col N, expected N; ret N, expected N: 5, col N, expected N; ret N, expected N: 4, row N, expected N; ret N, expected N: 4, ret N, expected N; board N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N, expected N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N: 1)
+    different: solved  ret 0, expected 2
+    different: r7  row 2, expected 0; ret 0, expected 2; board 0,0,0,0,0,0,0,1,4,8,12,0,0,2,5,9,13,0,0,3,6,10,14,0,0,0,7,11,15,0,0,1,0,0,0,0, expected 0,0,0,0,0,0,0,0,4,8,12,0,0,1,5,9,13,0,0,2,6,10,14,0,0,3,7,11,15,0,0,0,0,0,0,0
+    different: r10  ret 0, expected 2
+    different: r27  col 2, expected 1; ret 0, expected 2; board 0,0,0,0,0,0,4,8,12,0,4,8,1,5,9,13,1,5,0,2,6,10,14,0,0,3,7,11,15,0,0,0,0,0,0,0, expected 0,0,0,0,0,0,0,4,8,12,0,4,0,1,5,9,13,0,0,2,6,10,14,0,0,3,7,11,15,0,0,0,0,0,0,0
+    different: r52  row 0, expected 1; col 1, expected 0; ret 0, expected 2
+  puzzle       frames identical  354/ 403
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== H2 mutant puzzle_dir
+  cases 403: identical 303, different 100  (board N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N, expected N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N: 100)
+    different: r9  board 0,1,6,0,0,0,0,2,3,8,12,0,0,15,4,9,13,0,0,0,5,10,14,0,0,1,6,7,11,0,0,2,3,0,0,0, expected 0,1,4,0,0,0,0,2,5,8,12,0,0,15,6,9,13,0,0,0,3,10,14,0,0,1,4,7,11,0,0,2,5,0,0,0
+    different: r13  board 0,0,1,0,0,0,0,0,7,10,15,0,5,4,13,12,5,4,8,11,2,6,8,11,0,3,1,9,14,0,0,0,7,0,0,0, expected 0,0,4,0,0,0,0,0,11,10,15,0,5,1,13,12,5,1,8,7,2,6,8,7,0,3,4,9,14,0,0,0,11,0,0,0
+    different: r15  board 0,0,1,0,0,0,8,5,15,3,8,10,0,10,4,13,12,0,0,7,11,2,6,0,0,0,1,9,14,0,0,5,7,0,0,0, expected 0,10,4,0,0,0,8,3,15,5,8,10,0,0,1,13,12,0,0,11,7,2,6,0,0,10,4,9,14,0,0,3,11,0,0,0
+    different: r24  board 0,8,0,0,0,0,0,3,10,15,0,4,0,4,11,13,12,0,0,5,1,2,6,0,0,8,7,9,14,0,0,3,0,0,0,0, expected 0,4,0,0,0,0,0,5,10,15,0,4,0,8,11,13,12,0,0,3,1,2,6,0,0,4,7,9,14,0,0,5,0,0,0,0
+    different: r28  board 0,8,1,0,6,0,0,3,7,10,14,0,0,0,4,13,15,0,0,5,11,2,12,0,0,8,1,9,6,0,0,3,7,0,14,0, expected 0,0,4,0,15,0,0,5,11,10,12,0,0,8,1,13,6,0,0,3,7,2,14,0,0,0,4,9,15,0,0,5,11,0,12,0
+  puzzle       frames identical  303/ 403
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== H2 mutant puzzle_edge
+  cases 403: identical 392, different 11  (board N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N, expected N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N: 11)
+    different: r15  board 11,10,0,0,11,4,8,3,15,5,8,10,0,0,1,13,12,0,0,11,7,2,6,0,0,10,4,9,14,0,0,3,11,0,0,0, expected 0,10,4,0,0,0,8,3,15,5,8,10,0,0,1,13,12,0,0,11,7,2,6,0,0,10,4,9,14,0,0,3,11,0,0,0
+    different: r36  board 1,11,9,0,1,11,0,2,4,10,12,0,0,7,5,15,13,0,0,0,6,8,14,0,0,1,11,9,3,0,0,2,4,10,0,0, expected 0,1,11,9,0,0,0,2,4,10,12,0,0,7,5,15,13,0,0,0,6,8,14,0,0,1,11,9,3,0,0,2,4,10,0,0
+    different: r96  board 4,0,0,0,4,0,0,5,10,15,0,4,0,8,11,13,12,0,0,3,1,2,6,0,0,4,7,9,14,0,0,5,0,0,0,0, expected 0,4,0,0,0,0,0,5,10,15,0,4,0,8,11,13,12,0,0,3,1,2,6,0,0,4,7,9,14,0,0,5,0,0,0,0
+    different: r147  board 10,0,0,0,10,0,5,15,0,4,5,15,0,8,11,13,12,0,0,3,1,2,6,0,0,10,7,9,14,0,0,5,0,0,0,0, expected 0,10,0,0,0,0,5,15,0,4,5,15,0,8,11,13,12,0,0,3,1,2,6,0,0,10,7,9,14,0,0,5,0,0,0,0
+    different: r230  board 4,0,0,0,4,0,0,5,11,10,15,0,0,8,1,13,12,0,0,3,7,2,6,0,0,0,4,9,14,0,0,5,11,0,0,0, expected 0,0,4,0,0,0,0,5,11,10,15,0,0,8,1,13,12,0,0,3,7,2,6,0,0,0,4,9,14,0,0,5,11,0,0,0
+  puzzle       frames identical  392/ 403
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== H2 mutant puzzle_esc
+  cases 403: identical 398, different 5  (ret N, expected N: 5)
+    different: solved_esc  ret 2, expected 0
+    different: r26  ret 2, expected 0
+    different: r132  ret 2, expected 0
+    different: r312  ret 2, expected 0
+    different: r378  ret 2, expected 0
+  puzzle       frames identical  398/ 403
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)

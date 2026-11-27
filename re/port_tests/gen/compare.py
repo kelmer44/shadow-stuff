@@ -138,7 +138,42 @@ def judge_portrait(case, res, blob):
     return False, 'engine gives %s, original %s' % (sorted(got), sorted(exp))
 
 
-JUDGES = {'portrait': judge_portrait, 'playerin': judge_playerin, 'scriptop': judge_scriptop, 'text3': judge_text3, 'pace': judge_pace, 'rle': judge_rle, 'implode': judge_implode, 'draw': judge_draw, 'pak': judge_pak, 'font': judge_font}
+def judge_dismiss(case, res, blob):
+    if res is None:
+        return False, 'no result'
+    if res['status'] != 'ok':
+        return False, res['status'] + (': ' + res['msg'] if 'msg' in res else '')
+    why = [f"{k} {res[k]}, expected {case['exp_' + k]}" for k in ('dur', 'menu') if int(res[k]) != int(case['exp_' + k])]
+    return (False, '; '.join(why)) if why else (True, '')
+
+
+def judge_quitkey(case, res, blob):
+    if res is None:
+        return False, 'no result'
+    if res['status'] != 'ok':
+        return False, res['status'] + (': ' + res['msg'] if 'msg' in res else '')
+    return (True, '') if int(res['yes']) == int(case['exp_yes']) else (False, 'engine yes=%s, original yes=%s' % (res['yes'], case['exp_yes']))
+
+
+def judge_popup(case, res, blob):
+    if res is None:
+        return False, 'no result'
+    if res['status'] != 'ok':
+        return False, res['status'] + (': ' + res['msg'] if 'msg' in res else '')
+    why = [f"{k} {res[k]}, expected {case['exp_' + k]}" for k in ('sel', 'act') if int(res[k]) != int(case['exp_' + k])]
+    return (False, '; '.join(why)) if why else (True, '')
+
+
+def judge_puzzle(case, res, blob):
+    if res is None:
+        return False, 'no result'
+    if res['status'] != 'ok':
+        return False, res['status'] + (': ' + res['msg'] if 'msg' in res else '')
+    why = [f"{k} {res[k]}, expected {case['exp_' + k]}" for k in ('row', 'col', 'ret', 'board') if str(res[k]) != str(case['exp_' + k])]
+    return (False, '; '.join(why)) if why else (True, '')
+
+
+JUDGES = {'puzzle': judge_puzzle, 'popup': judge_popup, 'quitkey': judge_quitkey, 'dismiss': judge_dismiss, 'portrait': judge_portrait, 'playerin': judge_playerin, 'scriptop': judge_scriptop, 'text3': judge_text3, 'pace': judge_pace, 'rle': judge_rle, 'implode': judge_implode, 'draw': judge_draw, 'pak': judge_pak, 'font': judge_font}
 
 
 def main():
@@ -164,7 +199,7 @@ def main():
             blobs[bp] = Path(bp).read_bytes()
         res = results.get(c['id'])
         ok, why = JUDGES[c['kind']](c, res, blobs.get(bp))
-        if c['kind'] in ('draw', 'pak', 'font', 'rle', 'pace', 'text3', 'scriptop', 'playerin', 'portrait'):
+        if c['kind'] in ('draw', 'pak', 'font', 'rle', 'pace', 'text3', 'scriptop', 'playerin', 'portrait', 'dismiss', 'quitkey', 'popup', 'puzzle'):
             g = groups.setdefault((c.get('prim', c['kind']), c.get('group', c.get('sub'))), [0, 0, 0])
             g[0 if ok else 1] += 1
             if res and res['status'] != 'ok': g[2] += 1

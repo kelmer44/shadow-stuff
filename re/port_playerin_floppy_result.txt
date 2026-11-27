@@ -1,0 +1,4 @@
+== H2 kind=playerin FLOPPY: engine input layer vs real floppy keyboard interrupt + controller
+  cases 3,000: identical 3,000, different 0
+  playerin     keys  identical 2309/2309
+  playerin     locked identical  691/ 691

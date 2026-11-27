@@ -1,0 +1,635 @@
+diff --git a/engines/comet/comet_gui.cpp b/engines/comet/comet_gui.cpp
+index f9fe37d4343..869f539a84e 100644
+--- a/engines/comet/comet_gui.cpp
++++ b/engines/comet/comet_gui.cpp
+@@ -307,24 +307,62 @@ void GuiCommandBar::drawCommandBar(int selectedItem) {
+ 		drawAnimatedInventoryIcon(_vm->_inventory.getSelectedItem(), x, y, _animFrameCounter);
+ }
+ 
+-int GuiCommandBar::handleCommandBar() {
+-	const int kCBANone		= -1;
+-	const int kCBAExit		= -2;
+-	const int kCBAVerbTalk	= 0;
+-	const int kCBAVerbGet	= 1;
+-	const int kCBAUseItem	= 2;
+-	const int kCBAVerbLook	= 3;
+-	const int kCBAInventory	= 4;
+-	const int kCBAMap		= 5;
+-	const int kCBAMenu		= 6;
++int GuiCommandBar::moveSelection(int selectedItem, int direction) {
++	return (selectedItem + direction + 7) % 7;
++}
++
++int GuiCommandBar::keyAction(bool floppy, Common::KeyCode keyCode, int &selectedItem) {
++	int verb = kCBANone;
++	switch (keyCode) {
++	case Common::KEYCODE_RETURN:
++		return selectedItem;
++	case Common::KEYCODE_ESCAPE:
++		return kCBAExit;
++	case Common::KEYCODE_TAB:
++		return floppy ? kCBANone : kCBAExit;
++	case Common::KEYCODE_t:
++		verb = kCBAVerbTalk;
++		break;
++	case Common::KEYCODE_g:
++		verb = kCBAVerbGet;
++		break;
++	case Common::KEYCODE_u:
++		verb = kCBAUseItem;
++		break;
++	case Common::KEYCODE_l:
++		verb = kCBAVerbLook;
++		break;
++	case Common::KEYCODE_o:
++		verb = kCBAInventory;
++		break;
++	case Common::KEYCODE_m:
++		if (!floppy)
++			verb = kCBAMapOrJournal;
++		break;
++	case Common::KEYCODE_i:
++		if (floppy)
++			verb = kCBAMapOrJournal;
++		break;
++	case Common::KEYCODE_d:
++		verb = kCBAMenu;
++		break;
++	default:
++		break;
++	}
++	// A verb key also becomes the highlighted verb the next time the bar opens
++	if (verb != kCBANone)
++		selectedItem = verb;
++	return verb;
++}
+ 
++int GuiCommandBar::handleCommandBar() {
+ 	static const GuiRectangle commandBarRects[] = {
+ 		{  6, 4,  41, 34, kCBAVerbTalk}, 
+ 		{ 51, 4,  86, 34, kCBAVerbGet}, 
+ 		{ 96, 4, 131, 34, kCBAUseItem},
+ 		{141, 4, 176, 34, kCBAVerbLook}, 
+ 		{186, 4, 221, 34, kCBAInventory}, 
+-		{231, 4, 266, 34, kCBAMap},
++		{231, 4, 266, 34, kCBAMapOrJournal},
+ 		{276, 4, 311, 34, kCBAMenu}};
+ 	const int commandBarItemCount = 6; // Intentionally doesn't match actual count!
+ 
+@@ -376,50 +414,20 @@ int GuiCommandBar::handleCommandBar() {
+ 		switch (_vm->_input->getKeyCode()) {
+ 		case Common::KEYCODE_RIGHT:
+ 			doWarpMouse = mouseSelectedItem == _commandBarSelectedItem;
+-			if (_commandBarSelectedItem == commandBarItemCount)
+-				_commandBarSelectedItem = 0;
+-			else
+-				_commandBarSelectedItem++;
++			_commandBarSelectedItem = moveSelection(_commandBarSelectedItem, +1);
+ 			break;
+ 		case Common::KEYCODE_LEFT:
+ 			doWarpMouse = mouseSelectedItem == _commandBarSelectedItem;
+-			if (_commandBarSelectedItem == 0)
+-				_commandBarSelectedItem = commandBarItemCount;
+-			else
+-				_commandBarSelectedItem--;
+-			break;
+-		case Common::KEYCODE_ESCAPE:
+-		case Common::KEYCODE_TAB:
+-			commandBarAction = kCBAExit;
+-			break;
+-		case Common::KEYCODE_RETURN:
+-			commandBarAction = _commandBarSelectedItem;
++			_commandBarSelectedItem = moveSelection(_commandBarSelectedItem, -1);
+ 			break;
+-		case Common::KEYCODE_t:
+-			commandBarAction = kCBAVerbTalk;
+-			break;
+-		case Common::KEYCODE_g:
+-			commandBarAction = kCBAVerbGet;
+-			break;
+-		case Common::KEYCODE_l:
+-			commandBarAction = kCBAVerbLook;
+-			break;
+-		case Common::KEYCODE_o:
+-			commandBarAction = kCBAInventory;
+-			break;
+-		case Common::KEYCODE_u:
+-			commandBarAction = kCBAUseItem;
+-			break;
+-		case Common::KEYCODE_d:
+-			commandBarAction = kCBAMenu;
+-			break;
+-		case Common::KEYCODE_m:
+-			commandBarAction = kCBAMap;
+-			break;
+-		default:
++		default: {
++			const int keyAct = keyAction(_vm->isFloppy(), _vm->_input->getKeyCode(), _commandBarSelectedItem);
++			if (keyAct != kCBANone)
++				commandBarAction = keyAct;
+ 			break;
+ 		}
+-		
++		}
++
+ 		if (doWarpMouse) {
+ 			_vm->warpMouseToRect(commandBarRects[_commandBarSelectedItem]);
+ 			doWarpMouse = false;
+@@ -455,8 +463,8 @@ int GuiCommandBar::handleCommandBar() {
+ 		case kCBAInventory:
+ 			commandBarStatus = _vm->_gui->run(kGuiInventory);
+ 			break;
+-		case kCBAMap:
+-			commandBarStatus = _vm->handleMap();
++		case kCBAMapOrJournal:
++			commandBarStatus = _vm->isFloppy() ? _vm->_gui->run(kGuiJournal) : _vm->handleMap();
+ 			break;
+ 		case kCBAMenu:
+ 			commandBarStatus = _vm->_gui->run(kGuiMainMenu);
+@@ -580,7 +588,10 @@ int GuiMainMenu::run() {
+ 			mainMenuStatus = _vm->_gui->run(kGuiOptionsMenu);
+ 			break;
+ 		case kMMAQuit:
+-			_vm->quitGame();
++			if (!_vm->isFloppy() || askQuit())
++				_vm->quitGame();
++			else
++				drawMainMenu(_mainMenuSelectedItem);
+ 			mainMenuStatus = 0;
+ 			break;
+ 		}
+@@ -598,6 +609,46 @@ void GuiMainMenu::draw() {
+ 	drawMainMenu(_mainMenuSelectedItem);
+ }
+ 
++bool GuiMainMenu::isQuitYesKey(Common::Language language, Common::KeyCode keyCode) {
++	switch (language) {
++	case Common::FR_FRA:
++		return keyCode == Common::KEYCODE_o;
++	case Common::EN_ANY:
++		return keyCode == Common::KEYCODE_y;
++	case Common::ES_ESP:
++		return keyCode == Common::KEYCODE_s;
++	case Common::DE_DEU:
++		return keyCode == Common::KEYCODE_j;
++	case Common::IT_ITA:
++		return keyCode == Common::KEYCODE_o;
++	default:
++		return false;
++	}
++}
++
++bool GuiMainMenu::askQuit() {
++	const int x1 = 80, y1 = 90, x2 = 240, y2 = 110;
++	byte *text = _vm->_globalStrings->getString(0);
++	const int textX = x1 + (160 - _vm->_screen->getTextWidth(text)) / 2;
++
++	_vm->_input->waitForKeys();
++	_vm->_screen->drawLine(x1, y1, x2, y1, 21);
++	_vm->_screen->drawLine(x1, y1, x1, y2, 21);
++	_vm->_screen->drawLine(x2, y1, x2, y2, 17);
++	_vm->_screen->drawLine(x1, y2, x2, y2, 17);
++	_vm->_screen->fillRect(x1 + 1, y1 + 1, x2 - 1, y2 - 1, 19);
++	_vm->_screen->setFontColor(120);
++	_vm->_screen->drawText(textX + 1, y1 + 9, text);
++	_vm->_screen->setFontColor(119);
++	_vm->_screen->drawText(textX, y1 + 8, text);
++	_vm->_screen->update();
++
++	_vm->_input->waitForKeyPress();
++	const bool yes = isQuitYesKey(_vm->getLanguage(), _vm->_input->getKeyCode());
++	_vm->_input->waitForKeys();
++	return yes;
++}
++
+ void GuiMainMenu::drawMainMenu(int selectedItem) {
+ 	const int x = 137;
+ 	const int y = 65;
+@@ -1341,6 +1392,19 @@ int GuiPuzzle::runPuzzle() {
+ 		drawField();
+ 		_vm->syncUpdate();
+ 
++		if (_vm->isFloppy()) {
++			// Floppy: the solved test, then every held direction bit, then the last key (Esc quits, Enter slides and waits for the release)
++			int kind, index, direction;
++			floppyFrameStep(_puzzleTiles, _puzzleTableRow, _puzzleTableColumn, _vm->_input->getKeyDirection(), _vm->_input->getLastKey(), puzzleStatus, kind, index, direction);
++			if (kind == 1)
++				moveTileRow(index, direction);
++			else if (kind == 2)
++				moveTileColumn(index, direction);
++			if (_vm->_input->getLastKey() == Common::KEYCODE_RETURN)
++				_vm->_input->waitForButtonRelease();
++			continue;
++		}
++
+ 		if (_vm->_input->getKeyCode() != Common::KEYCODE_INVALID) {
+ 			bool selectionChanged = false;
+ 
+@@ -1476,6 +1540,82 @@ void GuiPuzzle::drawTile(int columnIndex, int rowIndex, int xOffs, int yOffs) {
+ 		119 + (columnIndex - 1) * 24 + xOffs, 60 + (rowIndex - 1) * 24 + yOffs);
+ }
+ 
++void GuiPuzzle::slideColumnTiles(uint16 tiles[6][6], int columnIndex, int direction) {
++	if (direction < 0) {
++		tiles[columnIndex][5] = tiles[columnIndex][1];
++		for (int rowIndex = 0; rowIndex <= 4; rowIndex++)
++			tiles[columnIndex][rowIndex] = tiles[columnIndex][rowIndex + 1];
++		tiles[columnIndex][5] = tiles[columnIndex][1];
++	} else {
++		tiles[columnIndex][0] = tiles[columnIndex][4];
++		for (int rowIndex = 5; rowIndex >= 1; rowIndex--)
++			tiles[columnIndex][rowIndex] = tiles[columnIndex][rowIndex - 1];
++		tiles[columnIndex][0] = tiles[columnIndex][4];
++	}
++}
++
++void GuiPuzzle::slideRowTiles(uint16 tiles[6][6], int rowIndex, int direction) {
++	if (direction < 0) {
++		tiles[5][rowIndex] = tiles[1][rowIndex];
++		for (int columnIndex = 0; columnIndex <= 4; columnIndex++)
++			tiles[columnIndex][rowIndex] = tiles[columnIndex + 1][rowIndex];
++		tiles[5][rowIndex] = tiles[1][rowIndex];
++	} else {
++		tiles[0][rowIndex] = tiles[4][rowIndex];
++		for (int columnIndex = 5; columnIndex >= 1; columnIndex--)
++			tiles[columnIndex][rowIndex] = tiles[columnIndex - 1][rowIndex];
++		tiles[0][rowIndex] = tiles[4][rowIndex];
++	}
++}
++
++void GuiPuzzle::floppyFrameStep(const uint16 tiles[6][6], int &row, int &column, int bits, Common::KeyCode lastKey, int &status, int &kind, int &index, int &direction) {
++	kind = 0;
++	index = 0;
++	direction = 0;
++	if (isSolvedBoard(tiles))
++		status = 2;
++	applyDirectionBits(row, column, bits);
++	if (lastKey == Common::KEYCODE_ESCAPE)
++		status = 1;
++	else if (lastKey == Common::KEYCODE_RETURN)
++		enterAction(row, column, kind, index, direction);
++}
++
++bool GuiPuzzle::isSolvedBoard(const uint16 tiles[6][6]) {
++	int matchingTiles = 0;
++	for (int columnIndex = 1; columnIndex <= 4; columnIndex++)
++		for (int rowIndex = 1; rowIndex <= 4; rowIndex++)
++			if (tiles[columnIndex][rowIndex] == (rowIndex - 1) * 4 + (columnIndex - 1))
++				matchingTiles++;
++	return matchingTiles == 16;
++}
++
++void GuiPuzzle::applyDirectionBits(int &row, int &column, int bits) {
++	if ((bits & 1) && row > 0)
++		row--;
++	if ((bits & 2) && row < 5)
++		row++;
++	if ((bits & 4) && column > 0)
++		column--;
++	if ((bits & 8) && column < 5)
++		column++;
++}
++
++void GuiPuzzle::enterAction(int row, int column, int &kind, int &index, int &direction) {
++	kind = 0;
++	index = 0;
++	direction = 0;
++	if (column == 0 && row >= 1 && row <= 4) {
++		kind = 1; index = row; direction = -1;
++	} else if (column == 5 && row >= 1 && row <= 4) {
++		kind = 1; index = row; direction = 1;
++	} else if (row == 0 && column >= 1 && column <= 4) {
++		kind = 2; index = column; direction = -1;
++	} else if (row == 5 && column >= 1 && column <= 4) {
++		kind = 2; index = column; direction = 1;
++	}
++}
++
+ void GuiPuzzle::moveTileColumn(int columnIndex, int direction) {
+ 	if (direction < 0) {
+ 		_puzzleTiles[columnIndex][5] = _puzzleTiles[columnIndex][1];
+@@ -1487,9 +1627,6 @@ void GuiPuzzle::moveTileColumn(int columnIndex, int direction) {
+ 			drawFinger();
+ 			_vm->syncUpdate();
+ 		}
+-		for (int rowIndex = 0; rowIndex <= 4; rowIndex++)
+-			_puzzleTiles[columnIndex][rowIndex] = _puzzleTiles[columnIndex][rowIndex + 1];
+-		_puzzleTiles[columnIndex][5] = _puzzleTiles[columnIndex][1];
+ 	} else {
+ 		_puzzleTiles[columnIndex][0] = _puzzleTiles[columnIndex][4];
+ 		for (int yOffs = 0; yOffs < 24; yOffs += 2) {
+@@ -1500,10 +1637,8 @@ void GuiPuzzle::moveTileColumn(int columnIndex, int direction) {
+ 			drawFinger();
+ 			_vm->syncUpdate();
+ 		}
+-		for (int rowIndex = 5; rowIndex >= 1; rowIndex--)
+-			_puzzleTiles[columnIndex][rowIndex] = _puzzleTiles[columnIndex][rowIndex - 1];
+-		_puzzleTiles[columnIndex][0] = _puzzleTiles[columnIndex][4];
+ 	}
++	slideColumnTiles(_puzzleTiles, columnIndex, direction);
+ }
+ 
+ void GuiPuzzle::moveTileRow(int rowIndex, int direction) {
+@@ -1517,9 +1652,6 @@ void GuiPuzzle::moveTileRow(int rowIndex, int direction) {
+ 			drawFinger();
+ 			_vm->syncUpdate();
+ 		}
+-		for (int columnIndex = 0; columnIndex <= 4; columnIndex++)
+-			_puzzleTiles[columnIndex][rowIndex] = _puzzleTiles[columnIndex + 1][rowIndex];
+-		_puzzleTiles[5][rowIndex] = _puzzleTiles[1][rowIndex];
+ 	} else {
+ 		_puzzleTiles[0][rowIndex] = _puzzleTiles[4][rowIndex];
+ 		for (int xOffs = 0; xOffs < 24; xOffs += 2) {
+@@ -1530,19 +1662,12 @@ void GuiPuzzle::moveTileRow(int rowIndex, int direction) {
+ 			drawFinger();
+ 			_vm->syncUpdate();
+ 		}
+-		for (int columnIndex = 5; columnIndex >= 1; columnIndex--)
+-			_puzzleTiles[columnIndex][rowIndex] = _puzzleTiles[columnIndex - 1][rowIndex];
+-		_puzzleTiles[0][rowIndex] = _puzzleTiles[4][rowIndex];
+ 	}
++	slideRowTiles(_puzzleTiles, rowIndex, direction);
+ }
+ 
+ bool GuiPuzzle::testIsSolved() {
+-	int matchingTiles = 0;
+-	for (int columnIndex = 1; columnIndex <= 4; columnIndex++)
+-		for (int rowIndex = 1; rowIndex <= 4; rowIndex++)
+-			if (_puzzleTiles[columnIndex][rowIndex] == (rowIndex - 1) * 4 + (columnIndex - 1))
+-				matchingTiles++;
+-	return matchingTiles == 16;
++	return isSolvedBoard(_puzzleTiles);
+ }
+ 
+ void GuiPuzzle::playTileSound() {
+diff --git a/engines/comet/comet_gui.h b/engines/comet/comet_gui.h
+index 54d3e51501e..810dcae06b2 100644
+--- a/engines/comet/comet_gui.h
++++ b/engines/comet/comet_gui.h
+@@ -82,6 +82,19 @@ public:
+ 	GuiCommandBar(CometEngine *vm) : GuiPage(vm), _commandBarSelectedItem(0) {};
+ 	int run();
+ 	void draw();
++	enum {
++		kCBANone		= -1,
++		kCBAExit		= -2,
++		kCBAVerbTalk	= 0,
++		kCBAVerbGet		= 1,
++		kCBAUseItem		= 2,
++		kCBAVerbLook	= 3,
++		kCBAInventory	= 4,
++		kCBAMapOrJournal = 5,	// the map on the CD, the journal on the floppy
++		kCBAMenu		= 6
++	};
++	static int moveSelection(int selectedItem, int direction);
++	static int keyAction(bool floppy, Common::KeyCode keyCode, int &selectedItem);
+ protected:
+ 	int _commandBarSelectedItem;
+ 	uint _animFrameCounter;
+@@ -101,9 +114,11 @@ public:
+ 	GuiMainMenu(CometEngine *vm) : GuiPage(vm) {};
+ 	int run();
+ 	void draw();
++	static bool isQuitYesKey(Common::Language language, Common::KeyCode keyCode);
+ protected:
+ 	int _mainMenuSelectedItem;
+ 	void drawMainMenu(int selectedItem);
++	bool askQuit();
+ };
+ 
+ class GuiOptionsMenu : public GuiPage {
+@@ -122,6 +137,16 @@ public:
+ 	GuiPuzzle(CometEngine *vm) : GuiPage(vm) {};
+ 	int run();
+ 	void draw();
++	// The board rules, without any drawing; tiles are indexed [column][row], columns and rows 1..4 are the visible ones
++	static void slideColumnTiles(uint16 tiles[6][6], int column, int direction);
++	static void slideRowTiles(uint16 tiles[6][6], int row, int direction);
++	static bool isSolvedBoard(const uint16 tiles[6][6]);
++	// Floppy: every direction bit held in the frame moves the selection (bits: 1 up, 2 down, 4 left, 8 right)
++	static void applyDirectionBits(int &row, int &column, int bits);
++	// What Enter does at the selection: kind 0 nothing, 1 slide the row `index`, 2 slide the column `index`
++	static void enterAction(int row, int column, int &kind, int &index, int &direction);
++	// One frame of the floppy puzzle loop (after the board was drawn): the solved test, the held direction bits, then the last key
++	static void floppyFrameStep(const uint16 tiles[6][6], int &row, int &column, int bits, Common::KeyCode lastKey, int &status, int &kind, int &index, int &direction);
+ protected:
+ 	uint16 _puzzleTiles[6][6];
+ 	AnimationResource *_puzzleSprite;
+diff --git a/engines/comet/input.cpp b/engines/comet/input.cpp
+index 698af834410..6f0ed10525b 100644
+--- a/engines/comet/input.cpp
++++ b/engines/comet/input.cpp
+@@ -44,7 +44,7 @@
+ namespace Comet {
+ 
+ Input::Input(CometEngine *vm)
+-	: _vm(vm), _mouseX(0), _mouseY(0), _keyCode(Common::KEYCODE_INVALID),
++	: _vm(vm), _mouseX(0), _mouseY(0), _keyCode(Common::KEYCODE_INVALID), _lastKey(Common::KEYCODE_INVALID), _spaceDown(false),
+ 	_keyDirection(0), _arrowDirection(0), _scriptKeybFlag(0),
+ 	_mouseWalking(false), _mouseCursorDirection(0), _leftButton(false), _rightButton(false),
+ 	_fastMode(0) {
+@@ -118,22 +118,64 @@ void Input::handleEvents() {
+ 	}
+ }
+ 
++int Input::directionKeyBits(Common::KeyCode code) const {
++	switch (code) {
++	case Common::KEYCODE_UP:
++	case Common::KEYCODE_KP8:
++		return 1;
++	case Common::KEYCODE_DOWN:
++	case Common::KEYCODE_KP2:
++		return 2;
++	case Common::KEYCODE_LEFT:
++	case Common::KEYCODE_KP4:
++		return 4;
++	case Common::KEYCODE_RIGHT:
++	case Common::KEYCODE_KP6:
++		return 8;
++	default:
++		break;
++	}
++	if (_vm->isFloppy()) {
++		// The floppy's key table also maps the diagonals
++		switch (code) {
++		case Common::KEYCODE_HOME:
++		case Common::KEYCODE_KP7:
++			return 1 | 4;
++		case Common::KEYCODE_PAGEUP:
++		case Common::KEYCODE_KP9:
++			return 1 | 8;
++		case Common::KEYCODE_END:
++		case Common::KEYCODE_KP1:
++			return 2 | 4;
++		case Common::KEYCODE_PAGEDOWN:
++		case Common::KEYCODE_KP3:
++			return 2 | 8;
++		default:
++			break;
++		}
++	}
++	return 0;
++}
++
++bool Input::isModifierKey(Common::KeyCode code) const {
++	return code == Common::KEYCODE_LCTRL || code == Common::KEYCODE_RCTRL || code == Common::KEYCODE_LSHIFT ||
++		code == Common::KEYCODE_RSHIFT || code == Common::KEYCODE_LALT || code == Common::KEYCODE_RALT;
++}
++
+ void Input::handleEvent(Common::Event &event) {
+ 	switch (event.type) {
+-	case Common::EVENT_KEYDOWN:
++	case Common::EVENT_KEYDOWN: {
++		// Direction keys, and on the floppy the space bar and the modifiers, do not become the "last key"
++		// that scripts see; every other key does
++		const int bits = directionKeyBits(event.kbd.keycode);
++		bool keepsLastKey = bits != 0;
++		_keyDirection |= bits;
++		if (_vm->isFloppy() && (event.kbd.keycode == Common::KEYCODE_SPACE || isModifierKey(event.kbd.keycode))) {
++			keepsLastKey = true;
++			if (event.kbd.keycode == Common::KEYCODE_SPACE)
++				_spaceDown = true;
++		}
+ 		switch (event.kbd.keycode) {
+-		case Common::KEYCODE_UP:
+-			_keyDirection |= 1;
+-			break;
+-		case Common::KEYCODE_DOWN:
+-			_keyDirection |= 2;
+-			break;
+-		case Common::KEYCODE_LEFT:
+-			_keyDirection |= 4;
+-			break;
+-		case Common::KEYCODE_RIGHT:
+-			_keyDirection |= 8;
+-			break;
+ 		case Common::KEYCODE_d:
+ 			if (event.kbd.hasFlags(Common::KBD_CTRL)) {
+ 				_vm->openConsole();
+@@ -159,26 +201,24 @@ void Input::handleEvent(Common::Event &event) {
+ 		}
+ 		_keyCode = event.kbd.keycode;
+ 		_keyAscii = event.kbd.ascii;
++		if (!keepsLastKey)
++			_lastKey = event.kbd.keycode;
+ 		break;
+-	case Common::EVENT_KEYUP:
+-		switch (event.kbd.keycode) {
+-		case Common::KEYCODE_UP:
+-			_keyDirection &= ~1;
+-			break;
+-		case Common::KEYCODE_DOWN:
+-			_keyDirection &= ~2;
+-			break;
+-		case Common::KEYCODE_LEFT:
+-			_keyDirection &= ~4;
+-			break;
+-		case Common::KEYCODE_RIGHT:
+-			_keyDirection &= ~8;
+-			break;
+-		default:
+-			break;
++	}
++	case Common::EVENT_KEYUP: {
++		const int bits = directionKeyBits(event.kbd.keycode);
++		bool keepsLastKey = bits != 0;
++		_keyDirection &= ~bits;
++		if (_vm->isFloppy() && (event.kbd.keycode == Common::KEYCODE_SPACE || isModifierKey(event.kbd.keycode))) {
++			keepsLastKey = true;
++			if (event.kbd.keycode == Common::KEYCODE_SPACE)
++				_spaceDown = false;
+ 		}
+ 		_keyCode = Common::KEYCODE_INVALID;
++		if (!keepsLastKey)
++			_lastKey = Common::KEYCODE_INVALID;
+ 		break;
++	}
+ 	default:
+ 		handleMouseEvent(event);
+ 		break;
+@@ -212,7 +252,14 @@ void Input::handleMouseEvent(Common::Event &event) {
+ }
+ 
+ void Input::waitForKeys() {
+-	while ((_keyCode != Common::KEYCODE_INVALID || _keyDirection != 0 || _leftButton || _rightButton) && !_vm->shouldQuit()) {
++	while ((_keyCode != Common::KEYCODE_INVALID || _keyDirection != 0 || _spaceDown || _leftButton || _rightButton) && !_vm->shouldQuit()) {
++		handleEvents();
++		_vm->delayMillis(20);
++	}
++}
++
++void Input::waitForButtonRelease() {
++	while ((_lastKey == Common::KEYCODE_RETURN || _spaceDown) && !_vm->shouldQuit()) {
+ 		handleEvents();
+ 		_vm->delayMillis(20);
+ 	}
+@@ -220,18 +267,18 @@ void Input::waitForKeys() {
+ 
+ void Input::waitForKeyPress() {
+ 	waitForKeys();
+-	while (_keyCode == Common::KEYCODE_INVALID && _keyDirection == 0 && !_leftButton && !_rightButton && !_vm->shouldQuit()) {
++	while (_keyCode == Common::KEYCODE_INVALID && _keyDirection == 0 && !_spaceDown && !_leftButton && !_rightButton && !_vm->shouldQuit()) {
+ 		handleEvents();
+ 		_vm->delayMillis(20);
+ 	}
+ }
+ 
+ bool Input::isButtonPressed() {
+-	// The arrow clause is only kept for the floppy version
+-	return
+-		(_keyCode == Common::KEYCODE_RETURN) ||
+-		(_vm->isFloppy() && !isCurrentArrowKeyDirectionBlocked() && !_vm->_dialog->isRunning()) ||
+-		(!_vm->isFloppy() && (_leftButton || _rightButton));
++	if (_lastKey == Common::KEYCODE_RETURN)
++		return true;
++	if (_vm->isFloppy())
++		return _spaceDown && !isCurrentArrowKeyDirectionBlocked() && !_vm->_dialog->isRunning();
++	return _leftButton || _rightButton;
+ }
+ 
+ int Input::getWalkDirection() {
+diff --git a/engines/comet/input.h b/engines/comet/input.h
+index baef4c157b9..1c89ba078f2 100644
+--- a/engines/comet/input.h
++++ b/engines/comet/input.h
+@@ -46,6 +46,9 @@ public:
+ 	bool leftButton() const;
+ 	bool rightButton() const;
+ 	Common::KeyCode getKeyCode() const { return _keyCode; }
++	Common::KeyCode getLastKey() const { return _lastKey; }
++	int getKeyDirection() const { return _keyDirection; }
++	void waitForButtonRelease();
+ 	bool isCursorDirection(int flag) const { return (_arrowDirection & flag) != 0;}
+ 	int getBlockedInput() const { return _blockedInput; }
+ 	void setBlockedInput(int value) { _blockedInput = value; }
+@@ -65,6 +68,8 @@ public:
+ protected:
+ 	CometEngine *_vm;
+ 	Common::KeyCode _keyCode;
++	Common::KeyCode _lastKey;
++	bool _spaceDown;
+ 	char _keyAscii;
+ 	int _keyDirection;
+ 	int _mouseX, _mouseY;
+@@ -74,6 +79,8 @@ protected:
+ 	int _mouseCursorDirection;
+ 	int mouseCalcCursorDirection(int fromX, int fromY, int toX, int toY);
+ 	int arrowDirectionToWalkDirection(int arrowDirection);
++	int directionKeyBits(Common::KeyCode code) const;
++	bool isModifierKey(Common::KeyCode code) const;
+ 	byte _fastMode;
+ };
+ 
+diff --git a/engines/comet/talktext.cpp b/engines/comet/talktext.cpp
+index 7c629bacd2d..c20f849e662 100644
+--- a/engines/comet/talktext.cpp
++++ b/engines/comet/talktext.cpp
+@@ -183,7 +183,7 @@ void TalkText::resetTextValues() {
+ 
+ void TalkText::stopText() {
+ 	if (_vm->isFloppy()) {
+-		if (_textDuration > 1 && _textDuration <= _textOriginalDuration - 3)
++		if (_textDuration > 1 && _textDuration < _textOriginalDuration - 3)
+ 			_textDuration = 1;
+ 		if (_vm->_dialog->isRunning())
+ 			_vm->_dialog->stop();

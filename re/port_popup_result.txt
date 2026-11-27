@@ -1,0 +1,11 @@
+== H2 kind=popup: engine verb popup decisions (floppy) vs the real floppy popup 108b:1e74
+  cases 560: identical 560, different 0
+  popup        act-1 identical  308/ 308
+  popup        act-2 identical   28/  28
+  popup        act0  identical   32/  32
+  popup        act1  identical   32/  32
+  popup        act2  identical   32/  32
+  popup        act3  identical   32/  32
+  popup        act4  identical   32/  32
+  popup        act5  identical   32/  32
+  popup        act6  identical   32/  32

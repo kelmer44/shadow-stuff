@@ -35,7 +35,8 @@ static void mouse(Comet::Input *in, Common::EventType t, int x, int y) {
 
 static void kindPlayerIn(const Case &c, Result &r) {
 	fixtureStart(c.str("dir"));
-	Comet::CometEngine *vm = fixtureEngine(false, "E");
+	const bool floppy = c.num("floppy", 0) != 0;
+	Comet::CometEngine *vm = fixtureEngine(floppy, floppy ? "S" : "E");
 	vm->_input = new Comet::Input(vm);                              // built the way CometEngine::initialize does (the constructor alone leaves them null)
 	vm->_dialog = new Comet::Dialog(vm);
 	vm->_talkText = new Comet::TalkText(vm);
@@ -62,6 +63,22 @@ static void kindPlayerIn(const Case &c, Result &r) {
 		case 'R': code = Common::KEYCODE_RIGHT; break;
 		case 'a': code = Common::KEYCODE_a; break;
 		case 'b': code = Common::KEYCODE_b; break;
+		case 'H': code = Common::KEYCODE_HOME; break;
+		case 'P': code = Common::KEYCODE_PAGEUP; break;
+		case 'E': code = Common::KEYCODE_END; break;
+		case 'N': code = Common::KEYCODE_PAGEDOWN; break;
+		case 'S': code = Common::KEYCODE_SPACE; break;
+		case 'I': code = Common::KEYCODE_INSERT; break;
+		case 'X': code = Common::KEYCODE_DELETE; break;
+		case 'T': code = Common::KEYCODE_RETURN; break;
+		case '8': code = Common::KEYCODE_KP8; break;
+		case '2': code = Common::KEYCODE_KP2; break;
+		case '4': code = Common::KEYCODE_KP4; break;
+		case '6': code = Common::KEYCODE_KP6; break;
+		case '7': code = Common::KEYCODE_KP7; break;
+		case '9': code = Common::KEYCODE_KP9; break;
+		case '1': code = Common::KEYCODE_KP1; break;
+		case '3': code = Common::KEYCODE_KP3; break;
 		default: throw std::runtime_error("bad key in event list");
 		}
 		key(in, down, code);

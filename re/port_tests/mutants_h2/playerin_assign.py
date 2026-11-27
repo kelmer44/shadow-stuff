@@ -3,4 +3,4 @@
 import sys; from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "mutants"))
 from _mk import patch
-patch("""_keyDirection |= 8;""", """_keyDirection = 8;""", "playerin_assign", "input.cpp")
+patch("""_keyDirection |= bits;""", """_keyDirection = bits;""", "playerin_assign", "input.cpp")

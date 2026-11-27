@@ -1,0 +1,9 @@
+== H2 kind=playerin FLOPPY: the engine as committed (before F011 / F012)
+  cases 3,000: identical 253, different 2,747  (arrow N, expected N; walk N, expected N; click N, expected N: 960, click N, expected N: 722, arrow N, expected N; click N, expected N: 501, arrow N, expected N: 319, arrow N, expected N; walk N, expected N: 245)
+    different: f0  click 1, expected 0
+    different: f1  arrow 0, expected 5; walk 0, expected 4; click 1, expected 0
+    different: f2  arrow 0, expected 11; click 1, expected 0
+    different: f3  arrow 4, expected 6; click 1, expected 0
+    different: f5  arrow 0, expected 5; walk 0, expected 4; click 1, expected 0
+  playerin     keys  identical  117/2309
+  playerin     locked identical  136/ 691

@@ -1,0 +1,9 @@
+== H2 kind=dismiss: engine stopText (floppy) vs the real floppy routine 13f2:1de3 (before the fix)
+  cases 2,000: identical 1,808, different 192  (dur N, expected N: 192)
+    different: d18  dur 1, expected 97
+    different: d24  dur 1, expected 147
+    different: d40  dur 1, expected 147
+    different: d52  dur 1, expected 2
+    different: d62  dur 1, expected 147
+  dismiss      cut   identical  526/ 526
+  dismiss      kept  identical 1282/1474

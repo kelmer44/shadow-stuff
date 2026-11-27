@@ -1,0 +1,7 @@
+== H2 kind=quitkey: engine quit-yes key per language vs the real floppy routine 1a52:015e
+  cases 200: identical 200, different 0
+  quitkey      lang0 identical   40/  40
+  quitkey      lang1 identical   40/  40
+  quitkey      lang2 identical   40/  40
+  quitkey      lang3 identical   40/  40
+  quitkey      lang4 identical   40/  40

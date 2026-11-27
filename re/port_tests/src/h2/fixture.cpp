@@ -58,14 +58,43 @@ private:
 	std::string _dir;
 };
 
+std::vector<FixtureEvent> scriptedEvents;
+size_t nextScripted = 0;
+
+class VirtualTimeSystem : public OSystem_NULL {
+public:
+	VirtualTimeSystem() : OSystem_NULL(true), _now(0) {}
+	uint32 getMillis(bool skipRecord = false) override { return _now; }
+	void delayMillis(uint msecs) override { _now += msecs; }
+	bool pollEvent(Common::Event &event) override {
+		if (nextScripted < scriptedEvents.size() && scriptedEvents[nextScripted].time <= _now) {
+			const FixtureEvent &e = scriptedEvents[nextScripted++];
+			event = Common::Event();
+			event.type = e.type == 0 ? Common::EVENT_KEYDOWN : Common::EVENT_KEYUP;
+			event.kbd.keycode = (Common::KeyCode)e.keycode;
+			event.kbd.ascii = 0;
+			event.kbd.flags = 0;
+			return true;
+		}
+		return false;
+	}
+private:
+	uint32 _now;
+};
+
 bool started = false;
 Comet::CometGameDescription descriptions[2];
 
 }
 
+void fixtureScriptEvents(const std::vector<FixtureEvent> &events) {
+	scriptedEvents = events;
+	nextScripted = 0;
+}
+
 void fixtureStart(const std::string &gameDir) {
 	if (!started) {
-		g_system = OSystem_NULL_create(true);
+		g_system = new VirtualTimeSystem();
 		g_system->initBackend();
 		started = true;
 	}
