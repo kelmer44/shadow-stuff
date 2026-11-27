@@ -1,0 +1,117 @@
+## 1. Files
+
+CD-only files (24): A09.PAK, ADLIBM.COM, D.CC4, D00.NAR, D01.NAR, D02.NAR, D03.NAR, D04.NAR, D05.NAR, D07.NAR, D09.PAK, DRV_BZ.COM, DRV_LP.COM, DRV_LP1.COM, DRV_LP2.COM, DRV_SB.COM, DRV_SBD.COM, DRV_SMP.COM, DRV_SS.COM, DRV_VM.COM, E.CC4, I.CC4, R09.CC4, T.CC4
+Floppy-only files (6): CONFIG.TAT, CTUS.CC1, INFO.CC1, INFO.TAT, SHADOW.COM, TATOU.COM
+
+file           CD bytes     floppy  identical
+A00.PAK          517553     515208  no
+A01.PAK          663027     660602  no
+A02.PAK          253840     251415  no
+A03.PAK            4908       4908  no
+A04.PAK          220293     219669  no
+A05.PAK          184134     186242  no
+A06.PAK          188674     187982  no
+A07.PAK          191628     191628  no
+A08.PAK          114038     113123  no
+D00.PAK          815772     815772  no
+D01.PAK          561601     561601  no
+D02.PAK          669181     669181  no
+D03.PAK           21315      21315  no
+D04.PAK          424311     424311  no
+D05.PAK           67142      67140  no
+D06.PAK          589845     589831  no
+D07.PAK          370476     370465  no
+D08.PAK           75379      75431  no
+INIT.SAV           3966       3960  no
+MUS.PAK           14049       6611  no
+R00.CC4           36992      32531  no
+R01.CC4           54032      50615  no
+R02.CC4           12737      10593  no
+R03.CC4             110        108  no
+R04.CC4           16792      16061  no
+R05.CC4            1179       1105  no
+R06.CC4           14147      12437  no
+R07.CC4            3898       3778  no
+R08.CC4            3451       3389  no
+RES.PAK           40224      36163  no
+S.CC4            130816     180367  no
+SMP.PAK         1818340     475884  no
+
+CD folders outside SHADOW: DEMO, MUSEE, OUTLINE, SHADOW
+
+## 2. Archive entries (compared by decoded content)
+
+A00.PAK  CD   98 entries, floppy   98: same   84, changed   1, CD-only   1, floppy-only   0
+    changed: DUMMY.VA2
+    CD-only: FIG1.VA2
+A01.PAK  CD  123 entries, floppy  122: same  122, changed   0, CD-only   1, floppy-only   0
+    CD-only: FIG1.VA2
+A02.PAK  CD   51 entries, floppy   50: same   50, changed   0, CD-only   1, floppy-only   0
+    CD-only: FIG1.VA2
+A03.PAK  CD    1 entries, floppy    1: same    1, changed   0, CD-only   0, floppy-only   0
+A04.PAK  CD   39 entries, floppy   39: same   39, changed   0, CD-only   0, floppy-only   0
+A05.PAK  CD   22 entries, floppy   22: same   20, changed   1, CD-only   1, floppy-only   1
+    changed: CREDITS.VA
+    CD-only: DUMMY.VA2
+    floppy-only: PRO.TEK
+A06.PAK  CD   43 entries, floppy   43: same   42, changed   1, CD-only   0, floppy-only   0
+    changed: MUTAZA.VA2
+A07.PAK  CD   34 entries, floppy   34: same   34, changed   0, CD-only   0, floppy-only   0
+A08.PAK  CD   17 entries, floppy   17: same   16, changed   1, CD-only   0, floppy-only   0
+    changed: GILCAVE.VA
+A09.PAK  CD    9 entries, floppy    0: same    0, changed   0, CD-only   9, floppy-only   0
+    CD-only: AVOUE.VA2 BOLESKIN.V CDPORTE.VA CHUT.VA2 DOSSIER.VA MAIN.VA2 MERINTRO.V PLAGE.VA2 STAND0.VA2
+D00.PAK  CD   54 entries, floppy   54: same   53, changed   0, CD-only   0, floppy-only   0
+D01.PAK  CD   70 entries, floppy   70: same   55, changed   0, CD-only   0, floppy-only   0
+D02.PAK  CD   48 entries, floppy   48: same   33, changed   0, CD-only   0, floppy-only   0
+D03.PAK  CD    2 entries, floppy    2: same    2, changed   0, CD-only   0, floppy-only   0
+D04.PAK  CD   38 entries, floppy   38: same   33, changed   0, CD-only   0, floppy-only   0
+D05.PAK  CD   12 entries, floppy   12: same    5, changed   1, CD-only   0, floppy-only   0
+    changed: BUREAU.RAW
+D06.PAK  CD   46 entries, floppy   46: same   33, changed   7, CD-only   0, floppy-only   0
+    changed: F13NIGHT.R F15NIGHT.R F17NIGHT.R F18NIGHT.R F18NIGHT.V F20NIGHT.R F21NIGHT.R
+D07.PAK  CD   32 entries, floppy   32: same   15, changed   3, CD-only   0, floppy-only   0
+    changed: EYE.RAW HEAD.RAW PRIEST03.R
+D08.PAK  CD    8 entries, floppy    8: same    7, changed   1, CD-only   0, floppy-only   0
+    changed: I77.RAW
+D09.PAK  CD   18 entries, floppy    0: same    0, changed   0, CD-only  10, floppy-only   0
+    CD-only: AVOUE.RAW BOLESKIN.R CAMISOL2.R CDPORTE.RA CHUTE.RAW COTE3.RAW DUMMY.VA2 PLAG0001.R PLAG0002.R STAND0.RAW
+MUS.PAK  CD   15 entries, floppy    7: same    6, changed   0, CD-only   9, floppy-only   1
+    CD-only: SHAD11.ADD SHAD12.ADD SHAD12B.AD SHAD12C.AD SHAD13.ADD SHAD5.ADD SHAD6.ADD SHAD8.ADD SHAD9B.ADD
+    floppy-only: SHADOW5.AD
+RES.PAK  CD   10 entries, floppy    1: same    0, changed   0, CD-only  10, floppy-only   1
+    CD-only: BULLE.VA2 CDINTRO.PA CTU.PAL CTU.PFN CURSOR.VA2 FLASHBAK.P ICONE.VA2 MARCHE0.VA OBJECTS.VA PALI0.PAL
+    floppy-only: TMP3.$$$
+SMP.PAK  CD   94 entries, floppy   30: same   27, changed   0, CD-only  67, floppy-only   2
+    floppy-only: C41.VOC DUMMY.VOC
+
+all PAK files: same 677, changed 16, cd_only 109, floppy_only 5
+
+## 3. Chapters and scenes (R0n.CC4 records)
+
+R00.CC4  scenes: CD 84, floppy 84  identical 10, different 74 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+R01.CC4  scenes: CD 115, floppy 115  identical 48, different 67 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 18, 19, 40, 41]
+R02.CC4  scenes: CD 26, floppy 26  identical 4, different 22 [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21]
+R03.CC4  scenes: CD 1, floppy 1  identical 0, different 1 [0]
+R04.CC4  scenes: CD 50, floppy 50  identical 6, different 44 [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+R05.CC4  scenes: CD 6, floppy 6  identical 3, different 3 [0, 1, 2]
+R06.CC4  scenes: CD 23, floppy 23  identical 0, different 23 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+R07.CC4  scenes: CD 5, floppy 5  identical 0, different 5 [0, 1, 2, 3, 4]
+R08.CC4  scenes: CD 4, floppy 4  identical 1, different 3 [1, 2, 3]
+R09.CC4  scenes: CD 10, floppy None
+
+## 4. Texts (language files)
+
+floppy S.CC4  180367 bytes,  8 tables, strings per table [9, 121, 50, 809, 490, 1007, 2, 996] (total 3484)
+CD S.CC4      130816 bytes, 11 tables, strings per table [20, 121, 50, 807, 490, 750, 2, 14, 14, 20, 50] (total 2338)
+CD E.CC4      128575 bytes, 11 tables, strings per table [20, 121, 50, 807, 490, 750, 2, 14, 13, 20, 50] (total 2337)
+CD T.CC4      146474 bytes, 11 tables, strings per table [20, 121, 50, 807, 490, 750, 2, 14, 13, 30, 50] (total 2347)
+CD D.CC4      153603 bytes, 11 tables, strings per table [20, 121, 50, 807, 490, 750, 2, 14, 13, 20, 50] (total 2337)
+CD I.CC4      132857 bytes, 11 tables, strings per table [20, 121, 50, 807, 490, 750, 2, 14, 14, 20, 50] (total 2338)
+floppy Spanish strings found unchanged somewhere in the CD Spanish file: 3147 of 3484
+(table-for-table comparison: floppy table 0 (9) vs CD table 0 (20): 7 identical lines; floppy table 1 (121) vs CD table 1 (121): 104 identical lines; floppy table 2 (50) vs CD table 2 (50): 34 identical lines; floppy table 3 (809) vs CD table 3 (807): 764 identical lines; floppy table 4 (490) vs CD table 4 (490): 408 identical lines; floppy table 5 (1007) vs CD table 5 (750): 684 identical lines; floppy table 6 (2) vs CD table 6 (2): 2 identical lines; floppy table 7 (996) vs CD table 7 (14): 10 identical lines)
+
+## 5. Saved games
+
+SHADOWCD/SHADOW/INIT.SAV: 3966 bytes, header b'NED\x00'
+ags/SHADOW/INIT.SAV: 3960 bytes, header b'INIT'

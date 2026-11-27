@@ -1,0 +1,20 @@
+13f2:1fa3 floppy pacing: 3000/3000 identical to the model (delay, last measured value, retrace waits), 0 different, seed 11
+
+Closed loop (retrace 70.086 Hz, timer 60.0011 Hz, fast machine); steady state over seconds 120..240:
+target  delay(min..max)  frames per second (min..max, mean)  game ticks per second (mean)
+    0    35..35          2..2   mean  2.00                  2.00
+    1    25..25          2..3   mean  2.80                  2.80
+    2    18..18          3..4   mean  3.89                  3.89
+    3    15..15          4..5   mean  4.67                  4.67
+    4    12..12          5..6   mean  5.84                  5.84
+    5    11..11          6..7   mean  6.38                  6.38
+    6    10..10          7..8   mean  7.01                  7.01
+    7     9..9           7..8   mean  7.78                  7.78
+    8     8..8           8..9   mean  8.77                  8.77
+    9     7..7          10..11  mean 10.01                 10.01
+   10     7..7          10..11  mean 10.01                 10.01
+   11     6..6          11..12  mean 11.68                 11.68
+   12     6..6          11..12  mean 11.68                 11.68
+   13     5..6          11..15  mean 13.83                 13.83
+   14     5..5          14..15  mean 14.02                 14.02
+   15     5..5          14..15  mean 14.02                 14.02
