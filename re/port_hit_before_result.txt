@@ -1,0 +1,9 @@
+== hit test (before the fix)
+  cases 26,417: identical 18,585, different 7,832  (engine id -N, original N at: 3986, engine id N, original N at: 2394, engine id -N, original -N at: 849, engine id N, original -N at: 603)
+    different: hit:7  engine id -7, original 0 at (6, 4)
+    different: hit:8  engine id -7, original 0 at (6, 5)
+    different: hit:9  engine id -7, original 0 at (6, 33)
+    different: hit:10  engine id 99, original 0 at (6, 34)
+    different: hit:13  engine id -1, original 0 at (7, 4)
+  hit          random identical 18126/25669
+  hit          real  identical  459/ 748

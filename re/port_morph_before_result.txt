@@ -1,0 +1,14 @@
+== morph: engine vs real 1b34:0d75
+  cases 223: identical 178, different 45  (screen differs: 45)
+    different: morph:3  screen differs (SEAGULLS.V, record 0, counter 3)
+    different: morph:5  screen differs (SEAGULLS.V, record 1, counter 1)
+    different: morph:6  screen differs (SEAGULLS.V, record 1, counter 2)
+    different: morph:7  screen differs (SEAGULLS.V, record 1, counter 3)
+    different: morph:9  screen differs (SEAGULLS.V, record 2, counter 2)
+  morph        BLACK.VA2 identical   29/  60
+  morph        DAGUE.VA2 identical   31/  31
+  morph        DOORLAB2.V identical    8/  10
+  morph        FALL00.VA2 identical    2/   4
+  morph        PREHISTO.V identical   20/  20
+  morph        SEAGULLS.V identical   28/  38
+  morph        V11.VA2 identical   60/  60

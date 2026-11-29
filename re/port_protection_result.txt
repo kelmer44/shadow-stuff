@@ -1,0 +1,6 @@
+== port H2 protection
+  cases 200: identical 200, different 0
+  protection   mixed identical   43/  43
+  protection   right identical   62/  62
+  protection   walk  identical   70/  70
+  protection   wrong identical   25/  25

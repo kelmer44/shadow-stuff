@@ -1,0 +1,322 @@
+<title>Shadow of the Comet Timing</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: one reading column; the answer first, then the two clocks, then each version, then the port. Same palette as the engine guide. */
+:root {
+  --bg: #f5f6f4; --panel: #ffffff; --fg: #1d2421; --muted: #5d6a64; --line: #d6dcd8;
+  --accent: #1f6b5c; --accent-soft: #dcefe9; --clock: #8a4fb8; --warn: #9a5b00; --warn-soft: #fbeed4; --code-bg: #e9eeea;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-head: "Space Grotesk", "Inter", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141a18; --panel: #1c2421; --fg: #e4ebe7; --muted: #9db0a7; --line: #33403a;
+    --accent: #6fcdb7; --accent-soft: #1d3a33; --clock: #c79bf0; --warn: #f0b35a; --warn-soft: #3b2e14; --code-bg: #26312c;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141a18; --panel: #1c2421; --fg: #e4ebe7; --muted: #9db0a7; --line: #33403a;
+  --accent: #6fcdb7; --accent-soft: #1d3a33; --clock: #c79bf0; --warn: #f0b35a; --warn-soft: #3b2e14; --code-bg: #26312c;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+main { max-width: 46rem; margin: 0 auto; min-width: 0; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; text-wrap: balance; }
+h1 { font-size: 2.1rem; margin: 0 0 .6rem; }
+h2 { font-size: 1.45rem; margin: 3rem 0 .8rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+h3 { font-size: 1.1rem; margin: 1.8rem 0 .4rem; }
+p, ul, ol { margin: 0 0 1rem; }
+ul, ol { padding-left: 1.3rem; }
+li { margin-bottom: .35rem; }
+.lede { font-size: 1.12rem; color: var(--muted); max-width: 40rem; }
+code { background: var(--code-bg); padding: .08rem .35rem; border-radius: 4px; font-size: .88em; }
+.note { background: var(--accent-soft); border-radius: 8px; padding: .9rem 1.1rem; margin: 1.2rem 0; }
+.warn { background: var(--warn-soft); border-radius: 8px; padding: .9rem 1.1rem; margin: 1.2rem 0; }
+.warn strong { color: var(--warn); }
+.scroll { overflow-x: auto; max-width: 100%; }
+table { border-collapse: collapse; width: 100%; min-width: 32rem; font-size: .93rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; vertical-align: top; padding: .5rem .7rem; border-bottom: 1px solid var(--line); }
+th { font-family: var(--font-head); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+tr.def td { background: var(--accent-soft); font-weight: 600; }
+.answer { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: .8rem; margin: 1.6rem 0; }
+.answer div { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: .9rem 1rem; }
+.answer b { display: block; font-family: var(--font-head); font-size: 1.9rem; line-height: 1.1; color: var(--accent); font-variant-numeric: tabular-nums; }
+.answer span { color: var(--muted); font-size: .92rem; }
+.diagram { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: .8rem; overflow-x: auto; margin: 1.2rem 0; }
+.diagram svg { display: block; min-width: 600px; width: 100%; height: auto; }
+.diagram figcaption { color: var(--muted); font-size: .88rem; margin-top: .4rem; }
+svg text { font-family: var(--font-body); fill: var(--fg); }
+svg .name { font-family: var(--font-head); font-weight: 700; font-size: 14px; }
+svg .sub { font-size: 11.5px; fill: var(--muted); }
+svg .lbl { font-size: 12px; fill: var(--muted); }
+svg .in { font-size: 11px; fill: var(--fg); }
+svg .gap { font-family: var(--font-head); font-weight: 700; font-size: 15px; fill: var(--accent); }
+svg .axis { stroke: var(--muted); stroke-width: 1; }
+svg .grid { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 4; }
+svg .mk-a { stroke: var(--clock); stroke-width: 2.5; stroke-linecap: round; }
+svg .mk-b { stroke: var(--muted); stroke-width: 2; stroke-linecap: round; opacity: .6; }
+svg .mk-hit { stroke: var(--accent); stroke-width: 4; stroke-linecap: round; }
+svg .dot-a { fill: var(--clock); }
+svg .arrow { stroke: var(--clock); stroke-width: 1.5; stroke-dasharray: 4 3; }
+svg .blk-work { fill: var(--accent); }
+svg .blk-wait { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1; }
+svg .brace { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+svg .cut { stroke: var(--clock); stroke-width: 1.5; stroke-dasharray: 2 3; }
+.steps { list-style: none; padding: 0; counter-reset: s; }
+.steps li { counter-increment: s; position: relative; padding: .55rem .8rem .55rem 3rem; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; margin-bottom: .45rem; }
+.steps li::before { content: counter(s); position: absolute; left: .8rem; top: .55rem; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--accent); color: var(--bg); font-family: var(--font-head); font-weight: 700; font-size: .85rem; display: grid; place-items: center; }
+dl.fns { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: .5rem 1rem; margin: 1rem 0; }
+dl.fns dt { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+dl.fns dd { margin: 0; min-width: 0; }
+@media (max-width: 560px) { dl.fns { grid-template-columns: minmax(0, 1fr); } dl.fns dd { margin-bottom: .6rem; } }
+</style>
+
+<main>
+<h1>How fast Shadow of the Comet runs</h1>
+<p class="lede">How the original game decides when to draw the next picture, in the CD and the floppy versions, and how the ScummVM port copies it. Every number here was checked against the original program or a recording of it.</p>
+
+<div class="answer">
+  <div><b>15 a second</b><span>CD gameplay, default speed 8</span></div>
+  <div><b>30 a second</b><span>CD cut scenes and intro, default speed 8</span></div>
+  <div><b>14 a second</b><span>Floppy gameplay, default speed 13</span></div>
+</div>
+<p>So at their default speeds the two versions play at almost the same pace (the CD is about 7&nbsp;% faster), and the CD intro moves twice as fast as the game itself.</p>
+
+<h2>Some words first</h2>
+<ul>
+  <li><strong>Tick</strong>: one turn of the game loop. Actors take a step, scripts run, and one new picture is drawn. More ticks a second means a faster game.</li>
+  <li><strong>Speed</strong>: the slider on the options screen (the rabbit picture), from 0 to 15. Higher is faster.</li>
+  <li><strong>Wait</strong>: the moment in each tick where the game pauses so it does not run too fast on a quick computer.</li>
+</ul>
+
+<h2>The two clocks of a DOS PC</h2>
+<p>The game can only measure time with the clocks the PC gives it. There are two:</p>
+<ul>
+  <li><strong>The timer.</strong> The game sets the PC's timer chip to beat <strong>60 times a second</strong> (exactly 1,193,182&nbsp;÷&nbsp;19,886 = 60.0011). Each beat is 16.7&nbsp;ms. The music also moves forward one step on every beat.</li>
+  <li><strong>The screen refresh.</strong> In the game's VGA mode the monitor redraws itself <strong>70 times a second</strong> (70.086). Each refresh is 14.3&nbsp;ms. A new picture only becomes visible on a refresh.</li>
+</ul>
+<figure class="diagram">
+<svg viewBox="0 0 660 170" role="img" aria-label="Timer interrupts and screen refreshes over 200 milliseconds">
+<line class="axis" x1="110" y1="140" x2="630.0" y2="140"/>
+<line class="grid" x1="110.0" y1="30" x2="110.0" y2="140"/>
+<text class="lbl" x="110.0" y="158" text-anchor="middle">0 ms</text>
+<line class="grid" x1="240.0" y1="30" x2="240.0" y2="140"/>
+<text class="lbl" x="240.0" y="158" text-anchor="middle">50 ms</text>
+<line class="grid" x1="370.0" y1="30" x2="370.0" y2="140"/>
+<text class="lbl" x="370.0" y="158" text-anchor="middle">100 ms</text>
+<line class="grid" x1="500.0" y1="30" x2="500.0" y2="140"/>
+<text class="lbl" x="500.0" y="158" text-anchor="middle">150 ms</text>
+<line class="grid" x1="630.0" y1="30" x2="630.0" y2="140"/>
+<text class="lbl" x="630.0" y="158" text-anchor="middle">200 ms</text>
+<text class="name" x="100" y="58" text-anchor="end">Timer</text><text class="sub" x="100" y="72" text-anchor="end">60 a second</text>
+<text class="name" x="100" y="108" text-anchor="end">Screen</text><text class="sub" x="100" y="122" text-anchor="end">70 a second</text>
+<line class="mk-a" x1="110.0" y1="45" x2="110.0" y2="75"/>
+<line class="mk-a" x1="153.3" y1="45" x2="153.3" y2="75"/>
+<line class="mk-a" x1="196.7" y1="45" x2="196.7" y2="75"/>
+<line class="mk-a" x1="240.0" y1="45" x2="240.0" y2="75"/>
+<line class="mk-a" x1="283.3" y1="45" x2="283.3" y2="75"/>
+<line class="mk-a" x1="326.7" y1="45" x2="326.7" y2="75"/>
+<line class="mk-a" x1="370.0" y1="45" x2="370.0" y2="75"/>
+<line class="mk-a" x1="413.3" y1="45" x2="413.3" y2="75"/>
+<line class="mk-a" x1="456.7" y1="45" x2="456.7" y2="75"/>
+<line class="mk-a" x1="500.0" y1="45" x2="500.0" y2="75"/>
+<line class="mk-a" x1="543.3" y1="45" x2="543.3" y2="75"/>
+<line class="mk-a" x1="586.7" y1="45" x2="586.7" y2="75"/>
+<line class="mk-a" x1="630.0" y1="45" x2="630.0" y2="75"/>
+<line class="mk-b" x1="110.0" y1="95" x2="110.0" y2="125"/>
+<line class="mk-b" x1="147.1" y1="95" x2="147.1" y2="125"/>
+<line class="mk-b" x1="184.2" y1="95" x2="184.2" y2="125"/>
+<line class="mk-b" x1="221.3" y1="95" x2="221.3" y2="125"/>
+<line class="mk-b" x1="258.4" y1="95" x2="258.4" y2="125"/>
+<line class="mk-b" x1="295.5" y1="95" x2="295.5" y2="125"/>
+<line class="mk-b" x1="332.6" y1="95" x2="332.6" y2="125"/>
+<line class="mk-b" x1="369.7" y1="95" x2="369.7" y2="125"/>
+<line class="mk-b" x1="406.8" y1="95" x2="406.8" y2="125"/>
+<line class="mk-b" x1="443.9" y1="95" x2="443.9" y2="125"/>
+<line class="mk-b" x1="481.0" y1="95" x2="481.0" y2="125"/>
+<line class="mk-b" x1="518.1" y1="95" x2="518.1" y2="125"/>
+<line class="mk-b" x1="555.2" y1="95" x2="555.2" y2="125"/>
+<line class="mk-b" x1="592.3" y1="95" x2="592.3" y2="125"/>
+<line class="mk-b" x1="629.4" y1="95" x2="629.4" y2="125"/>
+<text class="sub" x="370.0" y="22" text-anchor="middle">one mark = one beat of that clock</text>
+</svg>
+<figcaption>The two clocks over 200&nbsp;ms, to scale. They never line up for long, because 60 and 70 do not divide into each other.</figcaption>
+</figure>
+<p>The CD version paces itself with the <strong>timer</strong>. The floppy version paces itself with the <strong>screen refresh</strong>. That is the main difference between them.</p>
+
+<h2>The CD version</h2>
+<h3>One wait</h3>
+<p>A wait counts timer beats. How many depends on the speed setting, by this rule (whole-number division, remainders dropped):</p>
+<p style="text-align:center"><code>beats per wait = 35 ÷ (speed + 8)</code></p>
+<p>At speed 8 that is 35&nbsp;÷&nbsp;16 = 2 beats. When the wait ends, the count starts again from zero. If the computer was slow and the beats already passed, the game does not wait at all, and it never tries to catch up the lost time.</p>
+
+<h3>Two waits per tick</h3>
+<p>This is the part that took longest to find: an ordinary game tick goes through the wait <strong>twice</strong>. Once after the animations have moved, and once at the very end, just before the picture is shown.</p>
+<figure class="diagram">
+<svg viewBox="0 0 660 230" role="img" aria-label="Two CD game ticks at speed 8, each made of two waits of two timer interrupts">
+<text class="name" x="100" y="40" text-anchor="end">Timer</text>
+<line class="mk-a" x1="110.0" y1="26" x2="110.0" y2="50"/>
+<line class="mk-a" x1="176.7" y1="26" x2="176.7" y2="50"/>
+<line class="mk-a" x1="243.3" y1="26" x2="243.3" y2="50"/>
+<line class="mk-a" x1="310.0" y1="26" x2="310.0" y2="50"/>
+<line class="mk-a" x1="376.7" y1="26" x2="376.7" y2="50"/>
+<line class="mk-a" x1="443.3" y1="26" x2="443.3" y2="50"/>
+<line class="mk-a" x1="510.0" y1="26" x2="510.0" y2="50"/>
+<line class="mk-a" x1="576.7" y1="26" x2="576.7" y2="50"/>
+<line class="mk-a" x1="643.3" y1="26" x2="643.3" y2="50"/>
+<text class="name" x="100" y="95" text-anchor="end">Game</text>
+<rect class="blk-work" x="110.0" y="76" width="28.0" height="30" rx="3"/>
+<rect class="blk-wait" x="138.0" y="76" width="105.3" height="30" rx="3"/>
+<text class="in" x="190.7" y="96" text-anchor="middle">wait</text>
+<rect class="blk-work" x="243.3" y="76" width="24.0" height="30" rx="3"/>
+<rect class="blk-wait" x="267.3" y="76" width="109.3" height="30" rx="3"/>
+<text class="in" x="322.0" y="96" text-anchor="middle">wait</text>
+<path class="brace" d="M111.0 118 v8 H375.7 v-8"/>
+<text class="lbl" x="243.3" y="142" text-anchor="middle">tick 1 = 4 timer beats = 66.7 ms</text>
+<line class="cut" x1="243.3" y1="56" x2="243.3" y2="112"/>
+<line class="cut" x1="376.7" y1="56" x2="376.7" y2="112"/>
+<rect class="blk-work" x="376.7" y="76" width="28.0" height="30" rx="3"/>
+<rect class="blk-wait" x="404.7" y="76" width="105.3" height="30" rx="3"/>
+<text class="in" x="457.3" y="96" text-anchor="middle">wait</text>
+<rect class="blk-work" x="510.0" y="76" width="24.0" height="30" rx="3"/>
+<rect class="blk-wait" x="534.0" y="76" width="109.3" height="30" rx="3"/>
+<text class="in" x="588.7" y="96" text-anchor="middle">wait</text>
+<path class="brace" d="M377.7 118 v8 H642.3 v-8"/>
+<text class="lbl" x="510.0" y="142" text-anchor="middle">tick 2 = 4 timer beats = 66.7 ms</text>
+<line class="cut" x1="510.0" y1="56" x2="510.0" y2="112"/>
+<line class="cut" x1="643.3" y1="56" x2="643.3" y2="112"/>
+<rect class="blk-work" x="110" y="176" width="22" height="16" rx="3"/><text class="lbl" x="140" y="189">animations, scripts, drawing (length varies)</text>
+<rect class="blk-wait" x="420" y="176" width="22" height="16" rx="3"/><text class="lbl" x="450" y="189">waiting for the timer</text>
+<text class="sub" x="110" y="214">Each wait lasts until 2 timer beats have passed since the last wait ended (speed 8).</text>
+</svg>
+<figcaption>Two CD ticks at speed 8, to scale. The green work blocks are drawn short because a modern computer finishes the work quickly; their exact length does not matter as long as it fits inside the wait.</figcaption>
+</figure>
+<p>So at speed 8 a tick is 2&nbsp;+&nbsp;2 = 4 beats = 66.7&nbsp;ms, which is <strong>15 ticks a second</strong>.</p>
+
+<h3>Cut scenes wait once</h3>
+<p>The cut-scene player (it plays the intro and the other animated scenes) goes through the wait only <strong>once</strong> per frame. It also waits once more each time a looping animation starts over. That is why the CD intro looks twice as fast as walking around: 2 beats per frame instead of 4.</p>
+
+<h2>The floppy version</h2>
+<p>The floppy version does not use the timer for pacing. It counts screen refreshes instead, and it goes through its wait only <strong>once</strong> per tick, for gameplay and cut scenes alike.</p>
+<p>Its wait is a little regulator: it measures how long the last frames took and adjusts, aiming at a target frame rate for each speed. On a computer that is fast enough it settles on a fixed number of refreshes per tick. We ran the original regulator in an emulator for every speed to get that number. At the default speed 13 it is <strong>5 refreshes</strong> = 71.3&nbsp;ms, which is <strong>14 ticks a second</strong>.</p>
+<p>Unlike the CD, the floppy does catch up: after a slow frame it runs a few frames faster until it is back on target.</p>
+
+<h2>Every speed at a glance</h2>
+<div class="scroll">
+<table>
+<thead><tr><th>Speed</th><th>CD beats per wait</th><th>CD ticks / s</th><th>CD cut-scene frames / s</th><th>Floppy refreshes per tick</th><th>Floppy ticks / s</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>4</td><td>7.5</td><td>15</td><td>37</td><td>1.9</td></tr>
+<tr><td>1</td><td>3</td><td>10</td><td>20</td><td>25</td><td>2.8</td></tr>
+<tr><td>2</td><td>3</td><td>10</td><td>20</td><td>18</td><td>3.9</td></tr>
+<tr><td>3</td><td>3</td><td>10</td><td>20</td><td>15</td><td>4.7</td></tr>
+<tr><td>4</td><td>2</td><td>15</td><td>30</td><td>12</td><td>5.8</td></tr>
+<tr><td>5</td><td>2</td><td>15</td><td>30</td><td>11</td><td>6.4</td></tr>
+<tr><td>6</td><td>2</td><td>15</td><td>30</td><td>10</td><td>7.0</td></tr>
+<tr><td>7</td><td>2</td><td>15</td><td>30</td><td>9</td><td>7.8</td></tr>
+<tr class="def"><td>8 (CD default)</td><td>2</td><td>15</td><td>30</td><td>8</td><td>8.8</td></tr>
+<tr><td>9</td><td>2</td><td>15</td><td>30</td><td>7</td><td>10.0</td></tr>
+<tr><td>10</td><td>1</td><td>30</td><td>60</td><td>7</td><td>10.0</td></tr>
+<tr><td>11</td><td>1</td><td>30</td><td>60</td><td>6</td><td>11.7</td></tr>
+<tr><td>12</td><td>1</td><td>30</td><td>60</td><td>6</td><td>11.7</td></tr>
+<tr class="def"><td>13 (floppy default)</td><td>1</td><td>30</td><td>60</td><td>5</td><td>14.0</td></tr>
+<tr><td>14</td><td>1</td><td>30</td><td>60</td><td>5</td><td>14.0</td></tr>
+<tr><td>15</td><td>1</td><td>30</td><td>60</td><td>5</td><td>14.0</td></tr>
+</tbody>
+</table>
+</div>
+<p>The CD has only four real speeds (the rule rounds the 16 slider positions into four groups). The floppy has eleven. Only the two highlighted rows were seen in a recording of the real game; the others follow from the original code.</p>
+
+<h2>Where the speed is kept</h2>
+<p>In the original, the speed is part of the game's own state, like the room you are in:</p>
+<ul>
+  <li>A new game loads the file <code>INIT.SAV</code>. On the CD it holds speed 8.</li>
+  <li>Each saved game remembers its own speed, and loading it brings that speed back.</li>
+  <li>Nothing is remembered between sessions outside the saves.</li>
+</ul>
+<div class="warn"><strong>Difference in the port today.</strong> The port keeps the speed as a ScummVM setting (<code>game_speed</code>), which sticks for every session and every save. That is how a speed of 15 set at some earlier time made the CD look too fast. Moving it into the game state is still to be decided.</div>
+
+<h2>Why the pictures come in a 5, 5, 4 rhythm</h2>
+<p>A CD tick at speed 8 lasts 66.7&nbsp;ms, but the screen can only show something new every 14.3&nbsp;ms. A tick is therefore 4.67 refreshes long, and each new picture waits for the next refresh. The gaps come out as a repeating mix of 5, 5 and 4 refreshes (14 refreshes for every 3 pictures).</p>
+<figure class="diagram">
+<svg viewBox="0 0 660 200" role="img" aria-label="Why the pictures appear 5, 5, 4 screen refreshes apart">
+<text class="name" x="100" y="48" text-anchor="end">Ticks</text><text class="sub" x="100" y="62" text-anchor="end">every 66.7 ms</text>
+<text class="name" x="100" y="118" text-anchor="end">Screen</text><text class="sub" x="100" y="132" text-anchor="end">every 14.3 ms</text>
+<circle class="dot-a" cx="120.0" cy="52" r="5"/>
+<line class="arrow" x1="120.0" y1="58" x2="138.5" y2="104"/>
+<circle class="dot-a" cx="253.3" cy="52" r="5"/>
+<line class="arrow" x1="253.3" y1="58" x2="281.2" y2="104"/>
+<circle class="dot-a" cx="386.7" cy="52" r="5"/>
+<line class="arrow" x1="386.7" y1="58" x2="395.4" y2="104"/>
+<circle class="dot-a" cx="520.0" cy="52" r="5"/>
+<line class="arrow" x1="520.0" y1="58" x2="538.0" y2="104"/>
+<line class="mk-b" x1="110.0" y1="106" x2="110.0" y2="136"/>
+<line class="mk-hit" x1="138.5" y1="106" x2="138.5" y2="136"/>
+<line class="mk-b" x1="167.1" y1="106" x2="167.1" y2="136"/>
+<line class="mk-b" x1="195.6" y1="106" x2="195.6" y2="136"/>
+<line class="mk-b" x1="224.1" y1="106" x2="224.1" y2="136"/>
+<line class="mk-b" x1="252.7" y1="106" x2="252.7" y2="136"/>
+<line class="mk-hit" x1="281.2" y1="106" x2="281.2" y2="136"/>
+<line class="mk-b" x1="309.8" y1="106" x2="309.8" y2="136"/>
+<line class="mk-b" x1="338.3" y1="106" x2="338.3" y2="136"/>
+<line class="mk-b" x1="366.8" y1="106" x2="366.8" y2="136"/>
+<line class="mk-hit" x1="395.4" y1="106" x2="395.4" y2="136"/>
+<line class="mk-b" x1="423.9" y1="106" x2="423.9" y2="136"/>
+<line class="mk-b" x1="452.4" y1="106" x2="452.4" y2="136"/>
+<line class="mk-b" x1="481.0" y1="106" x2="481.0" y2="136"/>
+<line class="mk-b" x1="509.5" y1="106" x2="509.5" y2="136"/>
+<line class="mk-hit" x1="538.0" y1="106" x2="538.0" y2="136"/>
+<line class="mk-b" x1="566.6" y1="106" x2="566.6" y2="136"/>
+<line class="mk-b" x1="595.1" y1="106" x2="595.1" y2="136"/>
+<line class="mk-b" x1="623.7" y1="106" x2="623.7" y2="136"/>
+<text class="gap" x="209.9" y="162" text-anchor="middle">5</text>
+<text class="gap" x="338.3" y="162" text-anchor="middle">4</text>
+<text class="gap" x="466.7" y="162" text-anchor="middle">5</text>
+<text class="sub" x="110" y="188">Numbers: screen refreshes between two new pictures. A tick lasts 4.67 refreshes, so it rounds to 5, 5, 4…</text>
+</svg>
+<figcaption>Purple dots: a tick finishes. Green marks: the refresh that shows it. The pattern is the fingerprint of the timer being in charge; a computer that is merely slow gives an uneven pattern instead.</figcaption>
+</figure>
+<p>This exact rhythm is what the DOSBox recording of the CD shows, in calm scenes and busy scenes alike. That is how we know the timer, not the emulated processor, sets the pace.</p>
+
+<h2>How the port does it</h2>
+<p>The port does not count beats one by one. It turns the original's rules into milliseconds and checks the clock. All the arithmetic is in <code>engines/comet/pacing.h</code>:</p>
+<dl class="fns">
+  <dt><code>pacingWaitMillis</code></dt><dd>How long one wait lasts for a given speed: CD beats or floppy refreshes, turned into milliseconds.</dd>
+  <dt><code>pacingTickMillis</code></dt><dd>How long a game tick lasts: two waits on the CD, one on the floppy.</dd>
+  <dt><code>pacingNextRetraceMillis</code></dt><dd>When the next screen refresh comes, counted from a fixed start so the 70&nbsp;Hz rhythm stays exact.</dd>
+  <dt><code>pacingMusicTickSamples</code></dt><dd>How many sound samples to play before the next music step, so the music moves at exactly 60.0011 steps a second.</dd>
+  <dt><code>pacingDefaultGameSpeed</code></dt><dd>The starting speed: 8 for the CD, 13 for the floppy.</dd>
+</dl>
+<p>Each turn of the engine's loop does this:</p>
+<ol class="steps">
+  <li>Ask the clock whether the next tick is due (<code>isTickDue</code>). If not, show the screen and sleep 1&nbsp;ms.</li>
+  <li>If it is due, run one tick and set the next due time one tick later.</li>
+  <li>If the game fell more than a whole tick behind, start counting again from now instead of rushing to catch up. That matches the CD, which drops lost time.</li>
+</ol>
+<p>Cut scenes use the same check with the length of one wait (<code>waitForCutsceneFrame</code>).</p>
+<div class="note"><strong>One small liberty.</strong> The port merges the CD's two waits per tick into one wait of the same total length. They would only behave differently on a computer too slow to finish half a tick's work within one wait, which no current machine is.</div>
+
+<h2>How we know</h2>
+<ul>
+  <li><strong>The rules</strong> come from running the original's own wait routines in an emulator, for every speed, and from listing every place in the program that calls them (that is how the second CD wait was found).</li>
+  <li><strong>The original in action</strong>: a DOSBox recording of the CD intro and gameplay at speed 8, timed picture by picture (5, 5, 4 rhythm = 15 ticks a second). A floppy recording agrees with 5 refreshes per tick at speed 13.</li>
+  <li><strong>The port in action</strong>: a small add-on that notes the time of every picture change in ScummVM. At speed 8 it gives 67&nbsp;ms per tick, and the same 134 and 200&nbsp;ms animation steps and scene timing as the DOSBox recording.</li>
+  <li><strong>The port's arithmetic</strong> is tested against the original's numbers for every speed (754 of 754 cases), and eleven deliberately broken versions of the code were all caught.</li>
+</ul>
+
+<h2>Still open</h2>
+<ul>
+  <li>Whether the speed should move from a ScummVM setting into the game state and saves, as in the original.</li>
+  <li>How long palette fades should last. The original fades as fast as the processor allows; the port steps them every 10&nbsp;ms. The intro fades take about 0.2&nbsp;s in both.</li>
+  <li>Walking in the port was confirmed by eye, not timed. Speeds other than the two defaults were not seen in a recording.</li>
+</ul>
+<p class="lede" style="font-size:.9rem">Details and evidence: <code>re/contracts/pacing.md</code>, Steps 86–89 of the process guide, rows P007 and D11 of <code>re/PORT_WORKLIST.md</code>.</p>
+</main>

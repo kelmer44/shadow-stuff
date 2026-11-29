@@ -3,7 +3,7 @@
 floppy version, against the REAL floppy keyboard interrupt (1e23:01ce) and the REAL floppy player controller (13f2:1e9c), both run in Unicorn through
 tools/floppy_rig.py. Key events go through the real interrupt (scan codes on port 0x60, as the hardware sends them), then the controller runs on that state.
 Tokens (d = press, u = release): U D L R arrows (scans 48 50 4B 4D), H P E N = Home, PgUp, End, PgDn (47 49 4F 51), S space (39), I Ins (52), X Del (53),
-a b other keys (1E 30), T Enter (1C), and the keypad forms 8 2 4 6 7 9 1 3 (the same scan codes as U D L R H P E N).
+a b other keys (1E 30), T Enter (1C), g k m w = the second arrow set (grave 29 = up, backslash 2B = left, keypad minus 4A = down, keypad plus 4E = right; Step 81), and the keypad forms 8 2 4 6 7 9 1 3 (the same scan codes as U D L R H P E N).
 Observed: arrow = DS:4BF6 & 0xF (steering bits), walk = DS:4BD4 (walk direction), click = DS:4996 (script variable 32).
 The key dispatcher's copy of the last key (DS:41C8 -> DS:4BF8) is made here by hand, as the main loop does before each tick.
 Lock mask DS:23EC = engine _blockedInput, choice menu DS:3316 = Dialog::_isRunning. The mouse fields are copied through (the floppy has no mouse).
@@ -16,8 +16,9 @@ from portlib import CaseWriter
 from floppy_rig import FloppyRig
 
 SCAN = {'U': 0x48, 'D': 0x50, 'L': 0x4B, 'R': 0x4D, 'H': 0x47, 'P': 0x49, 'E': 0x4F, 'N': 0x51, 'S': 0x39, 'I': 0x52, 'X': 0x53, 'a': 0x1E, 'b': 0x30, 'T': 0x1C,
-        '8': 0x48, '2': 0x50, '4': 0x4B, '6': 0x4D, '7': 0x47, '9': 0x49, '1': 0x4F, '3': 0x51}
-KEYS = 'UDLRHPENSIXab8246 7913T'.replace(' ', '')
+        '8': 0x48, '2': 0x50, '4': 0x4B, '6': 0x4D, '7': 0x47, '9': 0x49, '1': 0x4F, '3': 0x51,
+        'g': 0x29, 'k': 0x2B, 'm': 0x4A, 'w': 0x4E}
+KEYS = 'UDLRHPENSIXab8246 7913Tgkmw'.replace(' ', '')
 
 
 def make_events(rnd):

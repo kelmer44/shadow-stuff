@@ -1,4 +1,4 @@
-== H2 kind=playerin: engine input layer vs original player controller
+== H2 kind=playerin: engine input layer vs real CD player controller (3,000 states; re-run in Step 81 with the floppy input change applied)
   cases 3,000: identical 3,000, different 0
   playerin     keys  identical  965/ 965
   playerin     locked identical  719/ 719

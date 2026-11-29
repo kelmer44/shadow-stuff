@@ -1,0 +1,3 @@
+== H2 kind=options: the floppy options screen's key rules (GuiOptionsMenu::applyFloppyKeys, textSpeedOfPosition) vs the real floppy options routine 108b:113f (800 scripted visits)
+  cases 800: identical 800, different 0
+  options      frames identical  800/ 800

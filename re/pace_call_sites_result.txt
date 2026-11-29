@@ -1,0 +1,4 @@
+far  call at 1b34:0251
+far  call at 1b34:124d
+far  call at 1b34:12c5
+near call at 168f:1431

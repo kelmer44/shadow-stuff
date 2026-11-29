@@ -1,0 +1,4 @@
+== hit test: engine vs real 1f95:000f
+  cases 26,417: identical 26,417, different 0
+  hit          random identical 25669/25669
+  hit          real  identical  748/ 748

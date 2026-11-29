@@ -1,0 +1,45 @@
+== H2 mutant options_stored
+  cases 800: identical 275, different 525  (stored N, expected N: 525)
+    different: o1  stored 2, expected 0
+    different: o3  stored 0, expected 2
+    different: o4  stored 0, expected 2
+    different: o5  stored 0, expected 2
+    different: o6  stored 2, expected 0
+  options      frames identical  275/ 800
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== H2 mutant options_wrap
+  cases 800: identical 571, different 229  (row N, expected N: 46, row N, expected N; music N, expected N: 26, row N, expected N; music N, expected N; drive N, expected N: 14, row N, expected N; music N, expected N; lang N, expected N: 11, row N, expected N; speed N, expected N; drive N, expected N: 9, row N, expected N; music N, expected N; sample N, expected N: 8, row N, expected N; music N, expected N; sample N, expected N; drive N, expected N: 7, row N, expected N; music N, expected N; sample N, expected N; stored N, expected N; speed N, expected N; drive N, expected N: 6, row N, expected N; music N, expected N; sample N, expected N; speed N, expected N; drive N, expected N: 6, row N, expected N; music N, expected N; drive N, expected N; lang N, expected N: 6, row N, expected N; drive N, expected N: 5, row N, expected N; music N, expected N; sample N, expected N; drive N, expected N; lang N, expected N: 5, row N, expected N; music N, expected N; speed N, expected N; drive N, expected N; lang N, expected N: 5, row N, expected N; sample N, expected N: 5, row N, expected N; music N, expected N; stored N, expected N; speed N, expected N; drive N, expected N: 5, row N, expected N; sample N, expected N; lang N, expected N: 4, row N, expected N; sample N, expected N; stored N, expected N; drive N, expected N: 4, row N, expected N; music N, expected N; sample N, expected N; speed N, expected N; drive N, expected N; lang N, expected N: 4, row N, expected N; sample N, expected N; stored N, expected N; speed N, expected N; drive N, expected N: 3, row N, expected N; music N, expected N; sample N, expected N; stored N, expected N; drive N, expected N: 3, row N, expected N; music N, expected N; sample N, expected N; stored N, expected N; speed N, expected N; drive N, expected N; lang N, expected N: 2, row N, expected N; music N, expected N; stored N, expected N; speed N, expected N; drive N, expected N; lang N, expected N: 2, row N, expected N; music N, expected N; speed N, expected N; drive N, expected N: 2, row N, expected N; sample N, expected N; speed N, expected N; drive N, expected N: 2, row N, expected N; music N, expected N; speed N, expected N: 2, row N, expected N; sample N, expected N; drive N, expected N; lang N, expected N: 2, row N, expected N; music N, expected N; sample N, expected N; stored N, expected N; speed N, expected N; lang N, expected N: 2, row N, expected N; sample N, expected N; stored N, expected N; lang N, expected N: 2, row N, expected N; sample N, expected N; speed N, expected N: 2, row N, expected N; stored N, expected N; speed N, expected N; drive N, expected N: 2, row N, expected N; speed N, expected N; drive N, expected N; lang N, expected N: 2, row N, expected N; music N, expected N; stored N, expected N; speed N, expected N: 2, row N, expected N; sample N, expected N; speed N, expected N; lang N, expected N: 1, row N, expected N; music N, expected N; stored N, expected N; lang N, expected N: 1, row N, expected N; music N, expected N; sample N, expected N; stored N, expected N: 1, row N, expected N; stored N, expected N; drive N, expected N; lang N, expected N: 1, music N, expected N; sample N, expected N; speed N, expected N; lang N, expected N: 1, row N, expected N; music N, expected N; stored N, expected N; drive N, expected N; lang N, expected N: 1, sample N, expected N; drive N, expected N: 1, row N, expected N; stored N, expected N; speed N, expected N: 1, row N, expected N; music N, expected N; sample N, expected N; stored N, expected N; drive N, expected N; lang N, expected N: 1, music N, expected N; sample N, expected N; stored N, expected N: 1, row N, expected N; music N, expected N; stored N, expected N: 1, row N, expected N; music N, expected N; stored N, expected N; speed N, expected N; lang N, expected N: 1, row N, expected N; drive N, expected N; lang N, expected N: 1, row N, expected N; music N, expected N; sample N, expected N; stored N, expected N; lang N, expected N: 1, row N, expected N; sample N, expected N; stored N, expected N; speed N, expected N: 1, row N, expected N; stored N, expected N; lang N, expected N: 1, row N, expected N; speed N, expected N: 1, music N, expected N; sample N, expected N; stored N, expected N; speed N, expected N; drive N, expected N: 1, row N, expected N; sample N, expected N; stored N, expected N; speed N, expected N; drive N, expected N; lang N, expected N: 1, sample N, expected N; drive N, expected N; lang N, expected N: 1, row N, expected N; music N, expected N; sample N, expected N; lang N, expected N: 1, row N, expected N; sample N, expected N; stored N, expected N: 1, row N, expected N; music N, expected N; speed N, expected N; lang N, expected N: 1)
+    different: o3  row 4, expected 5; speed 4, expected 5; drive 19, expected 18
+    different: o26  row 4, expected 5; music 9, expected 10; drive 16, expected 15
+    different: o27  row 2, expected 4; music 5, expected 6; sample 4, expected 6; stored 1, expected 2; speed 12, expected 11; drive 23, expected 24; lang 4, expected 2
+    different: o30  row 4, expected 1; drive 2, expected 3
+    different: o32  row 5, expected 1
+  options      frames identical  571/ 800
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== H2 mutant options_lang
+  cases 800: identical 695, different 105  (lang N, expected N: 105)
+    different: o6  lang 2, expected 4
+    different: o20  lang 3, expected 4
+    different: o23  lang 2, expected 4
+    different: o30  lang 4, expected 2
+    different: o31  lang 3, expected 2
+  options      frames identical  695/ 800
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== H2 mutant options_drive
+  cases 800: identical 790, different 10  (drive N, expected N: 10)
+    different: o15  drive 22, expected 23
+    different: o67  drive 24, expected 25
+    different: o84  drive 24, expected 25
+    different: o110  drive 24, expected 25
+    different: o209  drive 24, expected 25
+  options      frames identical  790/ 800
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== H2 mutant options_speed
+  cases 800: identical 777, different 23  (speed N, expected N: 23)
+    different: o12  speed 13, expected 14
+    different: o23  speed 11, expected 12
+    different: o42  speed 14, expected 15
+    different: o61  speed 13, expected 14
+    different: o148  speed 14, expected 15
+  options      frames identical  777/ 800
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)

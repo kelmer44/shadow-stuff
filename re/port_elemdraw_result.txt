@@ -1,0 +1,6 @@
+== elemdraw: engine vs real 207c:0483
+  cases 7,848: identical 7,848, different 0
+  elemdraw     plain_fl0x0 identical 2596/2596
+  elemdraw     plain_fl0x2000 identical 2545/2545
+  elemdraw     plain_fl0x8000 identical 1372/1372
+  elemdraw     plain_fl0xa000 identical 1335/1335

@@ -116,23 +116,28 @@ done
 set +e
 
 if [[ -f ${SCUMMVM_SHADOW:-/Users/gabriel/Desktop/source/scummvm-shadow}/engines/comet/pacing.h ]]; then
-# ---- pacing arithmetic (kind=pace): engine pacing.h vs the original wait routine 168f:0000 in Unicorn (game tick) and an independent 70 Hz retrace clock
+# ---- pacing arithmetic (kind=pace): engine pacing.h vs the original pacing routines run in Unicorn (CD 168f:0000, floppy regulator), a 70.086 Hz retrace clock and the music tick
 [[ -e build/cases/pace.cases ]] || $RE/.venv/bin/python gen/gen_pace.py
 ./build/port_h1 build/cases/pace.cases build/results/pace.res
 set +e
 python3 -I gen/compare.py pace build/results/pace.res \
-  "port H1 pace: engine pacing.h (header only, unchanged): timer interrupts and milliseconds per game tick for speed 0..40 against the ORIGINAL wait routine 168f:0000 run in Unicorn, the next retrace of a 70 Hz clock (decision D1) against an independent step-by-step definition, and the output samples used by song ticks at mixer rates 8,000..96,000 Hz against exact integer arithmetic with the game's PIT divisor" \
+  "port H1 pace: engine pacing.h (header only, unchanged): milliseconds of one pacing wait and of one game tick for both versions and speeds -3..40 against the ORIGINAL routines run in Unicorn (CD wait 168f:0000, passed twice per CD tick as counted in Step 87; floppy regulator 13f2:1fa3 in a closed loop), the default speeds, the next retrace of a 70.086 Hz clock against a step-by-step definition, and the output samples used by song ticks at mixer rates 8,000..96,000 Hz against exact integer arithmetic with the game's PIT divisor" \
   --out $RE/port_pace_result.txt
 set -e
 : > $RE/port_pace_mutation_result.txt
 typeset -A PC
-PC[pace_speed]="mutant pace_speed: tick length uses gameSpeed + 7"
-PC[pace_round]="mutant pace_round: tick milliseconds cut off instead of rounded"
+PC[pace_speed]="mutant pace_speed: the CD wait uses speed + 7"
+PC[pace_round]="mutant pace_round: timer milliseconds cut off instead of rounded"
+PC[pace_floppy_round]="mutant pace_floppy_round: retrace milliseconds cut off instead of rounded"
+PC[pace_floppy_row]="mutant pace_floppy_row: floppy row 12 settles to 5 retraces"
+PC[pace_default]="mutant pace_default: the CD starts at speed 0"
+PC[pace_cd_once]="mutant pace_cd_once: the CD tick passes the wait once"
+PC[pace_clamp]="mutant pace_clamp: speed 0 treated as 1"
 PC[pace_retrace]="mutant pace_retrace: next retrace rounded down"
 PC[pace_retrace_rate]="mutant pace_retrace_rate: retrace clock at 60 Hz"
 PC[pace_music_nocarry]="mutant pace_music_nocarry: left-over sample part dropped between song ticks"
 PC[pace_music_fixed]="mutant pace_music_fixed: fixed 375 samples per song tick (the engine before the fix)"
-for m in pace_speed pace_round pace_retrace pace_retrace_rate pace_music_nocarry pace_music_fixed; do
+for m in ${(k)PC}; do
   ./build/port_h1_mut_$m build/cases/pace.cases build/results/pace_mut_$m.res
   python3 -I gen/compare.py pace build/results/pace_mut_$m.res "$PC[$m]" --expect-fail --baseline build/results/pace.res \
     | tee -a $RE/port_pace_mutation_result.txt

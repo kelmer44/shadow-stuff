@@ -46,6 +46,7 @@ echo "built $B/port_h1"
 if [[ ${1:-} == mutants ]]; then
   for m in $HERE/mutants/[a-z]*.py; do
     name=${m:t:r}                                  # e.g. implode_order
+    [[ $# -lt 2 || " ${@:2} " == *" $name "* ]] || continue     # ./build.sh mutants name1 name2: only those
     rc=0
     python3 -I $m $SV/engines/comet $B/mut/$name || rc=$?   # writes the patched copy of the engine file(s) into build/mut/<name>/
     if [[ $rc == 3 ]]; then rm -f $B/port_h1_mut_$name; echo "skipped mutant $name (see above)"; continue; fi   # status 3 = needs an engine patch that is not applied

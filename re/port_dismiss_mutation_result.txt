@@ -1,12 +1,40 @@
-== H2 mutant dismiss_four: the debounce is four ticks instead of three
+== H2 mutant dismiss_four
   cases 2,000: identical 1,813, different 187  (dur N, expected N: 187)
+    different: d7  dur 96, expected 1
+    different: d19  dur 96, expected 1
+    different: d37  dur 96, expected 1
+    different: d60  dur 46, expected 1
+    different: d69  dur 29, expected 1
+  dismiss      cut   identical  339/ 526
+  dismiss      kept  identical 1474/1474
   mutation verdict: FAILED as it must (the harness notices the wrong variant)
-== H2 mutant dismiss_le: the debounce uses <= (the engine before the F027 fix)
+== H2 mutant dismiss_le
   cases 2,000: identical 1,808, different 192  (dur N, expected N: 192)
+    different: d18  dur 1, expected 97
+    different: d24  dur 1, expected 147
+    different: d40  dur 1, expected 147
+    different: d52  dur 1, expected 2
+    different: d62  dur 1, expected 147
+  dismiss      cut   identical  526/ 526
+  dismiss      kept  identical 1282/1474
   mutation verdict: FAILED as it must (the harness notices the wrong variant)
-== H2 mutant dismiss_nodebounce: Enter cuts the text at once, with no debounce
+== H2 mutant dismiss_nodebounce
   cases 2,000: identical 1,182, different 818  (dur N, expected N: 818)
+    different: d1  dur 1, expected 148
+    different: d5  dur 1, expected 150
+    different: d12  dur 1, expected 281
+    different: d16  dur 1, expected 185
+    different: d18  dur 1, expected 97
+  dismiss      cut   identical  526/ 526
+  dismiss      kept  identical  656/1474
   mutation verdict: FAILED as it must (the harness notices the wrong variant)
-== H2 mutant dismiss_nomenu: Enter does not close a choice menu
+== H2 mutant dismiss_nomenu
   cases 2,000: identical 1,344, different 656  (menu N, expected N: 656)
+    different: d0  menu 1, expected 0
+    different: d2  menu 1, expected 0
+    different: d3  menu 1, expected 0
+    different: d4  menu 1, expected 0
+    different: d21  menu 1, expected 0
+  dismiss      cut   identical  348/ 526
+  dismiss      kept  identical  996/1474
   mutation verdict: FAILED as it must (the harness notices the wrong variant)

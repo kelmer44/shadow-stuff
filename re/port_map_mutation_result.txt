@@ -1,0 +1,42 @@
+== H2 mutant map_vars
+  cases 600: identical 548, different 52  (module N, expected N; scene N, expected N: 28, module N, expected N: 24)
+    different: m9  module 0, expected 6
+    different: m12  module 0, expected 6
+    different: m29  module 0, expected 6
+    different: m54  module 0, expected 6
+    different: m60  module 0, expected 6
+  map          frames identical  548/ 600
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== H2 mutant map_limit
+  cases 600: identical 523, different 77  (x N, expected N: 70, x N, expected N; y N, expected N; module N, expected N; scene N, expected N: 5, y N, expected N: 2)
+    different: m6  x 256, expected 272; y 126, expected 118; module 0, expected 30583; scene 0, expected 30583
+    different: m16  x 264, expected 272
+    different: m24  x 240, expected 248
+    different: m35  x 256, expected 264
+    different: m41  x 262, expected 270
+  map          frames identical  523/ 600
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== H2 mutant map_strict
+  cases 600: identical 500, different 100  (x N, expected N; y N, expected N; module N, expected N; scene N, expected N: 47, x N, expected N; y N, expected N; scene N, expected N: 12, x N, expected N; y N, expected N: 10, x N, expected N; module N, expected N; scene N, expected N: 8, module N, expected N; scene N, expected N: 5, y N, expected N; module N, expected N; scene N, expected N: 5, x N, expected N; scene N, expected N: 4, y N, expected N: 4, x N, expected N: 3, y N, expected N; scene N, expected N: 2)
+    different: m3  x 138, expected 114; y 108, expected 84; scene 11, expected 17
+    different: m6  x 264, expected 272; y 134, expected 118; module 0, expected 30583; scene 0, expected 30583
+    different: m8  x 176, expected 216; y 98, expected 82; module 0, expected 30583; scene 42, expected 30583
+    different: m31  x 144, expected 136; y 144, expected 152; module 0, expected 30583; scene 96, expected 30583
+    different: m32  x 120, expected 144; module 0, expected 30583; scene 17, expected 30583
+  map          frames identical  500/ 600
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== H2 mutant map_start
+  cases 600: identical 482, different 118  (x N, expected N; y N, expected N: 53, x N, expected N; y N, expected N; module N, expected N; scene N, expected N: 23, y N, expected N: 18, x N, expected N; y N, expected N; scene N, expected N: 16, x N, expected N: 6, y N, expected N; module N, expected N; scene N, expected N: 1, x N, expected N; module N, expected N; scene N, expected N: 1)
+    different: m17  x 221, expected 248; y 120, expected 151
+    different: m21  x 176, expected 224; y 86, expected 100; module 0, expected 30583; scene 76, expected 30583
+    different: m23  y 105, expected 88
+    different: m25  x 172, expected 205; y 84, expected 106; scene 46, expected 50
+    different: m28  x 180, expected 184; y 82, expected 94; module 30583, expected 0; scene 30583, expected 16
+  map          frames identical  482/ 600
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== H2 mutant map_special
+  cases 600: identical 598, different 2  (scene N, expected N: 2)
+    different: m44  scene 36, expected 41
+    different: m121  scene 36, expected 71
+  map          frames identical  598/ 600
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)

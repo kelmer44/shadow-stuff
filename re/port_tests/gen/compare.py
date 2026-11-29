@@ -82,10 +82,10 @@ def judge_pace(case, res, blob):
         return False, 'no result'
     if res['status'] != 'ok':
         return False, res['status'] + (': ' + res['msg'] if 'msg' in res else '')
-    if case['sub'] == 'tick':
-        if int(res['q']) != int(case['exp_q']): return False, 'q %s, expected %s' % (res['q'], case['exp_q'])
-        if int(res['ms']) != int(case['exp_ms']): return False, 'ms %s, expected %s' % (res['ms'], case['exp_ms'])
-        return True, ''
+    if case['sub'] in ('wait', 'tick'):
+        return (True, '') if int(res['ms']) == int(case['exp_ms']) else (False, 'ms %s, expected %s' % (res['ms'], case['exp_ms']))
+    if case['sub'] == 'default':
+        return (True, '') if int(res['speed']) == int(case['exp_speed']) else (False, 'speed %s, expected %s' % (res['speed'], case['exp_speed']))
     if case['sub'] == 'music':
         if int(res['samples']) != int(case['exp_samples']): return False, 'samples %s, expected %s' % (res['samples'], case['exp_samples'])
         if int(res['carry']) != int(case['exp_carry']): return False, 'carry %s, expected %s' % (res['carry'], case['exp_carry'])
@@ -173,7 +173,124 @@ def judge_puzzle(case, res, blob):
     return (False, '; '.join(why)) if why else (True, '')
 
 
-JUDGES = {'puzzle': judge_puzzle, 'popup': judge_popup, 'quitkey': judge_quitkey, 'dismiss': judge_dismiss, 'portrait': judge_portrait, 'playerin': judge_playerin, 'scriptop': judge_scriptop, 'text3': judge_text3, 'pace': judge_pace, 'rle': judge_rle, 'implode': judge_implode, 'draw': judge_draw, 'pak': judge_pak, 'font': judge_font}
+def judge_protection(case, res, blob):
+    if res is None:
+        return False, 'no result'
+    if res['status'] != 'ok':
+        return False, res['status'] + (': ' + res['msg'] if 'msg' in res else '')
+    why = [f"{k} {res[k]}, expected {case['exp_' + k]}" for k in ('ret', 'grids') if str(res[k]) != str(case['exp_' + k])]
+    return (False, '; '.join(why)) if why else (True, '')
+
+
+def judge_music(case, res, blob):
+    if res is None:
+        return False, 'no result'
+    if res['status'] != 'ok':
+        return False, res['status'] + (': ' + res['msg'] if 'msg' in res else '')
+    got, exp = res['writes'].split(';') if res['writes'] else [], case['exp_writes'].split(';') if case['exp_writes'] else []
+    if got == exp:
+        return True, ''
+    n = next((k for k, (a, b) in enumerate(zip(got, exp)) if a != b), min(len(got), len(exp)))
+    return False, 'first difference at entry %d of %d/%d: engine %s, driver %s' % (n, len(got), len(exp), got[n] if n < len(got) else '-', exp[n] if n < len(exp) else '-')
+
+
+def judge_quitcd(case, res, blob):
+    if res is None:
+        return False, 'no result'
+    if res['status'] != 'ok':
+        return False, res['status'] + (': ' + res['msg'] if 'msg' in res else '')
+    why = [f"{k} {res[k]}, expected {case['exp_' + k]}" for k in ('seq', 'end') if str(res[k]) != str(case['exp_' + k])]
+    return (False, '; '.join(why)) if why else (True, '')
+
+
+def judge_palette(case, res, blob):
+    if res is None:
+        return False, 'no result'
+    if res['status'] != 'ok':
+        return False, res['status'] + (': ' + res['msg'] if 'msg' in res else '')
+    if res['out'] == case['exp']:
+        return True, ''
+    n = next(i for i in range(0, 768 * 2, 2) if res['out'][i:i + 2] != case['exp'][i:i + 2]) // 2
+    return False, 'first difference at byte %d (colour %d, channel %d): engine %s, original %s (level %s)' % (n, n // 3, n % 3, res['out'][2 * n:2 * n + 2], case['exp'][2 * n:2 * n + 2], case['level'])
+
+
+def judge_hit(case, res, blob):
+    if res is None:
+        return False, 'no result'
+    if res['status'] != 'ok':
+        return False, res['status'] + (': ' + res['msg'] if 'msg' in res else '')
+    return (True, '') if int(res['hit']) == int(case['exp']) else (False, 'engine id %s, original %s at (%s, %s)' % (res['hit'], case['exp'], case['x'], case['y']))
+
+
+def judge_screenfx(case, res, blob):
+    if res is None:
+        return False, 'no result'
+    if res['status'] != 'ok':
+        return False, res['status'] + (': ' + res['msg'] if 'msg' in res else '')
+    if res['out'] == case['exp']:
+        return True, ''
+    if case['sub'] == 'dissolve':
+        g, e = res['out'].split(','), case['exp'].split(',')
+        return False, 'phases differing: %s' % [i for i in range(7) if g[i] != e[i]]
+    return False, 'display differs for the centre (%s, %s)' % (case['x'], case['y'])
+
+
+def judge_elemdraw(case, res, blob):
+    if res is None:
+        return False, 'no result'
+    if res['status'] != 'ok':
+        return False, res['status'] + (': ' + res['msg'] if 'msg' in res else '')
+    return (True, '') if res['out'] == case['exp'] else (False, 'screen differs: %s element %s flips %s at (%s, %s) clip %s' % (case['sprite'].split('/')[-1], case['element'], case['flips'], case['x'], case['y'], case['clip']))
+
+
+def judge_morph(case, res, blob):
+    if res is None:
+        return False, 'no result'
+    if res['status'] != 'ok':
+        return False, res['status'] + (': ' + res['msg'] if 'msg' in res else '')
+    why = []
+    if res['out'] != case['exp']: why.append('screen differs')
+    if int(res['ret']) != int(case['exp_ret']): why.append('returned step %s, original %s' % (res['ret'], case['exp_ret']))
+    return (False, '; '.join(why) + ' (%s, record %s, counter %s)' % (case['group'], case['record'], case['counter'])) if why else (True, '')
+
+
+def judge_text(case, res, blob):
+    if res is None:
+        return False, 'no result'
+    if res['status'] != 'ok':
+        return False, res['status'] + (': ' + res['msg'] if 'msg' in res else '')
+    why = [f"{k} {res[k]}, expected {case['exp_' + k]}" for k in ('fnv', 'count') if str(res[k]) != str(case['exp_' + k])]
+    return (False, '; '.join(why)) if why else (True, '')
+
+
+def judge_textdur(case, res, blob):
+    if res is None:
+        return False, 'no result'
+    if res['status'] != 'ok':
+        return False, res['status'] + (': ' + res['msg'] if 'msg' in res else '')
+    return (True, '') if int(res['dur']) == int(case['exp_dur']) else (False, 'engine %s, original %s' % (res['dur'], case['exp_dur']))
+
+
+def judge_map(case, res, blob):
+    if res is None:
+        return False, 'no result'
+    if res['status'] != 'ok':
+        return False, res['status'] + (': ' + res['msg'] if 'msg' in res else '')
+    why = [f"{k} {res[k]}, expected {case['exp_' + k]}" for k in ('x', 'y', 'module', 'scene') if str(res[k]) != str(case['exp_' + k])]
+    return (False, '; '.join(why)) if why else (True, '')
+
+
+def judge_options(case, res, blob):
+    if res is None:
+        return False, 'no result'
+    if res['status'] != 'ok':
+        return False, res['status'] + (': ' + res['msg'] if 'msg' in res else '')
+    keys = ('row', 'music', 'sample', 'stored', 'speed', 'drive', 'lang')
+    why = [f"{k} {res[k]}, expected {case['exp_' + k]}" for k in keys if str(res[k]) != str(case['exp_' + k])]
+    return (False, '; '.join(why)) if why else (True, '')
+
+
+JUDGES = {'options': judge_options, 'map': judge_map, 'textdur': judge_textdur, 'text': judge_text, 'puzzle': judge_puzzle, 'protection': judge_protection, 'music': judge_music, 'quitcd': judge_quitcd, 'palette': judge_palette, 'hit': judge_hit, 'screenfx': judge_screenfx, 'elemdraw': judge_elemdraw, 'morph': judge_morph, 'popup': judge_popup, 'quitkey': judge_quitkey, 'dismiss': judge_dismiss, 'portrait': judge_portrait, 'playerin': judge_playerin, 'scriptop': judge_scriptop, 'text3': judge_text3, 'pace': judge_pace, 'rle': judge_rle, 'implode': judge_implode, 'draw': judge_draw, 'pak': judge_pak, 'font': judge_font}
 
 
 def main():
@@ -199,7 +316,7 @@ def main():
             blobs[bp] = Path(bp).read_bytes()
         res = results.get(c['id'])
         ok, why = JUDGES[c['kind']](c, res, blobs.get(bp))
-        if c['kind'] in ('draw', 'pak', 'font', 'rle', 'pace', 'text3', 'scriptop', 'playerin', 'portrait', 'dismiss', 'quitkey', 'popup', 'puzzle'):
+        if c['kind'] in ('draw', 'pak', 'font', 'rle', 'pace', 'text3', 'scriptop', 'playerin', 'portrait', 'dismiss', 'quitkey', 'popup', 'puzzle', 'protection', 'music', 'quitcd', 'palette', 'hit', 'screenfx', 'elemdraw', 'morph', 'text', 'textdur', 'map', 'options'):
             g = groups.setdefault((c.get('prim', c['kind']), c.get('group', c.get('sub'))), [0, 0, 0])
             g[0 if ok else 1] += 1
             if res and res['status'] != 'ok': g[2] += 1

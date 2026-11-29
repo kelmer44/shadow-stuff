@@ -1,0 +1,26 @@
+== port H1 draw against the engine before the P093 fix (polygons flattened by clipping were still filled)
+  cases 4,322: identical 4,134, different 188  (crash: 128, pixels differ: 60)
+    different: poly_small:small:96  pixels differ (67 of 0 expected, 67 drawn)
+    different: poly_small:small:116  pixels differ (77 of 0 expected, 77 drawn)
+    different: poly_small:small:128  pixels differ (2 of 0 expected, 2 drawn)
+    different: poly_small:small:179  pixels differ (1 of 0 expected, 1 drawn)
+    different: poly_small:small:218  pixels differ (77 of 0 expected, 77 drawn)
+  fillrect     edge  identical  145/ 145
+  fillrect     full  identical  100/ 100
+  fillrect     win   identical  200/ 200
+  hline        edge  identical  145/ 145
+  hline        full  identical  100/ 100
+  hline        win   identical  200/ 200
+  line         full  identical  100/ 100
+  line         win   identical  200/ 200
+  outline      full  identical  100/ 100
+  outline      win   identical  200/ 200
+  plot         edge  identical  290/ 290
+  plot         full  identical  100/ 100
+  plot         win   identical  200/ 200
+  poly_any     full  identical   97/  97
+  poly_any     small identical 1445/1500
+  poly_any     win   identical  195/ 195
+  poly_big     big   identical   17/ 150  (engine crashed or failed in 128)
+  poly_convex  full  identical  100/ 100
+  poly_convex  win   identical  200/ 200

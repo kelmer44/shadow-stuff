@@ -1,0 +1,9 @@
+== morph: engine vs real 1b34:0d75
+  cases 223: identical 223, different 0
+  morph        BLACK.VA2 identical   60/  60
+  morph        DAGUE.VA2 identical   31/  31
+  morph        DOORLAB2.V identical   10/  10
+  morph        FALL00.VA2 identical    4/   4
+  morph        PREHISTO.V identical   20/  20
+  morph        SEAGULLS.V identical   38/  38
+  morph        V11.VA2 identical   60/  60

@@ -1,24 +1,90 @@
-== H2 mutant playerin_f_arrowclause: the floppy click flag counts any unblocked arrow state (the engine before F011)
-  cases 3,000: identical 982, different 2,018  (click N, expected N: 2018)
+== H2 mutant playerin_f_alt
+  cases 3,000: identical 2,850, different 150  (arrow N, expected N; walk N, expected N: 71, arrow N, expected N: 66, click N, expected N: 9, arrow N, expected N; click N, expected N: 3, arrow N, expected N; walk N, expected N; click N, expected N: 1)
+    different: f7  arrow 0, expected 1; walk 0, expected 1
+    different: f16  arrow 14, expected 15
+    different: f21  click 0, expected 1
+    different: f22  arrow 14, expected 15
+    different: f52  arrow 4, expected 5
+  playerin     keys  identical 2186/2293
+  playerin     locked identical  664/ 707
   mutation verdict: FAILED as it must (the harness notices the wrong variant)
-== H2 mutant playerin_f_arrowlast: an arrow press replaces the last key (Enter is forgotten)
-  cases 3,000: identical 2,884, different 116  (click N, expected N: 116)
+== H2 mutant playerin_f_arrowclause
+  cases 3,000: identical 927, different 2,073  (click N, expected N: 2073)
+    different: f0  click 1, expected 0
+    different: f1  click 1, expected 0
+    different: f2  click 1, expected 0
+    different: f3  click 1, expected 0
+    different: f5  click 1, expected 0
+  playerin     keys  identical  390/2293
+  playerin     locked identical  537/ 707
   mutation verdict: FAILED as it must (the harness notices the wrong variant)
-== H2 mutant playerin_f_lock: the space bit ignores the input lock
-  cases 3,000: identical 2,973, different 27  (click N, expected N: 27)
+== H2 mutant playerin_f_arrowlast
+  cases 3,000: identical 2,889, different 111  (click N, expected N: 111)
+    different: f21  click 0, expected 1
+    different: f86  click 0, expected 1
+    different: f137  click 0, expected 1
+    different: f190  click 0, expected 1
+    different: f243  click 0, expected 1
+  playerin     keys  identical 2217/2293
+  playerin     locked identical  672/ 707
   mutation verdict: FAILED as it must (the harness notices the wrong variant)
-== H2 mutant playerin_f_menu: the space bit counts while a choice menu is up
+== H2 mutant playerin_f_lock
+  cases 3,000: identical 2,976, different 24  (click N, expected N: 24)
+    different: f295  click 1, expected 0
+    different: f364  click 1, expected 0
+    different: f369  click 1, expected 0
+    different: f371  click 1, expected 0
+    different: f408  click 1, expected 0
+  playerin     keys  identical 2293/2293
+  playerin     locked identical  683/ 707
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== H2 mutant playerin_f_menu
   cases 3,000: identical 2,989, different 11  (click N, expected N: 11)
+    different: f45  click 1, expected 0
+    different: f678  click 1, expected 0
+    different: f809  click 1, expected 0
+    different: f998  click 1, expected 0
+    different: f1292  click 1, expected 0
+  playerin     keys  identical 2293/2293
+  playerin     locked identical  696/ 707
   mutation verdict: FAILED as it must (the harness notices the wrong variant)
-== H2 mutant playerin_f_nodiag: Home is only 'up', not up + left
-  cases 3,000: identical 2,679, different 321  (arrow N, expected N; walk N, expected N: 169, arrow N, expected N: 151, arrow N, expected N; walk N, expected N; click N, expected N: 1)
+== H2 mutant playerin_f_nodiag
+  cases 3,000: identical 2,724, different 276  (arrow N, expected N; walk N, expected N: 156, arrow N, expected N: 120)
+    different: f6  arrow 1, expected 5; walk 1, expected 4
+    different: f8  arrow 9, expected 13; walk 2, expected 0
+    different: f10  arrow 1, expected 5; walk 1, expected 4
+    different: f27  arrow 9, expected 13; walk 2, expected 0
+    different: f32  arrow 11, expected 15
+  playerin     keys  identical 2060/2293
+  playerin     locked identical  664/ 707
   mutation verdict: FAILED as it must (the harness notices the wrong variant)
-== H2 mutant playerin_f_nokp: keypad 8 is not 'up'
-  cases 3,000: identical 2,842, different 158  (arrow N, expected N; walk N, expected N: 88, arrow N, expected N: 59, click N, expected N: 8, arrow N, expected N; click N, expected N: 3)
+== H2 mutant playerin_f_nokp
+  cases 3,000: identical 2,859, different 141  (arrow N, expected N; walk N, expected N: 76, arrow N, expected N: 55, click N, expected N: 5, arrow N, expected N; walk N, expected N; click N, expected N: 3, arrow N, expected N; click N, expected N: 2)
+    different: f3  arrow 7, expected 6; walk 0, expected 4
+    different: f78  arrow 8, expected 9; walk 2, expected 0
+    different: f101  arrow 4, expected 5
+    different: f120  arrow 0, expected 1
+    different: f135  arrow 0, expected 1
+  playerin     keys  identical 2189/2293
+  playerin     locked identical  670/ 707
   mutation verdict: FAILED as it must (the harness notices the wrong variant)
-== H2 mutant playerin_f_nospace: the space bar never sets the action bit
-  cases 3,000: identical 2,705, different 295  (click N, expected N: 295)
+== H2 mutant playerin_f_nospace
+  cases 3,000: identical 2,765, different 235  (click N, expected N: 235)
+    different: f4  click 0, expected 1
+    different: f6  click 0, expected 1
+    different: f11  click 0, expected 1
+    different: f12  click 0, expected 1
+    different: f16  click 0, expected 1
+  playerin     keys  identical 2077/2293
+  playerin     locked identical  688/ 707
   mutation verdict: FAILED as it must (the harness notices the wrong variant)
-== H2 mutant playerin_f_release: releasing one direction key clears all of them
-  cases 3,000: identical 2,699, different 301  (arrow N, expected N; walk N, expected N: 181, arrow N, expected N: 115, arrow N, expected N; walk N, expected N; click N, expected N: 3, arrow N, expected N; click N, expected N: 2)
+== H2 mutant playerin_f_release
+  cases 3,000: identical 2,736, different 264  (arrow N, expected N; walk N, expected N: 143, arrow N, expected N: 118, arrow N, expected N; walk N, expected N; click N, expected N: 2, arrow N, expected N; click N, expected N: 1)
+    different: f4  arrow 0, expected 10; walk 0, expected 2
+    different: f22  arrow 14, expected 15
+    different: f31  arrow 0, expected 6; walk 0, expected 4
+    different: f51  arrow 0, expected 4; walk 0, expected 4
+    different: f69  arrow 12, expected 14
+  playerin     keys  identical 2101/2293
+  playerin     locked identical  635/ 707
   mutation verdict: FAILED as it must (the harness notices the wrong variant)

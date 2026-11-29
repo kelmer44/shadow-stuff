@@ -1,0 +1,10 @@
+== palette (before the fix of the red tint)
+  cases 1,344: identical 796, different 548  (first difference at byte N: 548)
+    different: palette:red:6  first difference at byte 0 (colour 0, channel 0): engine fd, original fc (level 1)
+    different: palette:red:7  first difference at byte 0 (colour 0, channel 0): engine f8, original f7 (level 3)
+    different: palette:red:8  first difference at byte 0 (colour 0, channel 0): engine dd, original dc (level 14)
+    different: palette:red:9  first difference at byte 0 (colour 0, channel 0): engine fb, original fa (level 2)
+    different: palette:red:12  first difference at byte 0 (colour 0, channel 0): engine 97, original 96 (level 10)
+  palette      red   identical  394/ 942
+  palette      scale identical  335/ 335
+  palette      vga   identical   67/  67

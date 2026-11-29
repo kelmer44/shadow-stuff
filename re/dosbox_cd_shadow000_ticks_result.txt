@@ -1,0 +1,60 @@
+../dosbox/capture/shadow_000.avi frames 8266 changed frames 1079
+gap histogram (video frames between changes): [(1, 102), (2, 59), (3, 14), (4, 268), (5, 502), (6, 5), (7, 1), (8, 1), (9, 45), (10, 27), (11, 2), (13, 1), (14, 23), (16, 1), (21, 1), (23, 1)]
+   0-  10s  changed frames   74  per second  7.40
+  10-  20s  changed frames  103  per second 10.30
+  20-  30s  changed frames   67  per second  6.70
+  30-  40s  changed frames  124  per second 12.40
+  40-  50s  changed frames   80  per second  8.00
+  50-  60s  changed frames  150  per second 15.00
+  60-  70s  changed frames   55  per second  5.50
+  70-  80s  changed frames   95  per second  9.50
+  80-  90s  changed frames    7  per second  0.70
+  90- 100s  changed frames   66  per second  6.60
+ 100- 110s  changed frames  118  per second 11.80
+ 110- 120s  changed frames  140  per second 14.00
+continuous runs (>=40 changes): 4
+  changes 48 frames 198 mean gap 4.125 ticks/s 16.99 first 30 gaps [5, 5, 4, 5, 5, 4, 5, 5, 4, 5, 5, 4, 5, 5, 4, 5, 4, 1, 4, 1, 3, 2, 2, 2, 2, 2, 2, 4, 5, 5]
+  changes 74 frames 321 mean gap 4.338 ticks/s 16.16 first 30 gaps [1, 5, 1, 3, 2, 2, 2, 2, 2, 2, 4, 5, 4, 5, 5, 5, 4, 5, 5, 4, 5, 5, 4, 5, 5, 4, 5, 5, 4, 5]
+  changes 200 frames 906 mean gap 4.530 ticks/s 15.47 first 30 gaps [1, 6, 1, 1, 2, 2, 2, 2, 2, 2, 2, 5, 4, 5, 5, 4, 5, 5, 4, 5, 5, 4, 5, 5, 4, 5, 5, 4, 5, 5]
+  changes 248 frames 942 mean gap 3.798 ticks/s 18.45 first 30 gaps [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 6, 2, 2, 2, 2, 2, 2, 2, 1, 4, 4, 1, 1, 3, 5]
+
+   0s n=  9 gaps=[(2, 6), (16, 1), (1, 1)] median_changed_px=9142
+   3s n= 20 gaps=[(14, 9), (2, 6), (1, 2), (227, 1)] median_changed_px=1840
+   6s n= 25 gaps=[(14, 10), (5, 9), (4, 4), (6, 1)] median_changed_px=1471
+   9s n= 48 gaps=[(5, 24), (4, 14), (2, 6), (1, 2)] median_changed_px=437
+  12s n= 29 gaps=[(9, 10), (10, 7), (5, 7), (4, 5)] median_changed_px=437
+  15s n= 28 gaps=[(9, 11), (5, 7), (10, 6), (4, 4)] median_changed_px=240
+  18s n= 29 gaps=[(9, 10), (5, 9), (10, 5), (4, 4)] median_changed_px=371
+  21s n= 24 gaps=[(5, 8), (4, 5), (9, 4), (1, 3)] median_changed_px=437
+  24s n=  6 gaps=[(5, 4), (4, 2)] median_changed_px=176
+  27s n= 26 gaps=[(5, 11), (2, 6), (4, 5), (1, 2)] median_changed_px=11
+  30s n= 45 gaps=[(5, 30), (4, 15)] median_changed_px=22
+  33s n= 41 gaps=[(5, 24), (4, 13), (10, 3), (9, 1)] median_changed_px=255
+  36s n= 38 gaps=[(5, 21), (4, 11), (10, 3), (9, 3)] median_changed_px=292
+  39s n=  0 gaps=[] median_changed_px=0
+  42s n= 52 gaps=[(1, 28), (5, 13), (4, 7), (233, 1)] median_changed_px=11882
+  45s n=  4 gaps=[(5, 3), (4, 1)] median_changed_px=10398
+  48s n= 39 gaps=[(5, 18), (4, 9), (2, 7), (1, 3)] median_changed_px=12
+  51s n= 45 gaps=[(5, 30), (4, 15)] median_changed_px=12
+  54s n= 45 gaps=[(5, 31), (4, 14)] median_changed_px=12
+  57s n= 45 gaps=[(5, 30), (4, 15)] median_changed_px=15
+  60s n= 28 gaps=[(5, 18), (4, 9), (11, 1)] median_changed_px=15
+  63s n= 19 gaps=[(2, 6), (5, 4), (1, 2), (4, 2)] median_changed_px=313
+  66s n=  0 gaps=[] median_changed_px=0
+  69s n= 32 gaps=[(5, 15), (4, 7), (14, 4), (1, 3)] median_changed_px=297
+  72s n= 32 gaps=[(5, 21), (4, 9), (9, 2)] median_changed_px=205
+  75s n= 12 gaps=[(2, 6), (1, 2), (149, 1), (6, 1)] median_changed_px=284
+  78s n= 27 gaps=[(5, 18), (4, 8), (103, 1)] median_changed_px=438
+  81s n=  2 gaps=[(135, 1), (145, 1)] median_changed_px=84
+  84s n=  2 gaps=[(51, 1), (99, 1)] median_changed_px=144
+  87s n=  3 gaps=[(144, 1), (98, 1), (5, 1)] median_changed_px=84
+  90s n= 30 gaps=[(5, 19), (4, 9), (52, 2)] median_changed_px=45
+  93s n= 24 gaps=[(5, 15), (4, 8), (28, 1)] median_changed_px=198
+  96s n=  2 gaps=[(102, 1), (186, 1)] median_changed_px=7646
+  99s n= 10 gaps=[(2, 6), (1, 3), (7, 1)] median_changed_px=9142
+ 102s n= 34 gaps=[(1, 22), (2, 7), (232, 1), (21, 1)] median_changed_px=10813
+ 105s n= 50 gaps=[(5, 26), (4, 17), (1, 5), (3, 2)] median_changed_px=113
+ 108s n= 49 gaps=[(5, 28), (4, 16), (1, 4), (3, 1)] median_changed_px=166
+ 111s n= 48 gaps=[(5, 28), (4, 16), (1, 3), (3, 1)] median_changed_px=127
+ 114s n= 63 gaps=[(5, 20), (4, 18), (1, 17), (3, 5)] median_changed_px=22
+ 117s n= 14 gaps=[(5, 10), (4, 4)] median_changed_px=11

@@ -1,0 +1,12 @@
+== quitcd: engine vs real 1dbc:0174
+  cases 300: identical 300, different 0
+  quitcd       lang0_ptr0 identical   19/  19
+  quitcd       lang0_ptr1 identical   46/  46
+  quitcd       lang1_ptr0 identical   23/  23
+  quitcd       lang1_ptr1 identical   42/  42
+  quitcd       lang2_ptr0 identical   28/  28
+  quitcd       lang2_ptr1 identical   35/  35
+  quitcd       lang3_ptr0 identical   22/  22
+  quitcd       lang3_ptr1 identical   30/  30
+  quitcd       lang4_ptr0 identical   18/  18
+  quitcd       lang4_ptr1 identical   37/  37

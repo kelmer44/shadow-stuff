@@ -1,4 +1,4 @@
-== H2 kind=dismiss: engine stopText (floppy) vs the real floppy routine 13f2:1de3
+== H2 kind=dismiss: engine floppy text dismissal vs real floppy routine (slice 2: the debounce fix applied)
   cases 2,000: identical 2,000, different 0
   dismiss      cut   identical  526/ 526
   dismiss      kept  identical 1474/1474

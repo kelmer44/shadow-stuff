@@ -79,6 +79,10 @@ static void kindPlayerIn(const Case &c, Result &r) {
 		case '9': code = Common::KEYCODE_KP9; break;
 		case '1': code = Common::KEYCODE_KP1; break;
 		case '3': code = Common::KEYCODE_KP3; break;
+		case 'g': code = Common::KEYCODE_BACKQUOTE; break;
+		case 'k': code = Common::KEYCODE_BACKSLASH; break;
+		case 'm': code = Common::KEYCODE_KP_MINUS; break;
+		case 'w': code = Common::KEYCODE_KP_PLUS; break;
 		default: throw std::runtime_error("bad key in event list");
 		}
 		key(in, down, code);

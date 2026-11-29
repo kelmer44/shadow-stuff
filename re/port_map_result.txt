@@ -1,0 +1,3 @@
+== H2 kind=map: the engine's town map rules (floppy; story variables read by the engine's own choice of variable numbers, noise in all the others) vs the real floppy map routine 108b:21a1 (600 scripted visits)
+  cases 600: identical 600, different 0
+  map          frames identical  600/ 600

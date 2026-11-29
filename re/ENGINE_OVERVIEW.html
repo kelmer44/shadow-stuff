@@ -1,0 +1,231 @@
+<title>Comet Engine Overview</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: one reading column, a map of the engine first, then each part in the order the game uses it. */
+:root {
+  --bg: #f5f6f4;
+  --panel: #ffffff;
+  --fg: #1d2421;
+  --muted: #5d6a64;
+  --line: #d6dcd8;
+  --accent: #1f6b5c;
+  --accent-soft: #dcefe9;
+  --warn: #9a5b00;
+  --warn-soft: #fbeed4;
+  --code-bg: #e9eeea;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-head: "Space Grotesk", "Inter", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141a18; --panel: #1c2421; --fg: #e4ebe7; --muted: #9db0a7; --line: #33403a;
+    --accent: #6fcdb7; --accent-soft: #1d3a33; --warn: #f0b35a; --warn-soft: #3b2e14; --code-bg: #26312c;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141a18; --panel: #1c2421; --fg: #e4ebe7; --muted: #9db0a7; --line: #33403a;
+  --accent: #6fcdb7; --accent-soft: #1d3a33; --warn: #f0b35a; --warn-soft: #3b2e14; --code-bg: #26312c;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+main { max-width: 46rem; margin: 0 auto; min-width: 0; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; text-wrap: balance; }
+h1 { font-size: 2.1rem; margin: 0 0 .6rem; }
+h2 { font-size: 1.45rem; margin: 3rem 0 .8rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+h3 { font-size: 1.1rem; margin: 1.8rem 0 .4rem; }
+p, ul, ol { margin: 0 0 1rem; }
+ul, ol { padding-left: 1.3rem; }
+li { margin-bottom: .35rem; }
+.lede { font-size: 1.12rem; color: var(--muted); max-width: 40rem; }
+code { background: var(--code-bg); padding: .08rem .35rem; border-radius: 4px; font-size: .88em; }
+.note { background: var(--accent-soft); border-radius: 8px; padding: .9rem 1.1rem; margin: 1.2rem 0; }
+.warn { background: var(--warn-soft); border-radius: 8px; padding: .9rem 1.1rem; margin: 1.2rem 0; }
+.warn strong { color: var(--warn); }
+.scroll { overflow-x: auto; max-width: 100%; }
+table { border-collapse: collapse; width: 100%; min-width: 34rem; font-size: .93rem; }
+th, td { text-align: left; vertical-align: top; padding: .55rem .7rem; border-bottom: 1px solid var(--line); }
+th { font-family: var(--font-head); font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.diagram { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: .8rem; overflow-x: auto; margin: 1.2rem 0; }
+.diagram svg { display: block; min-width: 640px; width: 100%; height: auto; }
+.tick { counter-reset: step; list-style: none; padding: 0; }
+.tick li { counter-increment: step; position: relative; padding: .55rem .8rem .55rem 3rem; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; margin-bottom: .45rem; }
+.tick li::before { content: counter(step); position: absolute; left: .8rem; top: .5rem; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--accent); color: var(--bg); font-family: var(--font-head); font-weight: 700; font-size: .85rem; display: grid; place-items: center; }
+.tag { font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-family: var(--font-head); }
+.toc { display: flex; flex-wrap: wrap; gap: .4rem .9rem; font-size: .92rem; margin: 1.2rem 0 0; padding: 0; list-style: none; }
+.toc a { color: var(--accent); }
+a { color: var(--accent); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+<main>
+<p class="tag">Shadow of the Comet · the ScummVM engine</p>
+<h1>How the game works</h1>
+<p class="lede">A plain-language tour of the engine in <code>engines/comet</code>: what each part does, in what order the parts run, and how they depend on each other. It is meant for someone who has not read the code. Every statement comes from reading the engine source; where something is only read and has not been run, it says so.</p>
+<ul class="toc">
+  <li><a href="#picture">The big picture</a></li>
+  <li><a href="#tick">One tick of the game</a></li>
+  <li><a href="#data">The game's files</a></li>
+  <li><a href="#scenes">Scenes and scripts</a></li>
+  <li><a href="#actors">Characters and animation</a></li>
+  <li><a href="#draw">Drawing the screen</a></li>
+  <li><a href="#input">Keys and mouse</a></li>
+  <li><a href="#text">Text and dialogue</a></li>
+  <li><a href="#gui">Menus and special screens</a></li>
+  <li><a href="#sound">Music and sound</a></li>
+  <li><a href="#save">Saving and loading</a></li>
+  <li><a href="#versions">CD and floppy</a></li>
+  <li><a href="#work">What the work so far was</a></li>
+  <li><a href="#watch">Things to watch</a></li>
+</ul>
+
+<h2 id="picture">The big picture</h2>
+<p>The original game is a program plus a set of data files. The data files hold everything specific to the story: pictures, character animations, the text in five languages, music, sounds, and the <em>scripts</em> that say what happens in each place. The program is a general-purpose machine that loads those files and plays them. The ScummVM engine is a new version of that machine.</p>
+<p>So most of the story is not in the engine's code at all. It is in the scripts. The engine's job is to run the scripts, move the characters, draw the result, and react to the player.</p>
+
+<div class="diagram" role="img" aria-label="Diagram of the engine's parts and how they connect">
+<svg viewBox="0 0 760 470" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif" font-size="13">
+  <defs>
+    <marker id="arr" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="var(--muted)"/></marker>
+  </defs>
+  <!-- core -->
+  <rect x="270" y="195" width="220" height="80" rx="10" fill="var(--accent)"/>
+  <text x="380" y="228" text-anchor="middle" fill="var(--bg)" font-weight="700" font-size="15">CometEngine</text>
+  <text x="380" y="248" text-anchor="middle" fill="var(--bg)">the loop: one "tick" at a time</text>
+  <!-- boxes -->
+  <g fill="var(--panel)" stroke="var(--line)" stroke-width="1.4">
+    <rect x="20" y="20" width="200" height="62" rx="8"/><rect x="280" y="20" width="200" height="62" rx="8"/><rect x="540" y="20" width="200" height="62" rx="8"/>
+    <rect x="20" y="195" width="200" height="80" rx="8"/><rect x="540" y="195" width="200" height="80" rx="8"/>
+    <rect x="20" y="388" width="200" height="62" rx="8"/><rect x="280" y="388" width="200" height="62" rx="8"/><rect x="540" y="388" width="200" height="62" rx="8"/>
+  </g>
+  <g fill="var(--fg)" text-anchor="middle">
+    <text x="120" y="46" font-weight="600">Input</text><text x="120" y="65" fill="var(--muted)">keys, mouse, walk direction</text>
+    <text x="380" y="46" font-weight="600">Scripts</text><text x="380" y="65" fill="var(--muted)">story logic, up to 17 at once</text>
+    <text x="640" y="46" font-weight="600">Scene</text><text x="640" y="65" fill="var(--muted)">exits, walkable area, items</text>
+    <text x="120" y="228" font-weight="600">Resources</text><text x="120" y="248" fill="var(--muted)">PAK / CC4 files, pictures,</text><text x="120" y="264" fill="var(--muted)">text, sounds, scripts</text>
+    <text x="640" y="228" font-weight="600">Actors + animation</text><text x="640" y="248" fill="var(--muted)">11 characters, sprites,</text><text x="640" y="264" fill="var(--muted)">walking, collisions</text>
+    <text x="120" y="414" font-weight="600">Text + dialogue</text><text x="120" y="433" fill="var(--muted)">speech bubbles, choices</text>
+    <text x="380" y="414" font-weight="600">Screen</text><text x="380" y="433" fill="var(--muted)">320×200, palette, drawing</text>
+    <text x="640" y="414" font-weight="600">Menus (Gui)</text><text x="640" y="433" fill="var(--muted)">map, inventory, options, save…</text>
+  </g>
+  <!-- arrows -->
+  <g stroke="var(--muted)" stroke-width="1.4" fill="none" marker-end="url(#arr)">
+    <path d="M120 82 L120 195" /><path d="M120 82 C 150 120, 250 150, 285 195"/>
+    <path d="M380 82 L380 195"/><path d="M640 82 L640 195"/>
+    <path d="M220 235 L270 235"/><path d="M490 235 L540 235"/>
+    <path d="M330 275 L220 388"/><path d="M380 275 L380 388"/><path d="M440 275 L570 388"/>
+    <path d="M640 275 L640 388"/>
+  </g>
+  <text x="378" y="165" text-anchor="end" fill="var(--muted)" font-size="12">talk, walk, change scene</text>
+  <text x="120" y="162" fill="var(--muted)" font-size="12">what the player presses</text>
+</svg>
+</div>
+<p>Everything hangs off one object, <code>CometEngine</code> (<code>comet.h</code>). It owns one instance of each part and the parts reach each other through it. That is why nearly every file begins with a pointer to the engine. The code comment itself says the design is still "transition phase", meaning it is a straight port of the old program, not yet tidied.</p>
+
+<h2 id="tick">One tick of the game</h2>
+<p>The game is a loop that repeats about ten times a second. Each repeat is a <strong>tick</strong>. Everything you see (a character taking one step, a bubble counting down) moves by one tick. The order inside a tick matters, because later steps use what earlier ones decided. This is the function <code>updateGame</code> in <code>shadow.cpp</code>:</p>
+<ol class="tick">
+  <li><strong>Read the keys.</strong> The arrow keys turn into a walking direction and a "button pressed" flag that scripts can test.</li>
+  <li><strong>Change scene if one was requested.</strong> Loads the new place's files and starts its scripts.</li>
+  <li><strong>Draw the background picture</strong> onto the work screen.</li>
+  <li><strong>Handle the verbs.</strong> If you pressed Look or Get on the previous tick, the engine looks at what is in front of the hero now.</li>
+  <li><strong>Run all the scripts</strong> for one step each. This is where the story happens: characters are told to walk, talk, play animations, open doors.</li>
+  <li><strong>Draw exits, update animations, move the characters,</strong> work out who is in front of whom, and draw all the characters in that order.</li>
+  <li><strong>Update speech bubbles</strong> (text is drawn on top of everything).</li>
+  <li><strong>Show the finished picture</strong> on the real screen.</li>
+</ol>
+<p>Around that tick sits a second loop, <code>cometMainLoop</code>. It runs between ticks and handles the things that are not part of a tick: key presses that open menus, the sliding puzzle when a story variable says to start it, and the two palette swaps for the flashback chapter.</p>
+<div class="note">The ten-per-second pace is a placeholder in the current engine (a comment in the code says game speed is "not yet implemented"). The real floppy game ticks about 14 times a second at its default speed. That is the subject of the speed decision (D-F2).</div>
+
+<h2 id="data">The game's files</h2>
+<p>The engine reads the original files without changing them. The names carry the chapter number. In the code (<code>setModuleAndScene</code>) a chapter is called a <em>module</em>.</p>
+<div class="scroll"><table>
+<tr><th>File</th><th>What it holds</th></tr>
+<tr><td><code>Rnn.CC4</code></td><td>For chapter <code>nn</code>: one record per scene, holding the scene's scripts, exits, walkable area and item positions.</td></tr>
+<tr><td><code>Dnn.PAK</code></td><td>The background pictures of chapter <code>nn</code>.</td></tr>
+<tr><td><code>Ann.PAK</code></td><td>The animations (character sprites and their moves) of chapter <code>nn</code>. In the floppy, entries of <code>A05.PAK</code> also hold the copy-protection symbols.</td></tr>
+<tr><td><code>RES.PAK</code></td><td>Things used everywhere: the font, speech bubble, hero sprite, icons, item pictures and the palettes.</td></tr>
+<tr><td><code>S.CC4</code>, <code>E.CC4</code>…</td><td>All the text of the game in one language. The letter is the language. The CD has five, the floppy only Spanish.</td></tr>
+<tr><td><code>MUS.PAK</code>, <code>SMP.PAK</code></td><td>The songs (for an AdLib sound chip) and the sound effects.</td></tr>
+</table></div>
+<p>Two readers do the opening: the <strong>ResourceManager</strong> finds and unpacks entries of these archives (some entries are compressed, <code>unpack.cpp</code> handles that), and the <strong>TextReader</strong> picks a string out of the language file. Text is lightly scrambled on disk and decoded when read. Both are tested against independent decoders.</p>
+
+<h2 id="scenes">Scenes and scripts</h2>
+<p>A <strong>scene</strong> is one screen of the game world: a background, some exits, a floor the hero may walk on, and a set of scripts. A chapter has tens of scenes (the first has 84). When the scene changes, the engine drops what it had, loads the new record from <code>Rnn.CC4</code>, and starts the scripts it finds.</p>
+<p>A <strong>script</strong> is a small program in the game's own language. The engine has about a hundred commands for it ("walk to here", "say this text", "wait until the hero is in this zone", "set variable 14 to 1"…). Up to 17 scripts run at the same time, one per character or event. Each one runs until it hits a command that has to wait, then it pauses and the next script gets its turn. This is how a dozen things can be "in progress" while the game stays a simple loop.</p>
+<p>Scripts talk to each other, and to the rest of the engine, through <strong>story variables</strong>: 256 numbers, called variables 0 to 255. They are the game's memory of what has happened: which places you have unlocked, whether you have talked to someone, whether the puzzle should start. The engine itself also reads a few: variable 2 is a list of unlocked map places, variable 9 triggers the sliding puzzle, variable 32 is the "button pressed" flag.</p>
+<div class="note">This is why the map bug I fixed was a data bug. The map reads <em>which places are unlocked</em> from variable 2. The engine's floppy code read variable 89 instead, which means something else entirely.</div>
+
+<h2 id="actors">Characters and animation</h2>
+<p>There are 11 <strong>actors</strong> (<code>actor.cpp</code>): actor 0 is the hero, the others are the people and moving objects of the scene, and actor 10 is the portrait that appears when someone talks. An actor has a position, a direction, a sprite and a current animation, a walk target and a small collision box.</p>
+<ul>
+  <li><strong>Walking</strong> moves an actor towards its target one axis at a time, checking the scene's walkable area, the exits, blocking rectangles and other actors.</li>
+  <li>An <strong>animation</strong> is a list of frames, each frame a list of drawing commands (pieces of the picture). The <code>AnimationManager</code> keeps the animations of the scene in numbered slots so several actors can share one.</li>
+  <li>The <strong>exit</strong> system turns "the hero walked into this strip of screen" into "change to this scene".</li>
+</ul>
+
+<h2 id="draw">Drawing the screen</h2>
+<p>The picture is 320 by 200 pixels with 256 colours, as in the original. The <code>Screen</code> keeps two palettes: the <em>game palette</em> (the real colours) and the <em>screen palette</em> (the game palette dimmed or tinted red for fades and damage). Text, pictures and sprites are all drawn into one buffer, then copied to the real screen at the end of a tick.</p>
+<p>Most of the game's graphics are not bitmaps but <strong>drawing commands</strong> (lines, filled shapes, bitmap pieces, mirrored copies), so one animation element is a small recipe. The drawing code in <code>graphics.cpp</code> follows the original's own routines closely, including their quirks. That is deliberate, because the aim is to match the original pixel for pixel. Two of the earlier test suites check exactly this.</p>
+
+<h2 id="input">Keys and the mouse</h2>
+<p>The <code>Input</code> part turns raw keyboard and mouse events into the few things the game needs: which arrow directions are held, which key was pressed last, whether a "click" happened, and where the mouse is. Held arrows are combined into a walking direction through a table (up and left together mean up-left).</p>
+<p>The game has a set of fixed keys (<code>handleKeyInput</code>): T talk, G get, L look, U use an item, O inventory, M map (CD) or I journal, D main menu, P pause, Enter to dismiss text, Tab for the verb popup.</p>
+<p>The <strong>CD version uses the mouse</strong> for walking and clicking. The <strong>floppy has no mouse at all</strong>: arrows and the space bar do everything, and a held space key counts as a click. The slice 1 work was making the engine's floppy input behave like that.</p>
+
+<h2 id="text">Text and dialogue</h2>
+<p>Two parts handle speech, and they are often confused:</p>
+<ul>
+  <li><strong>TalkText</strong> shows what a character says as a speech bubble. It measures the text, works out how long to keep it up (from the text width, a minimum, and the player's text-speed setting), moves the portrait's mouth, and removes the bubble when the time runs out or the player presses Enter.</li>
+  <li><strong>Dialog</strong> is the choice menu: when a script offers "Ask about the comet / Ask about the house…", the options appear as bubbles and the player picks one. The chosen option tells the script which way to continue.</li>
+</ul>
+<p>The strings come from the language file by number, so changing language needs no change to scripts. The two floppy fixes of slice 2 live here: the text minimum is 50 instead of 100, and Enter is ignored for the first three ticks.</p>
+
+<h2 id="gui">Menus and special screens</h2>
+<p>Each full-screen page (<code>comet_gui.cpp</code>) is its own small loop that takes over until you leave it, then returns a result to the game. The list: main menu, options, save and load, inventory, journal (floppy) or map (CD), the verb popup, the town map, and the sliding puzzle. While a page is open the game does not tick; the screen behind it is the frozen last frame.</p>
+<p>The <strong>town map</strong> is the page I changed in slice 3. It shows ten places on a map of the town. A place is available when its bit is set in variable 2. Choosing one sets the next chapter and scene and the game continues there.</p>
+<p>The <strong>sliding puzzle</strong> is started by the main loop when script variable 9 equals 1. It is a 4 by 4 board where selecting a border cell slides that row or column. The result goes back into variable 9.</p>
+
+<h2 id="sound">Music and sound</h2>
+<p>The music is AdLib: a sound chip that makes tones from a list of notes and instrument settings. The <code>MusicPlayer</code> is a software copy of the original music driver. It reads a song from <code>MUS.PAK</code> and feeds notes to an emulated chip, then ScummVM's mixer plays the result. Sound effects and speech are short recorded samples in <code>SMP.PAK</code> played straight through the mixer. The volume sliders in the options menu set the mixer's levels.</p>
+
+<h2 id="save">Saving and loading</h2>
+<p>Saving writes the <em>whole state</em> of the engine into one file: scene, actors, animations, running scripts, story variables, palette, inventory and more (<code>saveload.cpp</code>, version 3). Loading reads it back and rebuilds the scene. The save slots appear in ScummVM's own save and load dialogs. A saved game from the original program uses a different layout and the engine has no importer, by decision.</p>
+
+<h2 id="versions">CD and floppy in one engine</h2>
+<p>Both releases run in the same engine. The place to look is <code>isFloppy()</code>: it appears wherever the two versions differ. The main differences, found by reading the floppy program, are below.</p>
+<div class="scroll"><table>
+<tr><th>Area</th><th>CD</th><th>Floppy</th></tr>
+<tr><td>Control</td><td>Mouse and keys</td><td>Keys only, space as the click</td></tr>
+<tr><td>Voices</td><td>Spoken text, voice option</td><td>None</td></tr>
+<tr><td>Languages</td><td>Five</td><td>Spanish</td></tr>
+<tr><td>Chapters</td><td>Ten (0 to 9)</td><td>Nine (0 to 8)</td></tr>
+<tr><td>Start</td><td>An intro chapter, then the game</td><td>Intro scene, then a copy-protection screen, then the game</td></tr>
+<tr><td>Map and journal</td><td>M opens the map</td><td>I opens the journal, map still on M</td></tr>
+<tr><td>Speed</td><td>Own timing</td><td>A frame-rate regulator; about 14 ticks a second by default</td></tr>
+</table></div>
+
+<h2 id="work">What the work so far was</h2>
+<p>Three kinds of work, which may be what has looked confusing:</p>
+<ol>
+  <li><strong>Reverse engineering</strong> (the notes in <code>re/</code> and the log). Reading the original programs routine by routine to find out exactly what they do. This is the evidence everything else rests on. For the floppy it produced <code>FLOPPY_ANALYSIS.md</code> and the worklist.</li>
+  <li><strong>Tests.</strong> A harness in <code>re/port_tests</code> runs the real engine code next to the real original routine (run inside an emulator) on thousands of inputs and compares. Each test also has deliberately broken versions of the engine that it must catch, to prove the test notices mistakes.</li>
+  <li><strong>Engine changes.</strong> Fixing the engine where a test or a reading showed a difference. These are the three slices so far: floppy input, text and dialogue timing, the town map.</li>
+</ol>
+<p>The pattern of each slice is the same: find a difference by reading, write a test against the original, change the engine, run the test, record the result.</p>
+
+<h2 id="watch">Things to watch</h2>
+<div class="note"><strong>Developer shortcuts (changed).</strong> The engine has shortcuts for jumping around while testing. They used to sit on the number keypad (plus, minus, multiply, divide), which clashed with the floppy's second set of arrow keys and does not exist on a Mac laptop. They are now Ctrl + <code>]</code> next scene, Ctrl + <code>[</code> previous scene, Ctrl + <code>.</code> next chapter and Ctrl + <code>,</code> previous chapter. Ctrl + D (console), Ctrl + F and Ctrl + G (fast mode), and F7 and F9 (quick save and load) are as before. In the console, <code>module</code>, <code>scene</code> and <code>var</code> set the chapter, scene and a story variable.</div>
+<ul>
+  <li>The tick rate is a placeholder until the fixed-rate table (D-F2) is added.</li>
+  <li>Several engine pieces are marked "transition phase" in the code. That is the original port's design debt, not something the recent work introduced.</li>
+  <li>Slices 4 to 7 (verb popup, quit question and puzzle, options screen, fixed speed, copy protection) are not in the engine yet. Their analysis is done.</li>
+</ul>
+</main>

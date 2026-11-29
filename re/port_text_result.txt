@@ -1,0 +1,4 @@
+== H2 kind=text: every string of every table of the floppy S.CC4 and the CD's five language files, from the engine's own CC4 loader (TextReader) vs tools/text_cc4.py
+  cases 63: identical 63, different 0
+  text         cd    identical   55/  55
+  text         floppy identical    8/   8

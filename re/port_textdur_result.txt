@@ -1,0 +1,5 @@
+== H2 kind=textdur: TalkText::textDuration (floppy) vs the real floppy text measuring routine 1829:023b (scripted widths, speeds 0 to 2, 1 to 4 lines)
+  cases 2,000: identical 2,000, different 0
+  textdur      speed0 identical  666/ 666
+  textdur      speed1 identical  681/ 681
+  textdur      speed2 identical  653/ 653

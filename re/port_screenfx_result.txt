@@ -1,0 +1,6 @@
+== screenfx: engine vs real routines
+  cases 237: identical 237, different 0
+  screenfx     dissolve identical   12/  12
+  screenfx     zoom2 identical   75/  75
+  screenfx     zoom3 identical   75/  75
+  screenfx     zoom4 identical   75/  75

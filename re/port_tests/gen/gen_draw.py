@@ -96,6 +96,21 @@ def main(exe, rounds):
                 x1, x2 = sorted((x1, x2)); y1, y2 = sorted((y1, y2)); real.run(0x24FF, 0x002A, (x1, y1, x2, y2, colour))
             w.add(f'{prim}:edge:{n}:{k}', 'draw', sparse(real.screen()), prim=prim, group='edge', cx1=clip[0], cy1=clip[1], cx2=clip[2], cy2=clip[3],
                   x1=x1, y1=y1, x2=x2, y2=y2, colour=colour, pts='-')
+    # small polygons (2 to 4 points) with vertices on and just outside the edges of a small window (P093, Step 101): clipping can leave a polygon that is flat
+    # on one row, which the original does not draw. A generator of its own, so the groups above and below keep their cases.
+    srnd = random.Random(93); sn = 0
+    while sn < 1500:
+        clip = (srnd.randrange(0, 40), srnd.randrange(0, 40), srnd.randrange(60, 120), srnd.randrange(60, 120))
+        P = [(srnd.choice((clip[0], clip[2], clip[0] - 3, clip[2] + 3, srnd.randrange(-15, 130))), srnd.choice((clip[1], clip[3], clip[1] - 3, clip[3] + 3, srnd.randrange(-15, 130))))
+             for _ in range(srnd.choice((2, 3, 3, 4)))]
+        colour = srnd.randrange(1, 256)
+        real.setup(clip); real.uc.mem_write(0x7000 * 16, b''.join(struct.pack('<hh', *p) for p in P))
+        real.run(0x1FC3, 0x000A, (0, 0, 0, 0x7000, len(P), colour))
+        m = Screen(); m.clip = clip
+        try: m.poly(P, 0, 0, colour)
+        except KeyError: counts['dropped'] = counts.get('dropped', 0) + 1; continue
+        w.add(f'poly_small:small:{sn}', 'draw', sparse(real.screen()), prim='poly_any', group='small', cx1=clip[0], cy1=clip[1], cx2=clip[2], cy2=clip[3],
+              x1=0, y1=0, x2=0, y2=0, colour=colour, pts=';'.join(f'{x}:{y}' for x, y in P)); sn += 1
     # polygons handed to the engine with a clip window much larger than the screen (-200..519 x -200..399): vertices off the screen are not
     # clipped away, so the edge tables are indexed with raw y values. No original run (it overflows its own table the same way); expected = ideal_poly.
     for n in range(150):

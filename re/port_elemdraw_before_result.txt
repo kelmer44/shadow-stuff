@@ -1,0 +1,11 @@
+== elemdraw: engine vs real 207c:0483
+  cases 7,848: identical 7,506, different 342  (screen differs: 342)
+    different: elem:plain:34  screen differs: A00_2.bin element 40 flips 32768 at (263, 83) clip 0,0,319,199
+    different: elem:plain:35  screen differs: A00_2.bin element 40 flips 40960 at (284, -3) clip 40,30,280,170
+    different: elem:plain:89  screen differs: A00_6.bin element 6 flips 32768 at (202, 48) clip 0,0,319,199
+    different: elem:plain:90  screen differs: A00_6.bin element 6 flips 40960 at (201, 159) clip 0,0,319,199
+    different: elem:plain:91  screen differs: A00_6.bin element 9 flips 32768 at (278, 140) clip 0,0,319,199
+  elemdraw     plain_fl0x0 identical 2561/2596
+  elemdraw     plain_fl0x2000 identical 2502/2545
+  elemdraw     plain_fl0x8000 identical 1248/1372
+  elemdraw     plain_fl0xa000 identical 1195/1335

@@ -1,0 +1,19 @@
+floppy tick length per speed row, from the real regulator 13f2:1fa3 run in a closed loop (last 300 s of 600 s, fast machine)
+row  steady tick (retraces)  ticks/s at steady  mean ticks/s  share of tick lengths (retraces: share)
+  0          37                1.89          1.93  37: 68%, 35: 31%, 36: 1%
+  1          25                2.80          2.80  25: 100%
+  2          18                3.89          3.89  18: 100%
+  3          15                4.67          4.67  15: 100%
+  4          12                5.84          5.84  12: 100%
+  5          11                6.37          6.37  11: 100%
+  6          10                7.01          7.01  10: 100%
+  7           9                7.79          7.79  9: 100%
+  8           8                8.76          8.76  8: 100%
+  9           7               10.01         10.01  7: 100%
+ 10           7               10.01         10.01  7: 100%
+ 11           6               11.68         11.68  6: 100%
+ 12           6               11.68         11.68  6: 100%
+ 13           5               14.02         13.83  5: 93%, 6: 7%
+ 14           5               14.02         14.02  5: 100%
+ 15           5               14.02         14.02  5: 100%
+steady tick lengths by row: [37, 25, 18, 15, 12, 11, 10, 9, 8, 7, 7, 6, 6, 5, 5, 5]

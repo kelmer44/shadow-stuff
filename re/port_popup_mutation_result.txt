@@ -1,18 +1,102 @@
-== H2 mutant popup_enter: Enter does nothing
+== H2 mutant popup_enter
   cases 560: identical 532, different 28  (act -N, expected N: 28)
+    different: v0_b0_ENTER  act -1, expected 0
+    different: v0_b4_ENTER  act -1, expected 6
+    different: v0_b8_ENTER  act -1, expected 1
+    different: v0_b12_ENTER  act -1, expected 0
+    different: v1_b0_ENTER  act -1, expected 1
+  popup        act-1 identical  308/ 308
+  popup        act-2 identical   28/  28
+  popup        act0  identical   28/  32
+  popup        act1  identical   28/  32
+  popup        act2  identical   28/  32
+  popup        act3  identical   28/  32
+  popup        act4  identical   28/  32
+  popup        act5  identical   28/  32
+  popup        act6  identical   28/  32
   mutation verdict: FAILED as it must (the harness notices the wrong variant)
-== H2 mutant popup_inv: O selects the use verb
+== H2 mutant popup_inv
   cases 560: identical 532, different 28  (sel N, expected N; act N, expected N: 28)
+    different: v0_b0_o  sel 2, expected 4; act 2, expected 4
+    different: v0_b4_o  sel 2, expected 4; act 2, expected 4
+    different: v0_b8_o  sel 2, expected 4; act 2, expected 4
+    different: v0_b12_o  sel 2, expected 4; act 2, expected 4
+    different: v1_b0_o  sel 2, expected 4; act 2, expected 4
+  popup        act-1 identical  308/ 308
+  popup        act-2 identical   28/  28
+  popup        act0  identical   32/  32
+  popup        act1  identical   32/  32
+  popup        act2  identical   32/  32
+  popup        act3  identical   32/  32
+  popup        act4  identical    4/  32
+  popup        act5  identical   32/  32
+  popup        act6  identical   32/  32
   mutation verdict: FAILED as it must (the harness notices the wrong variant)
-== H2 mutant popup_map: the floppy popup has no journal key (the CD's rule)
+== H2 mutant popup_map
   cases 560: identical 532, different 28  (sel N, expected N; act -N, expected N: 24, act -N, expected N: 4)
+    different: v0_b0_i  sel 0, expected 5; act -1, expected 5
+    different: v0_b4_i  sel 6, expected 5; act -1, expected 5
+    different: v0_b8_i  sel 1, expected 5; act -1, expected 5
+    different: v0_b12_i  sel 0, expected 5; act -1, expected 5
+    different: v1_b0_i  sel 1, expected 5; act -1, expected 5
+  popup        act-1 identical  308/ 308
+  popup        act-2 identical   28/  28
+  popup        act0  identical   32/  32
+  popup        act1  identical   32/  32
+  popup        act2  identical   32/  32
+  popup        act3  identical   32/  32
+  popup        act4  identical   32/  32
+  popup        act5  identical    4/  32
+  popup        act6  identical   32/  32
   mutation verdict: FAILED as it must (the harness notices the wrong variant)
-== H2 mutant popup_nopersist: a verb key does not become the highlighted verb (the engine before F019)
+== H2 mutant popup_nopersist
   cases 560: identical 392, different 168  (sel N, expected N: 168)
+    different: v0_b0_u  sel 0, expected 2
+    different: v0_b0_i  sel 0, expected 5
+    different: v0_b0_o  sel 0, expected 4
+    different: v0_b0_d  sel 0, expected 6
+    different: v0_b0_g  sel 0, expected 1
+  popup        act-1 identical  308/ 308
+  popup        act-2 identical   28/  28
+  popup        act0  identical    8/  32
+  popup        act1  identical    8/  32
+  popup        act2  identical    8/  32
+  popup        act3  identical    8/  32
+  popup        act4  identical    8/  32
+  popup        act5  identical    8/  32
+  popup        act6  identical    8/  32
   mutation verdict: FAILED as it must (the harness notices the wrong variant)
-== H2 mutant popup_nowrap: the highlight stops at the ends instead of wrapping
+== H2 mutant popup_nowrap
   cases 560: identical 521, different 39  (sel N, expected N: 36, sel N, expected N; act N, expected N: 3)
+    different: v0_b4_NONE  sel 0, expected 6
+    different: v0_b4_ESC  sel 0, expected 6
+    different: v0_b4_TAB  sel 0, expected 6
+    different: v0_b4_p  sel 0, expected 6
+    different: v0_b4_ENTER  sel 0, expected 6; act 0, expected 6
+  popup        act-1 identical  275/ 308
+  popup        act-2 identical   25/  28
+  popup        act0  identical   31/  32
+  popup        act1  identical   32/  32
+  popup        act2  identical   32/  32
+  popup        act3  identical   32/  32
+  popup        act4  identical   32/  32
+  popup        act5  identical   32/  32
+  popup        act6  identical   30/  32
   mutation verdict: FAILED as it must (the harness notices the wrong variant)
-== H2 mutant popup_tab: Tab leaves the popup on the floppy
+== H2 mutant popup_tab
   cases 560: identical 532, different 28  (act -N, expected -N: 28)
+    different: v0_b0_TAB  act -2, expected -1
+    different: v0_b4_TAB  act -2, expected -1
+    different: v0_b8_TAB  act -2, expected -1
+    different: v0_b12_TAB  act -2, expected -1
+    different: v1_b0_TAB  act -2, expected -1
+  popup        act-1 identical  280/ 308
+  popup        act-2 identical   28/  28
+  popup        act0  identical   32/  32
+  popup        act1  identical   32/  32
+  popup        act2  identical   32/  32
+  popup        act3  identical   32/  32
+  popup        act4  identical   32/  32
+  popup        act5  identical   32/  32
+  popup        act6  identical   32/  32
   mutation verdict: FAILED as it must (the harness notices the wrong variant)

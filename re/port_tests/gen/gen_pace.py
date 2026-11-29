@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""Case generator for kind=pace (rows P007 / P008, harness H1): the engine's timing arithmetic (comet/pacing.h).
-  tick     speed 0..40. Expected q = the number of timer interrupts the ORIGINAL wait routine 168f:0000 lets pass before it returns, found by
-           running the real routine in Unicorn (tools/input_rig.py, the rig of tools/emu_pace.py) with the tick counter DS:0190 raised by one per
-           loop poll, like the timer interrupt does. Expected milliseconds = q * divisor * 1000 / 1,193,182 rounded to the nearest, with the PIT
-           divisor read from the game's own data (DS:59AA, programmed by 236a:0031; the rate 60.0011 Hz was also measured from the music tempo).
-  retrace  random (now, base) pairs and edges. Expected = the first retrace after `now` of a 70 Hz clock that started at `base`, found by
-           stepping through the retraces ceil(k * 1000 / 70) one by one (no formula shared with the engine). 70 Hz = decision D1 (26 Nov 2026).
+"""Case generator for kind=pace (rows P007 / P008 / P062, F016 / F017, harness H1): the engine's timing arithmetic (comet/pacing.h).
+  wait     (version, speed -3..40): one pacing wait in milliseconds. CD: q = the number of timer interrupts the ORIGINAL wait routine 168f:0000
+           lets pass before it returns, found by running the real routine in Unicorn (tools/input_rig.py, the rig of tools/emu_pace.py) with the tick
+           counter DS:0190 raised by one per loop poll, like the timer interrupt does; ms = q * divisor * 1000 / 1,193,182 rounded, the PIT divisor
+           read from the game's own data (DS:59AA). Floppy: the steady state of the real floppy regulator 13f2:1fa3 in a closed loop
+           (tools/floppy_pace_table.py), retraces * 1000 / 70.086 rounded. Speeds outside 0..15 clamp (the options screens only give 0..15).
+  tick     the same per game tick: the CD tick passes the wait twice (Step 87, tools/pace_call_sites.py: 168f:12f1 and 1b34:0003), so 2q
+           interrupts; the floppy tick once (its routine has one caller in the tick).
+  default  the original's default speeds (CD 8 from INIT.SAV, floppy 13).
+  retrace  random (now, base) pairs and edges. Expected = the first retrace after `now` of a 70.086 Hz clock that started at `base`, found by
+           stepping through the retraces ceil(k * 1,000,000 / 70,086) one by one (no formula shared with the engine).
   music    song ticks: for mixer rates 8,000..96,000 Hz and tick counts 1..3,600,000, the number of output samples that many ticks use. Expected =
-           floor(ticks * rate * divisor / 1,193,182) with exact integer arithmetic (the PIT divisor read from the game's own data, as for `tick`);
-           the same total whatever the rounding of single ticks, so it also proves nothing is lost to rounding. At 44,100 Hz one tick is 735.0
-           samples (the engine before the fix used 375 = 117.6 ticks a second).
+           floor(ticks * rate * divisor / 1,193,182) with exact integer arithmetic; the same total whatever the rounding of single ticks.
 Run with the project venv (needs unicorn):  re/.venv/bin/python gen/gen_pace.py
 """
 import random, struct, sys
@@ -22,7 +24,7 @@ import emu_pace as P
 from unicorn import UC_HOOK_CODE
 
 PIT_HZ = 1193182
-RETRACE_HZ = 70
+RETRACE_MILLI_HZ = 70086        # VGA mode 13h: 25.175 MHz / (800 x 449) = 70.0866 Hz; the DOSBox-X captures run at 70.0863 frames a second
 
 
 def original_ticks(rig, speed):
@@ -38,9 +40,9 @@ def original_ticks(rig, speed):
 
 
 def next_retrace(now, base):
-    k = max(0, (now - base) * RETRACE_HZ // 1000 - 2)
+    k = max(0, (now - base) * RETRACE_MILLI_HZ // 1_000_000 - 2)
     while True:
-        b = base + (k * 1000 + RETRACE_HZ - 1) // RETRACE_HZ
+        b = base + (k * 1_000_000 + RETRACE_MILLI_HZ - 1) // RETRACE_MILLI_HZ
         if b > now: return b
         k += 1
 
@@ -48,11 +50,23 @@ def next_retrace(now, base):
 def main():
     rig = Rig(); rig.unstub_all()
     divisor = struct.unpack_from('<H', bytes(rig.dseg0), 0x59AA)[0]
-    w = CaseWriter('pace'); n_tick = 0
-    for speed in range(0, 41):
-        q = original_ticks(rig, speed)
-        ms = (q * divisor * 1000 + PIT_HZ // 2) // PIT_HZ
-        w.add(f'pace:tick:{speed}', 'pace', None, sub='tick', speed=speed, exp_q=q, exp_ms=ms); n_tick += 1
+    w = CaseWriter('pace')
+    q = [original_ticks(rig, s) for s in range(16)]
+    import emu_floppy_pace as EF, floppy_pace_table as FT
+    frig = EF.Rig(); rows = []
+    for row in range(16):
+        c, mean = FT.run_row(frig, row); rows.append(c.most_common(1)[0][0])
+    timer_ms = lambda n: (n * divisor * 1000 + PIT_HZ // 2) // PIT_HZ
+    retrace_ms = lambda n: (n * 1_000_000 + RETRACE_MILLI_HZ // 2) // RETRACE_MILLI_HZ
+    n_wt = 0
+    for speed in list(range(16)) + [-3, -1, 16, 17, 40]:
+        s = min(15, max(0, speed))
+        for sub, cd_waits in (('wait', 1), ('tick', 2)):
+            w.add(f'pace:{sub}:cd:{speed}', 'pace', None, sub=sub, floppy=0, speed=speed, exp_ms=timer_ms(cd_waits * q[s]))
+            w.add(f'pace:{sub}:floppy:{speed}', 'pace', None, sub=sub, floppy=1, speed=speed, exp_ms=retrace_ms(rows[s]))
+            n_wt += 2
+    for fl, sp in ((0, 8), (1, 13)):
+        w.add(f'pace:default:{fl}', 'pace', None, sub='default', floppy=fl, exp_speed=sp)
     rnd = random.Random(2026); n_ret = 0
     pairs = [(0, 0), (1, 0), (13, 0), (14, 0), (15, 0), (999, 0), (1000, 0), (1001, 0), (70000, 0), (3_600_000, 5), (86_400_000, 12345), (500_000_000, 1)]
     for _ in range(600):
@@ -68,8 +82,9 @@ def main():
             w.add(f'pace:music:{rate}:{ticks}', 'pace', None, sub='music', rate=rate, ticks=ticks,
                   exp_samples=ticks * rate * divisor // PIT_HZ, exp_carry=(ticks * rate * divisor) % PIT_HZ); n_mus += 1
     p = w.close()
-    print(f'{w.n} pace cases written to {p}: {n_tick} tick (original routine in Unicorn, PIT divisor {divisor:#x}), {n_ret} retrace, {n_mus} music')
-    print('timer interrupts per game tick, speed 0..15:', [original_ticks(rig, s) for s in range(16)])
+    print(f'{w.n} pace cases written to {p}: {n_wt} wait/tick (original routines in Unicorn, PIT divisor {divisor:#x}), {n_ret} retrace, {n_mus} music')
+    print('CD timer interrupts per wait, speed 0..15:', q)
+    print('floppy retraces per tick, rows 0..15:', rows)
 
 if __name__ == '__main__':
     main()

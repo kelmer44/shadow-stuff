@@ -1,0 +1,6 @@
+== elemdraw scaled
+  cases 5,683: identical 5,683, different 0
+  elemdraw     scaled_fl0x0 identical 1425/1425
+  elemdraw     scaled_fl0x2000 identical 1423/1423
+  elemdraw     scaled_fl0x8000 identical 1416/1416
+  elemdraw     scaled_fl0xa000 identical 1419/1419

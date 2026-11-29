@@ -1,0 +1,33 @@
+== H2 mutant textdur_min
+  cases 2,000: identical 0, different 2,000  (engine N, original N: 2000)
+    different: t0  engine 131, original 81
+    different: t1  engine 102, original 77
+    different: t2  engine 219, original 169
+    different: t3  engine 153, original 103
+    different: t4  engine 150, original 75
+  textdur      speed0 identical    0/ 666
+  textdur      speed1 identical    0/ 681
+  textdur      speed2 identical    0/ 653
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== H2 mutant textdur_speed
+  cases 2,000: identical 1,347, different 653  (engine N, original N: 653)
+    different: t4  engine 66, original 75
+    different: t6  engine 66, original 75
+    different: t7  engine 66, original 75
+    different: t8  engine 81, original 91
+    different: t9  engine 101, original 114
+  textdur      speed0 identical  666/ 666
+  textdur      speed1 identical  681/ 681
+  textdur      speed2 identical    0/ 653
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+== H2 mutant textdur_lines
+  cases 2,000: identical 1,050, different 950  (engine N, original N: 950)
+    different: t0  engine 50, original 81
+    different: t1  engine 75, original 77
+    different: t2  engine 119, original 169
+    different: t3  engine 62, original 103
+    different: t5  engine 51, original 93
+  textdur      speed0 identical  354/ 666
+  textdur      speed1 identical  370/ 681
+  textdur      speed2 identical  326/ 653
+  mutation verdict: FAILED as it must (the harness notices the wrong variant)

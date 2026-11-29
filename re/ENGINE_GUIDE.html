@@ -1,0 +1,473 @@
+<title>Comet Engine Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: one reading column, a map of the engine first, then each part in the order the game uses it. */
+:root {
+  --bg: #f5f6f4;
+  --panel: #ffffff;
+  --fg: #1d2421;
+  --muted: #5d6a64;
+  --line: #d6dcd8;
+  --accent: #1f6b5c;
+  --accent-soft: #dcefe9;
+  --warn: #9a5b00;
+  --warn-soft: #fbeed4;
+  --code-bg: #e9eeea;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-head: "Space Grotesk", "Inter", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141a18; --panel: #1c2421; --fg: #e4ebe7; --muted: #9db0a7; --line: #33403a;
+    --accent: #6fcdb7; --accent-soft: #1d3a33; --warn: #f0b35a; --warn-soft: #3b2e14; --code-bg: #26312c;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141a18; --panel: #1c2421; --fg: #e4ebe7; --muted: #9db0a7; --line: #33403a;
+  --accent: #6fcdb7; --accent-soft: #1d3a33; --warn: #f0b35a; --warn-soft: #3b2e14; --code-bg: #26312c;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+main { max-width: 46rem; margin: 0 auto; min-width: 0; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; text-wrap: balance; }
+h1 { font-size: 2.1rem; margin: 0 0 .6rem; }
+h2 { font-size: 1.45rem; margin: 3rem 0 .8rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+h3 { font-size: 1.1rem; margin: 1.8rem 0 .4rem; }
+p, ul, ol { margin: 0 0 1rem; }
+ul, ol { padding-left: 1.3rem; }
+li { margin-bottom: .35rem; }
+.lede { font-size: 1.12rem; color: var(--muted); max-width: 40rem; }
+code { background: var(--code-bg); padding: .08rem .35rem; border-radius: 4px; font-size: .88em; }
+.note { background: var(--accent-soft); border-radius: 8px; padding: .9rem 1.1rem; margin: 1.2rem 0; }
+.warn { background: var(--warn-soft); border-radius: 8px; padding: .9rem 1.1rem; margin: 1.2rem 0; }
+.warn strong { color: var(--warn); }
+.scroll { overflow-x: auto; max-width: 100%; }
+table { border-collapse: collapse; width: 100%; min-width: 34rem; font-size: .93rem; }
+th, td { text-align: left; vertical-align: top; padding: .55rem .7rem; border-bottom: 1px solid var(--line); }
+th { font-family: var(--font-head); font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.diagram { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: .8rem; overflow-x: auto; margin: 1.2rem 0; }
+.diagram svg { display: block; min-width: 640px; width: 100%; height: auto; }
+.tick { counter-reset: step; list-style: none; padding: 0; }
+.tick li { counter-increment: step; position: relative; padding: .55rem .8rem .55rem 3rem; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; margin-bottom: .45rem; }
+.tick li::before { content: counter(step); position: absolute; left: .8rem; top: .5rem; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--accent); color: var(--bg); font-family: var(--font-head); font-weight: 700; font-size: .85rem; display: grid; place-items: center; }
+.tag { font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-family: var(--font-head); }
+.toc { display: flex; flex-wrap: wrap; gap: .4rem .9rem; font-size: .92rem; margin: 1.2rem 0 0; padding: 0; list-style: none; }
+.toc a { color: var(--accent); }
+a { color: var(--accent); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+pre { background: var(--code-bg); border-radius: 8px; padding: .8rem 1rem; overflow-x: auto; font-size: .86rem; line-height: 1.45; }
+h2[id], h3[id] { scroll-margin-top: 1rem; }
+</style>
+
+<main>
+<p class="tag">Shadow of the Comet · the ScummVM engine · detailed guide</p>
+<h1>Reading the engine code</h1>
+<p class="lede">The first overview (<code>ENGINE_OVERVIEW.html</code>) says what the parts of the game do. This one goes a level down: which file, which class, which function, which variable, and in what order they run. It is written so that you can open a diff of <code>engines/comet</code>, see a function name, and know where it sits and why someone would touch it. Everything here was read from the <code>shadow-adapt</code> checkout on 28 Nov 2026 (last commit <code>cb496a0a886</code>, plus the uncommitted puzzle change).</p>
+
+<ul class="toc">
+  <li><a href="#howto">How to read a change</a></li>
+  <li><a href="#scummvm">ScummVM in five minutes</a></li>
+  <li><a href="#words">Vocabulary</a></li>
+  <li><a href="#files">File map</a></li>
+  <li><a href="#start">Start-up</a></li>
+  <li><a href="#loops">Main loops and the tick</a></li>
+  <li><a href="#scene">Scene changes</a></li>
+  <li><a href="#script">Script interpreter</a></li>
+  <li><a href="#vars">Variables</a></li>
+  <li><a href="#actors">Actors and collisions</a></li>
+  <li><a href="#res">Resources</a></li>
+  <li><a href="#gfx">Drawing and palettes</a></li>
+  <li><a href="#input">Input state</a></li>
+  <li><a href="#text">Speech and choices</a></li>
+  <li><a href="#gui">GUI pages</a></li>
+  <li><a href="#sound">Sound and saves</a></li>
+  <li><a href="#patterns">Patterns in recent changes</a></li>
+  <li><a href="#commits">Recent commits, one by one</a></li>
+  <li><a href="#ignore">What to ignore</a></li>
+</ul>
+
+<h2 id="howto">How to read a change</h2>
+<p>Almost every change made so far follows one of four shapes. Recognising the shape tells you most of what the change is for.</p>
+<ol class="tick">
+  <li><strong>A floppy branch.</strong> <code>if (_vm-&gt;isFloppy()) { … } else { … }</code>. The CD behaviour stays as it was; the floppy gets its own path because the floppy program does something different. Check that the CD path is untouched.</li>
+  <li><strong>A pulled-out helper.</strong> A block of logic inside a big loop is moved into a <code>static</code> function that takes plain numbers and returns plain numbers (for example <code>GuiCommandBar::keyAction</code>, <code>TalkText::textDuration</code>, <code>GuiPuzzle::slideRowTiles</code>). The loop now calls the helper. The behaviour is meant to be identical; the point is that the test harness can call the helper directly (see <a href="#patterns">patterns</a>). Check that the old lines and the new function do the same thing.</li>
+  <li><strong>An arithmetic or ordering fix.</strong> A <code>&lt;=</code> becomes <code>&lt;</code>, a byte is read as signed instead of unsigned, two statements swap. These come from comparing the engine with the original routine on thousands of inputs. The reason is in <code>re/PORT_WORKLIST.md</code> or <code>re/FLOPPY_WORKLIST.md</code> under the row number.</li>
+  <li><strong>A key or input rule.</strong> Changes in <code>input.cpp</code> about which key counts as what. The input state is a handful of fields with distinct meanings (<a href="#input">input state</a>); most confusion comes from mixing them up.</li>
+</ol>
+<p>A practical routine for a diff: find the function name in the <a href="#files">file map</a>, find where it is called in the <a href="#loops">tick</a> or in a <a href="#gui">GUI page</a>, then look for the worklist row named in the commit or in the process log.</p>
+
+<h2 id="scummvm">ScummVM in five minutes</h2>
+<p>ScummVM is a host program. Each game family is an <em>engine</em>, a folder under <code>engines/</code> that ScummVM compiles in. The host does windows, sound output, keyboard and mouse, save-file storage and the launcher; the engine does the game. The pieces of the host that this engine uses:</p>
+<div class="scroll"><table>
+<tr><th>Name in the code</th><th>What it is</th></tr>
+<tr><td><code>Engine</code></td><td>The base class every game engine derives from. ScummVM creates <code>CometEngine</code> and calls its <code>run()</code>. When <code>run()</code> returns, the game is over.</td></tr>
+<tr><td><code>detection.cpp</code>, <code>detection_tables.h</code>, <code>metaengine.cpp</code></td><td>How the launcher recognises the game folder: a table of file names and MD5 checksums per version (CD in five languages, Spanish floppy). The table entry carries flags such as <code>GF_FLOPPY</code>, which is what <code>isFloppy()</code> reads.</td></tr>
+<tr><td><code>_system</code> (an <code>OSystem</code>)</td><td>The host itself: <code>copyRectToScreen</code> puts pixels on screen, <code>updateScreen</code> shows them, <code>getMillis</code> is a clock, <code>delayMillis</code> sleeps, <code>getEventManager()-&gt;pollEvent</code> hands out key and mouse events.</td></tr>
+<tr><td><code>Common::Event</code></td><td>One key press, key release, mouse move or click. The engine never asks "is this key down?"; it receives events and keeps its own state.</td></tr>
+<tr><td><code>ConfMan</code></td><td>Settings (volume, text speed, game speed, the save slot to load at start).</td></tr>
+<tr><td><code>Common::Serializer</code></td><td>One function that both writes and reads a save. Each class has a <code>sync(s)</code> that lists its fields once; the same code saves and loads.</td></tr>
+<tr><td><code>debugC(level, channel, …)</code>, <code>debug(…)</code>, <code>warning</code>, <code>error</code></td><td>Logging. <code>error()</code> stops the program.</td></tr>
+<tr><td><code>shouldQuit()</code></td><td>True once the user closes the window. Every loop checks it so the game can exit.</td></tr>
+</table></div>
+<p>Unlike a modern game, the engine has no frame callback from the host. It runs its own <code>while</code> loops, polls events itself and sleeps itself. That is a straight copy of how the DOS program worked, and it is why there are many small loops (one per GUI page, one per "wait for key").</p>
+
+<h2 id="words">Vocabulary</h2>
+<p>The code uses names from the first port (sev's), which do not always match the words in the RE notes.</p>
+<div class="scroll"><table>
+<tr><th>Word in the code</th><th>Means</th><th>Notes</th></tr>
+<tr><td><em>module</em></td><td>chapter</td><td><code>_moduleNumber</code> 0–9. Chapter 9 is the CD intro; the floppy starts in 5.</td></tr>
+<tr><td><em>scene</em></td><td>one screen of the world</td><td><code>_sceneNumber</code>; index into the chapter's <code>Rnn.CC4</code>.</td></tr>
+<tr><td><em>actor</em>, <em>itemIndex</em></td><td>one of 11 moving things</td><td>0 = hero, 10 = talking portrait (<code>kActorPortrait</code>).</td></tr>
+<tr><td><em>animation resource</em></td><td>one VA2 sprite file</td><td><code>AnimationResource</code>: elements, cels, frame lists.</td></tr>
+<tr><td><em>element</em></td><td>one picture made of drawing commands</td><td><code>AnimationElement</code> → list of <code>AnimationCommand</code>.</td></tr>
+<tr><td><em>command</em></td><td>one drawing instruction</td><td>polygon, rectangle, pixels, bitmap ("cel"), or "draw another element".</td></tr>
+<tr><td><em>cel</em></td><td>a bitmap piece</td><td>type 1 (<code>kActCelSprite</code>) or type 10 (<code>kActCelRle</code>).</td></tr>
+<tr><td><em>frame list</em> / <em>anim</em></td><td>an animation: which element to draw each tick, with offsets</td><td><code>AnimationFrameList</code> → <code>AnimationFrame</code>.</td></tr>
+<tr><td><em>animation slot</em></td><td>a numbered place where a loaded sprite file sits</td><td>20 slots in <code>AnimationManager</code>; actors refer to a slot number, not to the file.</td></tr>
+<tr><td><em>scene decoration</em></td><td>the overlay: pieces drawn over the background (doors, pillars)</td><td>element 0 of the background's paired VA2; also gives the blocking rectangles.</td></tr>
+<tr><td><em>bounds</em></td><td>the floor outline</td><td>a polyline; <code>_boundsMap[320]</code> holds the top floor y per screen column.</td></tr>
+<tr><td><em>exit</em></td><td>a strip at a screen edge leading elsewhere</td><td><code>SceneExitItem</code>: direction, chapter, scene, x range.</td></tr>
+<tr><td><em>scene item</em></td><td>something on the floor you can look at or take</td><td><code>SceneItem</code>.</td></tr>
+<tr><td><em>blocking rect</em></td><td>a rectangle actors cannot walk into</td><td>from the overlay or added by scripts.</td></tr>
+<tr><td><em>beam</em></td><td>a scripted line drawn each tick</td><td><code>_beams</code>, opcode <code>o1_addBeam</code>.</td></tr>
+<tr><td><em>NAR</em>, <em>talkie</em></td><td>CD voice files and the voice mode</td><td><code>_talkieMode</code> 0 text, 1 voice + text, 2 voice.</td></tr>
+<tr><td><em>Museum</em></td><td>a second game on the same engine (<code>GID_MUSEUM</code>)</td><td>has its own <code>museumMainLoop</code>; not part of this project.</td></tr>
+</table></div>
+
+<h3>Small codes that appear everywhere</h3>
+<ul>
+  <li><strong>Directions</strong>: 1 down, 2 left, 3 up, 4 right (<code>kDirection…</code> in <code>comet.h</code>). 0 = none.</li>
+  <li><strong>Direction bits</strong> (keys held): 1 up, 2 down, 4 left, 8 right. Different from the direction numbers above; <code>arrowDirectionToWalkDirection</code> converts.</li>
+  <li><strong>Collision code</strong>: one 16-bit number, high byte the type (<code>kCollisionBounds</code>, <code>…Blocking</code>, <code>…SceneExit</code>, <code>…SceneItem</code>, <code>…Actor</code>), low byte the index of the thing hit. Built with <code>COLLISION(type, index)</code>, read with <code>COLLISION_TYPE</code> / <code>COLLISION_INDEX</code>.</li>
+  <li><strong>Actor <code>_walkStatus</code></strong>: bits 1 and 2 (<code>&amp; 3</code>) mean "walking to a target"; a script waiting for a walk tests exactly that.</li>
+  <li><strong>Actor <code>_directionAdd</code></strong>: 0 standing, 4 walking. The animation shown is <code>direction + directionAdd − 1</code>, so animations 0–3 are standing and 4–7 walking.</li>
+</ul>
+
+<h2 id="files">File map</h2>
+<div class="scroll"><table>
+<tr><th>File</th><th>Lines</th><th>Holds</th><th>You touch it when</th></tr>
+<tr><td><code>comet.h</code></td><td>455</td><td><code>CometEngine</code>: every member and pointer to every part. Also the small enums and <code>Verbs</code>.</td><td>a new engine-wide variable is needed.</td></tr>
+<tr><td><code>comet.cpp</code></td><td>365</td><td>Constructor, destructor, <code>run()</code> (start-up), language → text file letter.</td><td>start-up order or starting chapter changes.</td></tr>
+<tr><td><code>shadow.cpp</code></td><td>1197</td><td>The game proper on <code>CometEngine</code>: main loops, <code>updateGame</code> (the tick), scene change, sprite draw queue, key dispatch (<code>handleKeyInput</code>), pacing (<code>syncUpdate</code>, <code>delayMillis</code>), cut-scene player, map gate, pause, palette swaps.</td><td>anything about the order of a tick or the keys outside menus.</td></tr>
+<tr><td><code>script.h/.cpp</code></td><td>223 + 1035</td><td><code>Script</code> (one running script) and <code>ScriptInterpreter</code> (up to 17 of them, the opcode table, every <code>o1_…</code> opcode).</td><td>a script command behaves differently from the original.</td></tr>
+<tr><td><code>actor.h/.cpp</code></td><td>132 + 713</td><td><code>Actor</code> (position, walking, animation, collision, drawing) and <code>Actors</code> (the 11 of them).</td><td>walking, collisions, animation stepping.</td></tr>
+<tr><td><code>scene.h/.cpp</code></td><td>92 + 430</td><td><code>Scene</code>: floor outline, exits, scene items, blocking rects, and the collision tests against them.</td><td>where actors may walk or how exits fire.</td></tr>
+<tr><td><code>animationmgr.h/.cpp</code></td><td>72 + 155</td><td>The 20 animation slots: load, find, purge, reload after a save.</td><td>sprite file loading or sharing.</td></tr>
+<tr><td><code>resource.h/.cpp</code></td><td>260 + 527</td><td>Parsers for each kind of data: text, font, VA2 animation (elements, commands, cels, frames), background, palette, sound, script.</td><td>a file format detail.</td></tr>
+<tr><td><code>resourcemgr.h/.cpp</code></td><td>134 + 256</td><td>Archive readers (<code>PakResourceLoader</code>, <code>CC4ResourceLoader</code>, <code>NarResourceLoader</code>), <code>ResourceManager</code>, <code>TextReader</code>.</td><td>archive layout or text decoding.</td></tr>
+<tr><td><code>unpack.h/.cpp</code></td><td>60 + 162</td><td><code>DecompressImplode</code>: the compression used in PAK entries.</td><td>rarely (fixed in P002).</td></tr>
+<tr><td><code>graphics.h/.cpp</code></td><td>116 + 1218</td><td><code>CometSurface</code>: a 320×200 byte buffer with the original's primitives (pixel, line, dotted line, rect, polygon with clipping, both bitmap types). Morph (interpolated) elements. Mouse cursor classes.</td><td>pixel-level drawing differences.</td></tr>
+<tr><td><code>screen.h/.cpp</code></td><td>112 + 452</td><td><code>Screen</code> (is a <code>CometSurface</code>): the work screen, palettes and fades, zoom, transitions, text drawing, drawing animation elements and frames.</td><td>presenting a frame, fades, zoom.</td></tr>
+<tr><td><code>input.h/.cpp</code></td><td>93 + 337</td><td><code>Input</code>: events → key/mouse state, walk direction, the wait-for-key helpers, debug shortcuts.</td><td>any key rule.</td></tr>
+<tr><td><code>talktext.h/.cpp</code></td><td>89 + 332</td><td><code>TalkText</code>: speech bubbles, their duration, voice playback, portrait mouth.</td><td>text timing or voice.</td></tr>
+<tr><td><code>dialog.h/.cpp</code></td><td>72 + 242</td><td><code>Dialog</code>: the choice menu.</td><td>choice selection.</td></tr>
+<tr><td><code>inventory.h/.cpp</code></td><td>56 + 125</td><td><code>Inventory</code>: 256 item status numbers and the selected item.</td><td>item rules.</td></tr>
+<tr><td><code>comet_gui.h/.cpp</code></td><td>221 + 1920</td><td><code>Gui</code> and one <code>GuiPage</code> class per full-screen page: inventory, verb bar, journal, town map, main menu, options, puzzle, save/load.</td><td>any menu or special screen.</td></tr>
+<tr><td><code>music.h/.cpp</code></td><td>143 + 615</td><td><code>MusicPlayer</code>: software copy of the AdLib driver, feeding an emulated OPL chip.</td><td>music.</td></tr>
+<tr><td><code>saveload.cpp</code></td><td>214</td><td>Save header, <code>sync</code> of the engine, <code>savegame</code>/<code>loadgame</code>.</td><td>a new field must survive a save.</td></tr>
+<tr><td><code>console.h/.cpp</code></td><td>59 + 222</td><td>Debug console (Ctrl+D): <code>module</code>, <code>scene</code>, <code>var</code>, map test commands.</td><td>new debug commands.</td></tr>
+<tr><td><code>detection*</code>, <code>metaengine.*</code></td><td>~470</td><td>Recognising the game; ScummVM's save list.</td><td>a new game version.</td></tr>
+</table></div>
+
+<div class="diagram">
+<svg viewBox="0 0 720 300" role="img" aria-label="CometEngine owns one object of each part">
+  <style>
+    .b{fill:var(--panel);stroke:var(--accent);stroke-width:1.5}
+    .c{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+    .t{fill:var(--fg);font:13px var(--font-body)}
+    .s{fill:var(--muted);font:11px var(--font-body)}
+    .l{stroke:var(--line);stroke-width:1.5}
+  </style>
+  <rect class="c" x="270" y="10" width="180" height="44" rx="8"/>
+  <text class="t" x="360" y="30" text-anchor="middle">CometEngine</text>
+  <text class="s" x="360" y="46" text-anchor="middle">comet.h · comet.cpp · shadow.cpp</text>
+  <g>
+    <line class="l" x1="360" y1="54" x2="360" y2="80"/>
+    <line class="l" x1="70" y1="80" x2="650" y2="80"/>
+  </g>
+  <g>
+    <line class="l" x1="70" y1="80" x2="70" y2="100"/><rect class="b" x="10" y="100" width="120" height="44" rx="6"/><text class="t" x="70" y="120" text-anchor="middle">_script</text><text class="s" x="70" y="136" text-anchor="middle">ScriptInterpreter</text>
+    <line class="l" x1="215" y1="80" x2="215" y2="100"/><rect class="b" x="155" y="100" width="120" height="44" rx="6"/><text class="t" x="215" y="120" text-anchor="middle">_actors</text><text class="s" x="215" y="136" text-anchor="middle">Actors → 11 Actor</text>
+    <line class="l" x1="360" y1="80" x2="360" y2="100"/><rect class="b" x="300" y="100" width="120" height="44" rx="6"/><text class="t" x="360" y="120" text-anchor="middle">_scene</text><text class="s" x="360" y="136" text-anchor="middle">Scene</text>
+    <line class="l" x1="505" y1="80" x2="505" y2="100"/><rect class="b" x="445" y="100" width="120" height="44" rx="6"/><text class="t" x="505" y="120" text-anchor="middle">_screen</text><text class="s" x="505" y="136" text-anchor="middle">Screen : CometSurface</text>
+    <line class="l" x1="650" y1="80" x2="650" y2="100"/><rect class="b" x="590" y="100" width="120" height="44" rx="6"/><text class="t" x="650" y="120" text-anchor="middle">_input</text><text class="s" x="650" y="136" text-anchor="middle">Input</text>
+  </g>
+  <g>
+    <line class="l" x1="360" y1="80" x2="360" y2="170" stroke-dasharray="3 3"/>
+    <line class="l" x1="70" y1="170" x2="650" y2="170"/>
+    <line class="l" x1="70" y1="170" x2="70" y2="190"/><rect class="b" x="10" y="190" width="120" height="44" rx="6"/><text class="t" x="70" y="210" text-anchor="middle">_animationMan</text><text class="s" x="70" y="226" text-anchor="middle">20 slots</text>
+    <line class="l" x1="215" y1="170" x2="215" y2="190"/><rect class="b" x="155" y="190" width="120" height="44" rx="6"/><text class="t" x="215" y="210" text-anchor="middle">_res / _textReader</text><text class="s" x="215" y="226" text-anchor="middle">files</text>
+    <line class="l" x1="360" y1="170" x2="360" y2="190"/><rect class="b" x="300" y="190" width="120" height="44" rx="6"/><text class="t" x="360" y="210" text-anchor="middle">_talkText / _dialog</text><text class="s" x="360" y="226" text-anchor="middle">speech, choices</text>
+    <line class="l" x1="505" y1="170" x2="505" y2="190"/><rect class="b" x="445" y="190" width="120" height="44" rx="6"/><text class="t" x="505" y="210" text-anchor="middle">_gui</text><text class="s" x="505" y="226" text-anchor="middle">page objects</text>
+    <line class="l" x1="650" y1="170" x2="650" y2="190"/><rect class="b" x="590" y="190" width="120" height="44" rx="6"/><text class="t" x="650" y="210" text-anchor="middle">_music</text><text class="s" x="650" y="226" text-anchor="middle">MusicPlayer</text>
+  </g>
+  <text class="s" x="360" y="268" text-anchor="middle">Plain members of CometEngine too: _scriptVars[256], _systemVars[256], _inventory, _verbs, palettes, chapter/scene numbers.</text>
+  <text class="s" x="360" y="286" text-anchor="middle">Every part keeps a pointer _vm back to the engine and reaches the others through it (_vm-&gt;_actors-&gt;getActor(0)).</text>
+</svg>
+</div>
+<p>Everything in <code>CometEngine</code> is <code>public</code> ("transition phase" says a comment). So any part can read any other part's fields, and many do. When a change reads something like <code>_vm-&gt;_talkText-&gt;isActive()</code> from inside <code>Input</code>, that is normal here, not a shortcut someone just added.</p>
+
+<h2 id="start">Start-up: <code>CometEngine::run()</code> in comet.cpp</h2>
+<ol class="tick">
+  <li><code>initGraphics(320, 200)</code>, sound settings, default config keys (<code>text_speed</code> 1, <code>game_speed</code> 2), console.</li>
+  <li>Creates the parts in this order: <code>MusicPlayer</code> (only if a music device is chosen), <code>Screen</code>, <code>Dialog</code>, <code>ScriptInterpreter</code>, <code>Scene</code>, <code>AnimationManager</code>, <code>ResourceManager</code>, <code>Input</code>, <code>TalkText</code>, <code>TextReader</code> (told which language file: E, D, I, S or T + <code>.cc4</code>), <code>Gui</code>. (<code>_actors</code> is created in the constructor.)</li>
+  <li>Sets the chapter/scene counters to "nothing loaded" (<code>_currentModuleNumber = -1</code>) and <code>initSystemVars()</code> (see <a href="#vars">variables</a>).</li>
+  <li>Chooses the start: CD chapter 9 scene 0 (the intro), floppy chapter 5 scene 0.</li>
+  <li><code>initAndLoadGlobalData()</code> (shadow.cpp): loads <code>RES.PAK</code> — font (0), bubble (1), hero (2), icons (3), item pictures (4), game palette (5), flashback palette (6); on the CD also the two intro palettes (7, 8) and the mouse cursors (9). The floppy's <code>RES.PAK</code> is one entry holding six sub-entries, hence the <code>…FromRaw</code> calls. Then <code>initData()</code> (work buffers, hero at 160,190 with 99 life), the global strings (text tables 0 and 1), and <code>setModuleAndScene</code> to the start chapter.</li>
+  <li>Mouse cursor on (CD) or off (floppy).</li>
+  <li>If a save slot was given: load it. Otherwise <code>introMainLoop()</code> runs until Esc or until chapter 0 scene 0 is reached.</li>
+  <li><code>cometMainLoop()</code> until the user quits.</li>
+</ol>
+
+<h2 id="loops">Main loops and the tick</h2>
+<h3><code>cometMainLoop()</code> (shadow.cpp) — once per pass</h3>
+<ol class="tick">
+  <li><code>_input-&gt;handleEvents()</code>: drain host events into the input state.</li>
+  <li>Flashback palette swap: chapter 7 scene 1 switches to <code>_flashbakPal</code>, chapter 2 scene 22 switches back (<code>_paletteStatus</code> 1/0).</li>
+  <li>If <code>_scriptVars[9] == 1</code>: run the sliding puzzle page and store its result in variable 9.</li>
+  <li>If no choice menu, no speech, chapter ≠ 3 and the hero is not in a special state: <code>handleKeyInput()</code> (the T/G/L/O/U/D/M/I/P/Enter/Tab keys). Otherwise Enter or the right button only stops the current speech.</li>
+  <li>Debug keys: F7 quicksave, F9 quickload, the Ctrl shortcuts that change scene/chapter (<code>takeDebugAction</code>).</li>
+  <li><code>updateGame()</code> — the tick (below).</li>
+  <li><code>delayMillis(20)</code>, then <code>checkCurrentInventoryItem()</code> (opens the journal when item 0's status is 2).</li>
+</ol>
+<p><code>introMainLoop()</code> is the same idea with fewer keys (Esc ends, Enter stops text, P pauses). <code>museumMainLoop()</code> belongs to the other game.</p>
+
+<h3><code>updateGame()</code> — one tick</h3>
+<p>The loop above runs every ~20 ms, but <code>updateGame</code> only does a real tick every 100 ms (50 ms in fast mode): it keeps a <code>static nextUpdateTick</code> and returns early, after refreshing the screen, until that time has passed. That is the "10 ticks a second" placeholder; the planned fix is the pacing work (P007/P008, stashed).</p>
+<div class="scroll"><table>
+<tr><th>#</th><th>Call</th><th>Where</th><th>What</th></tr>
+<tr><td>0</td><td><code>_input-&gt;updateArrowDirection()</code>, <code>updateMouseCursor()</code></td><td>input.cpp, shadow.cpp</td><td>Done every pass, even when the tick is skipped: held keys (and on the CD a held left button) → <code>_arrowDirection</code>.</td></tr>
+<tr><td>1</td><td><code>++_gameLoopCounter</code></td><td></td><td>Tick counter; hero life updates every 512 ticks.</td></tr>
+<tr><td>2</td><td><code>updateModuleNumber()</code> / <code>updateSceneNumber()</code></td><td>shadow.cpp</td><td>Only if a script or an exit asked for another chapter/scene. See <a href="#scene">scene changes</a>.</td></tr>
+<tr><td>3</td><td><code>_screen-&gt;copyFromScreenResource(_sceneBackgroundResource)</code></td><td>screen.cpp</td><td>Background picture copied into the work screen. Everything after this draws on top.</td></tr>
+<tr><td>4</td><td><code>lookAtItemInSight(true)</code>, <code>getItemInSight()</code></td><td>shadow.cpp</td><td>Only if L or G was pressed last pass (<code>_verbs</code>).</td></tr>
+<tr><td>5</td><td><code>_scriptKeybFlag = isButtonPressed()</code>; <code>updateWalkToDirection(getWalkDirection())</code></td><td>input.cpp, shadow.cpp</td><td>The "button" flag scripts read (variable 32), and the hero's new direction from the keys.</td></tr>
+<tr><td>6</td><td><code>_script-&gt;runAllScripts()</code></td><td>script.cpp</td><td>Every script except script 0 gets one turn.</td></tr>
+<tr><td>7</td><td><code>_scene-&gt;drawExits()</code></td><td>scene.cpp</td><td>Draws the marker strip at the bottom edge for exits that lead down (direction 3).</td></tr>
+<tr><td>8</td><td><code>_actors-&gt;updateAnimations()</code></td><td>actor.cpp</td><td>Each actor advances its animation frame.</td></tr>
+<tr><td>9</td><td><code>_actors-&gt;updateMovement()</code></td><td>actor.cpp</td><td>Each actor moves one step and tests collisions; the hero may hit an exit here.</td></tr>
+<tr><td>10</td><td><code>buildSpriteDrawQueue()</code>, <code>lookAtItemInSight(false)</code>, <code>drawSpriteQueue()</code></td><td>shadow.cpp</td><td>Overlay pieces and actors sorted by their y (feet), drawn back to front.</td></tr>
+<tr><td>11</td><td><code>_talkText-&gt;update()</code></td><td>talktext.cpp</td><td>Speech bubble and choice menu drawn on top; durations count down.</td></tr>
+<tr><td>12</td><td><code>drawTextIllsmouth()</code></td><td>shadow.cpp</td><td>The place caption, when variables 10/11 ask for it.</td></tr>
+<tr><td>13</td><td><code>updateScreen()</code></td><td>shadow.cpp → <code>Screen::update</code></td><td>Beams, clear-screen request, CD intro palette swaps, then present the frame (or run a fade/zoom/transition).</td></tr>
+<tr><td>14</td><td><code>updateHeroLife()</code>, <code>_verbs.clear()</code></td><td></td><td>Verbs last exactly one tick.</td></tr>
+</table></div>
+
+<h3>Time and waiting</h3>
+<ul>
+  <li><code>syncUpdate()</code> (shadow.cpp): used by GUI pages and effects. Presents the screen, then sleeps until 100 ms after the previous call, polling events every 20 ms meanwhile. So GUI pages also run at 10 frames a second.</li>
+  <li><code>delayMillis(ms)</code>: a sleep that honours fast mode (Ctrl+F halves it, Ctrl+G skips it).</li>
+  <li><code>Input::waitForKeys()</code>, <code>waitForKeyPress()</code>, <code>waitForLastKeyRelease()</code>, <code>waitForButtonRelease()</code>: small blocking loops. They stop the whole game while they wait, which matches the original in the places they are used.</li>
+</ul>
+
+<h2 id="scene">Scene changes</h2>
+<p>Nothing loads a scene directly. Whoever wants a new place just sets <code>_moduleNumber</code> and/or <code>_sceneNumber</code> (a script opcode, an exit, the town map, a debug key). The next tick sees that they differ from <code>_currentModuleNumber</code>/<code>_currentSceneNumber</code> and does the work:</p>
+<ol class="tick">
+  <li><code>updateModuleNumber()</code> (only on a chapter change): purge all animation slots, free the overlay, <code>setModuleAndScene()</code> rebuilds the three file names <code>aNN.pak</code>, <code>dNN.pak</code>, <code>rNN.cc4</code>.</li>
+  <li><code>updateSceneNumber()</code>: if the hero is still walking out through a left/right edge, it waits (only fixes y). Otherwise: reset text, free the overlay, remember previous chapter/scene (<code>_prev…</code>, readable by scripts as system variables 0 and 34), reset the hero (stop, visible, collisions on, clip to the full screen).</li>
+  <li><code>loadAndRunScript()</code>: loads the scene's script block from <code>rNN.cc4</code>, resets verbs/scene/input, and <code>initializeScript()</code>: every script starts <em>paused</em>, then script 0 is un-paused and <strong>run once, immediately</strong>. Script 0 is the scene's set-up: it loads the background (opcode <code>o1_loadScene</code> → <code>initSceneBackground</code>), defines floor and exits (<code>o1_initSceneBounds</code>, <code>o1_initSceneExits</code>), places actors and starts the other scripts (<code>o1_startScript</code>, <code>o1_startMultipleScripts</code>).</li>
+  <li><code>handleSceneChange(prevScene, prevModule)</code>: puts the hero in the middle of the exit that leads back to where he came from (<code>Scene::findExitRect</code>) and turns him to face inwards, then plays the change effect: a dissolve for up/down exits, a sideways scroll of the old picture for left/right exits (none while zoomed), and sets the palette unless a fade is running.</li>
+</ol>
+<p>Exits fire from inside actor movement: <code>Actor::updateCollision</code> sees <code>kCollisionSceneExit</code> for actor 0 and calls <code>handleSceneExitCollision</code>, which reads the exit's chapter/scene and sets <code>_moduleNumber</code>/<code>_sceneNumber</code>. Left and right exits let the hero keep walking off the edge (<code>handleLeftRightSceneExitCollision</code>).</p>
+
+<h2 id="script">The script interpreter (script.h / script.cpp)</h2>
+<h3>A running script: <code>class Script</code></h3>
+<div class="scroll"><table>
+<tr><th>Field</th><th>Meaning</th></tr>
+<tr><td><code>code</code>, <code>ip</code></td><td>The script's bytes and the read position ("instruction pointer").</td></tr>
+<tr><td><code>actorIndex</code></td><td>The actor this script currently controls (<code>o1_selectActor</code> changes it). <code>script-&gt;actor()</code> returns it.</td></tr>
+<tr><td><code>status</code></td><td>Bit flags saying what it is waiting for (table below). 0 = ready to run.</td></tr>
+<tr><td><code>scriptNumber</code></td><td>A reused number: the sleep counter while sleeping, the partner script while synchronising.</td></tr>
+<tr><td><code>loopCounter</code></td><td>For <code>o1_loop</code>.</td></tr>
+<tr><td><code>zoneX1…zoneY2</code></td><td>A rectangle kept by zone tests (<code>o1_ifHeroInZone</code>, <code>o1_waitUntilHero…Zone</code>).</td></tr>
+</table></div>
+
+<h3>Status bits: why a script stops</h3>
+<div class="scroll"><table>
+<tr><th>Bit</th><th>Set by</th><th>Cleared when (<code>processScript…</code>)</th></tr>
+<tr><td><code>kScriptWalking</code> 0x01</td><td>walk opcodes</td><td>the actor's <code>_walkStatus &amp; 3</code> is 0 (arrived) or it has no life.</td></tr>
+<tr><td><code>kScriptSleeping</code> 0x02</td><td><code>o1_sleep n</code></td><td>after n turns.</td></tr>
+<tr><td><code>kScriptAnimPlaying</code> 0x04</td><td><code>o1_playActorAnim</code></td><td>the actor shows the last frame.</td></tr>
+<tr><td><code>kScriptSynchronize</code> 0x08</td><td><code>o1_synchronize n</code></td><td>script n also synchronises with this one: both go on.</td></tr>
+<tr><td><code>kScriptDialogRunning</code> 0x10</td><td><code>o1_startDialog</code></td><td>the choice menu closes; the script then jumps to the chosen option's address.</td></tr>
+<tr><td><code>kScriptPaused</code> 0x20</td><td>initial state, <code>o1_stopScript</code></td><td><code>o1_startScript</code> from another script.</td></tr>
+<tr><td><code>kScriptTalking</code> 0x40</td><td><code>o1_actorTalk…</code></td><td>the speech bubble is gone.</td></tr>
+</table></div>
+
+<h3><code>runScript(n)</code>: one turn</h3>
+<pre>if paused: return
+for each status bit set: call its processScript… (which may clear it, or set _yield)
+while (!_yield):
+    opcode = readByte()
+    _opcodes[opcode](script)      // an o1_… function; it reads its own operands
+</pre>
+<p>An opcode function either finishes and the loop reads the next one, or sets a status bit plus <code>_yield = true</code> to give up its turn (<code>o1_sleep</code>, walks, talks), or sets <code>_yield</code> alone (<code>o1_break</code>: "end of my turn, continue here next tick"). There are no threads: "17 scripts at once" means each gets one turn per tick, in order 1…16.</p>
+
+<h3>Opcodes and their operands</h3>
+<p><code>setupOpcodes()</code> registers the <code>o1_…</code> functions in order, so the position in that list is the opcode number (a comment every five lines gives the count). Inside an opcode, operands are read with macros from <code>script.h</code>:</p>
+<div class="scroll"><table>
+<tr><th>Macro</th><th>Reads</th></tr>
+<tr><td><code>ARG_BYTE(x)</code></td><td>one unsigned byte.</td></tr>
+<tr><td><code>ARG_BYTEX(x)</code></td><td>one byte times 2 (x coordinates are stored halved).</td></tr>
+<tr><td><code>ARG_INT16(x)</code></td><td>a 16-bit number.</td></tr>
+<tr><td><code>ARG_VAR(x)</code></td><td>a 16-bit variable number, returns the variable's value.</td></tr>
+<tr><td><code>ARG_VALUE(x)</code></td><td>a type byte then: 11 = variable number, 12 = byte, anything else = 16-bit number.</td></tr>
+</table></div>
+<p>Conditions use one pattern: after the test comes a 2-byte jump offset. True → <code>ip += 2</code> (skip the offset, carry on); false → <code>script-&gt;jump()</code> (take it). <code>o1_if</code> is <code>ARG_VAR</code>, <code>ARG_BYTE</code> (the comparison, <code>evalBoolOp</code>: 0 equal, 1 not equal, …), <code>ARG_VALUE</code>.</p>
+<p>The fix in commit <code>7d90adc37fd</code> is a good example of shape 3: opcode 0x11 read its offsets as unsigned bytes where the original reads them signed, and 0x61 compared against the hero where the original compares against the script's own actor.</p>
+
+<h2 id="vars">Variables: one number space for three things</h2>
+<p>Scripts address variables by a 16-bit number; <code>getVarPointer</code> sorts it:</p>
+<div class="scroll"><table>
+<tr><th>Number</th><th>Goes to</th><th>Contents</th></tr>
+<tr><td>0–999</td><td><code>_systemVars[n]</code>: a <em>pointer</em> to a live engine field</td><td>0 previous scene; 1–30 life, x, y of actors 0–9 (three each); 31 held direction bits; 32 button flag; 33 script random value; 34 previous chapter. Writing variable 2 really moves the hero.</td></tr>
+<tr><td>1000–1999</td><td><code>_scriptVars[n − 1000]</code></td><td>The story variables 0–255. The engine itself reads a few: 2 (unlocked map places), 7/8 (map blocked), 9 (puzzle start/result), 10/11 (place caption).</td></tr>
+<tr><td>2000+</td><td><code>_inventory</code> status of item n − 2000</td><td>0 not owned, 1 owned, 2 "used/requested" and so on.</td></tr>
+</table></div>
+<p>So when the RE notes say "variable 9" they mean <code>_scriptVars[9]</code>, which a script writes as variable 1009. The map bug was a mix-up of exactly this kind.</p>
+
+<h2 id="actors">Actors and collisions (actor.cpp, scene.cpp)</h2>
+<h3>Fields of <code>Actor</code> worth knowing</h3>
+<div class="scroll"><table>
+<tr><th>Field</th><th>Meaning</th></tr>
+<tr><td><code>_x</code>, <code>_y</code></td><td>Feet position on screen.</td></tr>
+<tr><td><code>_direction</code>, <code>_directionAdd</code></td><td>Facing (1–4) and standing/walking (0/4).</td></tr>
+<tr><td><code>_walkStatus</code>, <code>_walkDestX/Y</code></td><td>Walking to a target and where. Scripts start walks with <code>startWalkToX/Y/XY</code>.</td></tr>
+<tr><td><code>_animationSlot</code>, <code>_animIndex</code>, <code>_animFrameIndex</code>, <code>_animFrameCount</code></td><td>Which sprite file (slot), which animation in it, which frame now, how many frames.</td></tr>
+<tr><td><code>_animPlayFrameIndex</code></td><td>−1 = loop the animation; otherwise play to the end once (scripts wait with <code>kScriptAnimPlaying</code>).</td></tr>
+<tr><td><code>_status</code></td><td>1 = re-pick the animation from the direction next update; 2 = held still by blocked input.</td></tr>
+<tr><td><code>_life</code></td><td>0 = inactive: not moved, not drawn.</td></tr>
+<tr><td><code>_collisionType</code>, <code>_collisionIndex</code></td><td>What it bumped into last.</td></tr>
+<tr><td><code>_value6</code></td><td>Special mode; 4 blocks the keyboard in the main loop. Name not yet understood in the code.</td></tr>
+<tr><td><code>_clipX1…</code>, <code>_visible</code>, <code>_textX/Y</code>, <code>_textColor</code></td><td>Drawing window, visibility, where its speech bubble goes, its text colour.</td></tr>
+</table></div>
+<h3>Movement each tick: <code>Actor::updateMovement</code></h3>
+<ol>
+  <li><code>updatePosition</code>: computes the next position from direction and step size, builds a small rectangle at the feet, and calls <code>checkCollision</code>.</li>
+  <li><code>checkCollision</code> tests in a fixed order: the floor outline (<code>Scene::checkCollisionWithBounds</code>); if that hits, exits win over the floor (<code>checkCollisionWithExits</code>); if the floor is fine, blocking rectangles, then the other actors.</li>
+  <li><code>updateCollision</code> records the result; for the hero an exit hit may change scene; otherwise the actor stops (<code>setDirectionAdd(0)</code>).</li>
+  <li>If walking to a target, <code>updateWalking</code> steers around the obstacle (<code>moveAroundObstacle</code>) and stops at the target.</li>
+</ol>
+<h3>Drawing order</h3>
+<p><code>buildSpriteDrawQueue</code> puts every overlay piece and every visible actor into <code>_spriteDrawQueue</code> keyed by y (low byte, as in the original); <code>drawSpriteQueue</code> draws in that order. Someone lower on screen is drawn later, so in front.</p>
+
+<h2 id="res">Resources: from file to object</h2>
+<ol class="tick">
+  <li><strong>Archive readers</strong> (resourcemgr.cpp) return raw bytes of entry <em>n</em>: <code>PakResourceLoader</code> (offset table, entry header, optional implode compression), <code>CC4ResourceLoader</code> (scene records and language files), <code>NarResourceLoader</code> (CD voices).</li>
+  <li><strong><code>ResourceManager</code></strong> just picks a reader: <code>loadFromPak(resource, "RES.PAK", 2)</code> reads the bytes and hands them to <code>resource-&gt;load(stream)</code>; <code>loadRawFromPak</code> returns the bytes without parsing (palettes).</li>
+  <li><strong>Resource classes</strong> (resource.cpp) all derive from <code>BaseResource</code> and implement <code>internalLoad(stream)</code>: <code>TextResource</code>, <code>FontResource</code>, <code>AnimationResource</code>, <code>ScreenResource</code> (a 64,000-byte background), <code>PaletteResource</code>, <code>SoundResource</code> (a VOC sample), <code>ScriptResource</code>.</li>
+  <li><strong><code>TextReader</code></strong> caches one text table of the language file and descrambles strings on load.</li>
+  <li><strong><code>AnimationManager</code></strong> keeps loaded sprite files in 20 slots tagged by type (local to the chapter, hero, scene) and file index, so two actors using the same file share one slot. <code>purgeUnusedAnimationSlots</code> drops slots no actor uses.</li>
+</ol>
+<p>An <code>AnimationResource</code> has three arrays: <code>_elements</code> (pictures, each a list of commands), <code>_cels</code> (bitmaps the commands refer to) and <code>_anims</code> (frame lists). Drawing an actor means: frame list <code>_animIndex</code> → frame <code>_animFrameIndex</code> → element → each command drawn at the actor's position plus the frame's accumulated offset. A frame's draw mode (top two bits of its flags) selects plain, morph (two elements blended, <code>InterpolatedAnimationElement</code>), scaled or rotated.</p>
+
+<h2 id="gfx">Drawing and palettes (graphics.cpp, screen.cpp)</h2>
+<ul>
+  <li><strong><code>CometSurface</code></strong> is a 320×200 8-bit buffer with a clip window (<code>setClipRect</code>, <code>setClipX/Y</code>) and the primitives. These follow the original routines including quirks (dotted lines are 2 on / 2 off, 1-pixel rectangles, polygon clipping). Most graphics fixes so far live here and are checked by the harness kinds <code>draw</code>, <code>rle</code>, <code>font</code>.</li>
+  <li><strong><code>Screen</code></strong> <em>is</em> the work screen (it derives from <code>CometSurface</code>). Drawing during a tick goes into it; <code>Screen::update()</code> presents it. <code>update()</code> picks one of: a dissolve transition (<code>_transitionEffect</code>), a fade in/out step, a plain copy to the host, or the zoomed view (<code>_zoomFactor</code> 2–4).</li>
+  <li><strong>Palettes</strong>: <code>_gamePalette</code> is the true colours, <code>_screenPalette</code> what is currently set (dimmed by <code>_paletteBrightness</code> or reddened by <code>_paletteRedness</code> via <code>buildPalette</code>/<code>buildRedPalette</code>), <code>_backupPalette</code> a copy kept while a special palette (flashback, intro) is in use, <code>_paletteStatus</code> which special palette is active.</li>
+  <li><code>_tempScreen</code> and <code>Gui::_gameScreen</code> are 64,000-byte copies used to save and restore the picture behind a menu.</li>
+</ul>
+
+<h2 id="input">Input state (input.cpp)</h2>
+<p>The fields look alike but mean different things. Getting them straight makes the input commits readable.</p>
+<div class="scroll"><table>
+<tr><th>Field / getter</th><th>Meaning</th><th>Cleared</th></tr>
+<tr><td><code>_keyCode</code> / <code>getKeyCode()</code></td><td>The key whose press is the newest event, any key.</td><td>on any key release, or by <code>clearKeyCode()</code>.</td></tr>
+<tr><td><code>_lastKey</code> / <code>getLastKey()</code></td><td>The newest <em>non-direction</em> key held. On the floppy also not space or a modifier. This is the "last key" the original's scripts and screens look at.</td><td>on release of a non-direction key.</td></tr>
+<tr><td><code>_keyDirection</code> / <code>getKeyDirection()</code></td><td>Direction bits of arrow (and keypad) keys held right now.</td><td>bit by bit on release.</td></tr>
+<tr><td><code>_arrowDirection</code></td><td><code>_keyDirection</code> copied once per pass by <code>updateArrowDirection</code>; on the CD a held left button replaces it with the direction from hero to mouse. Script variable 31.</td><td>every pass.</td></tr>
+<tr><td><code>_spaceDown</code></td><td>Floppy: space held (space is the floppy's "click").</td><td>on release.</td></tr>
+<tr><td><code>_leftButton</code>, <code>_rightButton</code>, <code>_mouseX/Y</code></td><td>Mouse, CD only (the floppy ignores mouse events).</td><td>on release.</td></tr>
+<tr><td><code>_blockedInput</code></td><td>Direction bits scripts have disabled (<code>o1_blockInput</code>); 15 = all, also stops the hero.</td><td><code>unblockInput()</code>.</td></tr>
+<tr><td><code>_scriptKeybFlag</code></td><td>Result of <code>isButtonPressed()</code> this tick: Enter held, or space (floppy) / a mouse button (CD). Script variable 32.</td><td>each tick.</td></tr>
+<tr><td><code>_debugAction</code>, <code>_fastMode</code></td><td>Developer shortcuts (Ctrl+] [ . , and Ctrl+F/G).</td><td><code>takeDebugAction()</code>.</td></tr>
+</table></div>
+<p>Keys outside menus are dispatched by <code>CometEngine::handleKeyInput()</code> in shadow.cpp; inside a menu each page reads the same fields in its own loop.</p>
+
+<h2 id="text">Speech and choices (talktext.cpp, dialog.cpp)</h2>
+<ul>
+  <li>A script calls <code>o1_actorTalk</code> (or <code>…TalkPortrait</code>, <code>…WithAnim</code>) → <code>TalkText::actorTalk</code>: loads the string from the current text table, splits it into up to three lines, computes <code>_textDuration</code> with <code>textDuration()</code> (sum of line width / 4, at least 100 on CD or 50 on floppy, scaled by text speed), marks the script <code>kScriptTalking</code>.</li>
+  <li>Each tick <code>TalkText::update()</code> draws the bubble and counts down; Enter (<code>stopText()</code>) cuts it short, except in the first three ticks. When it ends, <code>isActive()</code> turns false and the waiting script continues.</li>
+  <li>CD only: voice mode (<code>_talkieMode</code>), voice files (<code>playVoice</code>), the portrait's mouth animation (<code>updateTalkAnims</code>).</li>
+  <li><code>o1_startDialog</code> → <code>Dialog::start</code> reads the options (text index + script address each) from the script, marks it <code>kScriptDialogRunning</code>. <code>Dialog::update</code> handles up/down and Enter; when closed, the script resumes at the chosen option's address (<code>getChoiceScriptIp</code>).</li>
+</ul>
+
+<h2 id="gui">GUI pages (comet_gui.cpp)</h2>
+<p><code>Gui::run(kGuiSomething)</code> is how any page opens. It saves the game picture (first page only), runs the page's own <code>run()</code> loop to completion, restores the picture and redraws pages still open underneath (pages can stack: verb bar → inventory). It returns the page's result. While a page runs, <code>updateGame</code> is not called: the game world is frozen.</p>
+<div class="scroll"><table>
+<tr><th>Page class</th><th>Opened from</th><th>Returns / effect</th></tr>
+<tr><td><code>GuiCommandBar</code></td><td>Tab or right button (<code>handleKeyInput</code>)</td><td>The verb bar: talk, get, use, look, inventory, map/journal, menu. Sets <code>_verbs</code> or opens another page. Helpers <code>moveSelection</code>, <code>keyAction</code>.</td></tr>
+<tr><td><code>GuiInventory</code></td><td>O, or the verb bar</td><td>Selects an item (<code>_inventory.selectItem</code>).</td></tr>
+<tr><td><code>GuiJournal</code></td><td>I (floppy), item 0, verb bar</td><td>Reading the notebook pages.</td></tr>
+<tr><td><code>GuiTownMap</code></td><td>M via <code>handleMap()</code> (which checks the allowed scenes)</td><td>Sets <code>_moduleNumber/_sceneNumber</code> of the chosen place. Helpers <code>readStatuses</code>, <code>findPlace</code>, <code>destination</code>, <code>startCursor</code>, <code>moveCursorFloppy</code>.</td></tr>
+<tr><td><code>GuiMainMenu</code></td><td>D</td><td>Save, load, options, quit (with <code>askQuit</code>; helper <code>isQuitYesKey</code> per language).</td></tr>
+<tr><td><code>GuiOptionsMenu</code></td><td>main menu</td><td>Volumes, text speed, game speed, voice mode, language.</td></tr>
+<tr><td><code>GuiSaveLoadMenu</code></td><td>main menu</td><td>The game's own 10-slot screen.</td></tr>
+<tr><td><code>GuiPuzzle</code></td><td>main loop when variable 9 is 1</td><td>Sliding puzzle; result back into variable 9. Helpers <code>slideRowTiles</code>, <code>slideColumnTiles</code>, <code>isSolvedBoard</code>, <code>applyDirectionBits</code>, <code>enterAction</code>, <code>floppyFrameStep</code> (uncommitted).</td></tr>
+</table></div>
+<p>Each page's loop has the same skeleton: <code>handleEvents</code>, read <code>getKeyCode()</code>/<code>getLastKey()</code>/mouse, change a selection, draw, <code>syncUpdate()</code>, repeat until a result.</p>
+
+<h2 id="sound">Sound and saves</h2>
+<ul>
+  <li><strong>Music</strong>: <code>playMusic(n)</code> → <code>MusicPlayer::playMusic</code>, which loads song n from <code>MUS.PAK</code>. <code>MusicPlayer</code> is an audio stream: the mixer calls <code>readBuffer</code>, which advances the song by the right number of 60 Hz driver ticks and renders the emulated chip. The field names (<code>var4</code>, <code>varE</code>…) are from a disassembly and are not yet named.</li>
+  <li><strong>Samples</strong>: <code>playSample(n, loops)</code> loads entry n of <code>SMP.PAK</code> into <code>_soundResource</code> and plays it through the mixer.</li>
+  <li><strong>Saves</strong>: <code>CometEngine::sync(s)</code> in saveload.cpp calls the <code>sync</code> of each part (scene, actors, animation slots, scripts, input, text, inventory, palette state, chapter/scene). On load, <code>initSceneBackground(true)</code> and <code>loadAndRunScript(true)</code> rebuild the scene without restarting its scripts. A new field that must survive a save needs a line in the right <code>sync</code>, and a save version bump if the layout changes.</li>
+</ul>
+
+<h2 id="patterns">Patterns in recent changes</h2>
+<h3>Why logic gets pulled into <code>static</code> helpers</h3>
+<p>The test harness (<code>re/port_tests</code>) compiles the engine's own <code>.cpp</code> files, unchanged, into a small test program and runs them next to the original routine. Files like <code>graphics.cpp</code> link fine on their own. But <code>comet_gui.cpp</code>, <code>input.cpp</code> or <code>talktext.cpp</code> use dozens of <code>CometEngine</code> members, and <code>CometEngine</code> drags in the whole of ScummVM, so a page's <code>run()</code> loop cannot be called from a test.</p>
+<p>The way out is to move the decision part of the loop into a <code>static</code> function that touches no engine state: it gets the key, the board, the cursor position as arguments and returns the result. The page calls it with its real data; the test calls it with inputs produced from the original. Examples:</p>
+<div class="scroll"><table>
+<tr><th>Helper</th><th>Replaces</th><th>Tested against</th></tr>
+<tr><td><code>TalkText::textDuration</code></td><td>the duration sum inside <code>setText</code></td><td>original text-timing routine</td></tr>
+<tr><td><code>GuiTownMap::findPlace</code>, <code>destination</code>, <code>readStatuses</code>, <code>moveCursorFloppy</code></td><td>parts of the map loop</td><td>original map screen</td></tr>
+<tr><td><code>GuiCommandBar::keyAction</code>, <code>moveSelection</code></td><td>the key switch in <code>handleCommandBar</code></td><td>original verb popup</td></tr>
+<tr><td><code>GuiMainMenu::isQuitYesKey</code></td><td>the yes-key test of the quit question</td><td>original quit question</td></tr>
+<tr><td><code>GuiPuzzle::slideRowTiles</code> … <code>floppyFrameStep</code></td><td>board updates in <code>moveTileRow/Column</code> and the floppy input step</td><td>original puzzle loop</td></tr>
+</table></div>
+<p>When reviewing one of these: the deleted lines and the new function should match line for line, and the old place should now call the function. The animation code (the <code>for (… += 2)</code> slide loops) stays where it was.</p>
+
+<h3>Floppy branches</h3>
+<p><code>isFloppy()</code> is the only switch between the two releases. The floppy differs mostly in input (no mouse, space as the button, <code>_lastKey</code> rules), text (shorter minimum, Enter waits for release in choices), the journal on I, and the start chapter. Each branch corresponds to a row of <code>re/FLOPPY_WORKLIST.md</code>.</p>
+
+<h3>Comments that say "original"</h3>
+<p>Comments like <code>// Original behavior: …</code> or "16-bit arithmetic like the original" mark places where the code deliberately copies the DOS program, quirks included. The project rule is maximum fidelity, so such code is not to be "cleaned up".</p>
+
+<h2 id="commits">Recent commits, one by one</h2>
+<div class="scroll"><table>
+<tr><th>Commit</th><th>Files</th><th>What it does</th></tr>
+<tr><td><code>9fb928218c7</code> implode</td><td>unpack.cpp</td><td>Splits one expression into two statements so the evaluation order is fixed (C++ does not define it). Same output on every compiler.</td></tr>
+<tr><td><code>f549cc6e978</code> PAK</td><td>resourcemgr.cpp</td><td>Skips the optional block before a PAK entry header, as the original loader does.</td></tr>
+<tr><td><code>34534606f69</code> font</td><td>resource.cpp</td><td>Text drawing stops at the screen edge instead of writing past the buffer.</td></tr>
+<tr><td><code>7f8c27f00cc</code> names</td><td>detection</td><td>CD and floppy appear with distinct names in the launcher.</td></tr>
+<tr><td><code>1cb13e4bc90</code> primitives</td><td>graphics.cpp</td><td>Lines, rectangles and pixels clipped to the window like the original (P012–P014).</td></tr>
+<tr><td><code>7d90adc37fd</code> ops 0x11/0x61</td><td>script.cpp (+graphics)</td><td>Signed operands for 0x11; 0x61 compares the script's actor, not the hero (P027/P028).</td></tr>
+<tr><td><code>9bfd7941a0d</code>, <code>20e2e2fd8a6</code> input</td><td>input.cpp/.h, talktext.cpp</td><td>Floppy input slice: no mouse, <code>_spaceDown</code> as the button, <code>_lastKey</code> excludes direction keys/space/modifiers, <code>directionKeyBits</code> for arrows and keypad, mouse-direction 16-bit arithmetic.</td></tr>
+<tr><td><code>128c0d0ac9b</code> text timing</td><td>talktext.cpp/.h, dialog.cpp, input</td><td><code>textDuration</code> helper (floppy minimum 50), Enter ignored in the first three ticks (<code>&lt;=</code> → <code>&lt;</code>), floppy choice waits for key release.</td></tr>
+<tr><td><code>73adaa3234d</code> map</td><td>comet_gui.cpp/.h, console</td><td>Town map split into helpers; floppy reads the unlock bits from variable 2 (was 89) and moves the cursor by keys; console command to test it.</td></tr>
+<tr><td><code>a6e7ca8f72a</code> shortcuts</td><td>input.cpp/.h, shadow.cpp</td><td>Developer scene/chapter keys moved from the keypad to Ctrl+] [ . , (keypad is the floppy's second arrow set).</td></tr>
+<tr><td><code>cb496a0a886</code> verb popup, quit</td><td>comet_gui.cpp/.h</td><td>Verb bar key handling moved into <code>keyAction</code>; on the floppy Tab does not close the bar and I (not M) opens the journal; <code>kCBAMap</code> renamed <code>kCBAMapOrJournal</code>; quit question yes-key per language.</td></tr>
+<tr><td><em>uncommitted</em> puzzle</td><td>comet_gui.cpp/.h, input.cpp/.h</td><td>Floppy puzzle input: each frame <code>floppyFrameStep</code> checks solved, moves the cursor by held direction bits, Esc quits, Enter slides (then waits for release). The board shifts moved out of <code>moveTileRow/Column</code> into <code>slideRowTiles/slideColumnTiles</code> unchanged.</td></tr>
+</table></div>
+
+<h2 id="ignore">What to ignore</h2>
+<ul>
+  <li><strong>Declarations without a body.</strong> <code>comet.h</code> declares many <code>CometEngine</code> functions that exist nowhere: <code>actorInit</code>, <code>actorSetDirection</code>, <code>actorStartWalking</code>, <code>handleActorCollision</code>, <code>moveActorAroundBounds</code>, <code>isAnimationSlotUsed</code>, <code>blockInput</code>, <code>updateTextDialog</code>, <code>drawDialogTextBubbles</code> and more. They are leftovers from before the code moved into <code>Actor</code>, <code>Input</code> and <code>TalkText</code>. The real ones are the methods of those classes.</li>
+  <li><strong>The <code>#if 0</code> block</strong> in <code>run()</code>: an old zoom test, never compiled.</li>
+  <li><strong>Museum</strong>: <code>GID_MUSEUM</code>, <code>museumMainLoop</code>, start scene 43. Another game on this engine.</li>
+  <li><strong>"Unused in Comet CD" notes</strong> (beam colour, unknown drawing): parts of the original program the CD never uses.</li>
+  <li><strong>Debug output</strong>: the <code>debugC(… kDebugScript …)</code> lines in <code>runScript</code> only print with debug channels on.</li>
+  <li><strong>Unnamed fields</strong> (<code>_value6</code>, <code>_flag2</code>, <code>var4</code> in music): known to work, meaning not yet named. Renaming them would be a separate tidy-up.</li>
+</ul>
+<div class="note">If a diff touches something not covered here, the fastest way in is: search the function name in this page, then the row number in the worklists, then the matching contract under <code>re/contracts/</code> (each contract describes the original routine the code is meant to match).</div>
+</main>

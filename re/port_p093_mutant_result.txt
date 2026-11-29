@@ -1,0 +1,8 @@
+== elemdraw_flatclip on elemdraw
+  cases 7,848: identical 7,691, different 157  (screen differs: 157)
+== elemdraw_flatclip on elemscaled
+  cases 5,683: identical 5,593, different 90  (screen differs: 90)
+== elemdraw_flatclip on morph
+  cases 223: identical 219, different 4  (screen differs: 4)
+== draw (H1 mutant draw_flatclip)
+  cases 4,322: identical 4,134, different 188  (crash: 128, pixels differ: 60)

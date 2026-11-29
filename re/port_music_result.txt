@@ -1,0 +1,6 @@
+== music: engine vs real driver
+  cases 44: identical 44, different 0
+  music        cd_all identical   15/  15
+  music        cd_orig identical   15/  15
+  music        floppy_all identical    7/   7
+  music        floppy_orig identical    7/   7

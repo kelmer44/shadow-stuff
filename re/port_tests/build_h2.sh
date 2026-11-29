@@ -17,17 +17,23 @@ FL=(-std=c++11 -g -O1 -DHAVE_CONFIG_H -fno-operator-names -DMACOSX -DPOSIX -DHAS
 echo "$FL" > $B/flags.new
 cmp -s $B/flags.new $B/flags.cur 2>/dev/null || { find $B/obj -name '*.o' -delete 2>/dev/null; mv $B/flags.new $B/flags.cur; }
 
+# music.cpp and kind_music.cpp are compiled with the four OPL emulator entry points renamed (h2_*): the music kind records the chip writes with its own
+# versions instead of running ScummVM's emulator. Only symbol names change; the engine source is the checkout's, unchanged.
+OPLX=(-DOPLWriteReg=h2_OPLWriteReg -DOPLDestroy=h2_OPLDestroy -DYM3812UpdateOne=h2_YM3812UpdateOne -DmakeAdLibOPL=h2_makeAdLibOPL)
+
 # any engine header newer than an object forces a rebuild of that object (a class layout change must reach every file that includes it)
 NEWEST_H=$(ls -t $SV/engines/comet/*.h | head -1)
 
 # every engine file except the plugin glue (metaengine, detection), unchanged
 ENGINE=(actor animationmgr comet comet_gui console dialog graphics input inventory music resource resourcemgr saveload scene screen script shadow talktext unpack)
 for f in $ENGINE; do
-  [[ $B/obj/$f.o -nt $SV/engines/comet/$f.cpp && $B/obj/$f.o -nt $NEWEST_H ]] || g++ $FL -c $SV/engines/comet/$f.cpp -o $B/obj/$f.o
+  X=(); [[ $f == music ]] && X=($OPLX)
+  [[ $B/obj/$f.o -nt $SV/engines/comet/$f.cpp && $B/obj/$f.o -nt $NEWEST_H ]] || g++ $FL $X -c $SV/engines/comet/$f.cpp -o $B/obj/$f.o
 done
-HARNESS=(h2_stubs lib_stubs fixture kind_engine kind_text3 kind_scriptop kind_playerin kind_portrait kind_dismiss)
+HARNESS=(h2_stubs lib_stubs fixture kind_engine kind_text3 kind_scriptop kind_playerin kind_portrait kind_dismiss kind_text kind_textdur kind_map kind_quitkey kind_popup kind_puzzle kind_protection kind_options kind_music kind_quitcd kind_palette kind_hit kind_screenfx kind_elemdraw kind_morph)
 for f in $HARNESS; do
-  [[ $B/obj/$f.o -nt $HERE/src/h2/$f.cpp && $B/obj/$f.o -nt $HERE/src/h2/fixture.h && $B/obj/$f.o -nt $HERE/src/harness.h && $B/obj/$f.o -nt $NEWEST_H ]] || g++ $FL -c $HERE/src/h2/$f.cpp -o $B/obj/$f.o
+  X=(); [[ $f == kind_music ]] && X=($OPLX)
+  [[ $B/obj/$f.o -nt $HERE/src/h2/$f.cpp && $B/obj/$f.o -nt $HERE/src/h2/fixture.h && $B/obj/$f.o -nt $HERE/src/harness.h && $B/obj/$f.o -nt $NEWEST_H ]] || g++ $FL $X -c $HERE/src/h2/$f.cpp -o $B/obj/$f.o
 done
 [[ $B/obj/runner.o -nt $HERE/src/runner.cpp ]] || g++ $FL -c $HERE/src/runner.cpp -o $B/obj/runner.o
 [[ $B/obj/codec_stubs.o -nt $HERE/src/codec_stubs.cpp ]] || g++ $FL -c $HERE/src/codec_stubs.cpp -o $B/obj/codec_stubs.o
@@ -43,11 +49,12 @@ echo "built $B/port_h2"
 if [[ ${1:-} == mutants ]]; then
   for m in $HERE/mutants_h2/[a-z]*.py; do
     name=${m:t:r}
+    [[ $# -lt 2 || " ${@:2} " == *" $name "* ]] || continue     # ./build_h2.sh mutants name1 name2: only those
     rc=0; python3 -I $m $SV/engines/comet $B/mut/$name || rc=$?
     if [[ $rc == 3 ]]; then rm -f $B/port_h2_mut_$name; echo "skipped mutant $name"; continue; fi
     [[ $rc == 0 ]] || exit $rc
     mobjs=()
-    for src in $B/mut/$name/*.cpp; do g++ $FL -I$B/mut/$name -c $src -o ${src%.cpp}.o; mobjs+=(${src%.cpp}.o); done
+    for src in $B/mut/$name/*.cpp; do X=(); [[ ${src:t:r} == music ]] && X=($OPLX); g++ $FL $X -I$B/mut/$name -c $src -o ${src%.cpp}.o; mobjs+=(${src%.cpp}.o); done
     kobjs=()
     for f in $ENGINE $HARNESS runner codec_stubs; do
       [[ -e $B/mut/$name/$f.o ]] || kobjs+=($B/obj/$f.o)

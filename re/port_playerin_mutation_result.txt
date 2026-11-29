@@ -1,14 +1,77 @@
-== H2 mutant playerin_assign: the right arrow replaces the other arrows (the engine before the P035 fix)
+== H2 mutant playerin_assign
+  cases 3,000: identical 1,493, different 1,507  (arrow N, expected N; walk N, expected N; mdir N, expected N: 867, arrow N, expected N: 443, arrow N, expected N; walk N, expected N: 173, arrow N, expected N; mdir N, expected N: 24)
+    different: p0  arrow 1, expected 9
+    different: p1  arrow 1, expected 4; walk 1, expected 4; mdir 1, expected 4
+    different: p6  arrow 0, expected 4
+    different: p8  arrow 0, expected 1; walk 0, expected 1
+    different: p10  arrow 0, expected 10; walk 0, expected 2; mdir 1, expected 2
+  playerin     keys  identical  413/ 965
+  playerin     locked identical  340/ 719
+  playerin     mouse identical  740/1316
   mutation verdict: FAILED as it must (the harness notices the wrong variant)
-== H2 mutant playerin_click: the arrow clause also on the CD (before the P036 fix)
+== H2 mutant playerin_click
+  cases 3,000: identical 2,254, different 746  (click N, expected N: 746)
+    different: p3  click 1, expected 0
+    different: p10  click 1, expected 0
+    different: p11  click 1, expected 0
+    different: p14  click 1, expected 0
+    different: p17  click 1, expected 0
+  playerin     keys  identical  315/ 965
+  playerin     locked identical  623/ 719
+  playerin     mouse identical 1316/1316
   mutation verdict: FAILED as it must (the harness notices the wrong variant)
-== H2 mutant playerin_rawbits: the mouse is only read when no key bit is set (not when the keys give no direction)
+== H2 mutant playerin_rawbits
+  cases 3,000: identical 2,691, different 309  (mdir N, expected N: 179, arrow N, expected N; walk N, expected N; mdir N, expected N: 129, arrow N, expected N; mdir N, expected N: 1)
+    different: p2  arrow 2, expected 4; walk 3, expected 4; mdir 3, expected 4
+    different: p23  mdir 0, expected 2
+    different: p69  arrow 2, expected 7; walk 3, expected 0; mdir 3, expected 0
+    different: p100  mdir 2, expected 1
+    different: p101  mdir 1, expected 4
+  playerin     keys  identical  849/ 965
+  playerin     locked identical  688/ 719
+  playerin     mouse identical 1154/1316
   mutation verdict: FAILED as it must (the harness notices the wrong variant)
-== H2 mutant playerin_rbutton: the right button also steers
+== H2 mutant playerin_rbutton
+  cases 3,000: identical 2,646, different 354  (mwalk N, expected N: 156, arrow N, expected N; walk N, expected N; mwalk N, expected N: 129, arrow N, expected N; mwalk N, expected N: 69)
+    different: p9  mwalk 1, expected 0
+    different: p23  arrow 8, expected 13; walk 2, expected 0; mwalk 1, expected 0
+    different: p29  arrow 8, expected 9; mwalk 1, expected 0
+    different: p40  arrow 4, expected 5; mwalk 1, expected 0
+    different: p43  arrow 8, expected 0; walk 2, expected 0; mwalk 1, expected 0
+  playerin     keys  identical  965/ 965
+  playerin     locked identical  679/ 719
+  playerin     mouse identical 1002/1316
   mutation verdict: FAILED as it must (the harness notices the wrong variant)
-== H2 mutant playerin_signed: the player's y minus 14 kept signed (no unsigned distance above y = 14)
+== H2 mutant playerin_signed
+  cases 3,000: identical 2,981, different 19  (mdir N, expected N: 12, arrow N, expected N; walk N, expected N; mdir N, expected N: 6, arrow N, expected N; mdir N, expected N: 1)
+    different: p69  arrow 8, expected 7; walk 2, expected 0; mdir 2, expected 0
+    different: p207  mdir 2, expected 0
+    different: p208  mdir 2, expected 0
+    different: p277  arrow 8, expected 7; walk 2, expected 0; mdir 2, expected 0
+    different: p383  arrow 8, expected 12; walk 2, expected 0; mdir 2, expected 0
+  playerin     keys  identical  959/ 965
+  playerin     locked identical  716/ 719
+  playerin     mouse identical 1306/1316
   mutation verdict: FAILED as it must (the harness notices the wrong variant)
-== H2 mutant playerin_table: west never steers by mouse
+== H2 mutant playerin_table
+  cases 3,000: identical 2,740, different 260  (arrow N, expected N; walk N, expected N: 139, arrow N, expected N: 121)
+    different: p1  arrow 5, expected 4
+    different: p2  arrow 12, expected 4; walk 0, expected 4
+    different: p5  arrow 0, expected 4; walk 0, expected 4
+    different: p13  arrow 6, expected 4
+    different: p27  arrow 0, expected 4; walk 0, expected 4
+  playerin     keys  identical  965/ 965
+  playerin     locked identical  697/ 719
+  playerin     mouse identical 1078/1316
   mutation verdict: FAILED as it must (the harness notices the wrong variant)
-== H2 mutant playerin_y: mouse direction measured from the player's y, not y - 14 (before the P034 fix)
+== H2 mutant playerin_y
+  cases 3,000: identical 2,663, different 337  (mdir N, expected N: 191, arrow N, expected N; walk N, expected N; mdir N, expected N: 144, arrow N, expected N; mdir N, expected N: 2)
+    different: p27  arrow 1, expected 4; walk 1, expected 4; mdir 1, expected 4
+    different: p49  mdir 2, expected 0
+    different: p50  mdir 1, expected 0
+    different: p51  arrow 1, expected 8; walk 1, expected 0; mdir 1, expected 2
+    different: p55  arrow 1, expected 8; walk 1, expected 2; mdir 1, expected 2
+  playerin     keys  identical  830/ 965
+  playerin     locked identical  682/ 719
+  playerin     mouse identical 1151/1316
   mutation verdict: FAILED as it must (the harness notices the wrong variant)

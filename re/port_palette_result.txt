@@ -1,0 +1,5 @@
+== palette: engine vs real routines
+  cases 1,344: identical 1,344, different 0
+  palette      red   identical  942/ 942
+  palette      scale identical  335/ 335
+  palette      vga   identical   67/  67

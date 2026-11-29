@@ -1,5 +1,7 @@
-== port H1 pace: engine pacing.h (header only, unchanged): timer interrupts and milliseconds per game tick for speed 0..40 against the ORIGINAL wait routine 168f:0000 run in Unicorn, the next retrace of a 70 Hz clock (decision D1) against an independent step-by-step definition, and the output samples used by song ticks at mixer rates 8,000..96,000 Hz against exact integer arithmetic with the game's PIT divisor
-  cases 709: identical 709, different 0
+== port H1 pace: engine pacing.h (header only, unchanged): milliseconds of one pacing wait and of one game tick for both versions and speeds -3..40 against the ORIGINAL routines run in Unicorn (CD wait 168f:0000, passed twice per CD tick as counted in Step 87; floppy regulator 13f2:1fa3 in a closed loop), the default speeds, the next retrace of a 70.086 Hz clock against a step-by-step definition, and the output samples used by song ticks at mixer rates 8,000..96,000 Hz against exact integer arithmetic with the game's PIT divisor
+  cases 754: identical 754, different 0
+  pace         default identical    2/   2
   pace         music identical   56/  56
   pace         retrace identical  612/ 612
-  pace         tick  identical   41/  41
+  pace         tick  identical   42/  42
+  pace         wait  identical   42/  42

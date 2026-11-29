@@ -1384,6 +1384,138 @@ Then we built the plumbing. A Python script writes a list of cases (which archiv
 
 ---
 
+## Step 76: floppy palettes and the palette swaps (row F031) (27 Nov 2026)
+**Question.**        where does the floppy get its palettes for the first scenes, and do the CD-only swaps run on it in the engine?
+**What we did.**     read the floppy start-up's bundle pointers and the main loop's two swaps and the palette routine, compared with the CD main loop and the engine's `initAndLoadGlobalData`, `updateGame` and `cometMainLoop`; decoded the game and flash-back palettes from the floppy bundle and from the CD's `RES.PAK` and compared them byte for byte. Nothing was run and the engine was not changed.
+**What we learned.** the floppy's palettes (bundle entries 5 and 6) equal the CD's entries 5 and 6; the intro palettes (7, 8) and chapter 9 / 5 / 0 swaps are CD-only and the engine already keeps them off the floppy; the flash-back swap is the same in both except that the floppy does not clear the screen first. Section 22 of `FLOPPY_ANALYSIS.md`; the earlier "set elsewhere (not read)" note in section 11 is answered.
+**Not certain.**     the status byte `DS:009E` was read only in the main loop; the effect of the missing clear on screen is a one-frame guess; palette use in the floppy's title and installer screens was not looked at.
+
+---
+
+## Step 77: small floppy checks (rows F001, F003, F004, F005, F006, F007) (27 Nov 2026)
+**Question.**        close the small rows: detection, chapter 9 leftovers, the resident resources, the text file, the language row, the music files.
+**What we did.**     ran `scummvm --detect` on the floppy folder and checked the table checksums (ScummVM hashes the first 5,000 bytes); grepped the engine for module 9; matched the floppy bundle pointers to their users with data references in Ghidra and to the engine's indices; wrote kind `text` (the real engine's text loader on all 63 tables of the floppy and CD language files against `tools/text_cc4.py`) with a mutant; read the engine's options language row; compared the floppy and CD music files and parsed the 7 floppy songs with `tools/adlm.py`. `build_h2.sh mutants` can now build named mutants only. Engine untouched.
+**What we learned.** detection and checksums are right; nothing chapter-9 runs on the floppy except through a user-set option; the seven bundle pieces are used as the engine assumes; all 15,181 strings decode identically (63 of 63 tables, mutant caught); the engine's language row is inert and starts on the wrong flag; five of the floppy's seven songs are the CD's bytes, one is the CD's other entry, one (`SHADOW5`) is the floppy's own and parses.
+**Not certain.**     the sprite and font contents of the bundle were not compared with the original's decoded copies; the engine's music player was not run on the floppy-only song; the earlier popup, quit and puzzle test kinds are out of the H2 build while their engine changes are parked.
+
+---
+
+## Step 78: decisions D-F1 to D-F5 (27 Nov 2026)
+**Question.**        the five open floppy decisions, answered by the user.
+**What we did.**     asked; for D-F4 first measured what the odd key-table scans do by running each through the real key interrupt in the Unicorn rig (the user did not understand the question as written), then asked again in plain terms. Recorded in section 3 of `FLOPPY_WORKLIST.md` and in the affected rows.
+**What we learned.** D-F1: implement the protection screen with a GUI option to disable (not skip); D-F2: fixed tick table, default row 13; D-F3: never import original saves; D-F4: map the four real keys (`` ` ``, `\`, keypad minus, keypad plus as up, left, down, right) and skip the six scans no PC keyboard sends (0x77 action, 0x79 to 0x7C the four directions, 0x7D / 0x7E buttons); D-F5: keep the language row, Spanish only with the Spanish flag.
+**Not certain.**     the default of the protection option (on or off) is not decided; the protection screen was read (section 10) but not run, and its answer rule must be read fully before it is built.
+
+*Correction (27 Nov 2026).* The project rule in `AGENTS.md` (greatest practical fidelity to the original) already decides several of these questions, so they should not have been put to the user as open choices, and two of my "recommended" options (skip the protection, fixed speed table, ignore the keys) were departures from it. After the user pointed this out: D-F1 stays (implement the screen, with an option), D-F2 is changed to porting the original regulator (the fixed table is only its expected result on a fast host), D-F4 and D-F5 follow the original as far as a PC can reproduce it. D-F3 (never import original saves) is the user's own call, since the rule does not decide it.
+
+*Second correction (27 Nov 2026).* On D-F2 the user clarified the intent: the game speed must not depend on the CPU, so it is a fixed tick rate per speed row (the original regulator adapts to the machine's measured frame rate, which is exactly what the port should not copy). D-F2 is back to the fixed table, now as the user's own decision; the rates are the regulator's steady state on a fast machine.
+
+---
+
+## Step 79: the copy protection, read in full and run (row F010) (27 Nov 2026)
+**Question.**        the port is to implement the protection screen (decision D-F1), so what exactly does it do, and what data does it need?
+**What we did.**     read the whole routine and its drawing helper in the floppy program, found where the main routine calls it (after the intro, before the first playable scene), decoded its data from the floppy files (the symbol sheet and the star sprite are two entries of `A05.PAK`) and its three texts, then wrote a model of the algorithm in Python (`tools/protection_model.py`) and ran the real routine in Unicorn on 200 random games with the random numbers and the key presses scripted, comparing the result and every generated grid.
+**What we learned.** the answer is not hidden anywhere: the routine picks a letter and number, puts that sheet cell in one random square of a 3 x 3 grid and fills the other squares with other cells (never the same one); the player needs the paper manual only to know which picture belongs to the reference. The first version of the model was wrong in one detail (the answer square also re-rolls on a collision, using up random numbers), and the real routine showed it. Written up as section 23 of `FLOPPY_ANALYSIS.md`.
+**Not certain.**     the drawing (positions, colours, text widths, the fade) was read but not run; the default of the on / off option is not decided; the original generator's exact sequence is not reproduced (only its range), which does not matter for the behaviour.
+
+---
+
+## Step 80: captures of the real floppy game (row F038) (27 Nov 2026)
+**Question.**        do the real game's screens and timing agree with what we read from the code?
+**What we did.**     tried to run DOSBox-X ourselves, but macOS had not given the assistant permission to see or press keys, so the user recorded the game instead (an intro video, a walking video, and screenshots of the protection screen, a choice menu and the options screen). We pulled frames out of the videos with ffmpeg, counted how often the picture changes (`tools/video_ticks.py`), and compared pixel positions and colours in the screenshots with the palette and with the numbers read from the program.
+**What we learned.** at the default speed the game updates every 5 screen refreshes, 14.02 times a second, exactly as the analysis said; the protection screen's selection frame sits exactly where the code puts it and uses the colours the code uses; the choice menu's two text colours and the options screen's six rows match. The real game also catches up in short bursts after pauses, which a fixed rate will not reproduce. Section 24 of `FLOPPY_ANALYSIS.md`.
+**Not certain.**     nothing from the port was compared yet; the map and the puzzle were not captured; the user thinks this copy of the game may be cracked (the protection screen appears, but we have not seen what happens after a wrong answer).
+
+*Note to Step 80 (27 Nov 2026).* The user reports that the copy protection let them in after three asks with random squares. The code we read ends the program after three wrong answers, so either it was luck (about 2 %), this copy is changed at run time (our copy of the game program is our own decoding and was not compared with what DOS runs), or our reading has a hole. A deliberate test (always the same wrong square, several tries) was asked for; until then the protection's failure path is "read and model-checked, contradicted by one observation".
+
+*Second note to Step 80 (27 Nov 2026).* The user confirmed it is always possible to get in with random squares after three attempts. We looked for the reason: the game file `CTUS.CC1` carries a 2021 date (the other launcher files 1992 and 1993), so this copy was modified; but the call site, the protection routine and the exit chain in our decoding all read as original and the routine is the same as the CD's unused copy. Where the change sits is not known. The launcher `TATOU.COM` reads the game's exit code after it ends and might restart something; that was not followed up. The protection's specification stays the code we read.
+
+---
+
+## Step 81: first engine slice, the floppy input (rows F011 / F012) (27 Nov 2026)
+**Question.**        start putting the parked engine changes back, one reviewable slice at a time, beginning with the keys.
+**What we did.**     re-applied only the `input.cpp` / `input.h` part of the parked patch, took out the three helpers that only the puzzle needs, and added the floppy's second set of arrow keys (the user's decision D-F4). Extended the floppy input test with those four keys, rebuilt, re-ran both input groups and all their deliberately broken variants.
+**What we learned.** the floppy input group is 3,000 of 3,000 identical to the real keyboard interrupt and controller (the new keys included), the CD input group is still 3,000 of 3,000, and all 16 mutants (a new one for the second arrow set among them) are caught. The engine tree now has two modified files, nothing committed.
+**Not certain.**     the held-key behaviour in the real menus and loops was not played; only the input layer is tested.
+
+---
+
+## Step 82: second engine slice, text and dialogue (rows F027, F039, F026) (27 Nov 2026)
+**Question.**        put back the text and dialogue changes: the dismiss debounce, the floppy's shorter text time, and the wait after a choice.
+**What we did.**     re-applied the one-line dismiss fix from the parked patch; moved the display time rules of a text block into one function (`TalkText::textDuration`) so they can be tested, with the floppy minimum of 50 (the CD keeps 100); added a small wait for the Enter key's release after a choice is accepted on the floppy (the original does this in its dismiss routine). A new test (`textdur`) runs the real floppy measuring routine with scripted line widths against the function, 2,000 cases with three broken variants; the dismiss test was re-run.
+**What we learned.** the dismiss test is now 2,000 of 2,000 identical (192 differed before), the display time test is 2,000 of 2,000 identical and all seven variants are caught; the other tests are unchanged. The user had already committed slice 1.
+**Not certain.**     the wait after a choice is read from the disassembly and not tested; the three-line loop inside the text setup is unchanged and only read; the CD's display time was not run against the CD routine in this step.
+
+---
+
+## Step 83: third engine slice, the town map (row F024, with P006 and P052) (27 Nov 2026)
+**Question.**        put back the map fixes: the wrong story variables on the floppy, the cursor movement, the strict place test.
+**What we did.**     rewrote the town map around small functions (start position, the floppy's cursor step, which place is under the cursor, where a place leads, which story variables are read) and a separate floppy loop; the CD path keeps its mouse logic but shares the functions. A new test (`map`) runs the real floppy map routine on 600 scripted visits, with random values in every story variable except the five the map uses, and compares the cursor, the module and the scene. Five broken variants check the test.
+**What we learned.** 600 of 600 visits identical on the first run, all 5 variants caught; the other tests unchanged. Along the way: the place under the cursor was only found when the cursor had moved, so Enter or a click without moving went to place 0, a bug on the CD path too; fixed because the original finds it every frame.
+**Not certain.**     the drawing, the text and the loop's timing were not run; the Esc / Enter wiring inside the loop is read only; the CD map routine was not run, only read.
+
+---
+
+## Step 84: fourth engine slice, popup, quit question and puzzle (rows F019, F022, F023) (28 Nov 2026)
+**Question.**        put back the three menu changes that were parked at the start of the engine work.
+**What we did.**     applied the menu part of the parked patch (the verb popup's rules, the floppy quit question with its language-dependent yes key, and the puzzle's board rules and floppy loop), added the one helper the puzzle needs (waiting for Enter or space to be released), and put the three tests back in the build.
+**What we learned.** all three tests give 100 % identical results against the real floppy routines (popup 560, quit key 200, puzzle 403) and all 15 deliberately broken variants are caught; the other tests are unchanged. The parked patch is now used up.
+**Not certain.**     the popup loop, the quit question's box and the puzzle's drawing and frame timing were read from the disassembly and not run; the popup's wrap rule and the kept highlight were applied to the CD too by contract, which was read, not run.
+
+---
+
+## Step 85: a detailed guide to the engine code (28 Nov 2026)
+**Question.**        the engine changes were hard to follow without knowing the code base; the first overview explains what the parts do, but not where things are in the code. Why now: every remaining slice is an engine change that has to be reviewed.
+**What we did.**     read the engine on `shadow-adapt` (headers in full, the main loops, the tick, scene change, script interpreter, actor movement, input, the GUI dispatcher, the recent commits and the uncommitted puzzle change) and wrote `re/ENGINE_GUIDE.html`: ScummVM basics the engine relies on, a vocabulary table (module = chapter and the like), a file map, the start-up and tick step by step with function names, how scripts wait and resume, the three ranges of variable numbers, actor fields and the collision order, the resource chain, the input fields that are easy to confuse, each GUI page, the recurring shapes of the recent changes (floppy branches, logic pulled into static helpers so the test harness can call it, ordering fixes) and a table of the recent commits.
+**What we learned.** the helpers pulled out of the menu loops exist because files that use the engine class cannot be linked into the harness; many functions declared in `comet.h` have no body (leftovers from before the code moved into the actor, input and text classes); the bottom-edge exit marker is drawn every tick, not only in debug.
+**Not certain.**     the guide is a reading, nothing was run; names that are still unexplained in the code (`_value6`, the music fields) stay unexplained in the guide.
+
+---
+
+## Step 85: fifth engine slice, the options screen (rows F018 / F006, with P089 and P090) (28 Nov 2026)
+**Question.**        bring the floppy options screen in line with the original: how the keys move through the six rows, what is stored, and what the language row does.
+**What we did.**     gave the floppy its own options loop in the engine, with the key rules as a small function, the text speed stored the way the original stores it (the position on the gauge subtracted from 2), the language row limited to the installed language, the drive letter shown, and one step per key press. A new test runs the real floppy options routine on 800 scripted visits (with random language flags) and compares what ends up stored. Also fixed a one-line bug in the shared code: accepting the options wrote the game speed over the text speed.
+**What we learned.** 800 of 800 visits identical, all 5 broken variants caught, every other test unchanged. The CD half of the text-speed question (P089) stays open: the CD's options screen has no text-speed gauge in the engine and the CD routine was only read.
+**Not certain.**     the loop around the key rules, the drawing (including the drive letter's position) and the live volume were read and not run; the speed row's effect waits for the fixed tick rate (slice 6).
+
+---
+
+## Step 86: sixth engine slice, game pacing for both versions (rows F016 / F017, P007 / P008 / P062) (28 Nov 2026)
+**Question.**        how fast should the game run in the port, in each version, if we follow what the original really does?
+**What we did.**     for the CD we reused the timing set that had been parked in a stash: a game tick is a number of timer interrupts that depends on the speed setting (15, 20, 30 or 60 ticks a second), frames wait for the screen's refresh, the music ticks with the same timer. For the floppy we ran the original's frame-rate regulator itself (the real routine, in an emulator) in a loop with the two clocks and read off the tick length it settles to for each of the 16 speed rows. Both versions now start at the original's own default speed. The test for the timing arithmetic was extended to the floppy table and the defaults, and the refresh clock was changed from 70 to the measured 70.086 Hz.
+**What we learned.** the CD formula and the floppy table are both tested against the real original routines (732 of 732, 10 broken variants caught). The real floppy recording agrees with the table at the default speed (every steady stretch is 5 refreshes, 14 ticks a second). The earlier choice of a slower default for the CD came from a DOSBox recording that is limited by the emulated CPU, not by the game's own timing, so it no longer applies.
+**Not certain.**     the floppy rows other than the default were not seen in the real game (the table is the regulator's result); nothing was play-tested; the CD default of 8 (30 ticks a second) replaces the user's earlier decision D11 and needs their confirmation; the real game's catch-up bursts are not reproduced by design.
+
+*Note to Step 86 (28 Nov 2026).* The user played the CD in ScummVM and found it substantially faster than DOSBox at the same slider position. The recorded intro in DOSBox shows the picture changing every 5 screen refreshes (14 a second) for most of the time, which is far below the 30 ticks a second the game's timer rule allows at the default speed. Either that DOSBox run was limited by the emulated CPU, or the game itself spends several refreshes per tick; the data to tell the two apart (the CD while walking, at several speeds and with different CPU settings) does not exist yet. The CD default was put back to 0 (decision D11) until it does; the floppy's default and table are unaffected (its regulator is the same for every CPU speed and the recording agrees with it).
+
+*Second note to Step 86 (28 Nov 2026).* Decision by the user: if the CD's real rate is not fixed, both versions should be aligned. The CD's lowest speed (its default in the port) now has the same tick as the floppy's default, 5 screen refreshes (14 a second); the CD's higher speeds still follow the timer rule, which is only a ceiling. The user also noticed that the original (in DOSBox and on an old PC) seems to move slower for a while when a scene starts. That fits a frame that costs more while a scene's pictures and scripts are being set up (the CD's wait never catches up; the floppy's regulator corrects with a burst afterwards, as seen in the recording), but it was not measured and the port does not reproduce it; the capture of a scene start (which version, how long) is needed.
+
+## Step 87: why the CD runs at 15 ticks a second (28 Nov 2026)
+**Question.**        the CD's own starting speed is 8, which by the timing rule we had verified allows 30 game ticks a second, yet in DOSBox the CD plays at about the floppy's pace (14 a second). Is DOSBox's emulated processor too slow, or does the game itself spend more time per tick?
+**What we did.**     first we read the starting speed from the original disc: the CD's `INIT.SAV` and the program's own data both hold 8, so the game really starts there. Then the user recorded the CD in DOSBox (the CD-only intro, then play) and we measured when the picture changes. Finally, instead of reading the pacing routine again, we asked a different question of the program: who calls it? A small tool lists every place that calls the wait (`tools/pace_call_sites.py`). We also checked the floppy program the same way.
+**What we learned.** the recording shows a strict rhythm of 5, 5, 4 screen refreshes between pictures, in quiet scenes and busy ones alike: that is exactly 4 timer interrupts per tick (15 a second). A machine that is merely slow gives an irregular rhythm that changes with the amount of work; a strict rhythm means a clock is in charge. The caller list explains it: an ordinary game tick reaches the wait twice, once at the end of the animation step and once at the end of the tick, and each wait is 2 interrupts at speed 8. The cut-scene player waits only once per frame. So the real CD rates are 7.5, 10, 15 (the default) and 30 ticks a second, and cut scenes twice those. The floppy waits once per tick, so its own table is right, and at their defaults the CD is about 7 % faster than the floppy: "roughly the same pace", as the user saw. The earlier conclusion (Step 86, "DOSBox was limited by its CPU") was wrong: we had verified the routine but not counted how often it is called. Lesson: a routine checked in isolation can still be misread if the number of calls per frame is assumed rather than counted.
+**Not certain.**     only speed 8 was recorded; the other speeds follow from the rule and the double call but were not seen. The port's pacing code (parked in a stash) still uses one wait per tick and must be changed before it is restored. Notes: `re/contracts/pacing.md` (Step 87 section), rows P007 and D11 of `re/PORT_WORKLIST.md`, measurements in `re/dosbox_cd_shadow000_ticks_result.txt`.
+
+## Step 88: a simpler pacing in the engine (28 Nov 2026)
+**Question.**        now that we know how the original paces itself (Step 87), can the port's timing code be both faithful and much simpler than the version parked earlier?
+**What we did.**     we started again from the facts instead of patching the old code. The timing file now answers four questions only: how long one wait of the original lasts (the CD counts timer interrupts, the floppy uses the rate its regulator settles to), how long a game tick lasts (two waits on the CD, one on the floppy), when the next screen refresh comes, and when the next music beat comes. In the engine one small helper decides whether the next tick or cut-scene frame is due, and the cut-scene player now waits once per frame like the original. The special case added earlier (the CD's lowest speed borrowing the floppy's tick) was removed, because Step 87 showed the CD needs no such patch. The test harness was rewritten to match: every expected value still comes from the original routines run in the emulator, and eleven deliberately broken versions of the file (one of them the old "one wait per tick" reading) were all caught.
+**What we learned.** most of the earlier complexity came from not knowing the answer, which forced workarounds. Once the cause was known, the faithful version is also the short one. One small liberty remains and is written down: the original's two waits per tick are merged into one wait of the same total length, which only differs on a machine too slow to finish half a tick's work in time.
+**Not certain.**     nothing was play-tested yet: the engine builds and the arithmetic is tested, but the game loop itself was not run. The change is in the engine's working tree, not committed. Notes: the Step 88 section of `re/contracts/pacing.md`, rows P007, P008, P044, P062 and D11 of `re/PORT_WORKLIST.md`, F016 and F017 of `re/FLOPPY_WORKLIST.md`.
+
+## Step 89: measuring the port itself (28 Nov 2026)
+**Question.**        the user found the CD in ScummVM still too fast after Step 88. Is the new timing wrong, or is something else going on?
+**What we did.**     this time we measured the port instead of re-checking its arithmetic. ScummVM has no video recorder, so we wrote a tiny add-on that slips between ScummVM and its graphics library and writes down the time of every picture change (`tools/scummvm_frametap.c`); the same kind of list we get from a DOSBox video. We ran the CD intro twice: at the original's default speed 8, and at 15, the value we found saved in the user's ScummVM settings.
+**What we learned.** at speed 8 the port's picture changes every 67 ms, with the slower animations at 134 and 200 ms and the first scene changes 3.4 and 5.5 seconds apart: the same numbers the DOSBox video gives. At 15 every interval is halved. So the timing code was right, and the "too fast" came from a speed saved in the settings at some earlier session; the user then confirmed the walking pace is right at 8. The measurement also showed something the arithmetic tests never could: in the original the speed belongs to the game itself (the starting file and each saved game carry it), while the port keeps it as a setting that sticks forever. The lesson, as in Step 87: a test of the parts does not replace a measurement of the whole thing, and every claim about "how fast it feels" needs the same kind of recording on both sides.
+**Not certain.**     only the intro was measured in ScummVM, not walking; palette fades use a fixed step in the port (a decision still open). Notes: the "Validation" section of `re/contracts/pacing.md`, `re/scummvm_cd_frametap_result.txt`.
+
+## Step 90: a plain guide to the timing (28 Nov 2026)
+**Question.**        the pacing facts are spread over Steps 32 and 86 to 89 and the contract file; can someone new follow them in one sitting?
+**What we did.**     wrote `re/TIMING_GUIDE.html`, a page in plain words with three diagrams drawn to scale from the measured clock rates (the two clocks, a CD tick made of two waits, and the 5, 5, 4 refresh rhythm), a table of every speed for both versions, where the speed is kept, and how the port's `pacing.h` maps onto it.
+**What we learned.** nothing new about the game; writing it down showed the whole story fits in two clocks, one wait rule per version, and one counting fact (the CD tick waits twice).
+**Not certain.**     the page repeats the open items of Step 89 (where the speed is kept, fade length, walking not timed in the port).
+
+---
+
 ## Template for the next steps
 
 ```
