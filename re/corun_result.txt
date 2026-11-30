@@ -1,0 +1,24 @@
+# Co-run (Steps 136-139, 30 Nov 2026): real original main routine (Unicorn) against the real engine from a cold start, no input; original: English, voice mode 0; engine: voice mode 0, text speed set to 1 (see C1 / P103).
+# Engine NOT modified. Lined up by tick number; picture = indexed screen after the tick's present; rgb = the same through the palette in force; the original's video memory is read at the next present (the copy happens inside the present routine).
+ticks in both: 718 (original 0..727, engine 1..875)
+  module :    0 ticks differ
+  scene  :    0 ticks differ
+  hero_x :    0 ticks differ
+  hero_y :    0 ticks differ
+  vars   :    0 ticks differ
+  pix    :   14 ticks differ, first at tick 1 (original 241c0a4ace740e1e vs engine f75309bcac42bb83)
+  scripts:    0 ticks differ
+  rgb    :   12 ticks differ, first at tick 1 (original f5a67098480785f1 vs engine f36cbe2231ce2b83)
+state (all but picture) differs at 0 ticks
+
+718 ticks compared, 704 pixel-identical, 14 differ
+runs of differing ticks (first tick, last tick, max pixels, first bbox):
+  ticks 1-2: up to 63994 px, bbox (0, 319, 0, 199)
+  ticks 52-53: up to 63994 px, bbox (0, 319, 0, 199)
+  ticks 115-115: up to 20709 px, bbox (0, 319, 0, 198)
+  ticks 117-121: up to 18122 px, bbox (3, 291, 0, 198)
+  ticks 130-130: up to 63712 px, bbox (0, 319, 0, 199)
+  ticks 334-334: up to 63714 px, bbox (0, 319, 0, 199)
+  ticks 417-417: up to 64000 px, bbox (0, 319, 0, 199)
+  ticks 684-684: up to 63779 px, bbox (0, 319, 0, 199)
+... total runs 8

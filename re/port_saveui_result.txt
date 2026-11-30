@@ -1,0 +1,43 @@
+# kind=saveui (loop driver, Step 128, 30 Nov 2026). Original: real routine in Unicorn; engine: real engine loop on the null backend, scripted input, virtual clock.
+# engine NOT modified: the differences below are the engine's current behaviour. Comparer: port_tests/gen/compare_saveui.py
+DIFF saveui:0 click_empty_slot | ret 1 vs 0; saved [''] vs []
+DIFF saveui:1 click_existing_slot | saved [''] vs ['OLD']
+DIFF saveui:2 enter_on_empty_slot | ret 1 vs 0; saved [''] vs []
+DIFF saveui:3 type_name_then_enter | engine never ended; saved [] vs ['ABC']
+DIFF saveui:4 type_name_then_click | saved [''] vs ['ABC']
+DIFF saveui:5 type_then_esc | engine never ended
+DIFF saveui:7 type_one_letter_then_enter | engine never ended; saved [] vs ['X']
+DIFF saveui:8 type_over_existing_name | engine never ended; saved [] vs ['NEW']
+DIFF saveui:9 esc_restores_existing_name | engine never ended
+DIFF saveui:10 backspace | engine never ended; saved [] vs ['AB']
+DIFF saveui:11 backspace_to_empty_then_enter | engine never ended
+DIFF saveui:12 digits_and_space | engine never ended; saved [] vs ['A 1 2']
+DIFF saveui:13 long_name | saved ['QR'] vs ['ABCDEFGHIJKLMNOPQRSTUVWXYZ']
+DIFF saveui:14 german_z_y | engine never ended; saved [] vs ['YZ']
+DIFF saveui:15 english_z_y | engine never ended; saved [] vs ['ZY']
+DIFF saveui:16 arrow_down_then_type | engine never ended; saved [] vs ['HI']
+DIFF saveui:17 arrow_up_wraps_then_type | engine never ended; saved [] vs ['HI']
+DIFF saveui:18 enter_on_named_slot | saved [''] vs ['B']
+DIFF saveui:21 non-contiguous_files | saved [''] vs ['B']
+DIFF saveui:22 save_into_slot_3_with_files_0_and_5 | engine never ended; saved [] vs ['C']
+DIFF saveui:23 click_slot_9_then_type | saved [''] vs ['END']
+DIFF saveui:24 random_0 | ret 1 vs 0; saved ['CFFEF'] vs []
+DIFF saveui:26 random_2 | saved [''] vs ['GAEC']
+DIFF saveui:27 random_3 | saved [''] vs ['BA']
+DIFF saveui:28 random_4 | saved ['AEAGF'] vs ['B900 ']
+DIFF saveui:29 random_5 | ret 1 vs 0; saved [''] vs []
+DIFF saveui:30 random_6 | saved ['FGE'] vs ['X2']
+DIFF saveui:32 random_8 | ret 1 vs 0; saved ['F'] vs []
+DIFF saveui:34 random_10 | saved [''] vs ['X C1CC1CZ ']
+DIFF saveui:35 random_11 | ret 1 vs 0; saved [''] vs []
+DIFF saveui:36 random_12 | saved [''] vs ['B']
+DIFF saveui:38 random_14 | engine never ended
+DIFF saveui:39 random_15 | ret 1 vs 0; saved [''] vs []
+DIFF saveui:40 random_16 | engine never ended
+DIFF saveui:41 random_17 | saved [''] vs ['ACZ']
+DIFF saveui:42 random_18 | ret 0 vs 1; saved [] vs ['ZYYYYC9X']
+DIFF saveui:43 random_19 | engine never ended; saved [] vs ['ZYZCYXCX ']
+DIFF saveui:44 random_20 | ret 1 vs 0; saved [''] vs []
+DIFF saveui:45 random_21 | engine never ended; saved [] vs ['YCC9C9ZZ']
+DIFF saveui:47 random_23 | saved [''] vs ['E']
+8 of 48 scenarios agree; differences by kind: {'ret': 9, 'saved': 35, 'engine': 17}

@@ -12,6 +12,7 @@
 #include <dirent.h>
 #include <sys/stat.h>
 #include "harness.h"
+#include "uiharness.h"
 #include "fixture.h"
 #define protected public
 #include "comet/comet_gui.h"
@@ -54,6 +55,17 @@ void rmTree(const std::string &dir) {
 }
 
 // steps (';' separated): K<keycode>,<ascii> one key press and release; C<x>,<y> move + left click; R<x>,<y> move + right click; M<x>,<y> move only.
+static std::string readAll(const std::string &name) {
+	std::string out;
+	Common::InSaveFile *in = g_system->getSavefileManager()->openForLoading(name.c_str());
+	if (!in) return out;
+	byte buf[4096];
+	uint32 n;
+	while ((n = in->read(buf, sizeof buf)) > 0) out.append((const char *)buf, n);
+	delete in;
+	return out;
+}
+
 static void kindSaveUi(const Case &c, Result &r) {
 	std::string sandbox = c.str("sandbox") + "/" + c.str("id");
 	mkdir(c.str("sandbox").c_str(), 0755);
@@ -61,19 +73,8 @@ static void kindSaveUi(const Case &c, Result &r) {
 	rmTree(sandbox);
 	fixtureStart(c.str("dir"));
 	fixtureSaveDir(sandbox);
-	Comet::CometEngine *vm = fixtureEngine(false, c.str("lang").c_str());
-	vm->_screen = new Comet::Screen(vm);
-	vm->_animationMan = new Comet::AnimationManager(vm);
-	vm->_res = new Comet::ResourceManager();
-	vm->_input = new Comet::Input(vm);
-	vm->_textReader = new Comet::TextReader(vm);
-	vm->_textReader->setTextFilename((c.str("lang") + ".cc4").c_str());
-	vm->_script = new Comet::ScriptInterpreter(vm);
-	vm->_scene = new Comet::Scene(vm);
-	vm->_talkText = new Comet::TalkText(vm);
-	vm->_screen->loadFont("RES.PAK", 0);
-	vm->_iconSprite = vm->_animationMan->loadAnimationResource("RES.PAK", 3);
-	initGraphics(320, 200);
+	Comet::CometEngine *vm = uiSetup(c);
+	vm->_inventory._itemStatus[255] = 0;
 
 	// existing saves: "slot:description" separated by ';' (the slot number is the file number)
 	std::vector<std::string> pre = split(c.has("files") ? c.str("files") : "", ';');
@@ -86,6 +87,14 @@ static void kindSaveUi(const Case &c, Result &r) {
 		vm->savegame(fn, desc.c_str());
 	}
 
+	// the saved state changes after the files were made, so that saving a slot again can be told from leaving it alone
+	vm->_inventory._itemStatus[255] = 7;
+	std::vector<std::string> beforeNames;
+	std::vector<std::string> beforeData;
+	{
+		Common::StringArray bn = g_system->getSavefileManager()->listSavefiles("*");
+		for (size_t i = 0; i < bn.size(); i++) { beforeNames.push_back(bn[i].c_str()); beforeData.push_back(readAll(bn[i].c_str())); }
+	}
 	std::vector<FixtureEvent> ev;
 	unsigned t0 = fixtureNow();
 	unsigned t = t0 + 300;
@@ -108,10 +117,18 @@ static void kindSaveUi(const Case &c, Result &r) {
 	}
 	fixtureScriptEvents(ev);
 
+	if (!c.num("save")) fixtureSaveOpenLimit((int)pre.size());
 	Comet::GuiSaveLoadMenu menu(vm);
 	menu.setAsSaveMenu(c.num("save") != 0);
 	menu.setTitleMode(c.has("title") && c.num("title") != 0);
-	int ret = menu.run();
+	int ret = -1;
+	try {
+		ret = menu.run();
+	} catch (const FixtureHang &) {
+		r.setNum("hang", 1);
+	}
+	std::vector<std::string> loadReq = fixtureLoadRequests();
+	fixtureSaveOpenLimit(1000000000);
 	r.setNum("ret", ret);
 	r.setNum("endstep", (int)((fixtureNow() - t0 - 300) / 600));
 
@@ -134,6 +151,24 @@ static void kindSaveUi(const Case &c, Result &r) {
 		delete in;
 	}
 	r.set("files", files);
+	{
+		std::vector<std::string> lr = loadReq;
+		std::string ls;
+		for (size_t i = 0; i < lr.size(); i++) { if (!ls.empty()) ls += ";"; ls += lr[i].substr(lr[i].size() >= 3 ? lr[i].size() - 3 : 0); }
+		r.set("loaded", ls);
+	}
+	std::string touched;
+	for (size_t i = 0; i < sorted.size(); i++) {
+		std::string data = readAll(sorted[i]);
+		bool same = false;
+		for (size_t j = 0; j < beforeNames.size(); j++)
+			if (beforeNames[j] == sorted[i] && beforeData[j] == data) same = true;
+		if (!same) {
+			if (!touched.empty()) touched += ";";
+			touched += sorted[i].substr(sorted[i].size() >= 3 ? sorted[i].size() - 3 : 0);
+		}
+	}
+	r.set("touched", touched);
 }
 
 static struct Reg { Reg() { registerKind("saveui", kindSaveUi); } } reg;

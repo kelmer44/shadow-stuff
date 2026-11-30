@@ -1,4 +1,4 @@
-# GUI audit: which engine screens are tested against the original, and which are not (30 Nov 2026, Step 126)
+# GUI audit: which engine screens are tested against the original, and which are not (30 Nov 2026, Step 126; loop results added in Step 128)
 
 Why this exists: the save screen saved an empty name on a click (the original beeps and saves nothing) and no test noticed (Step 125). This file lists **every** routine of `engines/comet/comet_gui.cpp` plus the screens that live elsewhere, and says what stands behind each.
 
@@ -50,3 +50,15 @@ Suggested order, by risk and cost: (1) save / load screen (known bug, model comp
 - Which branches of the covered helper kinds are exercised was not read (limit above).
 - Row 15: absence of a pause screen is from a text search of the engine; ScummVM's own pause (Space) may be the intended replacement.
 - The row count of the table changes if screens are split differently.
+
+## Update, Step 128: loop results
+The loop driver (H2, real engine loop, scripted input) now runs rows 1, 3 and 4 against the real original routines. Results and every confirmed gap are in `LOOP_GAPS.md`:
+- Row 1 (save screen): 8 of 48 scenarios agree; empty-name save, lost typed keys, slot numbering (**real gaps**).
+- Row 3 (main menu): 16 of 41 agree; return value always 0, hotkeys do not move the selection, selection uninitialised (**real gaps**).
+- Row 4 (inventory): 47 of 48 agree; the one difference is an original quirk tied to key repeat (row P010).
+- Row 5 (verb bar): 52 of 52 agree (`port_verbbar_result.txt`); only its dependence on the main menu's return value (M1) is a gap.
+- Row 6 (options, CD loop): 23 of 52 agree; return value 0 after OK (O1) (`port_optloop_result.txt`); floppy loop not driven.
+- Row 8 (journal, CD): 14 of 32 agree; voice started in text-only mode (J1) (`port_journal_result.txt`).
+- Row 7 (town map, CD): 35 of 40 agree; only a pointer clamp difference (T1) (`port_maploop_result.txt`).
+- Row 1, load part: 22 of 34 agree; the packed rows load the wrong game (L1) (`port_loadui_result.txt`).
+- Rows 2, 9, 13, 14 and the load screen of row 1 are still not driven.

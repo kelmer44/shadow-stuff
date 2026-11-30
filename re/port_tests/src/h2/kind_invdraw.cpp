@@ -17,6 +17,7 @@
 #include "comet/resourcemgr.h"
 #include "comet/animationmgr.h"
 #include "comet/input.h"
+#include "common/config-manager.h"
 #include "engines/util.h"
 
 static void kindInvDraw(const Case &c, Result &r) {
@@ -44,6 +45,8 @@ static void kindInvDraw(const Case &c, Result &r) {
 			i = j + 1;
 		}
 	}
+	if (c.has("invert"))
+		ConfMan.setBool("invert_inventory_arrows", c.num("invert") != 0);      // the option "Intuitive inventory arrows"
 	Comet::GuiInventory gui(vm);
 	gui._selectionColor = (byte)c.num("colour");
 	gui.drawInventory(items, (uint)c.num("first"), (uint)c.num("sel"), 0);

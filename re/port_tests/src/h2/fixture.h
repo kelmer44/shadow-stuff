@@ -20,12 +20,19 @@ Comet::CometEngine *fixtureEngine(bool floppy, const char *language);
 // events are delivered when the virtual clock reaches their time. type 0 = key down, 1 = key up; keycode is a Common::KeyCode.
 // Loop driver (Step 127): type 2 = mouse move to (x, y), 3 / 4 = left button down / up, 5 / 6 = right button down / up (the mouse events carry x, y);
 // key events carry `ascii` (what the keyboard would type for the key, 0 if none). The trailing members default to 0 in brace initialisers.
+struct FixtureHang {};
 struct FixtureEvent { unsigned time; int type; int keycode; int x; int y; int ascii; };
 void fixtureScriptEvents(const std::vector<FixtureEvent> &events);
 
 // Every picture the engine presents (copyRectToScreen of the whole screen) is appended here while a sink is set (a demo / debugging aid).
 // Directory the engine's save files go to (created if missing); the save-file manager of the null system reads it from the configuration.
 void fixtureSaveDir(const std::string &dir);
+void fixtureFrameHook(void (*hook)(const unsigned char *));
+struct FixtureStop {};
+const unsigned char *fixturePalette();
+void fixtureClockAutoAdvance(unsigned ms);
+void fixtureSaveOpenLimit(int limit);
+std::vector<std::string> fixtureLoadRequests();
 
 // The virtual clock now, in milliseconds.
 unsigned fixtureNow();

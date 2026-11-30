@@ -1,0 +1,3 @@
+# kind=verbbar (loop driver, Step 128, 30 Nov 2026). Original: real 112a:2e01 in Unicorn (inventory / main menu / use stubbed); engine: real GuiCommandBar loop, stub pages. Engine NOT modified.
+52 of 52 scenarios agree; differences by kind {}
+# discrimination check: with every expected selection shifted by one the comparer reports 52 of 52 differences

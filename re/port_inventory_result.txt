@@ -1,0 +1,4 @@
+# kind=inventory (loop driver, Step 128, 30 Nov 2026). Original: real routine in Unicorn; engine: real engine loop on the null backend, scripted input, virtual clock.
+# engine NOT modified: the differences below are the engine's current behaviour. Comparer: port_tests/gen/compare_inventory.py
+DIFF inventory:19 click_up_arrow_after_scroll | selected 24 vs 22
+47 of 48 scenarios agree; differences by kind {'selected': 1}

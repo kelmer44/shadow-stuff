@@ -158,8 +158,28 @@ Note (Step 118 addendum): the engine change for the `dotted` primitive is parked
 
 **kind=blockhit** (`gen/gen_blockhit.py`, row P094, Step 125; needs the overlay files `gen_blockrects.py` writes): which blocking box an actor rectangle hits, `Scene::checkCollisionWithBlockingRects`, against the original's table (`zone_table`) and hit rule (`block_hit` of `tools/actor_model.py`): 620 overlays x 40 probe rectangles, 5 mutants (`mutants_h2/bh_*.py`).
 
+**kind=bubble** (`gen/gen_bubble.py`, row P045, Step 129): the speech / menu frame `CometEngine::drawBubble` on the real bubble sprite against the tile calls (element, x, y) the real frame routine makes (Unicorn, element draw hooked): 2,100 boxes (random, sizes, screen edges), 5 mutants (`mutants_h2/bubble_*.py`).
+
+**kind=choicemenu** (`gen/gen_choicemenu.py`, row P046, Step 130): the choice menu `Dialog::start` + `drawTextBubbles` against the real `1b34:078e` with the real text chain and element draw: screen, row hit boxes, colour animation; 600 menus, 8 mutants (`mutants_h2/cm_*.py`). Voice mode 2, the accept and the input handling are not covered.
+
+**kind=invdraw** also has the option cases (group `intuitive`, 300): the game option 'Intuitive inventory arrows' against the original's routine with its two arrow element numbers swapped in memory (Step 143); 7 `invdraw_*` mutants.
+
+**kind=slots** (`gen/gen_slots.py`, row P096, Step 139): the animation slot manager: the real `168f:0484` / `0173` / `0106` in the order of the script command `18dd:08bc` against the engine's `o1_loadActorSprite`, `unloadSprite`, `purgeAnimationSlots` on real A00.PAK files: 1,500 sequences, what each actor holds and what stays loaded after every operation (slot numbers are not compared), 6 mutants (`mutants_h2/sl_*.py`).
+
+**kind=lipsync** (NOT BUILT since Step 133: the engine patch it tests is parked in `re/pending_engine/lipsync_P047.patch`; its mutants skip) (`gen/gen_lipsync.py`, row P047, Step 132): `TalkText::isVoiceSilent` against the real voice tick `1f04:0516`, the real timer handler `1f8c:0000` (run as an interrupt), position reset and peek in Unicorn, on real pieces of real voice files (the EMS window holds header + 0xFFDF bytes): 3,000 moments plus 40 'no portrait on screen' runs (the crash case), 8 mutants (`mutants_h2/ls_*.py`). Piece change times and the clock are the engine's ideal values, not measured.
+
 Demo kind `walkboxdump` (Step 125 addendum): draws a real scene with the engine's `walkBoxes` debug overlay (case fields `pak=`, `index=`, `out=`) and writes the screen and the game palette; used with the mutant `bh_leftsigned` for the before / after image of P094.
 
 
 ## Loop driver and kind=saveui (Step 127)
 The H2 fixture can now run a screen's **whole loop** (not just its helpers): `fixtureScriptEvents` takes key events (with the character the key types) and mouse events (move, left / right button down / up) on the virtual clock, `fixtureSaveDir` points the save-file manager at a sandbox folder, `fixtureNow` reads the clock. `src/h2/kind_saveui.cpp` runs the real `GuiSaveLoadMenu::run()` with steps `K<keycode>,<ascii>`, `C<x>,<y>` (left click), `R<x>,<y>` (right click), `M<x>,<y>` (move), optional pre-existing saves (`files=slot:description;...`), and reports the value `run()` returns and the save files left behind. Hand-run only so far (no generator, no expected values, no mutants yet): see Step 127 of `re/REVERSEENGINEERING_PROCESS.md` for what it showed.
+
+## Loop-driver scenarios, comparers and results (Step 128)
+Kinds `saveui`, `mainmenu`, `inventory` (`src/h2/kind_*.cpp`, shared setup in `src/h2/uiharness.h`) run the real engine loop with scripted keys / mouse on the virtual clock; the original's answer comes from the real routine in Unicorn.
+Generate cases (project venv), run, compare, from `re/port_tests`:
+```
+../.venv/bin/python gen/gen_saveui.py   && (cd build/h2 && ./port_h2 ../cases/saveui.cases ../results/saveui.results)   && python3 gen/compare_saveui.py
+../.venv/bin/python gen/gen_mainmenu.py && (cd build/h2 && ./port_h2 ../cases/mainmenu.cases ../results/mainmenu.results) && python3 gen/compare_mainmenu.py
+../.venv/bin/python gen/gen_inventory.py && (cd build/h2 && ./port_h2 ../cases/inventory.cases ../results/inventory.results) && python3 gen/compare_inventory.py
+```
+Step syntax of the engine side: `K<keycode>,<ascii>`, `C<x>,<y>` left click, `R<x>,<y>` right click, `M<x>,<y>` move. The fixture turns `warpMouse` into a mouse-move event, ends a screen that waits after its last scripted event (`hang=1`), and `build_h2.sh` now rebuilds kinds when `uiharness.h` changes. The engine is not modified by these tests; the current differences are listed in `../LOOP_GAPS.md`.

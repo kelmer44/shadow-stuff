@@ -51,17 +51,27 @@ def main():
         struct.pack_into('<HH', d, 0x5E6C, 0, emu_text.FONT_SEG); struct.pack_into('<HH', d, 0x59F0, 0, SCR_SEG); struct.pack_into('<HH', d, 0x5DB4, 0, ICON_SEG)
         d[0x6F2] = colour
         for i, ident in enumerate(idents): struct.pack_into('<HH', d, 0x7E00 + 4 * i, rnd.choice([1, 2]), ident)
-        rig.reset(d); rig.uc.mem_write(emu_text.FONT_SEG * 16, font); rig.uc.mem_write(ICON_SEG * 16, icons); rig.uc.mem_write(SCR_SEG * 16, bytes(W * H))
-        struct.pack_into('<4h', d, 0, 0, 0, 0, 0)
-        rig.uc.mem_write(DS * 16 + 0x192, struct.pack('<4h', 0, 199, 0, 319))
-        rig.call(0x2529, 0x011F, (0, emu_text.FONT_SEG, 7))
-        rig.call(S, 0x27DA, (count, 0x7E00, DS, first, sel, rnd.randrange(256)))
-        scr = bytearray(rig.uc.mem_read(SCR_SEG * 16, W * H))
-        for y in range(H):
-            for x in range(92): scr[y * W + x] = 0
-        after = rig.ds()[0x6F2]
+        arg = rnd.randrange(256)
+        def run(swap):
+            rig.reset(d); rig.uc.mem_write(emu_text.FONT_SEG * 16, font); rig.uc.mem_write(ICON_SEG * 16, icons); rig.uc.mem_write(SCR_SEG * 16, bytes(W * H))
+            rig.uc.mem_write(DS * 16 + 0x192, struct.pack('<4h', 0, 199, 0, 319))
+            if swap:                                    # the original with its two arrow elements exchanged (0x34 <-> 0x35): the option 'Intuitive inventory arrows'
+                base = 0x1000 * 16 + (S - 0x1000) * 16 + 0x27DA
+                code = bytes(rig.uc.mem_read(base, 0xC0)); a, b = code.find(b'\xb8\x34\x00'), code.find(b'\xb8\x35\x00')
+                assert a > 0 and b > 0, 'arrow elements not found in the routine'
+                rig.uc.mem_write(base + a + 1, b'\x35'); rig.uc.mem_write(base + b + 1, b'\x34')
+            rig.call(0x2529, 0x011F, (0, emu_text.FONT_SEG, 7))
+            rig.call(S, 0x27DA, (count, 0x7E00, DS, first, sel, arg))
+            scr = bytearray(rig.uc.mem_read(SCR_SEG * 16, W * H))
+            for y in range(H):
+                for x in range(92): scr[y * W + x] = 0
+            return bytes(scr), rig.ds()[0x6F2]
+        scr, after = run(False)
         w.add(f'invdraw:{n}', 'invdraw', None, group='page', dir=str(CD), idents=','.join(map(str, idents)) or '-', first=first, sel=sel, colour=colour,
-              exp='%016x' % fnv1a64(bytes(scr)), exp_colour=after); n += 1
+              exp='%016x' % fnv1a64(scr), exp_colour=after); n += 1
+        scr, after = run(True)
+        w.add(f'invdraw:{n}', 'invdraw', None, group='intuitive', dir=str(CD), idents=','.join(map(str, idents)) or '-', first=first, sel=sel, colour=colour, invert=1,
+              exp='%016x' % fnv1a64(scr), exp_colour=after); n += 1
     p = w.close(); print(f'{w.n} cases written to {p}')
 
 

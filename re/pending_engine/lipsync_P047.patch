@@ -1,0 +1,85 @@
+diff --git a/engines/comet/resource.h b/engines/comet/resource.h
+index a1987d0abff..f73019c90f9 100644
+--- a/engines/comet/resource.h
++++ b/engines/comet/resource.h
+@@ -233,6 +233,8 @@ public:
+ 	~SoundResource();
+ 
+ 	Audio::SeekableAudioStream *makeAudioStream();
++	const byte *getData() const { return _data; }
++	int32 getSize() const { return _dataSize; }
+ protected:
+ 	byte *_data;
+ 	int32 _dataSize;
+diff --git a/engines/comet/talktext.cpp b/engines/comet/talktext.cpp
+index 60d67efe8b8..4ea2c4eb42d 100644
+--- a/engines/comet/talktext.cpp
++++ b/engines/comet/talktext.cpp
+@@ -31,7 +31,7 @@
+ namespace Comet {
+ 
+ TalkText::TalkText(CometEngine *vm)
+-	: _vm(vm), _textActive(false),	_textBubbleActive(false), _talkieSpeechPlaying(false), _talkAnimIndex(-1) {
++	: _vm(vm), _textActive(false),	_textBubbleActive(false), _talkieSpeechPlaying(false), _talkAnimIndex(-1), _voiceStartTime(0) {
+ 
+ 	_talkieMode = _vm->isFloppy() ? 0 : 1;
+ }
+@@ -105,7 +105,29 @@ void TalkText::updateTalkAnims() {
+ 	if (!_vm->_mixer->isSoundHandleActive(_vm->_sampleHandle))
+ 		stopVoice();
+ 
+-	// TODO: Update talk anim
++	// In the voice modes the portrait's mouth closes while the voice is silent (a portrait is not always on screen while somebody talks)
++	Actor *portraitActor = _vm->_actors->getActor(kActorPortrait);
++	if (_talkieMode != 0 && _talkieSpeechPlaying && portraitActor->_life != 0 && portraitActor->_animationSlot >= 0 &&
++		isVoiceSilent(_vm->_soundResource->getData(), _vm->_soundResource->getSize(), _vm->_system->getMillis() - _voiceStartTime))
++		portraitActor->setAnimationIndex(0);
++}
++
++bool TalkText::isVoiceSilent(const byte *data, int32 size, uint32 elapsedMs) {
++	// The original does not follow the sound card: a timer interrupt (18.2065 Hz) advances a position by 870 bytes, it is cleared whenever
++	// a piece of 0xFFDF sample bytes starts and kept within 0x8000, and the byte of the piece at that position (counted from the start
++	// of the piece's 0x20-byte header) is silence when it is 0x7E..0x80.
++	const uint32 headerSize = 0x20, pieceSize = 0xFFDF;
++	if (size <= (int32)headerSize)
++		return false;
++	const uint32 sampleRate = 1000000 / (256 - data[0x1E]);
++	const uint32 piece = (uint64)elapsedMs * sampleRate / 1000 / pieceSize;
++	const uint64 pieceMs = (uint64)piece * pieceSize * 1000 / sampleRate;
++	const uint32 ticks = (uint64)(elapsedMs - pieceMs) * 1193182 / 65536000;
++	const uint32 position = ticks ? (ticks * 870 - 1) % 0x8000 + 1 : 0;
++	if (position < headerSize)
++		return false;
++	const uint32 offset = piece * pieceSize + position;
++	return offset < (uint32)size && data[offset] >= 0x7E && data[offset] <= 0x80;
+ }
+ 
+ int TalkText::getPortraitTalkAnimNumber() {
+@@ -237,6 +259,7 @@ void TalkText::playVoice(int voiceIndex) {
+ 		stopVoice();
+ 		_textActive = true;
+ 		_talkieSpeechPlaying = true;
++		_voiceStartTime = _vm->_system->getMillis();
+ 		// TODO FIXME This is ugly
+ 		_vm->_currSoundResourceIndex = -1;
+ 		_vm->_res->loadFromNar(_vm->_soundResource, _narFilename.c_str(), voiceIndex);
+diff --git a/engines/comet/talktext.h b/engines/comet/talktext.h
+index f946b274b99..9c97ddfc78e 100644
+--- a/engines/comet/talktext.h
++++ b/engines/comet/talktext.h
+@@ -66,6 +66,7 @@ public:
+ 	bool isBubbleActive() const { return _textBubbleActive; }
+ 	bool isSpeechPlaying() const { return _talkieSpeechPlaying; }
+ 	uint getTextTableIndex() const { return _textTableIndex; }
++	static bool isVoiceSilent(const byte *data, int32 size, uint32 elapsedMs);
+ protected:
+ 	CometEngine *_vm;
+ 	int _talkieMode;
+@@ -82,6 +83,7 @@ protected:
+ 	Common::String _narFilename;
+ 	uint _textTableIndex;
+ 	bool _talkieSpeechPlaying;
++	uint32 _voiceStartTime;
+ };
+ 
+ } // End of namespace Comet

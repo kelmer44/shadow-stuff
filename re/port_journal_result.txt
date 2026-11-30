@@ -1,0 +1,20 @@
+# kind=journal (loop driver, Step 128, 30 Nov 2026). Original: real 112a:24bd in Unicorn (drawing and voice stubbed); engine: real GuiJournal::handleReadBook (CD), real page text and NAR loader. Engine NOT modified.
+DIFF journal:0 esc | voiced 1 vs 0
+DIFF journal:1 right_click | voiced 1 vs 0
+DIFF journal:2 return | voiced 1 vs 0
+DIFF journal:6 left_then_return | voiced 1 vs 0
+DIFF journal:7 right_at_last_page | voiced 1 vs 0
+DIFF journal:8 left_3_right_3 | voiced 1 vs 0
+DIFF journal:9 left_past_page_0 | voiced 1 vs 0
+DIFF journal:10 click_prev_page | voiced 1 vs 0
+DIFF journal:11 click_next_page_after_prev | voiced 1 vs 0
+DIFF journal:12 hover_prev_then_right_arrow | voiced 1 vs 0
+DIFF journal:13 hover_next_then_left_arrow | voiced 1 vs 0
+DIFF journal:14 hover_prev_then_left_arrow | voiced 1 vs 0
+DIFF journal:15 hover_next_then_right_arrow | voiced 1 vs 0
+DIFF journal:18 random_0 | voiced 1 vs 0
+DIFF journal:20 random_2 | voiced 1 vs 0
+DIFF journal:23 random_5 | voiced 1 vs 0
+DIFF journal:26 random_8 | voiced 1 vs 0
+DIFF journal:31 random_13 | voiced 1 vs 0
+14 of 32 scenarios agree; differences by kind {'voiced': 18}

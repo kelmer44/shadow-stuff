@@ -1,0 +1,8 @@
+# kind=maploop (loop driver, Step 128, 30 Nov 2026). Original: real 112a:32e2 in Unicorn; engine: real GuiTownMap::run (CD). Engine NOT modified.
+# The 3 pointer differences at random 2 / 9 and right_click are a test artifact (the scripted right click moves the engine's pointer to 0,0 and not the original's); the other two (click / Return on an empty spot at y 190) are real but tiny (see LOOP_GAPS.md).
+DIFF maploop:1 right_click | px 65 vs 178; py 66 vs 154
+DIFF maploop:13 click_empty_spot | py 186 vs 190
+DIFF maploop:14 return_on_empty_spot | py 186 vs 190
+DIFF maploop:26 random_2 | px 65 vs 124; py 66 vs 134
+DIFF maploop:33 random_9 | px 65 vs 139; py 66 vs 99
+35 of 40 scenarios agree; differences by kind {'px': 3, 'py': 5}

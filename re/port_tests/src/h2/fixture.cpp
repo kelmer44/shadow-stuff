@@ -11,6 +11,7 @@
 #define FORBIDDEN_SYMBOL_ALLOW_ALL   // the fixture reads plain files with libc, which ScummVM headers forbid otherwise
 #define USE_NULL_DRIVER 1
 #define main null_driver_main   // null.cpp has a main() of its own; the runner has the real one
+#include "backends/saves/default/default-saves.h"
 #include "backends/platform/null/null.cpp"
 #undef main
 #include "backends/mixer/null/null-mixer.cpp"
@@ -66,11 +67,20 @@ std::vector<FixtureEvent> scriptedEvents;
 size_t nextScripted = 0;
 
 std::vector<std::vector<unsigned char> > *captureSink = nullptr;
+void (*frameHook)(const unsigned char *) = nullptr;
 
 // The null backend has no screen (lockScreen() returns nothing); effects that read the displayed picture need one, so it keeps a real buffer.
+static unsigned char g_pal[768];
+
 class BufferGraphics : public NullGraphicsManager {
 public:
+	void setPalette(const byte *colors, uint start, uint num) override { memcpy(g_pal + start * 3, colors, num * 3); }
 	BufferGraphics() { memset(&_screen, 0, sizeof(_screen)); }
+	void warpMouse(int x, int y) override {
+		// a real backend moves the pointer and reports it as a motion event: queue one now, ahead of the remaining scripted events
+		FixtureEvent m = { g_system->getMillis(), 2, 0, x, y, 0 };
+		scriptedEvents.insert(scriptedEvents.begin() + nextScripted, m);
+	}
 	~BufferGraphics() { _screen.free(); }
 	void initSize(uint width, uint height, const Graphics::PixelFormat *format = NULL) override {
 		NullGraphicsManager::initSize(width, height, format);
@@ -80,6 +90,9 @@ public:
 	}
 	void copyRectToScreen(const void *buf, int pitch, int x, int y, int w, int h) override {
 		if (!_screen.getPixels()) return;
+		if (getenv("CORUN_TRACE")) fprintf(stderr, "copyRect %d,%d %dx%d pitch %d t=%u\n", x, y, w, h, pitch, (unsigned)g_system->getMillis());
+		if (frameHook && x == 0 && y == 0 && w == 320 && h == 200 && pitch == 320)
+			frameHook((const unsigned char *)buf);
 		if (captureSink && x == 0 && y == 0 && w == 320 && h == 200 && pitch == 320)
 			captureSink->push_back(std::vector<unsigned char>((const unsigned char *)buf, (const unsigned char *)buf + 64000));
 		for (int row = 0; row < h; row++)
@@ -90,13 +103,40 @@ private:
 	Graphics::Surface _screen;
 };
 
+// Save manager that counts openForLoading calls: calls beyond the limit are load requests of the game (the screen's own listing opens each file once); they are logged and refused,
+// so that a load screen can be driven to the end without restoring a whole game.
+static int saveOpens = 0, saveOpenLimit = 1000000;
+static std::vector<std::string> loadRequests;
+class RecordingSaves : public DefaultSaveFileManager {
+public:
+	Common::InSaveFile *openForLoading(const Common::String &filename) override {
+		if (++saveOpens > saveOpenLimit) { loadRequests.push_back(filename.c_str()); return NULL; }
+		return DefaultSaveFileManager::openForLoading(filename);
+	}
+};
+
 class VirtualTimeSystem : public OSystem_NULL {
 public:
 	VirtualTimeSystem() : OSystem_NULL(true), _now(0) {}
+	void hookSaves() { delete _savefileManager; _savefileManager = new RecordingSaves(); }
 	void useBufferScreen() { delete _graphicsManager; _graphicsManager = new BufferGraphics(); }
-	uint32 getMillis(bool skipRecord = false) override { return _now; }
+	uint32 getMillis(bool skipRecord = false) override { if (autoAdvance) _now += autoAdvance; return _now; }
+	// the null mixer only plays when it is asked to mix: one block per 'chunk' of virtual time (voice samples then end, as the original's sample driver reports them not playing / done)
+	uint32 mixedUntil = 0;
+	void pumpMixer() {
+		if (getenv("CORUN_NOMIX")) return;
+		NullMixerManager *m = dynamic_cast<NullMixerManager *>(_mixerManager);
+		if (!m) return;
+		while (mixedUntil + 40 <= _now) { m->update(1); mixedUntil += 40; }
+	}
+	unsigned autoAdvance = 0;       // milliseconds that pass at every reading of the clock (for engine code that busy-waits on getMillis)
 	uint32 now() const { return _now; }
-	void delayMillis(uint msecs) override { _now += msecs; }
+	void delayMillis(uint msecs) override {
+		_now += msecs;
+		if (autoAdvance) pumpMixer();
+		if (!scriptedEvents.empty() && nextScripted >= scriptedEvents.size() && _now > scriptedEvents.back().time + 8000)
+			throw FixtureHang();		// every scripted input was delivered long ago and the screen still waits: report a hang instead of waiting for the timeout
+	}
 	bool pollEvent(Common::Event &event) override {
 		if (nextScripted < scriptedEvents.size() && scriptedEvents[nextScripted].time <= _now) {
 			const FixtureEvent &e = scriptedEvents[nextScripted++];
@@ -136,8 +176,23 @@ void fixtureSaveDir(const std::string &dir) {
 	ConfMan.set("savepath", dir.c_str());
 }
 
+void fixtureSaveOpenLimit(int limit) { saveOpens = 0; saveOpenLimit = limit; loadRequests.clear(); }
+std::vector<std::string> fixtureLoadRequests() { return loadRequests; }
+
 unsigned fixtureNow() {
 	return g_system->getMillis();
+}
+
+void fixtureClockAutoAdvance(unsigned ms) {
+	dynamic_cast<VirtualTimeSystem *>(g_system)->autoAdvance = ms;
+}
+
+const unsigned char *fixturePalette() {
+	return g_pal;
+}
+
+void fixtureFrameHook(void (*hook)(const unsigned char *)) {
+	frameHook = hook;
 }
 
 void fixtureCaptureFrames(std::vector<std::vector<unsigned char> > *sink) {
@@ -154,6 +209,7 @@ void fixtureStart(const std::string &gameDir) {
 		VirtualTimeSystem *system = new VirtualTimeSystem();
 		g_system = system;
 		g_system->initBackend();
+		system->hookSaves();
 		system->useBufferScreen();
 		started = true;
 	}

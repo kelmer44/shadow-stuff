@@ -14,13 +14,13 @@ b = """		const int itemX = xadd + 21, itemY = yadd + itemHeight * itemIndex;
 		_vm->_screen->setFontColor(119);
 		_vm->_screen->drawText(itemX + 1, itemY + 1, itemName);"""
 c = """	if (firstItem > 0)
-		drawIcon(52);
+		drawIcon(intuitiveArrows ? 53 : 52);
 	if (firstItem + kMaxItemsOnScreen < items.size())
-		drawIcon(53);"""
+		drawIcon(intuitiveArrows ? 52 : 53);"""
 d = """	if (firstItem > 0)
-		drawIcon(53);
+		drawIcon(intuitiveArrows ? 52 : 53);
 	if (firstItem + kMaxItemsOnScreen < items.size())
-		drawIcon(52);"""
+		drawIcon(intuitiveArrows ? 53 : 52);"""
 assert t.count(a) == 1 and t.count(c) == 1, "engine text changed: update this mutant"
 out.mkdir(parents=True, exist_ok=True)
 (out / "comet_gui.cpp").write_text(t.replace(a, b).replace(c, d))
