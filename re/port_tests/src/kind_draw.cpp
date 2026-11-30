@@ -25,6 +25,7 @@ static void kindDraw(const Case &c, Result &r) {
 	if (prim == "plot") s.putPixel(x1, y1, col);
 	else if (prim == "hline") s.hLine(x1, y1, x2, col);
 	else if (prim == "line") s.drawLine(x1, y1, x2, y2, col);
+	else if (prim == "dotted") s.drawDottedLine(x1, y1, x2, y2, col);
 	else if (prim == "fillrect") s.fillRect(x1, y1, x2, y2, col);
 	else if (prim == "outline") s.frameRect(x1, y1, x2, y2, col);
 	else if (prim == "poly_convex" || prim == "poly_any" || prim == "poly_big") {

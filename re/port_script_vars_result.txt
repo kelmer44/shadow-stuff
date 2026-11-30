@@ -1,0 +1,37 @@
+var  0: original DS:2DF6                      engine agrees
+var  1: original actor 0 +0x1A (_life)        engine agrees
+var  2: original actor 0 +0x00 (_x)           engine agrees
+var  3: original actor 0 +0x02 (_y)           engine agrees
+var  4: original actor 1 +0x1A (_life)        engine agrees
+var  5: original actor 1 +0x00 (_x)           engine agrees
+var  6: original actor 1 +0x02 (_y)           engine agrees
+var  7: original actor 2 +0x1A (_life)        engine agrees
+var  8: original actor 2 +0x00 (_x)           engine agrees
+var  9: original actor 2 +0x02 (_y)           engine agrees
+var 10: original actor 3 +0x1A (_life)        engine agrees
+var 11: original actor 3 +0x00 (_x)           engine agrees
+var 12: original actor 3 +0x02 (_y)           engine agrees
+var 13: original actor 4 +0x1A (_life)        engine agrees
+var 14: original actor 4 +0x00 (_x)           engine agrees
+var 15: original actor 4 +0x02 (_y)           engine agrees
+var 16: original actor 5 +0x1A (_life)        engine agrees
+var 17: original actor 5 +0x00 (_x)           engine agrees
+var 18: original actor 5 +0x02 (_y)           engine agrees
+var 19: original actor 6 +0x1A (_life)        engine agrees
+var 20: original actor 6 +0x00 (_x)           engine agrees
+var 21: original actor 6 +0x02 (_y)           engine agrees
+var 22: original actor 7 +0x1A (_life)        engine agrees
+var 23: original actor 7 +0x00 (_x)           engine agrees
+var 24: original actor 7 +0x02 (_y)           engine agrees
+var 25: original actor 8 +0x1A (_life)        engine agrees
+var 26: original actor 8 +0x00 (_x)           engine agrees
+var 27: original actor 8 +0x02 (_y)           engine agrees
+var 28: original actor 9 +0x1A (_life)        engine agrees
+var 29: original actor 9 +0x00 (_x)           engine agrees
+var 30: original actor 9 +0x02 (_y)           engine agrees
+var 31: original DS:60BC                      engine agrees
+var 32: original DS:5E40                      engine agrees
+var 33: original DS:5E74                      engine agrees
+var 34: original DS:2DF0                      engine agrees
+vars 35..39 in the original: [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0)] (null far pointers); the engine asserts on a null entry
+RESULT all 35 agree

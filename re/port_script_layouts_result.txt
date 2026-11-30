@@ -1,0 +1,12 @@
+registered handlers 103; agree by text 64; read by hand and agree 28; differ in an opcode used by the CD scripts: 0; differ in an unused opcode: 11
+  unused 0x2e o1_nop                     engine:             reference:b
+  unused 0x32 o1_nop                     engine:             reference:bxb
+  unused 0x36 o1_nop                     engine:             reference:wb
+  unused 0x3b o1_nop                     engine:             reference:b
+  unused 0x49 o1_nop                     engine:             reference:xbxb
+  unused 0x4a o1_nop                     engine:             reference:b
+  unused 0x4c o1_nop                     engine:             reference:b
+  unused 0x4e o1_nop                     engine:             reference:b
+  unused 0x51 o1_nop                     engine:             reference:xbxb
+  unused 0x54 o1_addSceneItem2           engine:bwb          reference:wxb
+  unused 0x5f o1_nop                     engine:             reference:bb
