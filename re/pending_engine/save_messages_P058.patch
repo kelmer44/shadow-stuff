@@ -1,0 +1,159 @@
+diff --git a/engines/comet/comet.h b/engines/comet/comet.h
+index 822d1d0c883..8531713ab59 100644
+--- a/engines/comet/comet.h
++++ b/engines/comet/comet.h
+@@ -408,8 +408,10 @@ public:
+ 	bool canSaveGameStateCurrently(Common::U32String *msg = nullptr) override { return _isSaveAllowed; }
+ 	Common::Error loadGameState(int slot) override;
+ 	Common::Error saveGameState(int slot, const Common::String &description, bool isAutosave = false) override;
+-	void savegame(const char *filename, const char *description);
+-	void loadgame(const char *filename);
++	bool savegame(const char *filename, const char *description);
++	// What loadgame found: the original ends silently when the file cannot be opened and shows a message when it is not a saved game
++	enum { kLoadOk, kLoadNoFile, kLoadBadFile };
++	int loadgame(const char *filename);
+ 	void restartGame();
+ 	bool importOriginalSave(Common::SeekableReadStream &in);
+ 	void finishLoadedState();
+diff --git a/engines/comet/comet_gui.cpp b/engines/comet/comet_gui.cpp
+index 8ac6d7334ef..7fdb9b1e641 100644
+--- a/engines/comet/comet_gui.cpp
++++ b/engines/comet/comet_gui.cpp
+@@ -2264,13 +2264,15 @@ int GuiSaveLoadMenu::run() {
+ 
+ 	loadSavegamesList();
+ 
+-	// Title mode without any save: the original loads its start state directly
+-	if (_titleMode && !_asSaveMenu) {
++	// Without any save the load screen says so; in title mode the original then loads its start state directly
++	if (!_asSaveMenu) {
+ 		bool any = false;
+ 		for (int i = 0; i < 10; i++)
+ 			any = any || _savegames[i].description.size() > 0;
+-		if (!any)
+-			return 3;
++		if (!any) {
++			showMessage(7, true);
++			return _titleMode ? 3 : 0;
++		}
+ 	}
+ 
+ 	_vm->_input->waitForKeys();
+@@ -2354,16 +2356,46 @@ int GuiSaveLoadMenu::run() {
+ 		if (_asSaveMenu) {
+ 			debug("Save: %d", selectedItem);
+ 			_savegames[selectedItem].filename = Common::String::format("%s.%03d", _vm->getTargetName().c_str(), selectedItem);
+-			_vm->savegame(_savegames[selectedItem].filename.c_str(), _savegames[selectedItem].description.c_str());
++			if (_vm->savegame(_savegames[selectedItem].filename.c_str(), _savegames[selectedItem].description.c_str()))
++				showMessage(19, false);
++			else
++				showMessage(8, true);
+ 		} else {
+ 			debug("Load: %d", selectedItem);
+-			_vm->loadgame(_savegames[selectedItem].filename.c_str());
++			if (_vm->loadgame(_savegames[selectedItem].filename.c_str()) == CometEngine::kLoadBadFile) {
++				showMessage(1, true);
++				saveLoadMenuStatus = 2;
++			}
+ 		}
+ 	}
+ 
+ 	return 2 - saveLoadMenuStatus;
+ }
+ 
++// The message box of the save and load screens: a framed box, centred on the width of the text, over the list
++void GuiSaveLoadMenu::drawMessageBox(CometEngine *vm, const byte *text) {
++	const int width = vm->_screen->getTextWidth(text);
++	const int x1 = (320 - width) / 2 - 10, x2 = x1 + width + 20, y1 = 0x55, y2 = 0x73;
++	vm->_screen->drawLine(x1, y1, x2, y1, 0x15);
++	vm->_screen->drawLine(x1, y1, x1, y2, 0x15);
++	vm->_screen->drawLine(x2, y1, x2, y2, 0x11);
++	vm->_screen->drawLine(x1, y2, x2, y2, 0x11);
++	vm->_screen->fillRect(x1 + 1, y1 + 1, x2 - 1, y2 - 1, 0x13);
++	vm->_screen->setFontColor(0x78);
++	vm->_screen->drawText(x1 + 11, y1 + 11, text);
++	vm->_screen->setFontColor(0x77);
++	vm->_screen->drawText(x1 + 10, y1 + 10, text);
++}
++
++// A message of the language file (table 0). The ones that report a failure wait for a key or a click; "Game saved" does not
++void GuiSaveLoadMenu::showMessage(int textId, bool waitForKey) {
++	drawMessageBox(_vm, _vm->_textReader->getString(0, textId));
++	_vm->syncUpdate();
++	_vm->_input->waitForKeys();
++	if (waitForKey)
++		_vm->_input->waitForKeyPress();
++}
++
+ void GuiSaveLoadMenu::draw() {
+ }
+ 
+diff --git a/engines/comet/comet_gui.h b/engines/comet/comet_gui.h
+index 92da6f4c125..1938ed8af20 100644
+--- a/engines/comet/comet_gui.h
++++ b/engines/comet/comet_gui.h
+@@ -265,7 +265,9 @@ public:
+ 	void draw();
+ 	void setAsSaveMenu(bool value) { _asSaveMenu = value; }
+ 	void setTitleMode(bool value) { _titleMode = value; }
++	static void drawMessageBox(CometEngine *vm, const byte *text);
+ protected:
++	void showMessage(int textId, bool waitForKey);
+ 	SavegameItem _savegames[10];
+ 	bool _asSaveMenu;
+ 	bool _titleMode;
+diff --git a/engines/comet/saveload.cpp b/engines/comet/saveload.cpp
+index 3a0a21af5ef..9740a705ced 100644
+--- a/engines/comet/saveload.cpp
++++ b/engines/comet/saveload.cpp
+@@ -120,12 +120,12 @@ void CometEngine::sync(Common::Serializer &s) {
+ 	syncScriptVars(s);
+ }
+ 
+-void CometEngine::savegame(const char *filename, const char *description) {
++bool CometEngine::savegame(const char *filename, const char *description) {
+ 
+ 	Common::OutSaveFile *out;
+ 	if (!(out = g_system->getSavefileManager()->openForSaving(filename))) {
+ 		warning("Can't create file '%s', game not saved", filename);
+-		return;
++		return false;
+ 	}
+ 
+ 	out->writeUint32LE(SAVEGAME_VERSION);
+@@ -145,15 +145,16 @@ void CometEngine::savegame(const char *filename, const char *description) {
+ 	sync(s);
+ 
+ 	delete out;
++	return true;
+ 
+ }
+ 
+-void CometEngine::loadgame(const char *filename) {
++int CometEngine::loadgame(const char *filename) {
+ 
+ 	Common::InSaveFile *in;
+ 	if (!(in = g_system->getSavefileManager()->openForLoading(filename))) {
+ 		warning("Can't open file '%s', game not loaded", filename);
+-		return;
++		return kLoadNoFile;
+ 	}
+ 
+ 	SaveHeader header;
+@@ -163,7 +164,7 @@ void CometEngine::loadgame(const char *filename) {
+ 	if (errorCode != kRSHENoError) {
+ 		warning("Error loading savegame '%s'", filename);
+ 		delete in;
+-		return;
++		return kLoadBadFile;
+ 	}
+ 
+ 	_animationMan->purgeAnimationSlots();
+@@ -184,6 +185,7 @@ void CometEngine::loadgame(const char *filename) {
+ 	}
+ 
+ 	finishLoadedState();
++	return kLoadOk;
+ 
+ }
+ 

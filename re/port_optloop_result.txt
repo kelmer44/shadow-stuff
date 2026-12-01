@@ -1,31 +1,5 @@
-# kind=optloop (loop driver, Step 128, 30 Nov 2026). Original: real 112a:17d6 in Unicorn; engine: real GuiOptionsMenu::run (CD), keys held 24 ms, ConfMan in memory. Engine NOT modified.
-DIFF optloop:3 enter_on_ok_row | ret 0 vs 1
-DIFF optloop:4 click_ok_button | ret 0 vs 1
-DIFF optloop:5 music_right_x3_then_ok | ret 0 vs 1
-DIFF optloop:7 music_right_to_15_then_ok | ret 0 vs 1
-DIFF optloop:8 sample_right_then_ok | ret 0 vs 1
-DIFF optloop:11 speed_right_then_ok | ret 0 vs 1
-DIFF optloop:12 language_right | ret 0 vs 1
-DIFF optloop:13 language_left | ret 0 vs 1
-DIFF optloop:14 language_right_at_last | ret 0 vs 1
-DIFF optloop:15 language_left_at_first | ret 0 vs 1
-DIFF optloop:16 up_wraps_to_ok_row | ret 0 vs 1
-DIFF optloop:18 click_slider_row_0_low | ret 0 vs 1
-DIFF optloop:19 click_slider_row_0_high | ret 0 vs 1
-DIFF optloop:20 click_slider_row_1_low | ret 0 vs 1
-DIFF optloop:21 click_slider_row_1_high | ret 0 vs 1
-DIFF optloop:22 click_slider_row_3_low | ret 0 vs 1
-DIFF optloop:23 click_slider_row_3_high | ret 0 vs 1
-DIFF optloop:24 default_button_row_0 | ret 0 vs 1
-DIFF optloop:25 default_button_row_1 | ret 0 vs 1
-DIFF optloop:26 default_button_row_3 | ret 0 vs 1
-DIFF optloop:28 click_language | ret 0 vs 1
-DIFF optloop:29 hover_then_arrow | ret 0 vs 1
-DIFF optloop:30 hover_row_3_then_up | ret 0 vs 1
-DIFF optloop:32 random_0 | ret 0 vs 1
-DIFF optloop:33 random_1 | ret 0 vs 1
-DIFF optloop:38 random_6 | ret 0 vs 1; music 7 vs 6; sample 13 vs 14
-DIFF optloop:39 random_7 | ret 0 vs 1
-DIFF optloop:48 random_16 | ret 0 vs 1
+# kind=optloop (loop driver, Step 128; re-run Step 151 after P100, 30 Nov 2026). Original: real 112a:17d6 in Unicorn; engine: real GuiOptionsMenu::run (CD), keys held 24 ms, ConfMan in memory.
+DIFF optloop:38 random_6 | music 7 vs 6; sample 13 vs 14
 DIFF optloop:51 random_19 | sel 4 vs 5
-23 of 52 scenarios agree; differences by kind {'ret': 28, 'music': 1, 'sample': 1, 'sel': 1}
+50 of 52 scenarios agree; differences by kind {'music': 1, 'sample': 1, 'sel': 1} (both depend on the held-key time, unchanged by P100)
+Mutant op_ret0 (the old 'return 0'): 23 of 52 agree, 28 return-value differences.

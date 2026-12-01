@@ -48,22 +48,30 @@ def run_original(rig, rnd, sel0, steps, rets):
     script = lambda t: ev.get(t, {0x5A0C: (0, 2), 0x5A06: (0, 1), 0x5A04: (0, 1)})
     ES.STATE.update(t=0, script=script, rets={k: list(v) for k, v in rets.items()})
     ES.add_poll_hooks(rig, ES.hooks_for()); rig.reset(d)
+    qsteps = []                                                              # the steps in which the quit question was opened: the engine's real question must be answered 'no' right after them
+    qaddr = 0x1DBC * 16 + 0x0174
+    name, nargs, ret, fmt = rig.stubs[qaddr]
+    def wrapped(r, a):
+        qsteps.append(ES.STATE['t'] // POLLS)
+        return ret(r, a) if ret else 0
+    rig.stubs[qaddr] = (name, nargs, wrapped, fmt)
     try: ax = rig.call(ES.S, 0x1E9E, (), max_ins=30_000_000) & 0xFFFF
     except TimeoutError: ax = -1
     order = ''.join(NAMES[l[0]] for l in rig.log if l[0] in NAMES)
-    return ax, order, int.from_bytes(rig.ds()[0x6FC:0x6FE], 'little')
+    return ax, order, int.from_bytes(rig.ds()[0x6FC:0x6FE], 'little'), qsteps
 
 
-def engine_steps(steps):
+def engine_steps(steps, qsteps):
     out = []
-    for st in expand(steps) + [('esc',), ('esc',), ('rclick',)]:
+    for i, st in enumerate(expand(steps) + [('esc',), ('esc',), ('rclick',)]):
         k = st[0]
         if k == 'noop': out.append('M0,0')
         elif k == 'move': out.append('M%d,%d' % centre(st[1]))
-        elif k == 'click': out.append('C%d,%d' % centre(st[1])); out += ['K27,27'] if st[1] == 3 else []     # the quit entry opens the real quit question on the engine side: answer no
+        elif k == 'click': out.append('C%d,%d' % centre(st[1]))
         elif k == 'rclick': out.append('R0,0')
-        elif k == 'x': out += ['K120,120', 'K27,27']
+        elif k == 'x': out.append('K120,120')
         else: out.append('K%d,%d' % EK[k])
+        if i in qsteps: out.append('K27,27')                                  # the quit entry opens the real quit question on the engine side: answer no
     return ';'.join(out)
 
 
@@ -80,7 +88,7 @@ def scenarios(rnd):
     add('enter on default entry', 0, [('enter',)], {'f0cac': [1]})
     add('enter on entry 2 kept from before', 2, [('enter',)], {'f17d6': [1]})
     add('down then enter', 0, [('down',), ('enter',)], {'f109f': [1]})
-    add('up wraps then enter', 0, [('up',), ('enter',)], {'f1dbc_0174': [1]})
+    add('up wraps then enter (quit question: no)', 0, [('up',), ('enter',)], {})
     add('down 4 times wraps', 0, [('down',), ('down',), ('down',), ('down',), ('enter',)], {'f0cac': [1]})
     add('click entry 1', 0, [('click', 1)], {'f109f': [1]})
     add('click entry 2', 0, [('click', 2)], {'f17d6': [1]})
@@ -91,7 +99,7 @@ def scenarios(rnd):
     add('esc after sub-screen', 0, [('s',), ('esc',)], {'f0cac': [0]})
     add('sub-screen returns 2', 0, [('l',)], {'f109f': [2]})
     add('sub-screen returns 3', 0, [('t',)], {'f17d6': [3]})
-    for i in range(20):
+    for i in range(int(sys.argv[1]) if len(sys.argv) > 1 else 20):          # the number of random scenarios can be given on the command line
         steps = []
         for _ in range(rnd.randrange(1, 7)):
             r = rnd.random()
@@ -103,11 +111,11 @@ def scenarios(rnd):
 def main():
     rig = Rig(); ES.install(rig); rnd = random.Random(129); w = CaseWriter('mainmenu'); n = 0
     for label, sel0, steps, rets in scenarios(rnd):
-        ax, order, sel = run_original(rig, rnd, sel0, steps, rets)
+        ax, order, sel, qsteps = run_original(rig, rnd, sel0, steps, rets)
         order_nq = order.replace('Q', '')           # the quit screen is not entered through a stub on the engine side
         w.add(f'mainmenu:{n}', 'mainmenu', None, group='scenario', label=label.replace(' ', '_'), dir='/Users/gabriel/Desktop/ags/SHADOWCD/SHADOW', lang='E', sel=sel0,
               retsS=','.join(map(str, rets.get('f0cac', []))), retsL=','.join(map(str, rets.get('f109f', []))), retsT=','.join(map(str, rets.get('f17d6', []))),
-              steps=engine_steps(steps), exp_ret=ax, exp_order=order, exp_sel=sel)
+              steps=engine_steps(steps, qsteps), exp_ret=ax, exp_order=order, exp_sel=sel)
         print(f'{n:3d} {label:44s} ret={ax} order={order or "-"} sel={sel}')
         n += 1
     w.close(); print(n, 'cases')

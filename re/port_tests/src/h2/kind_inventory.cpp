@@ -10,7 +10,7 @@ static void kindInventory(const Case &c, Result &r) {
 	for (size_t i = 0; i < items.size(); i++) vm->_inventory._itemStatus[atoi(items[i].c_str())] = 1;
 	if (c.has("cur")) vm->_inventory._currentItem = c.num("cur");
 	if (c.has("req")) vm->_inventory._itemIndex = c.num("req");
-	uiScript(c.str("steps"));
+	uiScript(c.str("steps"), c.has("hold") ? c.num("hold") : 120);
 	int ret = -1, hang = 0;
 	try { ret = vm->_gui->run(Comet::kGuiInventory); } catch (const FixtureHang &) { hang = 1; }
 	r.setNum("ret", ret);

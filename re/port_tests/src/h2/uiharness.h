@@ -79,10 +79,10 @@ inline unsigned uiScript(const std::string &stepsStr, unsigned keyHold = 120, un
 	unsigned t = t0 + 300;
 	std::vector<std::string> steps = uiSplit(stepsStr, ';');
 	for (size_t i = 0; i < steps.size(); i++) {
-		int a = 0, b = 0;
-		sscanf(steps[i].c_str() + 1, "%d,%d", &a, &b);
+		int a = 0, b = 0, h = -1;
+		sscanf(steps[i].c_str() + 1, "%d,%d,%d", &a, &b, &h);       // K<code>,<ascii>[,<hold in ms>]
 		if (steps[i][0] == 'K') {
-			FixtureEvent d = { t, 0, a, 0, 0, b }, u = { t + keyHold, 1, a, 0, 0, 0 };
+			FixtureEvent d = { t, 0, a, 0, 0, b }, u = { t + (h >= 0 ? (unsigned)h : keyHold), 1, a, 0, 0, 0 };
 			ev.push_back(d); ev.push_back(u);
 		} else if (steps[i][0] == 'M') {
 			FixtureEvent m = { t, 2, 0, a, b, 0 };

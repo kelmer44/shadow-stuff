@@ -19,7 +19,7 @@ from unicorn.x86_const import *
 class Stop(Exception): pass
 
 
-def run(frames=200, script=None, trace=False, voice=None, lang=1):
+def run(frames=200, script=None, trace=False, voice=None, lang=1, setup=None):
     c = C.Corun(lang=lang); uc = c.uc; rig = c.rig
     d = bytearray(rig.dseg0); rig.reset(d)
     wr = lambda a, v, n=2: uc.mem_write(C.DS * 16 + a, int(v).to_bytes(n, 'little'))
@@ -62,6 +62,7 @@ def run(frames=200, script=None, trace=False, voice=None, lang=1):
     uc.hook_add(UC_HOOK_CODE, drawhook, begin=0x207C * 16 + 0x483, end=0x207C * 16 + 0x483)
     uc.hook_add(UC_HOOK_CODE, snap, begin=0x2546 * 16 + 0x109, end=0x2546 * 16 + 0x109)
     c.draws = draws
+    if setup: setup(c, uc, rig, rd)                 # optional extra hooks (corun_polytrace.py)
     c.end = 'returned'
     try:
         rig.call(0x1062, 0x09D4, (), max_ins=2_000_000_000)

@@ -1,28 +1,3 @@
-# kind=mainmenu (loop driver, Step 128, 30 Nov 2026). Original: real routine in Unicorn; engine: real engine loop on the null backend, scripted input, virtual clock.
-# engine NOT modified: the differences below are the engine's current behaviour. Comparer: port_tests/gen/compare_mainmenu.py
-DIFF mainmenu:2 key_s_then_return_1 | ret 0 vs 1
-DIFF mainmenu:4 key_l | ret 0 vs 1; sel 0 vs 1
-DIFF mainmenu:5 key_t | ret 0 vs 1; sel 0 vs 2
-DIFF mainmenu:6 key_x_no_then_esc | sel 0 vs 3
-DIFF mainmenu:7 enter_on_default_entry | ret 0 vs 1
-DIFF mainmenu:8 enter_on_entry_2_kept_from_before | ret 0 vs 1
-DIFF mainmenu:9 down_then_enter | ret 0 vs 1
-DIFF mainmenu:10 up_wraps_then_enter | ret 0 vs 1
-DIFF mainmenu:11 down_4_times_wraps | ret 0 vs 1
-DIFF mainmenu:12 click_entry_1 | ret 0 vs 1
-DIFF mainmenu:13 click_entry_2 | ret 0 vs 1
-DIFF mainmenu:15 click_entry_then_sub-screen_returns_0,_again | ret 0 vs 1
-DIFF mainmenu:16 move_then_enter | ret 0 vs 1
-DIFF mainmenu:17 move_then_down_then_enter | ret 0 vs 1
-DIFF mainmenu:19 sub-screen_returns_2 | sel 0 vs 1
-DIFF mainmenu:20 sub-screen_returns_3 | ret 0 vs 65535; sel 0 vs 2
-DIFF mainmenu:22 random_1 | ret 0 vs 1
-DIFF mainmenu:23 random_2 | ret 0 vs 1; sel 0 vs 1
-DIFF mainmenu:27 random_6 | sel 2 vs 1
-DIFF mainmenu:28 random_7 | sel 0 vs 2
-DIFF mainmenu:31 random_10 | ret 0 vs 1; sel 3 vs 1
-DIFF mainmenu:32 random_11 | ret 0 vs 1; order 'TL' vs 'TT'; sel 1 vs 2
-DIFF mainmenu:34 random_13 | ret 0 vs 1; sel 3 vs 1
-DIFF mainmenu:35 random_14 | sel 3 vs 1
-DIFF mainmenu:37 random_16 | sel 0 vs 2
-16 of 41 scenarios agree; differences by kind {'ret': 19, 'sel': 13, 'order': 1}; selection member right after construction: {'-1431655766'}
+# kind=mainmenu (loop driver, Step 128; re-run after the P098 fix, Step 147, 30 Nov 2026). Original: real 112a:1e9e in Unicorn, sub-screens stubbed; engine: real GuiMainMenu::run, scripted input, virtual clock. Comparer: port_tests/gen/compare_mainmenu.py
+# before the fix (committed engine, same harness): 16 of 41 agree. after: all agree.
+221 of 221 scenarios agree; differences by kind {}; selection member right after construction: {'0'}

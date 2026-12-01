@@ -164,6 +164,10 @@ Note (Step 118 addendum): the engine change for the `dotted` primitive is parked
 
 **kind=invdraw** also has the option cases (group `intuitive`, 300): the game option 'Intuitive inventory arrows' against the original's routine with its two arrow element numbers swapped in memory (Step 143); 7 `invdraw_*` mutants.
 
+**kind=mainmenu** after the P098 fix (Step 147): `gen_mainmenu.py [random scenarios]` (221 cases with 200), the generator records the steps in which the original opens the quit question and answers the engine's real question there, the kind can write the last picture (`out=`), the comparer checks the selection after construction, 3 mutants (`mutants_h2/mm_*.py`; `saveui_before` also builds the committed `comet_gui.cpp` for before numbers).
+
+**kind=heroregen** (`gen/gen_heroregen.py`, row P071, Step 145): the hero's slow life regeneration: the real `1d54:0614` against `CometEngine::updateHeroLife`: 1,083 cases (life values around the limits, tick counters on and off multiples of 512 incl. above 16 bits), 3 mutants (`mutants_h2/hr_*.py`).
+
 **kind=slots** (`gen/gen_slots.py`, row P096, Step 139): the animation slot manager: the real `168f:0484` / `0173` / `0106` in the order of the script command `18dd:08bc` against the engine's `o1_loadActorSprite`, `unloadSprite`, `purgeAnimationSlots` on real A00.PAK files: 1,500 sequences, what each actor holds and what stays loaded after every operation (slot numbers are not compared), 6 mutants (`mutants_h2/sl_*.py`).
 
 **kind=lipsync** (NOT BUILT since Step 133: the engine patch it tests is parked in `re/pending_engine/lipsync_P047.patch`; its mutants skip) (`gen/gen_lipsync.py`, row P047, Step 132): `TalkText::isVoiceSilent` against the real voice tick `1f04:0516`, the real timer handler `1f8c:0000` (run as an interrupt), position reset and peek in Unicorn, on real pieces of real voice files (the EMS window holds header + 0xFFDF bytes): 3,000 moments plus 40 'no portrait on screen' runs (the crash case), 8 mutants (`mutants_h2/ls_*.py`). Piece change times and the clock are the engine's ideal values, not measured.
@@ -182,4 +186,24 @@ Generate cases (project venv), run, compare, from `re/port_tests`:
 ../.venv/bin/python gen/gen_mainmenu.py && (cd build/h2 && ./port_h2 ../cases/mainmenu.cases ../results/mainmenu.results) && python3 gen/compare_mainmenu.py
 ../.venv/bin/python gen/gen_inventory.py && (cd build/h2 && ./port_h2 ../cases/inventory.cases ../results/inventory.results) && python3 gen/compare_inventory.py
 ```
+After the P097 fix (Step 146) `gen_saveui.py` and `gen_loadui.py` take the number of random scenarios as an argument (`gen_saveui.py 150`, `gen_loadui.py 120`: 180 and 141 cases, all agree), the kind can write the last picture the screen drew (`out=`, for demo images), and the `saveui_*` / `sv_*` mutants (`mutants_h2/`; `saveui_before` builds the engine's committed version of `comet_gui.cpp` / `.h` from git, set `SAVEUI_BEFORE_REV` to choose the revision) check the tests: nine fail, as listed in the P097 row; the comparers also count the bells (`CometEngine::beep()` against the original's `puts("\\a")`).
+
 Step syntax of the engine side: `K<keycode>,<ascii>`, `C<x>,<y>` left click, `R<x>,<y>` right click, `M<x>,<y>` move. The fixture turns `warpMouse` into a mouse-move event, ends a screen that waits after its last scripted event (`hang=1`), and `build_h2.sh` now rebuilds kinds when `uiharness.h` changes. The engine is not modified by these tests; the current differences are listed in `../LOOP_GAPS.md`.
+
+**optloop after P100 (Step 151):** 50 of 52 agree with the original (was 23); mutant `op_ret0` (the old `return 0`) 23 of 52. Run the generator with `../.venv/bin/python` (the system Python has no unicorn and a failed generator run leaves the old cases in place); run from `build/h2` with `../cases/optloop.cases ../results/optloop.results`. Random 6 and 19 stay different (held-key time, unexplained).
+
+**exitwipe (P067, Step 153):** 12 of 12 identical against the original wipe with the same random numbers (final screen and the six presented frames); mutants `ew_pass29`, `ew_noborder`, `ew_pace1`, `ew_width`, `ew_clip` 0 of 12. Generator and kind: `gen/gen_exitwipe.py`, `src/h2/kind_exitwipe.cpp`; run the mutants one name at a time.
+
+**inventory after P010 (Step 155):** held-arrow scenarios (key down for n polls); 54 of 55 agree (`click_up_arrow_after_scroll` differs with and without the change); mutant `inv_norepeat` 48 of 55. Engine steps take an optional hold in ms (`K<code>,<ascii>,<ms>`); a tap is 14 ms (one poll), shorter is lost, longer repeats. Run `./build_h2.sh` again after changing `uiharness.h`.
+
+**narstream (P048, Step 157):** the real loader and `makeAudioStream` on the real speech files: 264 of 264 entries (73 chained VOC files, 179 single, 12 without a sample); mutants `ns_onepiece` 73 fail, `ns_nogap` 10 fail. Needs the CD copy at the paths in `gen/gen_narstream.py`. Scan tool: `tools/nar_scan.py`.
+
+**msgbox (P058, Step 161):** the save / load message box, real original `112a:01f5` against `GuiSaveLoadMenu::drawMessageBox`: 20 of 20 (5 languages x 4 messages); mutants `mb_width`, `mb_noshadow`, `mb_edges`, `mb_y` all 20 differ. The line and rectangle routines need the row-start table (DS:0) and the clip window (DS:0192) set in the rig.
+
+**msgbox is parked with the P058 patch (Step 162):** `kind_msgbox` is not in `HARNESS` while the engine lacks the message box; the four `mb_*` mutants skip. Apply `re/pending_engine/save_messages_P058.patch` and add `kind_msgbox` to `HARNESS` to run them again.
+
+**inventory after P099 (Step 163):** nine click-after-arrow scenarios; 64 of 64 agree; mutants `inv_noquirk` 8 fail, `inv_norepeat` 15 fail.
+
+**inventory click quirk parked (Step 164):** the nine quirk scenarios need `INVENTORY_QUIRK=1` and the patch `re/pending_engine/inventory_click_quirk_P099.patch`; on the clean tree 54 of 55 agree (the difference is the quirk).
+
+**samplegate (P069, Step 166):** the engine's `playSample` at ten sample volumes: 30 of 30 (oracle read from `18dd:07a9`, not run); mutants `sg_nogate`, `sg_raw` fail.

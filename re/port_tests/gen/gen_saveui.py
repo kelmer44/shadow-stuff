@@ -89,7 +89,10 @@ def engine_steps(steps, lang_de):
         if k == 'click': out.append('C%d,%d' % slot_centre(st[1]))
         elif k == 'move': out.append('M%d,%d' % slot_centre(st[1]))
         elif k == 'rclick': out.append('R162,68')
-        elif k == 'letter': out.append('K%d,%d' % (ord(st[1].lower()), ord(st[1].lower())))
+        elif k == 'letter':
+            ch = st[1].lower()
+            if lang_de and ch in 'yz': ch = 'z' if ch == 'y' else 'y'           # the original maps keys by position and swaps Y / Z for German; a German keyboard gives the engine the letter on the keycap
+            out.append('K%d,%d' % (ord(ch), ord(ch)))
         elif k == 'digit': out.append('K%d,%d' % (ord(st[1]), ord(st[1])))
         else: out.append('K%d,%d' % KEYCODE[k])
     return ';'.join(out)
@@ -125,7 +128,19 @@ def scenarios(rnd):
     sc.append(('non-contiguous files', {0: 'A', 3: 'B'}, [('move', 3), ('enter',)], 0))
     sc.append(('save into slot 3 with files 0 and 5', {0: 'A', 5: 'B'}, [('move', 3)] + L('c') + [('enter',)], 0))
     sc.append(('click slot 9 then type', {}, [('click', 9)] + L('end') + [('enter',)], 0))
-    for i in range(24):
+    # the width limits (letters while the text is narrower than 128 pixels, the space below 130): strings whose prefixes end at a width of 126 .. 131, found with the real font
+    import emu_text as T
+    tm = T.Model(T.Font(T.load_font())); brnd = random.Random(129); found = {}
+    for _ in range(20000):
+        txt = ''.join(brnd.choice('ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789') for _ in range(brnd.randrange(18, 26)))
+        for n in range(15, len(txt) + 1):
+            wd = tm.width(txt[:n].encode())
+            if 126 <= wd <= 131 and wd not in found: found[wd] = txt[:n]
+        if len(found) == 6: break
+    for wd, txt in sorted(found.items()):
+        sc.append(('width %d letter' % wd, {}, [('move', 2)] + L(txt.lower()) + [('letter', 'q'), ('enter',)], 0))
+        sc.append(('width %d space' % wd, {}, [('move', 3)] + L(txt.lower()) + [('space',), ('letter', 'q'), ('enter',)], 0))
+    for i in range(int(sys.argv[1]) if len(sys.argv) > 1 else 24):          # the number of random scenarios can be given on the command line
         slot = rnd.randrange(10); files = {s: ''.join(rnd.choice('ABCDEFG') for _ in range(rnd.randrange(1, 6))) for s in rnd.sample(range(10), rnd.randrange(0, 4))}
         steps = [('move', slot)]
         for _ in range(rnd.randrange(1, 8)):
@@ -143,6 +158,9 @@ def scenarios(rnd):
 
 def main():
     rig = Rig(); EM.install(rig); rnd = random.Random(128); w = CaseWriter('saveui'); n = 0
+    import emu_text as T                                                    # the original's string width with the REAL font (the shared screens rig scripts a stand-in)
+    tm = T.Model(T.Font(T.load_font()))
+    rig.stub(0x2529, 0x018E, 'string_width', 2, lambda r, a: tm.width(bytes(EM.SC.read_far_string(r.uc, a[0], a[1]))), lambda r, a: None)
     sandbox = str(BUILD / 'saveui_sandbox')
     for label, files, steps, lang in scenarios(rnd):
         o = run_original(rig, rnd, files, steps, lang)

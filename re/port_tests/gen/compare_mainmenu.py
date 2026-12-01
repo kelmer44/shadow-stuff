@@ -23,6 +23,8 @@ def main():
             bad += 1; print('DIFF', id, c['label'], '|', '; '.join(probs))
             for p in probs: k = p.split(' ')[0]; kinds[k] = kinds.get(k, 0) + 1
     fresh = {r.get('freshsel') for r in res.values()}
+    if fresh != {'0'}:                                                      # the original starts with the data segment's value, 0
+        print('DIFF freshsel | the selection right after construction is', fresh, 'not 0'); kinds['freshsel'] = 1; bad += 1
     print(f'{len(cases) - bad} of {len(cases)} scenarios agree; differences by kind {kinds}; selection member right after construction: {fresh}')
 
 

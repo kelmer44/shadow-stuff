@@ -1,0 +1,32 @@
+diff --git a/engines/comet/comet_gui.cpp b/engines/comet/comet_gui.cpp
+index 8ac6d7334ef..3f399c0a184 100644
+--- a/engines/comet/comet_gui.cpp
++++ b/engines/comet/comet_gui.cpp
+@@ -196,6 +196,7 @@ int GuiInventory::run() {
+ 	int firstItem = 0, currentItem = 0;
+ 	uint animFrameCounter = 0;
+ 	int inventoryStatus = 0;
++	bool repeatCounterFull = false;
+ 
+ 	_vm->_input->waitForKeys();
+ 	_vm->setMouseCursor(-1);
+@@ -292,9 +293,18 @@ int GuiInventory::run() {
+ 			doWarpMouse = false;
+ 		}
+ 
++		// The original's repeat counter stays full after an arrow key until the next processed input, which is then not waited for:
++		// the first click after an arrow key counts twice
+ 		const Common::KeyCode key = _vm->_input->getKeyCode();
+-		if (key != Common::KEYCODE_DOWN && key != Common::KEYCODE_UP)
++		if (inventoryAction == kIANone) {
+ 			_vm->_input->waitForKeys();
++		} else if (key == Common::KEYCODE_DOWN || key == Common::KEYCODE_UP) {
++			repeatCounterFull = true;
++		} else if (repeatCounterFull) {
++			repeatCounterFull = false;
++		} else {
++			_vm->_input->waitForKeys();
++		}
+ 	}
+ 
+ 	return 2 - inventoryStatus;

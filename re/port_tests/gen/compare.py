@@ -404,6 +404,16 @@ def judge_slots(case, res, blob):
     return True, ''
 
 
+def judge_heroregen(case, res, blob):
+    if res is None:
+        return False, 'no result'
+    if res['status'] != 'ok':
+        return False, res['status'] + (': ' + res['msg'] if 'msg' in res else '')
+    if str(res['life']) != str(case['exp']):
+        return False, 'life %s, original %s (life %s, counter %s)' % (res['life'], case['exp'], case['life'], case['counter'])
+    return True, ''
+
+
 def judge_blockhit(case, res, blob):
     if res is None:
         return False, 'no result'
@@ -486,7 +496,7 @@ def judge_options(case, res, blob):
     return (False, '; '.join(why)) if why else (True, '')
 
 
-JUDGES = {'options': judge_options, 'map': judge_map, 'textdur': judge_textdur, 'text': judge_text, 'puzzle': judge_puzzle, 'protection': judge_protection, 'music': judge_music, 'quitcd': judge_quitcd, 'palette': judge_palette, 'hit': judge_hit, 'screenfx': judge_screenfx, 'elemdraw': judge_elemdraw, 'morph': judge_morph, 'initsav': judge_initsav, 'floor': judge_floor, 'puzzleclip': judge_puzzleclip, 'journalarrow': judge_journalarrow, 'menuarrow': judge_menuarrow, 'effectframes': judge_effectframes, 'puzzlecd': judge_puzzlecd, 'caption': judge_caption, 'blockrects': judge_blockrects, 'invdraw': judge_invdraw, 'blockhit': judge_blockhit, 'slots': judge_slots, 'lipsync': judge_lipsync, 'choicemenu': judge_choicemenu, 'bubble': judge_bubble, 'optionsrows': judge_optionsrows, 'voicemode': judge_voicemode, 'language': judge_language, 'popup': judge_popup, 'quitkey': judge_quitkey, 'dismiss': judge_dismiss, 'portrait': judge_portrait, 'playerin': judge_playerin, 'scriptop': judge_scriptop, 'text3': judge_text3, 'pace': judge_pace, 'rle': judge_rle, 'implode': judge_implode, 'draw': judge_draw, 'pak': judge_pak, 'font': judge_font}
+JUDGES = {'options': judge_options, 'map': judge_map, 'textdur': judge_textdur, 'text': judge_text, 'puzzle': judge_puzzle, 'protection': judge_protection, 'music': judge_music, 'quitcd': judge_quitcd, 'palette': judge_palette, 'hit': judge_hit, 'screenfx': judge_screenfx, 'elemdraw': judge_elemdraw, 'morph': judge_morph, 'initsav': judge_initsav, 'floor': judge_floor, 'puzzleclip': judge_puzzleclip, 'journalarrow': judge_journalarrow, 'menuarrow': judge_menuarrow, 'effectframes': judge_effectframes, 'puzzlecd': judge_puzzlecd, 'caption': judge_caption, 'blockrects': judge_blockrects, 'invdraw': judge_invdraw, 'blockhit': judge_blockhit, 'heroregen': judge_heroregen, 'slots': judge_slots, 'lipsync': judge_lipsync, 'choicemenu': judge_choicemenu, 'bubble': judge_bubble, 'optionsrows': judge_optionsrows, 'voicemode': judge_voicemode, 'language': judge_language, 'popup': judge_popup, 'quitkey': judge_quitkey, 'dismiss': judge_dismiss, 'portrait': judge_portrait, 'playerin': judge_playerin, 'scriptop': judge_scriptop, 'text3': judge_text3, 'pace': judge_pace, 'rle': judge_rle, 'implode': judge_implode, 'draw': judge_draw, 'pak': judge_pak, 'font': judge_font}
 
 
 def main():
@@ -512,7 +522,7 @@ def main():
             blobs[bp] = Path(bp).read_bytes()
         res = results.get(c['id'])
         ok, why = JUDGES[c['kind']](c, res, blobs.get(bp))
-        if c['kind'] in ('draw', 'pak', 'font', 'rle', 'pace', 'text3', 'scriptop', 'playerin', 'portrait', 'dismiss', 'quitkey', 'popup', 'puzzle', 'protection', 'music', 'quitcd', 'palette', 'hit', 'screenfx', 'elemdraw', 'morph', 'initsav', 'floor', 'puzzleclip', 'journalarrow', 'menuarrow', 'effectframes', 'puzzlecd', 'caption', 'blockrects', 'invdraw', 'blockhit', 'lipsync', 'bubble', 'choicemenu', 'optionsrows', 'voicemode', 'language', 'text', 'textdur', 'map', 'options'):
+        if c['kind'] in ('draw', 'pak', 'font', 'rle', 'pace', 'text3', 'scriptop', 'playerin', 'portrait', 'dismiss', 'quitkey', 'popup', 'puzzle', 'protection', 'music', 'quitcd', 'palette', 'hit', 'screenfx', 'elemdraw', 'morph', 'initsav', 'floor', 'puzzleclip', 'journalarrow', 'menuarrow', 'effectframes', 'puzzlecd', 'caption', 'blockrects', 'invdraw', 'blockhit', 'heroregen', 'slots', 'lipsync', 'bubble', 'choicemenu', 'optionsrows', 'voicemode', 'language', 'text', 'textdur', 'map', 'options'):
             g = groups.setdefault((c.get('prim', c['kind']), c.get('group', c.get('sub'))), [0, 0, 0])
             g[0 if ok else 1] += 1
             if res and res['status'] != 'ok': g[2] += 1

@@ -6,7 +6,7 @@ piece the voice routine would have loaded: a 0x20-byte header (first byte 0, 24-
 driver query 1fb1:00b5 says 'playing' and the animation setter 168f:0f68 is a stand-in that records its arguments. The tick 'closes the mouth' when that stand-in is called with
 animation 0 for the record at DS:305C.
 Each case: a voice entry, and the time since the voice started in milliseconds; the piece that plays at that time (0xFFDF bytes at the file's sample rate) and the number of timer ticks since the
-piece began (18.2065 Hz) are the part of the original that the game takes from the sound card and the timer, taken here as the engine takes them (ideal), not measured.
+piece began (15 Hz in the game: the timer runs at 60.0011 Hz and every 4th interrupt calls INT 1Ch) are the part of the original that the game takes from the sound card and the timer, taken here as the engine takes them (ideal), not measured.
 Only moments where the position still lies inside the piece's data are used (past it the original reads what an earlier voice left in the EMS window).
 Engine: TalkText::isVoiceSilent.
 Run with the project venv:  re/.venv/bin/python gen/gen_lipsync.py [cases] [seed]"""
@@ -52,7 +52,7 @@ def main():
         ms = rnd.choice([rnd.randrange(0, total_ms + 1), rnd.randrange(0, min(total_ms, 6000) + 1), rnd.randrange(0, min(total_ms, 3000) + 1)])
         piece = ms * rate // 1000 // PIECE
         piece_ms = piece * PIECE * 1000 // rate
-        ticks = (ms - piece_ms) * 1193182 // 65536000
+        ticks = (ms - piece_ms) * 1193182 // 79544000
         data = e[0x20 + piece * PIECE:0x20 + (piece + 1) * PIECE]
         position = (ticks * 870 - 1) % 0x8000 + 1 if ticks else 0
         if position - 0x20 >= len(data) and position >= 0x20: continue            # past the data of the piece: what the window holds is not known

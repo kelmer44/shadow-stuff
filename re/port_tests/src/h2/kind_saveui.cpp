@@ -48,7 +48,7 @@ std::vector<std::string> split(const std::string &s, char sep) {
 void rmTree(const std::string &dir) {
 	if (DIR *d = opendir(dir.c_str())) {
 		while (struct dirent *e = readdir(d))
-			if (e->d_name[0] != '.') unlink((dir + "/" + e->d_name).c_str());
+			if (strcmp(e->d_name, ".") && strcmp(e->d_name, "..")) unlink((dir + "/" + e->d_name).c_str());
 		closedir(d);
 	}
 }
@@ -65,6 +65,9 @@ static std::string readAll(const std::string &name) {
 	delete in;
 	return out;
 }
+
+static unsigned char lastFrame[64000];
+static void keepFrame(const unsigned char *px) { memcpy(lastFrame, px, 64000); }
 
 static void kindSaveUi(const Case &c, Result &r) {
 	std::string sandbox = c.str("sandbox") + "/" + c.str("id");
@@ -118,6 +121,7 @@ static void kindSaveUi(const Case &c, Result &r) {
 	fixtureScriptEvents(ev);
 
 	if (!c.num("save")) fixtureSaveOpenLimit((int)pre.size());
+	if (c.has("out")) fixtureFrameHook(keepFrame);       // the last picture the screen drew, for the demo images
 	Comet::GuiSaveLoadMenu menu(vm);
 	menu.setAsSaveMenu(c.num("save") != 0);
 	menu.setTitleMode(c.has("title") && c.num("title") != 0);
@@ -129,7 +133,17 @@ static void kindSaveUi(const Case &c, Result &r) {
 	}
 	std::vector<std::string> loadReq = fixtureLoadRequests();
 	fixtureSaveOpenLimit(1000000000);
+	if (c.has("out")) {
+		FILE *f = fopen(c.str("out").c_str(), "wb");
+		fwrite(lastFrame, 1, 64000, f);
+		fclose(f);
+		byte *pal = vm->_res->loadRawFromPak("RES.PAK", 5);
+		f = fopen((c.str("out") + ".pal").c_str(), "wb");
+		fwrite(pal, 1, 768, f);
+		fclose(f);
+	}
 	r.setNum("ret", ret);
+	r.setNum("beeps", vm->_beepCount);
 	r.setNum("endstep", (int)((fixtureNow() - t0 - 300) / 600));
 
 	Common::StringArray names = g_system->getSavefileManager()->listSavefiles("*");

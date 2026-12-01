@@ -5,13 +5,13 @@ Scope: every screen loop of `comet_gui.cpp`, run against the original. The engin
 ## Summary (all screen loops driven so far; the engine is unchanged)
 | Screen | Original routine | Scenarios agreeing | Real gaps (worklist row) |
 |---|---|---|---|
-| Save screen | `112a:0cac` | 8 of 48 | empty name saved, typed names lost, packed rows (P097) |
-| Load screen | `112a:109f` | 22 of 34 | wrong game loaded (P097, S3 / L1) |
-| Main menu | `112a:1e9e` | 16 of 41 | returns 0, hotkeys keep selection, uninitialised selection (P098) |
+| Save screen | `112a:0cac` | 8 of 48 (**after the P097 fix, Step 146: 180 of 180**) | empty name saved, typed names lost, packed rows (P097, fixed) |
+| Load screen | `112a:109f` | 22 of 34 (**after the P097 fix: 121 of 121 compared**) | wrong game loaded (P097, S3 / L1, fixed) |
+| Main menu | `112a:1e9e` | 16 of 41 (**after the P098 fix, Step 147: 221 of 221**) | returns 0, hotkeys keep selection, uninitialised selection (P098, fixed) |
 | Options, CD | `112a:17d6` | 23 of 52 | returns 0 after OK (P100) |
 | Inventory | `112a:2998` | 47 of 48 | original click-after-arrow quirk (P099) |
 | Verb bar | `112a:2e01` | 52 of 52 | none (depends on P098 / P100) |
-| Journal, CD | `112a:24bd` | 14 of 32 | voice starts in text-only mode (P101) |
+| Journal, CD | `112a:24bd` | 32 of 32 (Step 152; was 14) | voice in text-only mode fixed (P101) |
 | Town map, CD | `112a:32e2` | 35 of 40 | pointer clamp only (T1, no row) |
 | Choice menu | `1b34:0966`, `168f:1fc8` | read only | accept waits for release (D5, row P046) |
 | Game tick / main loop, intro | `168f:23cf`, `1062:09d4` | co-run, 718 ticks, 704 pixel-identical | text speed never initialised (C1, P103); history-dependent polygon draws in a scripted reveal (G2, P102) |
@@ -25,7 +25,7 @@ Not driven: floppy options and map, copy protection, puzzle loop, speech bubble 
 
 ## A. Confirmed by running (original answer versus engine answer)
 
-### Save screen (8 of 48 scenarios agree)
+### Save screen (8 of 48 scenarios agreed; **fixed in Step 146, now 180 of 180**; the table is what was found)
 | # | Finding | Evidence |
 |---|---|---|
 | S1 | Click or Enter on an empty slot saves a file with an **empty name** and returns 'saved'. Original: beep, nothing saved, screen stays. | cases 0, 2, random 0, 5, 8, 11, 15, 20: `ret 1 vs 0` |
@@ -37,7 +37,7 @@ Hidden behind S2 (found by reading `handleEditSavegameDescription` next to the o
 
 Agree: Esc and right click leave the screen without saving (cases 19, 20), arrow keys move between rows with wrap when used before typing is involved.
 
-### Main menu (16 of 41 agree)
+### Main menu (16 of 41 scenarios agreed; **fixed in Step 147, now 221 of 221**; the table is what was found)
 | # | Finding | Evidence |
 |---|---|---|
 | M1 | **The return value is always 0.** Original: `2 - result of the sub-screen` (1 when a save / load / options finished, 0 on Esc, -1 for a result of 3). Consequence read in `contracts/input_layer.md`: the verb popup that opened the menu **closes when the menu returns non-zero**; the engine's popup stays open after a finished save or load. | 19 of 41 scenarios `ret 0 vs 1` |
@@ -55,11 +55,11 @@ Kind `verbbar`, original `112a:2e01`. All 52 scenarios agree: keys T G L U O D, 
 
 ### Options screen, CD (23 of 52 agree)
 Kind `optloop`, original `112a:17d6`. Sliders (keys, click, default buttons), voice mode (live, kept after Esc as in the original), language (wrap, ends, unavailable skipped), game speed, Esc / right click leaving the old values, row kept: all agree. Differences:
-- **O1: `run()` returns 0 even after OK** (28 scenarios `ret 0 vs 1`); the original returns 1 when the screen is accepted. The main menu closes when the options screen returns non-zero, so after OK the engine's main menu stays open (same cause as M1; together they decide what the player sees after Save / Load / Options).
+- **O1 (fixed in the working tree, Step 151: 50 of 52 agree): `run()` returned 0 even after OK** (28 scenarios `ret 0 vs 1`); the original returns 1 when the screen is accepted. The main menu closes when the options screen returns non-zero, so after OK the engine's main menu stays open (same cause as M1; together they decide what the player sees after Save / Load / Options).
 - Two random scenarios (random 6, random 19) differ by one row or one slider step; they depend on how long a key is held (the engine repeats the held key every frame, the original every loop pass); not resolved, listed as unexplained. Keys held a fraction of a frame are lost by the engine (a key down and up between two event reads), which a real key press (50 ms or more) does not do.
 Result file `port_optloop_result.txt`.
 
-### Journal (CD) (14 of 32 agree)
+### Journal (CD) (32 of 32 agree after P101, Step 152; was 14)
 Kind `journal`, original `112a:24bd`. Return value (Return 1, Esc / right click 0), the pointer after Left / Right (shifted by 0x72 only when it was on the page being left), click on a page, hover, and keys at the first and last page all agree. **J1: the engine starts the page voice in every voice mode** (`handleReadBook` calls `playVoice` for every page above 0); the original plays it only when the voice mode is 1 or 2 (text only = 0 stays silent). 18 scenarios with mode 0 differ only in this. The page reached after a turn is not observable in this run (neither side exposes it), so page limits are covered by the earlier helper tests only. Result file `port_journal_result.txt`.
 
 ### Town map, CD (35 of 40 agree)

@@ -24,6 +24,9 @@ struct StubOptions : Comet::GuiOptionsMenu {
 };
 }
 
+static unsigned char lastFrame[64000];
+static void keepFrame(const unsigned char *px) { memcpy(lastFrame, px, 64000); }
+
 static void kindMainMenu(const Case &c, Result &r) {
 	Comet::CometEngine *vm = uiSetup(c);
 	vm->_gui = new Comet::Gui(vm);
@@ -41,7 +44,17 @@ static void kindMainMenu(const Case &c, Result &r) {
 	if (c.has("sel")) vm->_gui->_guiMainMenu->_mainMenuSelectedItem = c.num("sel");
 	uiScript(c.str("steps"));
 	int ret = -1, hang = 0;
+	if (c.has("out")) fixtureFrameHook(keepFrame);       // the last picture the menu drew, for the demo images
 	try { ret = vm->_gui->run(Comet::kGuiMainMenu); } catch (const FixtureHang &) { hang = 1; }
+	if (c.has("out")) {
+		FILE *f = fopen(c.str("out").c_str(), "wb");
+		fwrite(lastFrame, 1, 64000, f);
+		fclose(f);
+		byte *pal = vm->_res->loadRawFromPak("RES.PAK", 5);
+		f = fopen((c.str("out") + ".pal").c_str(), "wb");
+		fwrite(pal, 1, 768, f);
+		fclose(f);
+	}
 	r.setNum("ret", ret);
 	r.setNum("hang", hang);
 	r.set("order", order);

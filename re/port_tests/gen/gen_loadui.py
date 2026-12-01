@@ -60,7 +60,7 @@ def scenarios(rnd):
     add('all slots, click 9', {i: 'S%d' % i for i in range(10)}, [('click', 9)]); add('all slots, down wraps', {i: 'S%d' % i for i in range(10)}, [('move', 9), ('down',), ('enter',)])
     add('title: click named', two, [('click', 4)], 1); add('title: esc', two, [('esc',)], 1); add('title: no files', {}, [('enter',)], 1); add('title: no files esc', {}, [('esc',)], 1)
     add('non-contiguous files', {0: 'A', 3: 'B', 8: 'C'}, [('click', 8)]); add('slot 0 only', {0: 'A'}, [('enter',)])
-    for i in range(16):
+    for i in range(int(sys.argv[1]) if len(sys.argv) > 1 else 16):          # the number of random scenarios can be given on the command line
         files = {s: ''.join(rnd.choice('ABCDEFG') for _ in range(rnd.randrange(1, 6))) for s in rnd.sample(range(10), rnd.randrange(0, 5))}
         steps = []
         for _ in range(rnd.randrange(1, 6)):

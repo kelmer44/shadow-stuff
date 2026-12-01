@@ -22,6 +22,7 @@ def main():
                 if r['ret'] != '3': probs.append('ret %s vs 3 (INIT.SAV path)' % r['ret'])
             elif int(r['ret']) != int(c['exp_ret']): probs.append('ret %s vs %s' % (r['ret'], c['exp_ret']))
             if r.get('loaded', '') != c['exp_loaded']: probs.append('loaded %r vs %r' % (r.get('loaded', ''), c['exp_loaded']))
+            if int(r.get('beeps', 0)) != 0: probs.append('beeps %s vs 0 (the load screen never beeps)' % r.get('beeps', 0))
         if probs:
             bad += 1; print('DIFF', id, c['label'], '|', '; '.join(probs))
             for p in probs: k = p.split(' ')[0]; kinds[k] = kinds.get(k, 0) + 1

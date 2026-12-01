@@ -3,4 +3,4 @@
 import sys; from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "mutants"))
 from _mk import patch
-patch('* 1193182 / 65536000;', '* 18 / 1000;', 'ls_tick', "talktext.cpp", needs="the lip sync patch, re/pending_engine/lipsync_P047.patch")
+patch('* 1193182 / 79544000;', '* 18 / 1000;', 'ls_tick', "talktext.cpp", needs="the lip sync patch, re/pending_engine/lipsync_P047.patch")

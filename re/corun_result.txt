@@ -22,3 +22,5 @@ runs of differing ticks (first tick, last tick, max pixels, first bbox):
   ticks 417-417: up to 64000 px, bbox (0, 319, 0, 199)
   ticks 684-684: up to 63779 px, bbox (0, 319, 0, 199)
 ... total runs 8
+
+Re-run after the P103 fix (Step 148, 30 Nov 2026): original 720 frames, engine 720 frames with voice=0 and without the textspeed key: 686 ticks in both; module, scene, hero, vars, scripts: 0 ticks differ; pix 14, rgb 12 (P102). With the old behaviour (mutant ts_unset): scene 148 ticks differ from tick 369, scripts 439.

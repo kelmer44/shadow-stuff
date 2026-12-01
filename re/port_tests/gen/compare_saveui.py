@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Comparer for kind=saveui: original (expected, from the cases) vs engine (results). Prints one line per scenario and the totals.
-Compared: return value (1 saved / 0 cancelled), the saved names, and where the engine saves (file number vs the slot the original used). Beeps are original-only (engine has none)."""
+Compared: return value (1 saved / 0 cancelled), the saved names, and where the engine saves (file number vs the slot the original used). Beeps: the number of times the bell sounds (the original's `puts("\\a")`, the engine's `CometEngine::beep()`) must be equal."""
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -34,6 +34,7 @@ def main():
         elif int(r['ret']) != int(c['exp_ret']): probs.append('ret %s vs %s' % (r['ret'], c['exp_ret']))
         if exp_names != eng_names: probs.append('saved %r vs %r' % (eng_names, exp_names))
         elif exp_saved and set(exp_saved) != set(eng_saved): probs.append('slot %r vs %r' % (sorted(eng_saved), sorted(exp_saved)))
+        if int(r.get('beeps', 0)) != int(c.get('exp_beeps', 0)): probs.append('beeps %s vs %s' % (r.get('beeps', 0), c.get('exp_beeps', 0)))
         if probs:
             bad += 1; print('DIFF', id, c['label'], '|', '; '.join(probs))
             for p in probs: kinds[p.split(' ')[0]] = kinds.get(p.split(' ')[0], 0) + 1
