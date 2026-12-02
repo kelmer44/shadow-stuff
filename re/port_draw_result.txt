@@ -1,4 +1,4 @@
-== port H1 draw: engine CometSurface primitives (graphics.cpp) vs the original routines of SHADOW.EXE run in Unicorn (tools/emu_raster.py): pixel, hline, line, fill rect, rect outline, polygon (incl. small polygons at the window edges, P093), each with the full screen and with a smaller clip window
+== port H1 draw: engine CometSurface primitives (graphics.cpp, unchanged) vs the original routines of SHADOW.EXE run in Unicorn (tools/emu_raster.py): pixel, hline, line, fill rect, rect outline, polygon, each with the full screen and with a smaller clip window
   cases 4,322: identical 4,189, different 133  (crash: 128, pixels differ: 5)
     different: poly_big:big:0  crash
     different: poly_big:big:2  crash

@@ -33,3 +33,7 @@ re/renders/*
 # harness build output: binaries, objects, generated cases and expected blobs, results (re-made by re/port_tests/run.sh)
 re/port_tests/build/
 re/floppy/
+
+# autoplay test tool: its engine copy and its saves
+re/autoplay/build/
+re/autoplay/saves/

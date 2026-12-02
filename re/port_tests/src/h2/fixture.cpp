@@ -75,6 +75,7 @@ static unsigned char g_pal[768];
 class BufferGraphics : public NullGraphicsManager {
 public:
 	void setPalette(const byte *colors, uint start, uint num) override { memcpy(g_pal + start * 3, colors, num * 3); }
+	void grabPalette(byte *colors, uint start, uint num) const override { memcpy(colors, g_pal + start * 3, num * 3); }
 	BufferGraphics() { memset(&_screen, 0, sizeof(_screen)); }
 	void warpMouse(int x, int y) override {
 		// a real backend moves the pointer and reports it as a motion event: queue one now, ahead of the remaining scripted events
@@ -230,5 +231,7 @@ Comet::CometEngine *fixtureEngine(bool floppy, const char *language) {
 	}
 	d.gameID = Comet::GID_COMET;
 	d.features = floppy ? Comet::GF_FLOPPY : 0;
+	// The screen tests drive the game's own save / load screens, not ScummVM's dialogs
+	ConfMan.setBool("originalsaveload", true);
 	return new Comet::CometEngine(g_system, &d);
 }

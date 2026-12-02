@@ -11,6 +11,7 @@
 #include "harness.h"
 #include "fixture.h"
 #define protected public
+#include "comet/dialog.h"
 #include "comet/comet_gui.h"
 #undef protected
 #include "comet/comet.h"
@@ -57,6 +58,8 @@ inline Comet::CometEngine *uiSetup(const Case &c) {
 	vm->_script = new Comet::ScriptInterpreter(vm);
 	vm->_scene = new Comet::Scene(vm);
 	vm->_talkText = new Comet::TalkText(vm);
+	vm->_dialog = new Comet::Dialog(vm);
+	vm->_gui = new Comet::Gui(vm);	// saving asks it for the picture behind a menu
 	vm->_globalStrings = vm->_textReader->loadTextResource(0);
 	vm->_inventoryItemNames = vm->_textReader->loadTextResource(1);
 	vm->_inventoryItemSprites = vm->_animationMan->loadAnimationResource("RES.PAK", 4);

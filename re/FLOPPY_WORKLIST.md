@@ -112,3 +112,5 @@ The test kinds for F019, F022 and F023 (`popup`, `quitkey`, `puzzle`) are back i
 5. **Options, map, choice menu, palettes (F018, F024, F026, F031)**: needs reading first.
 6. **Small checks (F001, F003, F004, F005, F006, F007)** in one pass.
 7. **F038** end to end with you playing.
+
+**To check (2 Dec 2026, from CD row P105):** whether the floppy also loses Return as the button once the key handling has taken it (its dispatcher copies the last key `DS:41C8` to `DS:4BF8`). Not analysed; the engine's floppy behaviour is unchanged.

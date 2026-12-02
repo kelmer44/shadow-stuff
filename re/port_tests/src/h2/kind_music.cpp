@@ -1,6 +1,7 @@
 // kind=music : the REAL engine's MusicPlayer driving a song, observed at the OPL chip: every write to the frequency / key-on registers (A0..A8, B0..B8)
 // and to the rhythm register (BD), tick by tick. The chip itself is replaced by a recorder (the three functions below stand in for ScummVM's OPL
 // emulator; build_h2.sh compiles this file and music.cpp with those four names prefixed h2_).
+#define FORBIDDEN_SYMBOL_ALLOW_ALL
 #include <stdlib.h>
 #include <string.h>
 #include <string>
@@ -42,7 +43,17 @@ static void kindMusic(const Case &c, Result &r) {
 	int ticks = (int)c.num("ticks");
 	ConfMan.registerDefault("music_all_voices", false);
 	ConfMan.setBool("music_all_voices", c.num("all", 0) != 0);
+	// `dump`: every chip write, "tick register value" per line (tick -1 = construction and load), for kind=musicwav
+	FILE *dump = c.has("dump") ? fopen(c.str("dump").c_str(), "w") : nullptr;
+	size_t dumped = 0;
+	auto flush = [&](int t) {
+		for (; dump && dumped < OPL::MAME::g_writes.size(); dumped++)
+			fprintf(dump, "%d %d %d\n", t, OPL::MAME::g_writes[dumped].first, OPL::MAME::g_writes[dumped].second);
+	};
+	OPL::MAME::g_writes.clear();
 	TestPlayer *player = new TestPlayer(vm);
+	flush(-1);
+	dumped = 0;
 	OPL::MAME::g_writes.clear();
 	player->loadMusic((char *)&song[0]);
 	player->fadeMusic(0x7F, 0, 0x80);
@@ -62,9 +73,11 @@ static void kindMusic(const Case &c, Result &r) {
 			out += b;
 		}
 	}
+	flush(-1);
 	size_t from = OPL::MAME::g_writes.size();
 	for (int t = 0; t < ticks; t++) {
 		player->update();
+		flush(t);
 		std::vector<std::pair<int, int> > tick;
 		for (size_t i = from; i < OPL::MAME::g_writes.size(); i++) {
 			int reg = OPL::MAME::g_writes[i].first;
@@ -83,6 +96,8 @@ static void kindMusic(const Case &c, Result &r) {
 			}
 		}
 	}
+	if (dump)
+		fclose(dump);
 	delete player;
 	r.set("writes", out);
 }

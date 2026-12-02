@@ -13,6 +13,7 @@
 #include "comet/comet.h"
 #include "comet/actor.h"
 #include "comet/animationmgr.h"
+#include "comet/input.h"
 #include "comet/scene.h"
 #include "comet/script.h"
 #include "comet/talktext.h"
@@ -41,6 +42,7 @@ static void kindInitSav(const Case &c, Result &r) {
 		vm->_scene = new Comet::Scene(vm);
 		vm->_animationMan = new Comet::AnimationManager(vm);
 		vm->_talkText = new Comet::TalkText(vm);
+		vm->_input = new Comet::Input(vm);
 	}
 	std::vector<uint8_t> &data = fileBytes(c.str("save"));
 	Common::MemoryReadStream in(&data[0], (uint32)data.size());

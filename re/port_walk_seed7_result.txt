@@ -1,0 +1,55 @@
+2000 scenarios, seed 7, skipped (original raised) 0, ticks compared at most 232977
+
+[engine as committed] differ: single order 178/1000, with later orders 958/1000  
+  fields at first difference: {'savedx': 996, 'savedy': 985, 'walkflags': 964, 'dir': 539, 'anim': 376, 'tx': 319, 'y': 295, 'ty': 294, 'x': 293, 'restart': 285, 'mode': 215, 'frame': 179, 'coll': 54, 'collidx': 3}
+  w1 ch1 sc46 tick 17 actor 0: savedx original 30 engine 294, savedy original 199 engine 189
+  w2 ch4 sc25 tick 3 actor 2: mode original 4 engine 0, dir original 3 engine 4, walkflags original 6 engine 5, tx original 60 engine 47, ty original 174 engine 177, restart original 1 engine 0
+  w3 ch6 sc12 tick 10 actor 0: y original 92 engine 94, anim original 3 engine 6, frame original 0 engine 9, coll original 1 engine 0, walkflags original 6 engine 2, tx original 132 engine 84, savedx original 268 engine 0, savedy original 171 engine 0, restart original 1 engine 0
+
+[p106] differ: single order 155/1000, with later orders 957/1000  
+  fields at first difference: {'savedx': 988, 'savedy': 977, 'walkflags': 953, 'dir': 514, 'anim': 379, 'tx': 300, 'y': 297, 'x': 295, 'restart': 266, 'ty': 259, 'mode': 195, 'frame': 181, 'coll': 55, 'collidx': 3}
+  w1 ch1 sc46 tick 17 actor 0: savedx original 30 engine 294, savedy original 199 engine 189
+  w2 ch4 sc25 tick 3 actor 2: mode original 4 engine 0, dir original 3 engine 4, walkflags original 6 engine 5, tx original 60 engine 47, ty original 174 engine 177, restart original 1 engine 0
+  w3 ch6 sc12 tick 10 actor 0: y original 92 engine 94, anim original 3 engine 6, frame original 0 engine 9, coll original 1 engine 0, walkflags original 6 engine 2, tx original 132 engine 84, savedx original 268 engine 0, savedy original 171 engine 0, restart original 1 engine 0
+
+[p107] differ: single order 178/1000, with later orders 188/1000  
+  fields at first difference: {'ty': 339, 'tx': 317, 'dir': 306, 'mode': 263, 'restart': 263, 'walkflags': 263, 'savedx': 167, 'savedy': 167}
+  w2 ch4 sc25 tick 3 actor 2: mode original 4 engine 0, dir original 3 engine 4, walkflags original 6 engine 5, tx original 60 engine 47, ty original 174 engine 177, restart original 1 engine 0
+  w7 ch1 sc56 tick 2 actor 0: mode original 4 engine 0, dir original 3 engine 2, walkflags original 6 engine 5, tx original 127 engine 162, ty original 149 engine 144, restart original 1 engine 0
+  w12 ch7 sc4 tick 7 actor 8: mode original 4 engine 0, dir original 3 engine 2, walkflags original 6 engine 5, tx original 120 engine 238, ty original 114 engine 110, restart original 1 engine 0
+
+[p108] differ: single order 24/1000, with later orders 950/1000  
+  fields at first difference: {'savedx': 958, 'savedy': 945, 'walkflags': 841, 'anim': 404, 'dir': 381, 'y': 310, 'x': 302, 'frame': 186, 'tx': 138, 'restart': 127, 'ty': 113, 'coll': 61, 'mode': 50, 'collidx': 4}
+  w1 ch1 sc46 tick 17 actor 0: savedx original 30 engine 294, savedy original 199 engine 189
+  w3 ch6 sc12 tick 10 actor 0: y original 92 engine 94, anim original 3 engine 6, frame original 0 engine 9, coll original 1 engine 0, walkflags original 6 engine 2, tx original 132 engine 84, savedx original 268 engine 0, savedy original 171 engine 0, restart original 1 engine 0
+  w5 ch8 sc1 tick 18 actor 0: dir original 2 engine 4, tx original 222 engine 5
+
+[end] differ: single order 178/1000, with later orders 958/1000  
+  fields at first difference: {'savedx': 996, 'savedy': 985, 'walkflags': 964, 'dir': 539, 'anim': 376, 'tx': 319, 'y': 295, 'ty': 294, 'x': 293, 'restart': 285, 'mode': 215, 'frame': 179, 'coll': 54, 'collidx': 3}
+  w1 ch1 sc46 tick 17 actor 0: savedx original 30 engine 294, savedy original 199 engine 189
+  w2 ch4 sc25 tick 3 actor 2: mode original 4 engine 0, dir original 3 engine 4, walkflags original 6 engine 5, tx original 60 engine 47, ty original 174 engine 177, restart original 1 engine 0
+  w3 ch6 sc12 tick 10 actor 0: y original 92 engine 94, anim original 3 engine 6, frame original 0 engine 9, coll original 1 engine 0, walkflags original 6 engine 2, tx original 132 engine 84, savedx original 268 engine 0, savedy original 171 engine 0, restart original 1 engine 0
+
+[all] differ: single order 0/1000, with later orders 0/1000  
+  fields at first difference: {}
+
+[no_p106] differ: single order 24/1000, with later orders 41/1000  
+  fields at first difference: {'ty': 65, 'dir': 52, 'mode': 37, 'restart': 37, 'tx': 37, 'walkflags': 37, 'savedx': 31, 'savedy': 31}
+  w13 ch6 sc21 tick 89 actor 0: mode original 4 engine 0, dir original 3 engine 2, walkflags original 6 engine 1, tx original 148 engine 244, ty original 156 engine 85, savedx original 244 engine 0, savedy original 85 engine 0, restart original 1 engine 0
+  w38 ch0 sc0 tick 15 actor 9: mode original 4 engine 0, dir original 3 engine 2, walkflags original 6 engine 1, tx original 66 engine 216, ty original 148 engine 134, savedx original 216 engine 0, savedy original 134 engine 0, restart original 1 engine 0
+  w39 ch1 sc54 tick 7 actor 7: dir original 3 engine 1, ty original 166 engine 151
+
+[no_p107] differ: single order 0/1000, with later orders 949/1000  
+  fields at first difference: {'savedx': 949, 'savedy': 936, 'walkflags': 829, 'anim': 407, 'dir': 355, 'y': 312, 'x': 304, 'frame': 188, 'tx': 118, 'restart': 107, 'ty': 77, 'coll': 62, 'mode': 29, 'collidx': 4}
+  w1 ch1 sc46 tick 17 actor 0: savedx original 30 engine 294, savedy original 199 engine 189
+  w3 ch6 sc12 tick 10 actor 0: y original 92 engine 94, anim original 3 engine 6, frame original 0 engine 9, coll original 1 engine 0, walkflags original 6 engine 2, tx original 132 engine 84, savedx original 268 engine 0, savedy original 171 engine 0, restart original 1 engine 0
+  w5 ch8 sc1 tick 18 actor 0: dir original 2 engine 4, tx original 222 engine 5
+
+[no_p108] differ: single order 155/1000, with later orders 154/1000  
+  fields at first difference: {'tx': 285, 'ty': 281, 'dir': 260, 'mode': 230, 'restart': 230, 'walkflags': 230, 'savedx': 139, 'savedy': 139}
+  w2 ch4 sc25 tick 3 actor 2: mode original 4 engine 0, dir original 3 engine 4, walkflags original 6 engine 5, tx original 60 engine 47, ty original 174 engine 177, restart original 1 engine 0
+  w7 ch1 sc56 tick 2 actor 0: mode original 4 engine 0, dir original 3 engine 2, walkflags original 6 engine 5, tx original 127 engine 162, ty original 149 engine 144, restart original 1 engine 0
+  w12 ch7 sc4 tick 7 actor 8: mode original 4 engine 0, dir original 3 engine 2, walkflags original 6 engine 5, tx original 120 engine 238, ty original 114 engine 110, restart original 1 engine 0
+
+[no_end] differ: single order 0/1000, with later orders 0/1000  
+  fields at first difference: {}

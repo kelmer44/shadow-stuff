@@ -87,7 +87,13 @@ static void kindPlayerIn(const Case &c, Result &r) {
 		}
 		key(in, down, code);
 	}
-	if (c.num("enter")) key(in, true, Common::KEYCODE_RETURN);
+	if (c.num("enter")) {
+		key(in, true, Common::KEYCODE_RETURN);
+		if (!floppy) {			// the CD: the key handling takes Return (the original's DS:60BE) and the tick latches it
+			in->dispatchReturnKey();
+			in->latchDispatchedKey();
+		}
+	}
 	mouse(in, Common::EVENT_MOUSEMOVE, (int)c.num("mx"), (int)c.num("my"));
 	int btn = (int)c.num("btn");
 	if (btn & 2) mouse(in, Common::EVENT_LBUTTONDOWN, (int)c.num("mx"), (int)c.num("my"));

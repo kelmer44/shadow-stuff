@@ -3,4 +3,4 @@
 import sys; from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "mutants"))
 from _mk import patch
-patch("return _leftButton || _rightButton;", "return _leftButton || _rightButton || (!isCurrentArrowKeyDirectionBlocked() && !_vm->_dialog->isRunning());", "playerin_click", "input.cpp")
+patch("return _returnLatched || _leftButton || _rightButton;", "return _returnLatched || _leftButton || _rightButton || (!isCurrentArrowKeyDirectionBlocked() && !_vm->_dialog->isRunning());", "playerin_click", "input.cpp")
