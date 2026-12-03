@@ -1,0 +1,49 @@
+# Day 1: home to Parker's room (1/2), soak the cotton wool in surgical spirit, take the drawing and
+# the map out of the trunk, and bring out the writing under the drawing.
+include day1_08_gypsies
+exit 0/11
+exit 0/13
+exit 0/17
+exit 1/0
+exit 1/1
+exit 1/2
+ticks 60
+idle
+zone 80 100 100 115
+look
+ticks 40
+idle
+state
+take 3
+idle
+take 5
+idle
+# step away: the dresser script only notices the item in use once Parker has left it
+walk 150 150
+idle
+use 5
+ticks 80
+idle
+expect item 4 1
+zone 268 148 312 187
+look
+ticks 80
+idle
+state
+take 6
+idle
+take 8
+idle
+zone 20 140 54 170
+use 6
+ticks 80
+idle
+expect item 6 -2
+zone 20 140 54 170
+use 4
+ticks 120
+idle
+expect var 1001 7
+state
+shot day1_09.bmp
+quit

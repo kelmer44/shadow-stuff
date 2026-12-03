@@ -1,0 +1,39 @@
+# Day 2: in Jugg's study (1/17), find the small key, then swap three books for the statues
+# (Youth for the baby, The Invisible Man for the young man, The Old Man and the Sea for the old man).
+include day2_04_jugg_statues
+zone 104 162 122 180
+look
+ticks 200
+idle
+take 37
+idle
+expect item 37 1
+take 60
+idle
+take 61
+idle
+take 63
+idle
+expect var 1086 6
+expect var 1087 2
+zone 154 144 194 158
+use 33
+ticks 100
+idle
+zone 154 144 194 158
+use 34
+ticks 100
+idle
+zone 264 150 294 170
+use 32
+ticks 200
+idle
+expect var 1085 1
+state
+shot study.bmp
+exit 1/19
+ticks 600
+idle
+state
+shot dying.bmp
+quit

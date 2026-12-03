@@ -1,0 +1,39 @@
+# Day 2: hear Jugg out and show him the parchment; then take the message, and open the Necronomicon
+# with the small key and read it, without carrying it away.
+include day2_05_jugg_study
+exit 1/19
+ticks 60
+idle
+zone 176 164 200 171
+talk
+ticks 200
+idle
+expect var 1075 20
+zone 176 164 200 170
+use 36
+room 1/59
+ticks 200
+idle
+expect var 1001 13
+state
+take 39
+idle
+expect item 39 1
+take 35
+idle
+use 37
+ticks 60
+idle
+use 35
+ticks 200
+idle
+expect var 1001 14
+# use it again at the table to leave it there; carrying it out is fatal
+zone 232 178 296 190
+use 35
+ticks 200
+idle
+expect item 35 -1
+state
+shot necro.bmp
+quit

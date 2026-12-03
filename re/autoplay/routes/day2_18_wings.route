@@ -1,0 +1,43 @@
+# Day 2: on top of the lighthouse, take the candle and the wings.
+include day2_17_lighthouse
+ticks 100
+idle
+zone 92 142 112 154
+look
+ticks 150
+idle
+state
+take 75
+idle
+expect item 75 1
+zone 124 156 144 168
+look
+ticks 300
+idle
+get
+ticks 40
+expect item 77 1
+# light the candle with the glass, drip wax on the wings, then fly
+use 75
+ticks 100
+idle
+use 42
+room 2/23
+# steer the beam from the glass onto the wick and hold it there
+ticks 20
+walk 130 155
+room 0/55
+ticks 200
+idle
+expect item 76 1
+state
+use 76
+ticks 200
+idle
+expect var 1062 7
+use 77
+ticks 600
+idle
+state
+shot w.bmp
+quit

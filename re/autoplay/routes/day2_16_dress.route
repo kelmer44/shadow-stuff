@@ -1,0 +1,29 @@
+# Day 2: change into the dress by the well (0/46), and answer the lighthouse guards with a grunt.
+include day2_15_ladder
+exit 0/32
+exit 0/33
+exit 0/34
+exit 0/35
+exit 0/36
+exit 0/37
+exit 0/41
+exit 0/42
+exit 0/46
+ticks 60
+idle
+zone 100 149 160 153
+use 71
+ticks 200
+idle
+expect var 1008 1
+exit 0/52
+ticks 60
+idle
+walk 262 162
+ticks 60
+choose 0
+ticks 200
+idle
+expect var 1008 2
+state
+quit

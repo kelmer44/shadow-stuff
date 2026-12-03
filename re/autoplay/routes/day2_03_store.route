@@ -1,0 +1,26 @@
+# Day 2: to the general store by way of its street (0/6), where a customer leaves the shop; inside he
+# is followed by the key he left on the counter.
+include day2_02_darkroom
+exit 1/4
+exit 1/3
+exit 0/13
+exit 0/11
+# wait for the man to walk past here, then follow
+exit 0/7
+ticks 200
+idle
+expect var 1026 2
+exit 0/6
+ticks 200
+idle
+expect var 1026 4
+exit 1/8
+ticks 300
+idle
+expect var 1026 6
+take 31
+idle
+expect item 31 1
+state
+shot store2.bmp
+quit

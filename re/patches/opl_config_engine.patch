@@ -1,0 +1,293 @@
+diff --git a/engines/comet/comet.cpp b/engines/comet/comet.cpp
+index 6f130bbbc15..cb6fbe3642f 100644
+--- a/engines/comet/comet.cpp
++++ b/engines/comet/comet.cpp
+@@ -202,6 +202,10 @@ void CometEngine::syncSoundSettings() {
+ 	_mixer->setVolumeForSoundType(Audio::Mixer::kSFXSoundType, ConfMan.getInt("sfx_volume"));
+ 	_mixer->setVolumeForSoundType(Audio::Mixer::kSpeechSoundType, ConfMan.getInt("speech_volume"));
+ 	_mixer->setVolumeForSoundType(Audio::Mixer::kMusicSoundType, ConfMan.getInt("music_volume"));
++
++	// The OPL does not play on the music sound type, the player applies that volume itself
++	if (_music)
++		_music->syncVolume();
+ }
+ 
+ Common::Error CometEngine::run() {
+diff --git a/engines/comet/comet_gui.cpp b/engines/comet/comet_gui.cpp
+index bc7f65d320c..5e70e7729c9 100644
+--- a/engines/comet/comet_gui.cpp
++++ b/engines/comet/comet_gui.cpp
+@@ -29,6 +29,7 @@
+ #include "comet/comet_gui.h"
+ #include "comet/animationmgr.h"
+ #include "comet/input.h"
++#include "comet/music.h"
+ #include "comet/resource.h"
+ #include "comet/resourcemgr.h"
+ #include "comet/screen.h"
+@@ -1016,7 +1017,8 @@ int GuiOptionsMenu::runFloppy() {
+ 
+ 	while (!done && !_vm->shouldQuit()) {
+ 		if (o.music != currMusicVolumeDiv) {
+-			_vm->_mixer->setVolumeForSoundType(Audio::Mixer::kMusicSoundType, o.music * kVolumeConversionFactor);
++			if (_vm->_music)
++				_vm->_music->setVolume(o.music * kVolumeConversionFactor);
+ 			currMusicVolumeDiv = o.music;
+ 		}
+ 		animFrameCounter++;
+@@ -1247,7 +1249,8 @@ int GuiOptionsMenu::run() {
+ 
+ 	while (optionsMenuStatus == 0 && !_vm->shouldQuit()) {
+ 		if (options.music != currMusicVolumeDiv) {
+-			_vm->_mixer->setVolumeForSoundType(Audio::Mixer::kMusicSoundType, options.music * kVolumeConversionFactor);
++			if (_vm->_music)
++				_vm->_music->setVolume(options.music * kVolumeConversionFactor);
+ 			currMusicVolumeDiv = options.music;
+ 		}
+ 
+diff --git a/engines/comet/music.cpp b/engines/comet/music.cpp
+index 9c651de0e68..5474e01ea7b 100644
+--- a/engines/comet/music.cpp
++++ b/engines/comet/music.cpp
+@@ -20,9 +20,12 @@
+  *
+  */
+ 
++#include "common/config-manager.h"
++#include "common/endian.h"
+ #include "common/file.h"
++#include "common/func.h"
++#include "common/textconsole.h"
+ 
+-#include "common/endian.h"
+ #include "comet/music.h"
+ #include "comet/pacing.h"
+ #include "comet/resourcemgr.h"
+@@ -92,8 +95,13 @@ uint8 smallTable[] = { 0x10, 8, 4, 2, 1 };
+ 
+ MusicPlayer::MusicPlayer(CometEngine *vm) : _vm(vm) {
+ 
+-	_rate = _vm->_mixer->getOutputRate();
+-	_opl = OPL::MAME::makeAdLibOPL(_rate);
++	_opl = OPL::Config::create();
++	if (!_opl || !_opl->init())
++		error("Failed to create OPL");
++	memset(_levelRegs, 0, sizeof(_levelRegs));
++	memset(_connectionRegs, 0, sizeof(_connectionRegs));
++	_rhythmReg = 0;
++	_attenuation = 0;
+ 	_ended = false;
+ 	_playing = false;
+ 
+@@ -107,8 +115,6 @@ MusicPlayer::MusicPlayer(CometEngine *vm) : _vm(vm) {
+ 	_currentMusicPtr3 = NULL;
+ 	_generalVolume = 0;
+ 	_musicTimer = 0;
+-	_nextUpdateTimer = musicSync;
+-	_tickCarry = 0;
+ 	_regBDConf = 0xC0;
+ 	
+ 	initTables();
+@@ -119,42 +125,58 @@ MusicPlayer::MusicPlayer(CometEngine *vm) : _vm(vm) {
+ 		createDefaultChannel(i);
+   	}
+ 
+-	_vm->_mixer->playStream(Audio::Mixer::kMusicSoundType, &_handle,
+-			this, -1, 255, 0, DisposeAfterUse::NO, true);
+-
+-  	musicStart();
++	musicStart();
++	syncVolume();
+ 
++	// The song advances once per timer interrupt of the original
++	const int tickRate = (kTimerClockHz + kTimerDivisor / 2) / kTimerDivisor;
++	_opl->start(new Common::Functor0Mem<void, MusicPlayer>(this, &MusicPlayer::onTimer), tickRate);
+ }
+ 
+ MusicPlayer::~MusicPlayer() {
+-	// Not under _mutex: the mixer holds its own lock while it calls readBuffer()
+-	_vm->_mixer->stopHandle(_handle);
+-	OPLDestroy(_opl);
++	// Not under _mutex: the callback takes it while the chip's own lock may be held
++	_opl->stop();
++	delete _opl;
+ 	free(_musicData);
+ }
+ 
+-int MusicPlayer::readBuffer(int16 *buffer, const int numSamples) {
++void MusicPlayer::onTimer() {
+ 	Common::StackLock slock(_mutex);
+-	int samples;
+-	int render;
+-
+-	samples = numSamples;
+-	while (samples && _playing) {
+-		if (_nextUpdateTimer > 0) {
+-			render = (samples > _nextUpdateTimer) ?  (_nextUpdateTimer) : (samples);
+-			samples -= render;
+-			_nextUpdateTimer -= render;
+-			OPL::MAME::YM3812UpdateOne(_opl, buffer, render);
+-			buffer += render;
+-		} else {
+-			update();
+-			_nextUpdateTimer = pacingMusicTickSamples(_rate, _tickCarry);
+-		}
+-	}
+ 
+-	memset(buffer, 0, samples * sizeof(int16));
++	if (_playing)
++		update();
++}
+ 
+-	return numSamples;
++void MusicPlayer::setVolume(int volume) {
++	Common::StackLock slock(_mutex);
++
++	// A total level step is 0.75 dB, so the volume has the same gain as a mixer volume
++	if (volume <= 0)
++		_attenuation = 63;
++	else if (volume >= 256)
++		_attenuation = 0;
++	else
++		_attenuation = MIN(63, (int)(20.0 * log10(256.0 / volume) / 0.75 + 0.5));
++
++	for (int slot = 0; slot < ARRAYSIZE(_levelRegs); slot++)
++		if (slot % 8 < 6)
++			_opl->writeReg(0x40 + slot, scaledLevel(slot));
++}
++
++void MusicPlayer::syncVolume() {
++	const bool mute = ConfMan.hasKey("mute") && ConfMan.getBool("mute");
++	setVolume(mute ? 0 : ConfMan.getInt("music_volume"));
++}
++
++byte MusicPlayer::scaledLevel(int slot) const {
++	const int channel = slot / 8 * 3 + slot % 8 % 3;
++	const bool carrier = slot % 8 >= 3;
++	// A modulator is only heard with additive synthesis, or as a drum of its own in rhythm mode
++	const bool audible = carrier || (_connectionRegs[channel] & 1) || ((_rhythmReg & 0x20) && channel >= 7);
++	const byte value = _levelRegs[slot];
++	if (!audible)
++		return value;
++	return (value & 0xC0) | MIN((value & 0x3F) + _attenuation, 63);
+ }
+ 
+ void MusicPlayer::initTables() {
+@@ -206,7 +228,15 @@ void MusicPlayer::initTables() {
+ }
+ 
+ void MusicPlayer::writeOPL(byte reg, byte val) {
+-	OPLWriteReg(_opl, reg, val);
++	if (reg >= 0x40 && reg < 0x40 + ARRAYSIZE(_levelRegs)) {
++		_levelRegs[reg - 0x40] = val;
++		val = scaledLevel(reg - 0x40);
++	} else if (reg >= 0xC0 && reg < 0xC0 + ARRAYSIZE(_connectionRegs)) {
++		_connectionRegs[reg - 0xC0] = val;
++	} else if (reg == 0xBD) {
++		_rhythmReg = val;
++	}
++	_opl->writeReg(reg, val);
+ }
+ 
+ void MusicPlayer::createDefaultChannel(int index) {
+diff --git a/engines/comet/music.h b/engines/comet/music.h
+index 5180d0c8898..96e0edefe86 100644
+--- a/engines/comet/music.h
++++ b/engines/comet/music.h
+@@ -24,15 +24,9 @@
+ #define COMET_MUSIC_H
+ 
+ #include "common/mutex.h"
+-#include "audio/audiostream.h"
+-#include "audio/mixer.h"
+ #include "audio/fmopl.h"
+ 
+ #include "comet/comet.h"
+-#include "audio/softsynth/opl/mame.h"
+-
+-// Samples rendered before the first music tick
+-#define musicSync 1500
+ 
+ namespace Comet {
+ 
+@@ -75,7 +69,7 @@ extern uint16* globTable[13];
+ extern unsigned char smallData2[];
+ extern uint8 smallTable[];
+ 
+-class MusicPlayer : public Audio::AudioStream {
++class MusicPlayer {
+ public:
+ 	MusicPlayer(CometEngine *vm);
+ 	~MusicPlayer();
+@@ -87,23 +81,24 @@ public:
+ 	void playMusic(int musicNumber);
+ 	void stopMusic();
+ 
+-// AudioStream API
+-	int readBuffer(int16 *buffer, const int numSamples);
+-	bool isStereo() const { return false; }
+-	bool endOfData() const { return !_playing; }
+-	bool endOfStream() const { return false; }
+-	int getRate() const { return _rate; }
+-	
++	// 0..256, as the music_volume setting
++	void setVolume(int volume);
++	// Takes the volume from the configuration
++	void syncVolume();
++
+ protected:
+-	Audio::SoundHandle _handle;
+-	OPL::MAME::FM_OPL *_opl;
++	OPL::OPL *_opl;
+ 	bool _playing;
+ 	bool _first;
+ 	bool _ended;
+ 	Common::Mutex _mutex;
+ 	CometEngine *_vm;
+- 	uint32 _rate;
+-	uint32 _tickCarry;
++	// Total level steps added to the audible operators for the user's volume
++	int _attenuation;
++	// The values the song wrote, before the volume
++	byte _levelRegs[0x16];
++	byte _connectionRegs[9];
++	byte _rhythmReg;
+ 
+ 	int _musicVolume;
+ 	int _currentMusic;
+@@ -116,14 +111,15 @@ protected:
+ 	uint8 _generalVolume;
+ 	int _fadeParam[3];
+ 	int _musicTimer;
+-	int _nextUpdateTimer;
+ 	unsigned char _regBDConf;
+ 	
+ 	ChannelTableElement _channelDataTable[11];
+ 	ChannelTable2Element _channelTable2[11], _channelTable3[11];
+ 
+ 	void initTables();
++	void onTimer();
+ 	void writeOPL(byte reg, byte val);
++	byte scaledLevel(int slot) const;
+ 	void createDefaultChannel(int index);
+ 	void resetChannelFrequency(int channelIdx);
+ 	void setupChannelFrequency(int channelIdx, int cl, int dx,int bp);
+diff --git a/engines/comet/pacing.h b/engines/comet/pacing.h
+index dca6ca410e4..0f94049d65d 100644
+--- a/engines/comet/pacing.h
++++ b/engines/comet/pacing.h
+@@ -71,14 +71,6 @@ inline uint32 pacingNextRetraceMillis(uint32 now, uint32 base) {
+ 	return base + (uint32)((k * 1000000 + kRetraceMilliHz - 1) / kRetraceMilliHz);
+ }
+ 
+-// Output samples until the next song tick: the music ticks once per timer interrupt. 'carry' keeps the left-over
+-// part of a sample between calls.
+-inline uint32 pacingMusicTickSamples(uint32 outputRate, uint32 &carry) {
+-	const uint64 total = (uint64)outputRate * kTimerDivisor + carry;
+-	carry = (uint32)(total % kTimerClockHz);
+-	return (uint32)(total / kTimerClockHz);
+-}
+-
+ } // End of namespace Comet
+ 
+ #endif

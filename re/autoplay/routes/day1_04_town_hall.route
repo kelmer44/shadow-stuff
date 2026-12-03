@@ -1,0 +1,49 @@
+# Day 1: town hall. Read Boleskine's page, talk to Tobias Jugg until he offers help, read the
+# birth register, then take the magnifying glass from the cupboard.
+include day1_03_store
+exit 0/11
+exit 0/10
+exit 1/6
+ticks 40
+idle
+# the page of Boleskine's writing
+zone 66 151 76 162
+look
+ticks 60
+idle
+exit 1/7
+ticks 100
+idle
+# first talk: he introduces himself. Stand in front of the desk: the floppy answers only from there,
+# the CD from anywhere near him
+zone 210 188 214 191
+talk
+ticks 60
+idle
+# second: the quotation (Shakespeare) and the love of books
+zone 210 188 214 191
+talk
+choose 0
+choose 1
+ticks 60
+idle
+# the register on the big table
+zone 266 148 288 184
+look
+ticks 60
+idle
+expect var 1000 1
+# his conversation only starts again once Parker has stepped away from the table
+walk 200 185
+ticks 40
+idle
+zone 210 188 214 191
+talk
+choose 1
+choose 0
+ticks 60
+idle
+expect var 1035 2
+shot day1_04.bmp
+state
+quit

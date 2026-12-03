@@ -1,0 +1,32 @@
+# Day 2: the post office (1/51): talk to Miss Guildchrist, then go upstairs (1/74) to Mr. Underwood.
+include day2_09_shopping
+exit 0/41
+ticks 40
+idle
+exit 0/37
+ticks 40
+idle
+exit 0/39
+ticks 60
+idle
+exit 1/51
+ticks 100
+idle
+zone 178 136 192 143
+talk
+choose 0
+ticks 200
+idle
+expect var 1060 2
+state
+exit 1/74
+ticks 300
+idle
+zone 236 180 254 196
+talk
+ticks 300
+idle
+expect var 1055 2
+expect var 1001 16
+state
+quit

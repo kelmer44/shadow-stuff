@@ -497,8 +497,8 @@ static const int kArrows[] = { 0, 1, 8, 2, 4 };
 static const int kCols = 160, kRows = 100;
 
 struct Goal {
-	char type;	// 'p' point, 'e' exit, 'i' item
-	int x, y, exit, item;
+	char type;	// 'p' point, 'e' exit, 'i' item in sight, 'z' feet in a script's rectangle, 'n' near an actor
+	int x, y, exit, item, x2, y2;
 };
 struct Waypoint {
 	int x, y, dir;
@@ -507,15 +507,11 @@ struct Waypoint {
 static std::vector<Waypoint> &route = *new std::vector<Waypoint>();
 static std::set<int> &obstacles = *new std::set<int>();	// cells found blocked while walking
 static uint leg;
-static int stalled, replans, goalDir;
+static int stalled, replans, goalDir, faceDir;
 static bool planned;
 
 static Common::Rect feet(const Actor *hero, int x, int y) {
 	return Common::Rect(x - hero->_deltaX, y - hero->_deltaY, x + hero->_deltaX, y);
-}
-
-static bool onGround(CometEngine *vm, const Common::Rect &rect) {
-	return rect.left >= 1 && rect.right <= 318 && rect.bottom <= 199 && !vm->_scene->checkCollisionWithBounds(rect, 1);
 }
 
 static bool unobstructed(CometEngine *vm, Common::Rect rect) {
@@ -523,9 +519,11 @@ static bool unobstructed(CometEngine *vm, Common::Rect rect) {
 	return !vm->_scene->checkCollisionWithBlockingRects(rect, other) && !vm->_actors->checkCollisionWithActors(0, rect, other);
 }
 
-static bool fits(CometEngine *vm, int x, int y) {
+// What the engine would allow for a step in dir that ends here: its boundary test depends on the direction
+static bool fits(CometEngine *vm, int x, int y, int dir) {
 	const Common::Rect rect = feet(vm->_actors->getActor(0), x, y);
-	return onGround(vm, rect) && unobstructed(vm, rect) && !obstacles.count(y / 2 * kCols + x / 2);
+	return !vm->_scene->checkCollisionWithBounds(rect, dir) && unobstructed(vm, rect) &&
+		!obstacles.count(y / 2 * kCols + x / 2);
 }
 
 // Whether pushing on in dir from here ends in the wanted exit
@@ -534,13 +532,14 @@ static bool leadsToExit(CometEngine *vm, int x, int y, int dir, int exit) {
 	for (int i = 0; i < 200; i++) {
 		x += kStepX[dir];
 		y += kStepY[dir];
+		// in the engine's order: the boundary, with any exit there, comes before blocking boxes
 		const Common::Rect rect = feet(hero, x, y);
+		if (vm->_scene->checkCollisionWithBounds(rect, dir)) {
+			const uint16 hit = vm->_scene->checkCollisionWithExits(rect, dir);
+			return hit && COLLISION_INDEX(hit) == exit;
+		}
 		if (!unobstructed(vm, rect))
 			return false;
-		const uint16 hit = vm->_scene->checkCollisionWithExits(rect, dir);
-		const bool wall = vm->_scene->checkCollisionWithBounds(rect, dir) != 0;
-		if (wall)
-			return hit && COLLISION_INDEX(hit) == exit;
 		if (x < 0 || x > 319 || y < 0 || y > 199)
 			return false;
 	}
@@ -560,7 +559,17 @@ static bool seesItem(CometEngine *vm, int x, int y, int dir, int item) {
 	return found && found->itemIndex == item;
 }
 
+// The scripts' own tests: the feet overlap the rectangle, or are close to an actor
+static bool inArea(CometEngine *vm, const Goal &goal, int x, int y) {
+	const Common::Rect rect = feet(vm->_actors->getActor(0), x, y);
+	if (goal.type == 'n')
+		return vm->rectCompare(rect, vm->_actors->getActor(goal.item)->getProximityRect(40, 40));
+	return vm->rectCompare(Common::Rect(goal.x, goal.y, goal.x2, goal.y2), rect);
+}
+
 static bool reached(CometEngine *vm, const Goal &goal, int x, int y, int dir) {
+	if (goal.type == 'z' || goal.type == 'n')
+		return inArea(vm, goal, x, y);
 	if (goal.type == 'e')
 		return leadsToExit(vm, x, y, goalDir, goal.exit) && dir == goalDir;
 	if (goal.type == 'i')
@@ -600,12 +609,21 @@ static bool plan(CometEngine *vm, const Goal &goal) {
 			closest = state;
 			closestDist = dist;
 		}
+		// Parker can also turn where he stands, which may be all that picking something up needs
+		for (int next = 1; goal.type == 'i' && next <= 4; next++) {
+			const int to = cell * 4 + next - 1;
+			if (entry.first + 8 < cost[to]) {
+				cost[to] = entry.first + 8;
+				from[to] = state;
+				open.push(Entry(cost[to], to));
+			}
+		}
 		for (int next = 1; next <= 4; next++) {
 			const int nx = x + kStepX[next], ny = y + kStepY[next];
-			if (nx < 0 || nx > 318 || ny < 0 || ny > 198 || !fits(vm, nx, ny))
+			if (nx < 0 || nx > 318 || ny < 0 || ny > 198 || !fits(vm, nx, ny, next))
 				continue;
-			const bool tight = !fits(vm, MAX(nx - 4, 0), ny) || !fits(vm, nx + 4, ny) ||
-				!fits(vm, nx, MAX(ny - 4, 0)) || !fits(vm, nx, ny + 4);
+			const bool tight = !fits(vm, MAX(nx - 4, 0), ny, 4) || !fits(vm, MIN(nx + 4, 319), ny, 2) ||
+				!fits(vm, nx, MAX(ny - 4, 0), 1) || !fits(vm, nx, ny + 4, 3);
 			const int total = entry.first + 2 + (next != dir ? 12 : 0) + (tight ? 3 : 0);
 			const int to = (ny / 2 * kCols + nx / 2) * 4 + next - 1;
 			if (total < cost[to]) {
@@ -622,7 +640,10 @@ static bool plan(CometEngine *vm, const Goal &goal) {
 	if (found < 0)
 		return false;
 	int lastDir = 0;
+	faceDir = found % 4 + 1;
 	for (int state = found; from[state] >= 0; state = from[state]) {
+		if (from[state] / 4 == state / 4)
+			continue;
 		const int cell = state / 4, dir = state % 4 + 1;
 		if (dir != lastDir) {
 			const Waypoint point = { cell % kCols * 2, cell / kCols * 2, dir };
@@ -678,6 +699,10 @@ static int follow(CometEngine *vm, const Goal &goal) {
 		return 0;
 	if (goal.type == 'i' && seesItem(vm, hero->_x, hero->_y, hero->_direction, goal.item))
 		return 0;
+	if ((goal.type == 'z' || goal.type == 'n') && inArea(vm, goal, hero->_x, hero->_y))
+		return 0;
+	if (goal.type == 'i' && hero->_direction != faceDir && seesItem(vm, hero->_x, hero->_y, faceDir, goal.item))
+		return kArrows[faceDir];
 	// drifted off: search again from here
 	planned = false;
 	if (++replans > 8)
@@ -743,15 +768,45 @@ static void tick(CometEngine *vm) {
 	} else if (!strcmp(cmd, "room")) {
 		if (sscanf(line.c_str(), "%*s %d/%d", &a, &b) == 2 && room(vm) == a * 1000 + b)
 			ok();
+	} else if (!strcmp(cmd, "trigger")) {
+		// walk towards a point until a script takes control away (it may carry the hero elsewhere)
+		if (!free) {
+			if (ticks > 1)
+				ok();
+			return;
+		}
+		const Goal goal = { 'p', a, b, 0, 0, 0, 0 };
+		const int bits = follow(vm, goal);
+		if (bits <= 0) {
+			finish("FAIL", "nothing happened on the way: " + where);
+			giveUp();
+			return;
+		}
+		input->_arrowDirection = bits;
+		input->_scriptKeybFlag = 0;
+	} else if (!strcmp(cmd, "slide")) {
+		// hold left or right until the hero passes column a: for ledges the path search cannot handle
+		static int from;
+		if (ticks == 1)
+			from = hero->_x < a ? -1 : 1;
+		const bool passed = from < 0 ? hero->_x >= a : hero->_x <= a;
+		if (!free || passed) {
+			if (ticks > 1)
+				ok();
+			return;
+		}
+		input->_arrowDirection = kArrows[from < 0 ? 2 : 4];
+		input->_scriptKeybFlag = 0;
 	} else if (!strcmp(cmd, "walk")) {
-		// a cut scene may take the hero to another room before the target is reached
-		if (room(vm) != startRoom) {
+		// a cut scene may take the hero to another room, or someone may start a conversation, before
+		// the target is reached
+		if (room(vm) != startRoom || vm->_dialog->isRunning()) {
 			ok();
 			return;
 		}
 		if (!free)
 			return;
-		const Goal goal = { 'p', a, b, 0, 0 };
+		const Goal goal = { 'p', a, b, 0, 0, 0, 0 };
 		const int bits = follow(vm, goal);
 		if (bits < 0) {
 			finish("FAIL", "no way: " + where);
@@ -782,7 +837,7 @@ static void tick(CometEngine *vm) {
 			goalDir = item.directionIndex;
 			int x1, y1, x2, y2;
 			vm->_scene->getExitRect(i, x1, y1, x2, y2);
-			const Goal goal = { 'e', (x1 + x2) / 2, (y1 + y2) / 2, (int)i, 0 };
+			const Goal goal = { 'e', (x1 + x2) / 2, (y1 + y2) / 2, (int)i, 0, 0, 0 };
 			const int bits = follow(vm, goal);
 			if (bits < 0) {
 				finish("FAIL", "no way to the exit: " + where);
@@ -795,6 +850,29 @@ static void tick(CometEngine *vm) {
 		}
 		finish("FAIL", "no such exit here: " + where);
 		giveUp();
+	} else if (!strcmp(cmd, "zone") || !strcmp(cmd, "near")) {
+		if (!free)
+			return;
+		Goal goal = { cmd[0], 0, 0, 0, 0, 0, 0 };
+		if (cmd[0] == 'z') {
+			if (sscanf(line.c_str(), "%*s %d %d %d %d", &goal.x, &goal.y, &goal.x2, &goal.y2) != 4) {
+				finish("FAIL", "zone needs four numbers: " + line);
+				giveUp();
+				return;
+			}
+		} else {
+			goal.item = CLIP(a, 1, 10);
+		}
+		const int bits = follow(vm, goal);
+		if (bits < 0) {
+			finish("FAIL", "no way: " + where);
+			giveUp();
+			return;
+		}
+		input->_arrowDirection = bits;
+		input->_scriptKeybFlag = 0;
+		if (!bits)
+			ok();
 	} else if (!strcmp(cmd, "take")) {
 		// walk to where item a is in sight, press get, wait until it is carried
 		if (vm->_inventory.getStatus(a) > 0) {
@@ -804,7 +882,7 @@ static void tick(CometEngine *vm) {
 		}
 		if (!free || verb >= 0)
 			return;
-		const Goal goal = { 'i', 0, 0, 0, a };
+		const Goal goal = { 'i', 0, 0, 0, a, 0, 0 };
 		const int bits = follow(vm, goal);
 		if (bits < 0) {
 			finish("FAIL", "cannot get to the item: " + where);

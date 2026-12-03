@@ -39,3 +39,4 @@ re/autoplay/build/
 re/autoplay/saves/
 # extracted game text
 re/autoplay/events/
+re/autoplay/checkpoints/

@@ -1,0 +1,21 @@
+# Day 1, night: meet Webster outside the town hall (6/10) with the equipment and the marked map.
+include day1_13_trunk
+exit 1/0
+exit 6/17
+ticks 60
+idle
+exit 6/14
+exit 6/10
+ticks 100
+idle
+state
+near 1
+talk
+ticks 400
+idle
+expect var 1015 2
+ticks 100
+idle
+state
+shot day1_14.bmp
+quit

@@ -1,0 +1,17 @@
+# Day 2: fetch the rope ladder outside the fishery (0/31).
+include day2_14_parcel
+exit 0/39
+exit 0/37
+exit 0/36
+exit 0/35
+exit 0/34
+exit 0/33
+exit 0/32
+exit 0/31
+ticks 60
+idle
+take 70
+idle
+expect item 70 1
+state
+quit

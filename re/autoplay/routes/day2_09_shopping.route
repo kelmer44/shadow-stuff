@@ -1,0 +1,23 @@
+# Day 2: to the general store (now room 1/48) for a locket, a brooch and plates.
+include day2_08_message
+exit 0/47
+ticks 40
+idle
+exit 0/43
+ticks 40
+idle
+exit 0/41
+ticks 40
+idle
+exit 1/48
+ticks 200
+idle
+zone 188 120 216 146
+talk
+choose 2
+ticks 200
+idle
+expect item 40 1
+expect item 41 1
+state
+quit

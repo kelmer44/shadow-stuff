@@ -1,0 +1,18 @@
+# Day 2, night: unlock the cemetery gate (6/20).
+include day2_20_bishop
+exit 6/11
+exit 6/21
+exit 6/20
+ticks 100
+idle
+zone 66 142 102 149
+use 78
+ticks 200
+idle
+expect var 1061 1
+exit 4/40
+ticks 100
+idle
+state
+shot cem.bmp
+quit

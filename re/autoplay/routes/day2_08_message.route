@@ -1,0 +1,14 @@
+# Day 2: at home, read the message from Jugg's table. It points to the post office.
+include day2_07_escape_home
+zone 120 140 200 170
+use 39
+ticks 200
+idle
+expect var 1006 2
+expect var 1001 15
+exit 1/41
+exit 1/40
+ticks 100
+idle
+state
+quit

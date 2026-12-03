@@ -58,16 +58,21 @@ session: append commands to the route file while it runs.
 | `ticks N`, `msleep N` | wait N game ticks, or N milliseconds |
 | `room C/R` | wait for chapter C, room R |
 | `walk X Y` | find a way to the point (or the nearest place within a few pixels) and walk it; also ends if the room changes |
+| `trigger X Y` | walk towards a point until a script takes control away |
+| `slide X` | hold left or right until Parker passes column X (ledges the path search cannot handle) |
 | `exit C/R` | walk to the exit to that room and leave by it |
 | `take N` | walk to where item N is in sight and pick it up |
+| `zone X1 Y1 X2 Y2` | walk until Parker stands in a script's rectangle (`flagE2 in ...` = look, `flagE4 in ...` = talk) |
+| `near N` | walk close to actor N |
+| `include NAME` | as a route line: run the commands of `routes/NAME.route` first (not in a live session) |
 | `look`, `get`, `talk`, `button` | act on what Parker faces |
 | `hold N`, `use N` | take inventory item N in hand, or use it |
 | `choose N` | answer a dialogue choice (first is 0) |
-| `key K`, `click X Y`, `move X Y` | real input events, for menus, map, journal and puzzle (not yet tried) |
-| `expect item N V`, `expect var N V` | fail unless the game holds that value |
+| `key K`, `click X Y`, `move X Y` | real input events, for menus, map, journal and puzzle (`key` works on the map screen; `click` and `move` not yet tried) |
+| `expect item N V`, `expect var N V` | fail unless the game holds that value (values are signed: 65534 reads as -2) |
 | `state` | print room, position, exits, things lying there, inventory |
 | `shot FILE.bmp` | save the game screen (no macOS permission needed) |
-| `save N`, `load N` | saved games (`load` not yet tried) |
+| `save N`, `load N` | saved games (`load` is what checkpoints use) |
 | `goto C/R`, `cheatitem N V`, `cheatvar N V` | cheats, for reaching a part under test (not yet tried) |
 | `quit` | end; a route must end with it to count as passed |
 
@@ -84,8 +89,31 @@ python3 -I extract_events.py /Users/gabriel/Desktop/ags/SHADOWCD/SHADOW events
 blocking boxes, other characters) where Parker's feet fit, and replans if he stops moving. It does not
 avoid areas that only trigger scripts, so a walk can start a scene on the way.
 
-**Checked (3 Dec 2026):** both routes in `routes/` pass from a fresh start: the opening (meeting, ride,
-two dialogue choices, diary and telegram), then reading them, leaving the house and walking out to the
-village and back (exits in all four directions). Nothing after that is covered. The window sometimes
-fails to draw at start-up (cause unknown; it has taken up to three attempts); `drive.sh` retries up to
-four times.
+**Checked (3 Dec 2026):** `routes/day1_16_ceremony.route`, which includes routes 01 to 15, plays Day 1
+to the morning of Day 2: arrival, errands, forest, fishery and rifle, the gypsies, the clue under
+Boleskine's drawing, the map cross, Nathan Tyler, Webster, the night walk, the photographs and the
+ceremony. One walkthrough step is skipped: talking to Gloria Tilton at the store. Do not force
+`--gfx-mode=surfacesdl`: it often failed at start-up with a fatal error box. A live session (`-l`) leaves
+the window waiting when its commands run out; prefer normal routes, which quit by themselves.
+
+While a scene has taken control away, `idle` waits for it to come back; if the scene itself expects a key
+(the ceremony), use `ticks` and `key` instead, or the run only ends at the time limit.
+
+**Floppy:** the same routes run on the Spanish floppy with `-t comet-es`. Day 1 passes. One route
+had to change for it: Tobias Jugg answers on the floppy only from a fixed spot in front of his desk
+(on the CD, anywhere near him), so the town hall route stands where both work.
+
+**Day 2 (3 Dec 2026):** `routes/day2_22_crypt.route` plays on from there to the start of the maze under
+the crypt: pharmacy, darkroom, Jugg's statues and study, the Necronomicon, post office, safe, lighthouse
+and candle, flight, the gypsies' flashback, cemetery. Not yet written: the maze, the houses of the cult
+members and the end of the day. Narrated scenes play at real speed, so a full run takes a long time;
+use `-q` and give `-s` room. `path.py 2/16 6/13` prints the chain of exits between two rooms.
+
+**Checkpoints:** a passing route leaves a saved game in `checkpoints/` (not tracked). `-q` starts an
+`include` from it, so only the new part is played (5 seconds to get going instead of minutes). Run
+without `-q` now and then: a checkpoint can be older than the route that made it.
+
+A screenshot taken straight after changing rooms can show the previous room: put `ticks 60` before it.
+
+Village rooms: chapter 0 rooms 0 to 29 are Day 1 (0/17 outside Dr. Cobble's, 0/13 outside the
+pharmacy), chapter 1 holds interiors (1/2 Parker's room, 1/8 general store, 1/6 and 1/7 town hall).

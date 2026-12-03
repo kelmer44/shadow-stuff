@@ -1,0 +1,35 @@
+# Day 1: the forest. Three branches (items 26, 27, 28) and a creeper (30) for the tripod.
+include day1_05_glass
+exit 1/6
+exit 0/10
+exit 0/11
+exit 0/21
+exit 0/20
+exit 0/1
+exit 0/2
+exit 2/14
+take 27
+idle
+exit 2/13
+exit 2/12
+exit 2/11
+exit 2/8
+take 30
+idle
+exit 2/4
+exit 2/3
+exit 2/2
+exit 2/0
+take 26
+idle
+exit 2/2
+exit 2/6
+take 28
+idle
+expect item 26 1
+expect item 27 1
+expect item 28 1
+expect item 30 1
+state
+shot day1_06.bmp
+quit

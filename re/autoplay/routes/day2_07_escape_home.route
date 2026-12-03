@@ -1,0 +1,30 @@
+# Day 2: Sergeant Baggs takes Parker for the killer. Leave Jugg's house and go home by the square and
+# past the drugstore, the only safe way.
+include day2_06_necronomicon
+exit 1/57
+exit 1/58
+exit 1/56
+exit 1/55
+exit 0/37
+ticks 100
+idle
+exit 0/41
+ticks 60
+idle
+exit 0/43
+ticks 60
+idle
+exit 0/47
+ticks 60
+idle
+exit 1/40
+ticks 100
+idle
+state
+exit 1/41
+exit 1/42
+ticks 100
+idle
+state
+shot home.bmp
+quit

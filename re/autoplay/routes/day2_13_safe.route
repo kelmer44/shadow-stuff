@@ -1,0 +1,79 @@
+# Day 2: in the mayor's office (1/54), read the Bible, open the safe (3, 4, 5: the button turns a
+# dial, right moves to the next, down tries the lock), take the cigar case and diary.
+include day2_12_clerk
+walk 37 176
+ticks 100
+room 1/54
+ticks 100
+idle
+# the Bible opens a choice of passages; any of them hands it back
+use 43
+choose 0
+ticks 200
+idle
+state
+zone 106 154 122 159
+# one look opens the cupboard, a second one goes to the dials
+look
+ticks 150
+idle
+look
+ticks 150
+expect var 1092 3
+button
+ticks 30
+button
+ticks 30
+button
+ticks 30
+key right
+ticks 30
+button
+ticks 30
+button
+ticks 30
+button
+ticks 30
+button
+ticks 30
+key right
+ticks 30
+button
+ticks 30
+button
+ticks 30
+button
+ticks 30
+button
+ticks 30
+button
+ticks 30
+expect var 1095 3
+expect var 1096 4
+expect var 1097 5
+key down
+ticks 300
+idle
+state
+get
+ticks 40
+get
+ticks 40
+expect item 65 1
+expect item 66 1
+# step away from the cupboard, open the cigar case for the deposit slip, then read the diary
+walk 150 190
+ticks 100
+idle
+use 66
+ticks 200
+idle
+expect item 68 1
+use 65
+ticks 400
+room 1/54
+ticks 200
+idle
+state
+shot safe.bmp
+quit

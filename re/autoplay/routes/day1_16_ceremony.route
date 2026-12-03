@@ -1,0 +1,35 @@
+# Day 1, night: east, through the bush to the ceremony (2/20), take the parchment (the right arrow;
+# any other direction gets Parker spotted), then run back across the bridge.
+include day1_15_photos
+exit 2/19
+ticks 60
+idle
+# the way through the bush opens when Parker looks at it
+zone 232 156 280 174
+look
+ticks 100
+idle
+expect var 1114 1
+walk 258 156
+state
+room 2/20
+# no control during the ceremony: the script watches the arrows for a short while only
+ticks 20
+shot ceremony.bmp
+key right
+room 2/19
+expect item 36 1
+room 2/18
+ticks 30
+idle
+state
+exit 2/17
+# the way home, the night and the doctor's visit play by themselves: Day 2 begins in the room
+room 1/2
+ticks 300
+idle
+expect var 1021 2
+expect var 1001 11
+state
+shot day1_16.bmp
+quit

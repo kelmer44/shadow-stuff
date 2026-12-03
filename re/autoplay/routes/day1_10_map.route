@@ -1,0 +1,25 @@
+# Day 1: mark the cross on the map (room 1/12). Column 6, top row: what 6/10 later checks.
+include day1_09_clue
+take 7
+idle
+expect item 7 1
+zone 20 140 54 170
+use 8
+room 1/12
+ticks 40
+key right
+key right
+key right
+key right
+key right
+key right
+state
+shot map.bmp
+expect var 1081 6
+expect var 1082 0
+button
+room 1/2
+ticks 60
+idle
+state
+quit

@@ -1,0 +1,59 @@
+# Day 2: gather the developing chemicals from the storeroom shelves, develop and fix the plates.
+include day2_01_pharmacy
+exit 1/4
+ticks 60
+idle
+state
+take 22
+idle
+take 23
+idle
+# up the ladder: the other four bottles; only "get" and the down arrow work up there
+zone 186 154 206 165
+ticks 100
+get
+ticks 40
+get
+ticks 40
+get
+ticks 40
+get
+ticks 40
+key down
+ticks 100
+idle
+exit 1/5
+ticks 60
+idle
+# the red lamp, then the plates, two developers and two fixers
+zone 224 123 254 133
+ticks 60
+idle
+expect var 1071 1
+# the lamp script waits for Parker to step away before it looks at the items
+walk 160 150
+idle
+use 56
+ticks 80
+idle
+expect var 1072 7
+use 18
+ticks 80
+idle
+use 19
+ticks 80
+idle
+use 22
+ticks 80
+idle
+use 23
+ticks 80
+idle
+ticks 600
+idle
+expect var 1025 2
+# looking at them gives Parker a heart attack; Mr. Matthews brings him round
+expect var 1001 12
+state
+shot darkroom.bmp
+quit

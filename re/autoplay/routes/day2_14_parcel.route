@@ -1,0 +1,27 @@
+# Day 2: out of the town hall, back to the post office, and hand in the deposit slip for a parcel
+# holding a dress.
+include day2_13_safe
+exit 1/53
+ticks 100
+idle
+walk 305 162
+room 0/40
+ticks 60
+idle
+exit 0/39
+ticks 60
+idle
+exit 1/51
+ticks 100
+idle
+zone 178 136 192 143
+use 68
+ticks 200
+idle
+expect item 69 1
+use 69
+ticks 200
+idle
+expect item 71 1
+state
+quit

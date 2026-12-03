@@ -1,0 +1,37 @@
+# Day 2, night: in the cemetery take the rope by the cart and the iron bar by the cross, force the
+# crypt door and go down by the rope.
+include day2_21_gate
+exit 4/44
+exit 4/46
+ticks 60
+idle
+state
+take 50
+idle
+expect item 50 1
+exit 4/44
+exit 4/45
+ticks 60
+idle
+state
+take 51
+idle
+expect item 51 1
+exit 4/48
+exit 4/49
+ticks 60
+idle
+zone 150 144 174 147
+use 51
+ticks 300
+idle
+use 50
+ticks 100
+idle
+walk 162 142
+room 4/4
+ticks 100
+idle
+state
+shot door.bmp
+quit

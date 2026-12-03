@@ -1,0 +1,31 @@
+# Day 1: to the Dead Horse Inn (0/12, 1/10). Order a beer, meet Nathan Tyler and turn the offer down.
+include day1_10_map
+exit 1/1
+exit 1/0
+exit 0/17
+exit 0/13
+exit 0/11
+exit 0/12
+ticks 100
+idle
+exit 1/10
+ticks 60
+idle
+state
+near 1
+talk
+ticks 100
+idle
+state
+expect var 1078 5
+near 1
+talk
+choose 0
+choose 1
+room 0/12
+ticks 60
+idle
+expect var 1032 2
+state
+shot day1_11.bmp
+quit

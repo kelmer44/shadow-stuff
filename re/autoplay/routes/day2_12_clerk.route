@@ -1,0 +1,20 @@
+# Day 2: to the town hall's front door (1/53) and talk the clerk into letting Parker into the
+# mayor's office.
+include day2_11_picott
+exit 0/40
+ticks 60
+idle
+walk 209 155
+room 1/53
+ticks 100
+idle
+walk 263 180
+ticks 60
+choose 1
+choose 2
+choose 0
+ticks 200
+idle
+expect var 1053 1
+state
+quit

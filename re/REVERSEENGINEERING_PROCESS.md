@@ -555,3 +555,71 @@ User asked for a plain flag instead of the scope class: `_ownLoopDepth` / `OwnLo
 **What we did.**     read how the engine decides whether a step is blocked (room boundary, blocking boxes, other characters, exits), then added a search over a small grid that asks those same tests, plus a command that walks to an item and picks it up.
 **What we learned.** the opening now needs no waypoints, and leaving the house and returning works through exits in all four directions. The game keeps Parker in his room until the diary and telegram have been read, which the harness can do by using the item.
 **Not certain.**     only a handful of rooms were walked. Areas that start a scene are not avoided. The occasional failed start-up is still unexplained.
+
+*Note to Steps 218 and 219 (3 Dec 2026).* The unexplained failed start-ups are explained: the user saw an error box. The harness had forced ScummVM's software renderer, whose drawing sometimes fails as the window opens and ends in a fatal error. With the default renderer 20 starts out of 20 worked, and the retry workaround was removed. Why the software renderer fails there was not investigated; it is ScummVM's code, not the game engine's.
+
+## Step 220: Day 1 routes up to the magnifying glass (3 Dec 2026)
+**Question.**        can the walkthrough be turned into routes that pass?
+**What we did.**     wrote routes for the general store and the town hall, reading each room's scripts to learn the exact conditions, and added commands to stand in a script's rectangle or near a character.
+**What we learned.** the walkthrough gives the order but the scripts give the conditions: the register conversation only restarts after Parker steps away, the cupboard works only once Jugg has left and the room is entered again, and a footprint on the edge of a rectangle triggers the neighbouring one. Two more faults in the path search showed up (entering a room above its boundary line, or touching a screen edge) and were fixed by using the engine's own test for each direction.
+**Not certain.**     nothing past the magnifying glass. Dialogue text is skipped, so these runs do not check what is said. No fault in the game engine has shown up so far.
+
+## Step 221: checkpoints, forest, fishery and rifle (3 Dec 2026)
+**Question.**        replaying everything to test one new step was slow; and the next walkthrough steps.
+**What we did.**     each passing route now leaves a saved game that the next one can start from, then wrote routes for the forest, the fishery and the rifle, reading the scripts before each.
+**What we learned.** loading the checkpoint works and cuts a test from minutes to seconds; this is also the first time the harness exercised loading a saved game. The forest passed first time. One more path-search fault at Jugg's door: we tested blocking boxes before the room boundary, the engine does the reverse. The whole chain from the start passes.
+**Not certain.**     the rest of Day 1 and all later days. No fault in the game engine found so far.
+
+## Step 222: Day 1 played to the end by the harness (3 Dec 2026)
+**Question.**        can the rest of Day 1, with the map screen, the camera and the night scenes, be driven by routes?
+**What we did.**     wrote routes 08 to 16 (gypsies, clue under the drawing, map cross, tavern, Webster, trunk, night meeting, photographs, ceremony), reading each room's scripts first and starting each from the previous checkpoint.
+**What we learned.** most steps passed first time once the scripts were read. The map screen takes the arrow keys; the place the cross must go is only checked later, by Webster at night (column 6, top row). The way through the bush opens only on looking at it. At the ceremony the player has no control, yet the script watches the arrows briefly: only right takes the parchment. A wait for control hung there until the time limit. Every failure was in a route, none in the engine.
+**Not certain.**     Gloria Tilton's conversation is skipped. Dialogue is skipped, not checked; screens were looked at only for the map and the ceremony. Days 2 and 3 are not written.
+
+## Step 223: Day 1 routes on the floppy (3 Dec 2026)
+**Question.**        do the Day 1 routes written for the CD also work on the floppy version?
+**What we did.**     ran them on the Spanish floppy, and when one failed, compared the room scripts of both versions for every room Day 1 visits (conditions, exits, items, story variables).
+**What we learned.** one real difference in those rooms stops a route: in the records room the floppy tests whether Parker stands in a rectangle before the desk, where the CD tests whether Parker is near Jugg. One shared spot satisfies both. The other differences seen are item names, ambient random scripts and a few background-state tests the routes do not depend on. Day 1 then passes on the floppy. The difference is in the game data, not the engine.
+**Not certain.**     only the Spanish floppy and only Day 1. Dialogue and sound are not checked, and the floppy's own controls (no mouse) are not exercised, since the driver sets verbs and choices directly. The comparison looked at conditions and effects, not at every animation command.
+
+## Step 224: Day 2 up to the maze (3 Dec 2026)
+**Question.**        can the routes go on through Day 2?
+**What we did.**     wrote routes day2_01 to day2_22, reading each room's scripts first. Added to the harness: a walk ends when a conversation opens; `trigger` (walk until a scene takes over) and `slide` (hold left or right to a column) for places the path search cannot handle; `path.py` for long walks.
+**What we learned.** the scripts hold conditions the walkthrough leaves out: carrying the Necronomicon out of the room is fatal and it is put back by using it again at the table; the safe needs two looks before its dials respond; the Necronomicon, bush and darkroom lamp all wait for the player to step away or look. The candle is lit by steering the beam and holding it. Safe code 3, 4, 5 matches the script. The gypsies' flashback is long because its narration plays in real time. All failures were in routes or the harness.
+**Not certain.**     the maze and what follows. Dialogue is skipped. The narrow ledge of the lighthouse defeats the path search although the keys walk it: assumed to be a limit of the search, not checked against the engine's stepping.
+
+## Step 225: reviewing the engine as another developer would (3 Dec 2026)
+**Question.**        apart from matching the original, is the engine's code sound enough to be offered to ScummVM?
+**What we did.**     read the whole engine as a code reviewer, checked a few points against ScummVM's own code and compiled each file without building. Nothing was changed.
+**What we learned.** behaving like the original and being good ScummVM code are separate questions. Our comparisons did not look for memory mistakes, byte order on other computers, the order of locks between game and audio, or what happens when a save is loaded from ScummVM's menu in the middle of a scene. The findings are listed in [ENGINE_REVIEW.md](ENGINE_REVIEW.md).
+**Not certain.**     all findings come from reading; none was reproduced by running the game.
+
+## Step 226: the four small faults from the review (3 Dec 2026)
+**Question.**        can the review's quickest findings be fixed without touching behaviour?
+**What we did.**     fixed a text cache freed twice, memory released the wrong way on the floppy protection screen, a crash with music switched off, and saved games that could not be deleted. Checked each for both versions and compiled the changed files without building.
+**What we learned.** none of the four changes anything the original did; they are faults of our own code. The protection screen exists only on the floppy, the other three affect both.
+**Not certain.**     not linked or run, so none is confirmed in play.
+
+## Step 227: the music faults from the review (3 Dec 2026)
+**Question.**        can the music player's faults be fixed without changing what it plays?
+**What we did.**     read song numbers byte by byte so any computer reads them the same way, stopped the audio before tearing the player down, and freed each song when the next replaces it. Compiled without building.
+**What we learned.** one finding of the review was wrong: the silent-buffer case cannot happen, because ScummVM does not ask an ended stream for sound. A finding made by reading should be checked against the caller before it is believed.
+**Not certain.**     not run. A before-and-after comparison of the sound chip writes was proposed but not run, so "plays the same" rests on reading the change.
+
+## Step 228: using ScummVM's sound chip interface (3 Dec 2026)
+**Question.**        can the music player use the sound chip the user chose in ScummVM, not one fixed emulator?
+**What we did.**     replaced the player's own audio stream with ScummVM's chip interface, which calls the player once per tick. Compiled without building.
+**What we learned.** the change has a side effect: the music volume setting no longer reaches this kind of sound by itself, so the player now lowers the loudness of the audible parts of each instrument. At full volume it writes what the song wrote.
+**Not certain.**     not run: neither the sound, the tempo, the volume slider nor mute has been heard. The tick rate is rounded from 60.0011 to 60 a second.
+
+## Step 229: removing the unused music tick helper (3 Dec 2026)
+**Question.**        what is left behind now that the sound chip interface keeps the music tempo?
+**What we did.**     removed the engine's own tick-length helper, its test cases and its two deliberately wrong variants, then ran the pacing test again.
+**What we learned.** the remaining cases still match the original and every wrong variant is still noticed.
+**Not certain.**     no test covers the music tempo any more; it now depends on ScummVM and has to be checked by ear.
+
+## Step 230: parking the sound chip change (3 Dec 2026)
+**Question.**        should the move to ScummVM's sound chip interface go in now?
+**What we did.**     not yet: it is a large change that nobody has heard. Saved it as two patch files, one for the engine and one for its test, and put both back as they were.
+**What we learned.** the engine and its test have to be parked together, or the test no longer matches the engine. Steps 228 and 229 describe work that is currently not applied.
+**Not certain.**     the patches apply today; later changes to the same files may need them redone by hand.

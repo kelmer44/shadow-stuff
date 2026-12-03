@@ -1,0 +1,19 @@
+# Day 1: Jugg has gone; take the magnifying glass from the cupboard.
+include day1_04_town_hall
+exit 1/6
+ticks 100
+idle
+exit 1/7
+ticks 60
+idle
+# aim inside it: at the left edge the look still hits the neighbouring drawer
+zone 214 144 222 150
+look
+ticks 60
+idle
+state
+shot day1_05.bmp
+take 42
+idle
+expect item 42 1
+quit

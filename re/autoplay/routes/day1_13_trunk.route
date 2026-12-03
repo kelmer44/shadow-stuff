@@ -1,0 +1,27 @@
+# Day 1: back to the room, empty the trunk (camera, tripod, lantern, lens, map) and leave: night falls.
+include day1_12_webster
+exit 0/17
+exit 1/0
+exit 1/1
+exit 1/2
+ticks 60
+idle
+zone 268 148 312 187
+look
+ticks 80
+idle
+state
+take 17
+idle
+take 14
+idle
+take 15
+idle
+take 16
+idle
+exit 1/1
+ticks 100
+idle
+state
+shot day1_13.bmp
+quit

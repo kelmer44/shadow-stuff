@@ -1,0 +1,38 @@
+# Day 1, night: across the bridge (2/18) build a tripod from the branches and creeper, set up the
+# camera and expose the three plates.
+include day1_14_night
+exit 2/18
+ticks 60
+idle
+use 26
+ticks 100
+idle
+use 27
+ticks 100
+idle
+use 28
+ticks 100
+idle
+use 30
+ticks 100
+idle
+use 17
+ticks 100
+idle
+use 10
+ticks 100
+idle
+use 11
+ticks 100
+idle
+use 12
+ticks 100
+idle
+use 13
+ticks 100
+idle
+expect var 1113 7
+expect var 1001 10
+state
+shot day1_15.bmp
+quit

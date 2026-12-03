@@ -1,0 +1,16 @@
+# Day 1: from Dr. Cobble's door to the general store (room 1/8) and buy the photographic plates.
+include day1_02_leave_house
+exit 0/13
+exit 0/11
+exit 1/8
+ticks 200
+idle
+# in front of the counter: talking here to Mr. Myer sells the plates
+walk 204 132
+talk
+choose 0
+idle
+expect item 10 1
+shot day1_03.bmp
+save 3
+quit

@@ -1,0 +1,17 @@
+# Day 1: take the bat outside the inn and drive the Hambletons off Webster. He is taken into the
+# drugstore (1/3), and outside again he promises to guide Parker, meeting at the town hall.
+include day1_11_tavern
+take 9
+idle
+use 9
+ticks 20
+walk 77 190
+ticks 300
+room 0/13
+ticks 200
+idle
+expect var 1048 2
+expect var 1001 8
+state
+shot day1_12.bmp
+quit

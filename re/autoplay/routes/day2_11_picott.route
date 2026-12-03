@@ -1,0 +1,27 @@
+# Day 2: outside the post office give Miss Picott the locket; she lends her Bible.
+include day2_10_post_office
+# the stairs down are not a normal exit: stepping on them changes room
+walk 232 160
+room 1/51
+ticks 60
+idle
+exit 0/39
+ticks 100
+idle
+zone 152 188 174 198
+talk
+ticks 100
+idle
+zone 152 188 174 198
+talk
+choose 0
+ticks 100
+idle
+expect var 1034 21
+zone 152 188 174 198
+use 40
+ticks 300
+idle
+expect item 43 1
+state
+quit

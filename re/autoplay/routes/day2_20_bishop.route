@@ -1,0 +1,27 @@
+# Day 2, night: back through the forest to the drugstore (6/13), where Bishop hands over the
+# cemetery key.
+include day2_19_gypsies
+exit 2/15
+exit 2/9
+exit 2/8
+exit 2/11
+exit 2/10
+exit 2/13
+exit 2/14
+exit 6/2
+exit 6/1
+exit 6/20
+exit 6/21
+exit 6/11
+exit 6/13
+ticks 100
+idle
+near 1
+talk
+choose 1
+choose 1
+ticks 200
+idle
+expect item 78 1
+state
+quit

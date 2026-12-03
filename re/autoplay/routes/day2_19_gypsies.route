@@ -1,0 +1,23 @@
+# Day 2: landed by the gypsy camp (2/16): talk to them.
+include day2_18_wings
+ticks 200
+idle
+zone 128 150 152 175
+talk
+# a long told flashback (chapter 7) plays by itself
+room 7/1
+ticks 800
+ticks 800
+ticks 800
+ticks 800
+ticks 800
+ticks 800
+ticks 800
+ticks 800
+room 2/16
+ticks 200
+idle
+expect var 1001 18
+state
+shot g.bmp
+quit

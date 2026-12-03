@@ -1,0 +1,44 @@
+# Day 1: out of the forest, hear about the calvary from Curtis Hambleton at the fishery (1/9), then
+# read the inscription on Boleskine's rifle in Jugg's corridor (1/16) with the magnifying glass.
+include day1_06_forest
+exit 2/2
+exit 2/3
+exit 2/4
+exit 2/8
+exit 2/11
+exit 2/12
+exit 2/13
+exit 2/14
+exit 0/2
+exit 0/1
+exit 1/9
+ticks 60
+idle
+near 1
+talk
+choose 0
+ticks 60
+idle
+expect var 1016 2
+exit 0/1
+exit 0/20
+exit 0/21
+exit 0/11
+exit 0/7
+exit 1/15
+ticks 60
+idle
+exit 1/16
+ticks 60
+idle
+zone 90 168 108 178
+look
+ticks 60
+idle
+use 42
+ticks 80
+idle
+expect var 1037 2
+state
+shot day1_07.bmp
+quit

@@ -1,0 +1,285 @@
+diff --git a/re/port_pace_mutation_result.txt b/re/port_pace_mutation_result.txt
+index b2943c4..1a2582a 100644
+--- a/re/port_pace_mutation_result.txt
++++ b/re/port_pace_mutation_result.txt
+@@ -1,135 +1,100 @@
+ == mutant pace_speed: the CD wait uses speed + 7
+-  cases 754: identical 742, different 12  (ms N, expected N: 12)
++  cases 698: identical 686, different 12  (ms N, expected N: 12)
+     different: pace:wait:cd:0  ms 83, expected 67
+     different: pace:tick:cd:0  ms 167, expected 133
+     different: pace:wait:cd:1  ms 67, expected 50
+     different: pace:tick:cd:1  ms 133, expected 100
+     different: pace:wait:cd:4  ms 50, expected 33
+   pace         default identical    2/   2
+-  pace         music identical   56/  56
+   pace         retrace identical  612/ 612
+   pace         tick  identical   36/  42
+   pace         wait  identical   36/  42
+   mutation verdict: FAILED as it must (the harness notices the wrong variant)
+-== mutant pace_music_fixed: fixed 375 samples per song tick (the engine before the fix)
+-  cases 754: identical 698, different 56  (samples N, expected N: 56)
+-    different: pace:music:8000:1  samples 375, expected 133
+-    different: pace:music:8000:2  samples 750, expected 266
+-    different: pace:music:8000:60  samples 22500, expected 7999
+-    different: pace:music:8000:61  samples 22875, expected 8133
+-    different: pace:music:8000:600  samples 225000, expected 79998
+-  pace         default identical    2/   2
+-  pace         music identical    0/  56
+-  pace         retrace identical  612/ 612
+-  pace         tick  identical   42/  42
+-  pace         wait  identical   42/  42
+-  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+ == mutant pace_retrace: next retrace rounded down
+-  cases 754: identical 143, different 611  (next retrace N, expected N: 611)
++  cases 698: identical 87, different 611  (next retrace N, expected N: 611)
+     different: pace:retrace:0  next retrace 14, expected 15
+     different: pace:retrace:1  next retrace 14, expected 15
+     different: pace:retrace:2  next retrace 14, expected 15
+     different: pace:retrace:3  next retrace 14, expected 15
+     different: pace:retrace:4  next retrace 28, expected 29
+   pace         default identical    2/   2
+-  pace         music identical   56/  56
+   pace         retrace identical    1/ 612
+   pace         tick  identical   42/  42
+   pace         wait  identical   42/  42
+   mutation verdict: FAILED as it must (the harness notices the wrong variant)
+ == mutant pace_floppy_round: retrace milliseconds cut off instead of rounded
+-  cases 754: identical 732, different 22  (ms N, expected N: 22)
++  cases 698: identical 676, different 22  (ms N, expected N: 22)
+     different: pace:wait:floppy:0  ms 527, expected 528
+     different: pace:tick:floppy:0  ms 527, expected 528
+     different: pace:wait:floppy:1  ms 356, expected 357
+     different: pace:tick:floppy:1  ms 356, expected 357
+     different: pace:wait:floppy:2  ms 256, expected 257
+   pace         default identical    2/   2
+-  pace         music identical   56/  56
+   pace         retrace identical  612/ 612
+   pace         tick  identical   31/  42
+   pace         wait  identical   31/  42
+   mutation verdict: FAILED as it must (the harness notices the wrong variant)
+ == mutant pace_clamp: speed 0 treated as 1
+-  cases 754: identical 742, different 12  (ms N, expected N: 12)
++  cases 698: identical 686, different 12  (ms N, expected N: 12)
+     different: pace:wait:cd:0  ms 50, expected 67
+     different: pace:wait:floppy:0  ms 357, expected 528
+     different: pace:tick:cd:0  ms 100, expected 133
+     different: pace:tick:floppy:0  ms 357, expected 528
+     different: pace:wait:cd:-3  ms 50, expected 67
+   pace         default identical    2/   2
+-  pace         music identical   56/  56
+   pace         retrace identical  612/ 612
+   pace         tick  identical   36/  42
+   pace         wait  identical   36/  42
+   mutation verdict: FAILED as it must (the harness notices the wrong variant)
+ == mutant pace_default: the CD starts at speed 0
+-  cases 754: identical 753, different 1  (speed N, expected N: 1)
++  cases 698: identical 697, different 1  (speed N, expected N: 1)
+     different: pace:default:0  speed 0, expected 8
+   pace         default identical    1/   2
+-  pace         music identical   56/  56
+-  pace         retrace identical  612/ 612
+-  pace         tick  identical   42/  42
+-  pace         wait  identical   42/  42
+-  mutation verdict: FAILED as it must (the harness notices the wrong variant)
+-== mutant pace_music_nocarry: left-over sample part dropped between song ticks
+-  cases 754: identical 698, different 56  (samples N, expected N: 46, carry N, expected N: 10)
+-    different: pace:music:8000:1  carry 0, expected 394794
+-    different: pace:music:8000:2  carry 0, expected 789588
+-    different: pace:music:8000:60  samples 7980, expected 7999
+-    different: pace:music:8000:61  samples 8113, expected 8133
+-    different: pace:music:8000:600  samples 79800, expected 79998
+-  pace         default identical    2/   2
+-  pace         music identical    0/  56
+   pace         retrace identical  612/ 612
+   pace         tick  identical   42/  42
+   pace         wait  identical   42/  42
+   mutation verdict: FAILED as it must (the harness notices the wrong variant)
+ == mutant pace_cd_once: the CD tick passes the wait once
+-  cases 754: identical 733, different 21  (ms N, expected N: 21)
++  cases 698: identical 677, different 21  (ms N, expected N: 21)
+     different: pace:tick:cd:0  ms 67, expected 133
+     different: pace:tick:cd:1  ms 50, expected 100
+     different: pace:tick:cd:2  ms 50, expected 100
+     different: pace:tick:cd:3  ms 50, expected 100
+     different: pace:tick:cd:4  ms 33, expected 67
+   pace         default identical    2/   2
+-  pace         music identical   56/  56
+   pace         retrace identical  612/ 612
+   pace         tick  identical   21/  42
+   pace         wait  identical   42/  42
+   mutation verdict: FAILED as it must (the harness notices the wrong variant)
+ == mutant pace_round: timer milliseconds cut off instead of rounded
+-  cases 754: identical 730, different 24  (ms N, expected N: 24)
++  cases 698: identical 674, different 24  (ms N, expected N: 24)
+     different: pace:wait:cd:0  ms 66, expected 67
+     different: pace:wait:cd:1  ms 49, expected 50
+     different: pace:tick:cd:1  ms 99, expected 100
+     different: pace:wait:cd:2  ms 49, expected 50
+     different: pace:tick:cd:2  ms 99, expected 100
+   pace         default identical    2/   2
+-  pace         music identical   56/  56
+   pace         retrace identical  612/ 612
+   pace         tick  identical   33/  42
+   pace         wait  identical   27/  42
+   mutation verdict: FAILED as it must (the harness notices the wrong variant)
+ == mutant pace_retrace_rate: retrace clock at 60 Hz
+-  cases 754: identical 148, different 606  (next retrace N, expected N: 564, ms N, expected N: 42)
++  cases 698: identical 92, different 606  (next retrace N, expected N: 564, ms N, expected N: 42)
+     different: pace:wait:floppy:0  ms 617, expected 528
+     different: pace:tick:floppy:0  ms 617, expected 528
+     different: pace:wait:floppy:1  ms 417, expected 357
+     different: pace:tick:floppy:1  ms 417, expected 357
+     different: pace:wait:floppy:2  ms 300, expected 257
+   pace         default identical    2/   2
+-  pace         music identical   56/  56
+   pace         retrace identical   48/ 612
+   pace         tick  identical   21/  42
+   pace         wait  identical   21/  42
+   mutation verdict: FAILED as it must (the harness notices the wrong variant)
+ == mutant pace_floppy_row: floppy row 12 settles to 5 retraces
+-  cases 754: identical 752, different 2  (ms N, expected N: 2)
++  cases 698: identical 696, different 2  (ms N, expected N: 2)
+     different: pace:wait:floppy:12  ms 71, expected 86
+     different: pace:tick:floppy:12  ms 71, expected 86
+   pace         default identical    2/   2
+-  pace         music identical   56/  56
+   pace         retrace identical  612/ 612
+   pace         tick  identical   41/  42
+   pace         wait  identical   41/  42
+diff --git a/re/port_pace_result.txt b/re/port_pace_result.txt
+index fb058d6..2196351 100644
+--- a/re/port_pace_result.txt
++++ b/re/port_pace_result.txt
+@@ -1,7 +1,6 @@
+-== port H1 pace: engine pacing.h (header only, unchanged): milliseconds of one pacing wait and of one game tick for both versions and speeds -3..40 against the ORIGINAL routines run in Unicorn (CD wait 168f:0000, passed twice per CD tick as counted in Step 87; floppy regulator 13f2:1fa3 in a closed loop), the default speeds, the next retrace of a 70.086 Hz clock against a step-by-step definition, and the output samples used by song ticks at mixer rates 8,000..96,000 Hz against exact integer arithmetic with the game's PIT divisor
+-  cases 754: identical 754, different 0
++== port H1 pace: engine pacing.h (header only, unchanged): milliseconds of one pacing wait and of one game tick for both versions and speeds -3..40 against the ORIGINAL routines run in Unicorn (CD wait 168f:0000, passed twice per CD tick as counted in Step 87; floppy regulator 13f2:1fa3 in a closed loop), the default speeds, the next retrace of a 70.086 Hz clock against a step-by-step definition
++  cases 698: identical 698, different 0
+   pace         default identical    2/   2
+-  pace         music identical   56/  56
+   pace         retrace identical  612/ 612
+   pace         tick  identical   42/  42
+   pace         wait  identical   42/  42
+diff --git a/re/port_tests/gen/compare.py b/re/port_tests/gen/compare.py
+index e289e54..8059ed2 100644
+--- a/re/port_tests/gen/compare.py
++++ b/re/port_tests/gen/compare.py
+@@ -86,10 +86,6 @@ def judge_pace(case, res, blob):
+         return (True, '') if int(res['ms']) == int(case['exp_ms']) else (False, 'ms %s, expected %s' % (res['ms'], case['exp_ms']))
+     if case['sub'] == 'default':
+         return (True, '') if int(res['speed']) == int(case['exp_speed']) else (False, 'speed %s, expected %s' % (res['speed'], case['exp_speed']))
+-    if case['sub'] == 'music':
+-        if int(res['samples']) != int(case['exp_samples']): return False, 'samples %s, expected %s' % (res['samples'], case['exp_samples'])
+-        if int(res['carry']) != int(case['exp_carry']): return False, 'carry %s, expected %s' % (res['carry'], case['exp_carry'])
+-        return True, ''
+     if int(res['next']) != int(case['exp_next']): return False, 'next retrace %s, expected %s' % (res['next'], case['exp_next'])
+     return True, ''
+ 
+diff --git a/re/port_tests/gen/gen_pace.py b/re/port_tests/gen/gen_pace.py
+index 896db40..d66ee7d 100644
+--- a/re/port_tests/gen/gen_pace.py
++++ b/re/port_tests/gen/gen_pace.py
+@@ -10,8 +10,6 @@
+   default  the original's default speeds (CD 8 from INIT.SAV, floppy 13).
+   retrace  random (now, base) pairs and edges. Expected = the first retrace after `now` of a 70.086 Hz clock that started at `base`, found by
+            stepping through the retraces ceil(k * 1,000,000 / 70,086) one by one (no formula shared with the engine).
+-  music    song ticks: for mixer rates 8,000..96,000 Hz and tick counts 1..3,600,000, the number of output samples that many ticks use. Expected =
+-           floor(ticks * rate * divisor / 1,193,182) with exact integer arithmetic; the same total whatever the rounding of single ticks.
+ Run with the project venv (needs unicorn):  re/.venv/bin/python gen/gen_pace.py
+ """
+ import random, struct, sys
+@@ -76,13 +74,8 @@ def main():
+     for now, base in pairs:
+         if now > 0xFFFFFFFF or base > now: continue
+         w.add(f'pace:retrace:{n_ret}', 'pace', None, sub='retrace', now=now, base=base, exp_next=next_retrace(now, base)); n_ret += 1
+-    n_mus = 0
+-    for rate in (8000, 11025, 22050, 32000, 44100, 48000, 96000):
+-        for ticks in (1, 2, 60, 61, 600, 3600, 36000, 3_600_000):
+-            w.add(f'pace:music:{rate}:{ticks}', 'pace', None, sub='music', rate=rate, ticks=ticks,
+-                  exp_samples=ticks * rate * divisor // PIT_HZ, exp_carry=(ticks * rate * divisor) % PIT_HZ); n_mus += 1
+     p = w.close()
+-    print(f'{w.n} pace cases written to {p}: {n_wt} wait/tick (original routines in Unicorn, PIT divisor {divisor:#x}), {n_ret} retrace, {n_mus} music')
++    print(f'{w.n} pace cases written to {p}: {n_wt} wait/tick (original routines in Unicorn, PIT divisor {divisor:#x}), {n_ret} retrace')
+     print('CD timer interrupts per wait, speed 0..15:', q)
+     print('floppy retraces per tick, rows 0..15:', rows)
+ 
+diff --git a/re/port_tests/mutants/pace_music_fixed.py b/re/port_tests/mutants/pace_music_fixed.py
+deleted file mode 100644
+index 24ef5fd..0000000
+--- a/re/port_tests/mutants/pace_music_fixed.py
++++ /dev/null
+@@ -1,6 +0,0 @@
+-#!/usr/bin/env python3
+-"""H1 mutant pace_music_fixed: fixed 375 samples per song tick (the engine before the fix). Mutation check of kind=pace."""
+-import sys; from pathlib import Path
+-sys.path.insert(0, str(Path(__file__).resolve().parent))
+-from _mk import patch_pacing
+-patch_pacing('return (uint32)(total / kTimerClockHz);', 'return 375;', 'pace_music_fixed')
+diff --git a/re/port_tests/mutants/pace_music_nocarry.py b/re/port_tests/mutants/pace_music_nocarry.py
+deleted file mode 100644
+index 2391988..0000000
+--- a/re/port_tests/mutants/pace_music_nocarry.py
++++ /dev/null
+@@ -1,6 +0,0 @@
+-#!/usr/bin/env python3
+-"""H1 mutant pace_music_nocarry: left-over sample part dropped between song ticks. Mutation check of kind=pace."""
+-import sys; from pathlib import Path
+-sys.path.insert(0, str(Path(__file__).resolve().parent))
+-from _mk import patch_pacing
+-patch_pacing('carry = (uint32)(total % kTimerClockHz);', 'carry = 0;', 'pace_music_nocarry')
+diff --git a/re/port_tests/run.sh b/re/port_tests/run.sh
+index 6bd8980..c2355b0 100755
+--- a/re/port_tests/run.sh
++++ b/re/port_tests/run.sh
+@@ -116,12 +116,12 @@ done
+ set +e
+ 
+ if [[ -f ${SCUMMVM_SHADOW:-/Users/gabriel/Desktop/source/scummvm-shadow}/engines/comet/pacing.h ]]; then
+-# ---- pacing arithmetic (kind=pace): engine pacing.h vs the original pacing routines run in Unicorn (CD 168f:0000, floppy regulator), a 70.086 Hz retrace clock and the music tick
++# ---- pacing arithmetic (kind=pace): engine pacing.h vs the original pacing routines run in Unicorn (CD 168f:0000, floppy regulator) and a 70.086 Hz retrace clock
+ [[ -e build/cases/pace.cases ]] || $RE/.venv/bin/python gen/gen_pace.py
+ ./build/port_h1 build/cases/pace.cases build/results/pace.res
+ set +e
+ python3 -I gen/compare.py pace build/results/pace.res \
+-  "port H1 pace: engine pacing.h (header only, unchanged): milliseconds of one pacing wait and of one game tick for both versions and speeds -3..40 against the ORIGINAL routines run in Unicorn (CD wait 168f:0000, passed twice per CD tick as counted in Step 87; floppy regulator 13f2:1fa3 in a closed loop), the default speeds, the next retrace of a 70.086 Hz clock against a step-by-step definition, and the output samples used by song ticks at mixer rates 8,000..96,000 Hz against exact integer arithmetic with the game's PIT divisor" \
++  "port H1 pace: engine pacing.h (header only, unchanged): milliseconds of one pacing wait and of one game tick for both versions and speeds -3..40 against the ORIGINAL routines run in Unicorn (CD wait 168f:0000, passed twice per CD tick as counted in Step 87; floppy regulator 13f2:1fa3 in a closed loop), the default speeds, the next retrace of a 70.086 Hz clock against a step-by-step definition" \
+   --out $RE/port_pace_result.txt
+ set -e
+ : > $RE/port_pace_mutation_result.txt
+@@ -135,8 +135,6 @@ PC[pace_cd_once]="mutant pace_cd_once: the CD tick passes the wait once"
+ PC[pace_clamp]="mutant pace_clamp: speed 0 treated as 1"
+ PC[pace_retrace]="mutant pace_retrace: next retrace rounded down"
+ PC[pace_retrace_rate]="mutant pace_retrace_rate: retrace clock at 60 Hz"
+-PC[pace_music_nocarry]="mutant pace_music_nocarry: left-over sample part dropped between song ticks"
+-PC[pace_music_fixed]="mutant pace_music_fixed: fixed 375 samples per song tick (the engine before the fix)"
+ for m in ${(k)PC}; do
+   ./build/port_h1_mut_$m build/cases/pace.cases build/results/pace_mut_$m.res
+   python3 -I gen/compare.py pace build/results/pace_mut_$m.res "$PC[$m]" --expect-fail --baseline build/results/pace.res \
+diff --git a/re/port_tests/src/kind_pace.cpp b/re/port_tests/src/kind_pace.cpp
+index e81139d..666264d 100644
+--- a/re/port_tests/src/kind_pace.cpp
++++ b/re/port_tests/src/kind_pace.cpp
+@@ -3,7 +3,6 @@
+ //   sub=tick     (floppy, speed) -> milliseconds of one game tick (the CD passes the wait twice, the floppy once)
+ //   sub=default  floppy flag -> the version's default game speed
+ //   sub=retrace  (now, base) -> the time of the first retrace after `now`
+-//   sub=music    (output rate, tick count) -> output samples used by that many song ticks
+ #include "harness.h"
+ #include "comet/pacing.h"
+ #include <stdexcept>
+@@ -18,14 +17,6 @@ static void kindPace(const Case &c, Result &r) {
+ 		r.setNum("speed", Comet::pacingDefaultGameSpeed(c.num("floppy") != 0));
+ 	} else if (sub == "retrace") {
+ 		r.setNum("next", Comet::pacingNextRetraceMillis((uint32)c.num("now"), (uint32)c.num("base")));
+-	} else if (sub == "music") {
+-		// call the helper `ticks` times like the mixer callback does, with the carry kept between calls
+-		uint32 rate = (uint32)c.num("rate"), carry = 0;
+-		long long ticks = c.num("ticks"), samples = 0;
+-		for (long long i = 0; i < ticks; i++)
+-			samples += Comet::pacingMusicTickSamples(rate, carry);
+-		r.setNum("samples", samples);
+-		r.setNum("carry", carry);
+ 	} else {
+ 		throw std::runtime_error("unknown sub " + sub);
+ 	}

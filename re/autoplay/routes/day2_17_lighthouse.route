@@ -1,0 +1,22 @@
+# Day 2: on the lighthouse platform shed the dress, and climb on with the rope ladder.
+include day2_16_dress
+exit 0/53
+ticks 60
+idle
+# the foot of the steps: a script takes Parker up
+trigger 195 168
+ticks 100
+idle
+state
+# the path search fails on this narrow ledge; the keys work
+key right
+ticks 200
+idle
+expect var 1008 3
+slide 136
+use 70
+ticks 400
+idle
+state
+shot l.bmp
+quit

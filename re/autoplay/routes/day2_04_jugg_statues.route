@@ -1,0 +1,50 @@
+# Day 2: unlock Tobias Jugg's door with the key and collect the three statues.
+include day2_03_store
+exit 0/6
+exit 0/7
+ticks 60
+idle
+zone 142 172 154 179
+use 31
+ticks 100
+idle
+expect var 1026 8
+exit 1/15
+ticks 60
+idle
+take 32
+idle
+expect item 32 1
+exit 1/16
+ticks 60
+idle
+# the second statue only shows once Parker looks into the case
+zone 122 131 156 150
+look
+ticks 200
+idle
+state
+take 33
+idle
+expect item 33 1
+exit 1/18
+ticks 60
+idle
+# same for the third, in the cupboard; it is taken without walking away again
+zone 276 174 304 185
+look
+ticks 200
+idle
+state
+# face the shelf: which way he arrives varies
+key up
+ticks 20
+get
+idle
+expect item 34 1
+exit 1/17
+ticks 100
+idle
+state
+shot jugg.bmp
+quit
