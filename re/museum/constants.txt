@@ -1,0 +1,52 @@
+112a:00c0 inferred_message_box_wait_key (museum 1119:0006, ratio 1.0)
+    3c: ax, 0x15 | 0xed
+    54: ax, 0x15 | 0xed
+    6c: ax, 0x11 | 0xed
+    84: ax, 0x11 | 0xed
+    9c: ax, 0x13 | 0xe2
+    bc: ax, 0x78 | 0x40
+    eb: ax, 0x77 | 0x5f
+112a:084d inferred_save_slot_list_draw (museum 118d:000d, ratio 0.821)
+    55: ax, 0x78 | 0x40
+    af: ax, 0x77 | 0x1f
+    f4: ax, 0x77 | 0x1f
+112a:0979 inferred_save_name_editor (museum 119d:0005, ratio 0.949)
+    53: ax, 0x13 | 0x4c
+    7f: ax, 0x78 | 0x40
+112a:1527 inferred_options_draw (museum 1255:0003, ratio 1.0)
+    80: ax, 0x77 | 0x1f
+1607:003d FUN_1607_003d (museum 14a3:0007, ratio 1.0)
+    15: word ptr [bp - 2], 3 | 2
+1617:0275 FUN_1617_0275 (museum 14da:0004, ratio 1.0)
+    37b: ax, 0x77 | 0x1f
+18dd:05bc confirmed_op_23_talk_off (museum 17d2:000a, ratio 1.0)
+    1c: byte ptr es:[bx + 0x17], 0 | 8
+18dd:0b3b confirmed_op_5e_fade_out (museum 1828:000c, ratio 1.0)
+    d: word ptr [0x6084], 2 | 1
+1d54:0153 inferred_music_jingle_loop (museum 1c00:0003, ratio 1.0)
+    3d: dx, 0xa0 | 0x80
+1dbc:000d (no Ghidra function) (museum 14b6:0006, ratio 1.0)
+    3: ax, 0x15 | 0xff
+    1a: ax, 0x15 | 0xff
+    31: ax, 0x11 | 0xf4
+    48: ax, 0x11 | 0xf4
+    5f: ax, 0x13 | 0xf9
+1dbc:0174 inferred_menu_return_to_dos_confirm (museum 1c6f:0004, ratio 1.0)
+    a6: ax, 0x78 | 0x40
+    d7: ax, 0x77 | 0x5f
+    151: ax, 0x77 | 0x1f
+1f04:00a7 inferred_voice_file_close (museum 1224:0008, ratio 1.0)
+    d: sp, 4 | 0xa
+1f8c:0063 FUN_1f8c_0063 (museum 10fb:000c, ratio 1.0)
+    8: ax, 0x1c | 0x12
+1fb1:007c inferred_sample_stop (museum 1e53:000e, ratio 1.0)
+    9: ah, 8 | 4
+1fb1:00b5 inferred_sample_is_playing (museum 1e53:000e, ratio 1.0)
+    9: ah, 0xe | 4
+2216:00e5 FUN_2216_00e5 (museum 20bd:0004, ratio 1.0)
+    1f: byte ptr [0x4d41], 0 | 1
+2216:01b4 inferred_cd_stop_audio_retry (museum 20be:000e, ratio 1.0)
+    0: byte ptr [0x512a], 0xd | 1
+    5: byte ptr [0x512c], 0x85 | 1
+234f:0033 inferred_music_sfx_command (museum 21eb:0005, ratio 1.0)
+    18: ah, 0xc | 0xa

@@ -1,0 +1,19 @@
+# Day 1, step 1: arrival, ride to Dr. Cobble's house, pick up the diary and the telegram.
+# Walkthrough step 1 (the trunk is not examined yet).
+intro
+idle
+# going to Dr. Cobble starts the meeting; the ride follows by itself
+walk 118 185
+choose 0
+choose 0
+idle
+room 1/2
+take 1
+expect item 1 1
+idle
+take 2
+expect item 2 1
+idle
+shot day1_01.bmp
+save 1
+quit

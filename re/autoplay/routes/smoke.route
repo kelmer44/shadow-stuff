@@ -1,0 +1,6 @@
+# opening: skip the intro, wait for control, look around
+intro
+idle
+state
+shot start.bmp
+quit

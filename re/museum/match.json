@@ -1,0 +1,5770 @@
+[
+ {
+  "cd": "1000:0000",
+  "name": "entry",
+  "size": 264,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 0
+ },
+ {
+  "cd": "1000:010d",
+  "name": "inferred_c_exit",
+  "size": 31,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 269
+ },
+ {
+  "cd": "1000:012f",
+  "name": "FUN_1000_012f",
+  "size": 66,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 303
+ },
+ {
+  "cd": "1000:0172",
+  "name": "FUN_1000_0172",
+  "size": 44,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 370
+ },
+ {
+  "cd": "1000:01af",
+  "name": "FUN_1000_01af",
+  "size": 31,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 431
+ },
+ {
+  "cd": "1000:01d0",
+  "name": "FUN_1000_01d0",
+  "size": 249,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 464
+ },
+ {
+  "cd": "1000:025e",
+  "name": "FUN_1000_025e",
+  "size": 39,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 606
+ },
+ {
+  "cd": "1000:02ce",
+  "name": "FUN_1000_02ce",
+  "size": 67,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 718
+ },
+ {
+  "cd": "1000:0312",
+  "name": "FUN_1000_0312",
+  "size": 130,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 786
+ },
+ {
+  "cd": "1000:0395",
+  "name": "confirmed_far_ptr_add_long",
+  "size": 14,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 917
+ },
+ {
+  "cd": "1000:03a6",
+  "name": "FUN_1000_03a6",
+  "size": 27,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 934
+ },
+ {
+  "cd": "1000:03c2",
+  "name": "inferred_far_ptr_sub_long",
+  "size": 14,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 917
+ },
+ {
+  "cd": "1000:03d2",
+  "name": "FUN_1000_03d2",
+  "size": 29,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 978
+ },
+ {
+  "cd": "1000:03f0",
+  "name": "FUN_1000_03f0",
+  "size": 32,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 1008
+ },
+ {
+  "cd": "1000:0411",
+  "name": "confirmed_crt_long_multiply",
+  "size": 24,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 1041
+ },
+ {
+  "cd": "1000:0451",
+  "name": "confirmed_crt_long_divide",
+  "size": 161,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 1105
+ },
+ {
+  "cd": "1000:04f4",
+  "name": "FUN_1000_04f4",
+  "size": 29,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 1268
+ },
+ {
+  "cd": "1000:0512",
+  "name": "FUN_1000_0512",
+  "size": 30,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 1298
+ },
+ {
+  "cd": "1000:0531",
+  "name": "inferred_long_shr",
+  "size": 30,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 1329
+ },
+ {
+  "cd": "1000:0550",
+  "name": "FUN_1000_0550",
+  "size": 25,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 1360
+ },
+ {
+  "cd": "1000:0570",
+  "name": "FUN_1000_0570",
+  "size": 176,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 1392
+ },
+ {
+  "cd": "1042:000a",
+  "name": "inferred_crt_write_fatal_message",
+  "size": 36,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 1066
+ },
+ {
+  "cd": "1062:0001",
+  "name": "(no Ghidra function)",
+  "size": 92,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 1569
+ },
+ {
+  "cd": "1062:005d",
+  "name": "FUN_1062_005d",
+  "size": 33,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 1661
+ },
+ {
+  "cd": "1062:007f",
+  "name": "FUN_1062_007f",
+  "size": 118,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 1695
+ },
+ {
+  "cd": "1062:00f6",
+  "name": "FUN_1062_00f6",
+  "size": 52,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 1814
+ },
+ {
+  "cd": "1062:012b",
+  "name": "FUN_1062_012b",
+  "size": 117,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 1867
+ },
+ {
+  "cd": "1062:01a1",
+  "name": "inferred_cursor_show_wrapper",
+  "size": 32,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 1985
+ },
+ {
+  "cd": "1062:01c2",
+  "name": "inferred_startup_checks",
+  "size": 964,
+  "tier": "game",
+  "ratio": 0.973,
+  "museum": 2018
+ },
+ {
+  "cd": "1062:0587",
+  "name": "FUN_1062_0587",
+  "size": 103,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 2983
+ },
+ {
+  "cd": "1062:05ef",
+  "name": "inferred_init_resident_resources",
+  "size": 996,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 3087
+ },
+ {
+  "cd": "1062:09d4",
+  "name": "confirmed_main_loop",
+  "size": 683,
+  "tier": "game",
+  "ratio": 0.38,
+  "museum": 4084
+ },
+ {
+  "cd": "112a:0006",
+  "name": "inferred_wait_inputs_released",
+  "size": 21,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 4316
+ },
+ {
+  "cd": "112a:001c",
+  "name": "inferred_stop_sound_remap_icons",
+  "size": 61,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 4338
+ },
+ {
+  "cd": "112a:005a",
+  "name": "inferred_place_date_caption",
+  "size": 101,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 4400
+ },
+ {
+  "cd": "112a:00c0",
+  "name": "inferred_message_box_wait_key",
+  "size": 308,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 4502
+ },
+ {
+  "cd": "112a:0329",
+  "name": "inferred_select_language_load_ui_text",
+  "size": 119,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 5119
+ },
+ {
+  "cd": "112a:03a1",
+  "name": "inferred_draw_anim_frame_element",
+  "size": 211,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 5239
+ },
+ {
+  "cd": "112a:0475",
+  "name": "inferred_main_menu_highlight",
+  "size": 81,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 5451
+ },
+ {
+  "cd": "112a:04c7",
+  "name": "inferred_verb_bar_redraw",
+  "size": 161,
+  "tier": "game",
+  "ratio": 0.463,
+  "museum": 5533
+ },
+ {
+  "cd": "112a:0569",
+  "name": "inferred_menu_restore_background",
+  "size": 428,
+  "tier": "game",
+  "ratio": 0.952,
+  "museum": 5625
+ },
+ {
+  "cd": "112a:0716",
+  "name": "inferred_save_slot_scan",
+  "size": 310,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 6054
+ },
+ {
+  "cd": "112a:084d",
+  "name": "inferred_save_slot_list_draw",
+  "size": 299,
+  "tier": "game",
+  "ratio": 0.821,
+  "museum": 6365
+ },
+ {
+  "cd": "112a:0979",
+  "name": "inferred_save_name_editor",
+  "size": 204,
+  "tier": "game",
+  "ratio": 0.949,
+  "museum": 6613
+ },
+ {
+  "cd": "112a:0cac",
+  "name": "inferred_menu_save_screen",
+  "size": 1010,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 7384
+ },
+ {
+  "cd": "112a:109f",
+  "name": "inferred_menu_load_screen",
+  "size": 1159,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 8395
+ },
+ {
+  "cd": "112a:1527",
+  "name": "inferred_options_draw",
+  "size": 686,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 9555
+ },
+ {
+  "cd": "112a:17d6",
+  "name": "inferred_menu_options_screen",
+  "size": 1735,
+  "tier": "game",
+  "ratio": 0.981,
+  "museum": 10242
+ },
+ {
+  "cd": "112a:1e9e",
+  "name": "inferred_main_menu",
+  "size": 741,
+  "tier": "game",
+  "ratio": 0.966,
+  "museum": 11978
+ },
+ {
+  "cd": "112a:2184",
+  "name": "inferred_journal_page_draw",
+  "size": 532,
+  "tier": "game",
+  "ratio": 0.28,
+  "museum": 9555
+ },
+ {
+  "cd": "112a:2399",
+  "name": "inferred_journal_page_turn",
+  "size": 193,
+  "tier": "game",
+  "ratio": 0.217,
+  "museum": 34605
+ },
+ {
+  "cd": "112a:245b",
+  "name": "inferred_journal_text_fade",
+  "size": 97,
+  "tier": "game",
+  "ratio": 0.333,
+  "museum": 34605
+ },
+ {
+  "cd": "112a:24bd",
+  "name": "inferred_journal_screen",
+  "size": 714,
+  "tier": "game",
+  "ratio": 0.346,
+  "museum": 11978
+ },
+ {
+  "cd": "112a:2788",
+  "name": "inferred_use_inventory_item",
+  "size": 81,
+  "tier": "game",
+  "ratio": 0.56,
+  "museum": 13722
+ },
+ {
+  "cd": "112a:27da",
+  "name": "inferred_inventory_list_draw",
+  "size": 445,
+  "tier": "game",
+  "ratio": 0.305,
+  "museum": 5451
+ },
+ {
+  "cd": "112a:2998",
+  "name": "inferred_inventory_screen",
+  "size": 1128,
+  "tier": "game",
+  "ratio": 0.303,
+  "museum": 10242
+ },
+ {
+  "cd": "112a:2e01",
+  "name": "inferred_verb_popup",
+  "size": 956,
+  "tier": "game",
+  "ratio": 0.662,
+  "museum": 12720
+ },
+ {
+  "cd": "112a:31be",
+  "name": "inferred_draw_text_shadow",
+  "size": 291,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 13430
+ },
+ {
+  "cd": "112a:32e2",
+  "name": "inferred_map_screen",
+  "size": 1244,
+  "tier": "game",
+  "ratio": 0.135,
+  "museum": 18789
+ },
+ {
+  "cd": "112a:37bf",
+  "name": "inferred_map_gate",
+  "size": 179,
+  "tier": "game",
+  "ratio": 0.0,
+  "museum": null
+ },
+ {
+  "cd": "112a:3873",
+  "name": "inferred_fix_selected_item",
+  "size": 90,
+  "tier": "game",
+  "ratio": 0.233,
+  "museum": 4400
+ },
+ {
+  "cd": "112a:38ce",
+  "name": "inferred_enable_all_item_flags",
+  "size": 37,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 13722
+ },
+ {
+  "cd": "112a:38f4",
+  "name": "inferred_ingame_key_dispatch",
+  "size": 336,
+  "tier": "game",
+  "ratio": 0.481,
+  "museum": 13760
+ },
+ {
+  "cd": "11e8:0005",
+  "name": "(no Ghidra function)",
+  "size": 18,
+  "tier": "game",
+  "ratio": 0.0,
+  "museum": null
+ },
+ {
+  "cd": "11ea:0009",
+  "name": "(no Ghidra function)",
+  "size": 18,
+  "tier": "game",
+  "ratio": 0.0,
+  "museum": null
+ },
+ {
+  "cd": "11ec:000d",
+  "name": "(no Ghidra function)",
+  "size": 18,
+  "tier": "game",
+  "ratio": 0.0,
+  "museum": null
+ },
+ {
+  "cd": "14ce:0005",
+  "name": "confirmed_puzzle_draw_tile",
+  "size": 79,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 13988
+ },
+ {
+  "cd": "14ce:0055",
+  "name": "confirmed_puzzle_draw_finger",
+  "size": 28,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 14068
+ },
+ {
+  "cd": "14ce:0072",
+  "name": "confirmed_puzzle_slide_column",
+  "size": 546,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 14097
+ },
+ {
+  "cd": "14ce:0295",
+  "name": "confirmed_puzzle_slide_row",
+  "size": 436,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 14644
+ },
+ {
+  "cd": "14ce:044a",
+  "name": "confirmed_puzzle_is_solved",
+  "size": 106,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 15081
+ },
+ {
+  "cd": "14ce:04b5",
+  "name": "confirmed_puzzle_draw_field",
+  "size": 110,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 15188
+ },
+ {
+  "cd": "14ce:0524",
+  "name": "confirmed_puzzle_screen",
+  "size": 1426,
+  "tier": "game",
+  "ratio": 0.959,
+  "museum": 15299
+ },
+ {
+  "cd": "14ce:0ab7",
+  "name": "FUN_14ce_0ab7",
+  "size": 53,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 16726
+ },
+ {
+  "cd": "14ce:0aed",
+  "name": "FUN_14ce_0aed",
+  "size": 636,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 16780
+ },
+ {
+  "cd": "14ce:0d6a",
+  "name": "FUN_14ce_0d6a",
+  "size": 820,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 17417
+ },
+ {
+  "cd": "15d7:000f",
+  "name": "FUN_15d7_000f",
+  "size": 36,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 18238
+ },
+ {
+  "cd": "15d7:0034",
+  "name": "FUN_15d7_0034",
+  "size": 10,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 18275
+ },
+ {
+  "cd": "15d7:003f",
+  "name": "FUN_15d7_003f",
+  "size": 329,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 18286
+ },
+ {
+  "cd": "15ef:0009",
+  "name": "(no Ghidra function)",
+  "size": 75,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 18616
+ },
+ {
+  "cd": "15ef:0054",
+  "name": "FUN_15ef_0054",
+  "size": 97,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 18691
+ },
+ {
+  "cd": "15ef:00b6",
+  "name": "FUN_15ef_00b6",
+  "size": 90,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 18789
+ },
+ {
+  "cd": "15ef:011b",
+  "name": "FUN_15ef_011b",
+  "size": 9,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 18890
+ },
+ {
+  "cd": "15ef:0125",
+  "name": "FUN_15ef_0125",
+  "size": 98,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 18900
+ },
+ {
+  "cd": "1600:0001",
+  "name": "(no Ghidra function)",
+  "size": 10,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 18880
+ },
+ {
+  "cd": "1607:0008",
+  "name": "(no Ghidra function)",
+  "size": 53,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 18999
+ },
+ {
+  "cd": "1607:003d",
+  "name": "FUN_1607_003d",
+  "size": 52,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 18999
+ },
+ {
+  "cd": "1607:0072",
+  "name": "FUN_1607_0072",
+  "size": 39,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 19105
+ },
+ {
+  "cd": "1607:009a",
+  "name": "FUN_1607_009a",
+  "size": 39,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 19105
+ },
+ {
+  "cd": "1613:0002",
+  "name": "(no Ghidra function)",
+  "size": 12,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 19185
+ },
+ {
+  "cd": "1613:0018",
+  "name": "FUN_1613_0018",
+  "size": 8,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 19207
+ },
+ {
+  "cd": "1613:0021",
+  "name": "FUN_1613_0021",
+  "size": 8,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 19207
+ },
+ {
+  "cd": "1613:002a",
+  "name": "FUN_1613_002a",
+  "size": 24,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 19225
+ },
+ {
+  "cd": "1613:0043",
+  "name": "FUN_1613_0043",
+  "size": 8,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 19250
+ },
+ {
+  "cd": "1617:000c",
+  "name": "(no Ghidra function)",
+  "size": 13,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 13722
+ },
+ {
+  "cd": "1617:0037",
+  "name": "FUN_1617_0037",
+  "size": 127,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 19302
+ },
+ {
+  "cd": "1617:00b7",
+  "name": "FUN_1617_00b7",
+  "size": 75,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 19430
+ },
+ {
+  "cd": "1617:0103",
+  "name": "FUN_1617_0103",
+  "size": 369,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 19506
+ },
+ {
+  "cd": "1617:0275",
+  "name": "FUN_1617_0275",
+  "size": 1290,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 19876
+ },
+ {
+  "cd": "168f:0000",
+  "name": "inferred_frame_pace_wait",
+  "size": 28,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 21168
+ },
+ {
+  "cd": "168f:001d",
+  "name": "confirmed_swap_words",
+  "size": 39,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 21197
+ },
+ {
+  "cd": "168f:0045",
+  "name": "confirmed_slot_find",
+  "size": 67,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 21237
+ },
+ {
+  "cd": "168f:0089",
+  "name": "confirmed_slot_in_use_by_actor",
+  "size": 63,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 21305
+ },
+ {
+  "cd": "168f:00c9",
+  "name": "confirmed_slot_unlink_actors",
+  "size": 60,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 21369
+ },
+ {
+  "cd": "168f:0106",
+  "name": "confirmed_slots_free_all_unused",
+  "size": 108,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 21430
+ },
+ {
+  "cd": "168f:0173",
+  "name": "confirmed_slot_free_for_actor",
+  "size": 126,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 21539
+ },
+ {
+  "cd": "168f:01f2",
+  "name": "confirmed_slots_free_unused",
+  "size": 112,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 21666
+ },
+ {
+  "cd": "168f:0263",
+  "name": "confirmed_exit_game_with_thanks",
+  "size": 206,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 21779
+ },
+ {
+  "cd": "168f:0332",
+  "name": "confirmed_fatal_slot_or_memory",
+  "size": 88,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 21986
+ },
+ {
+  "cd": "168f:038b",
+  "name": "confirmed_slot_first_empty",
+  "size": 58,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 22075
+ },
+ {
+  "cd": "168f:03c6",
+  "name": "confirmed_slot_fixed_pointer",
+  "size": 73,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 22134
+ },
+ {
+  "cd": "168f:0410",
+  "name": "confirmed_slot_load_with_retry",
+  "size": 115,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 22208
+ },
+ {
+  "cd": "168f:0484",
+  "name": "confirmed_slot_get_or_load",
+  "size": 163,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 22324
+ },
+ {
+  "cd": "168f:0528",
+  "name": "confirmed_vector_file_section_ptr",
+  "size": 52,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 1814
+ },
+ {
+  "cd": "168f:055d",
+  "name": "inferred_vector_file_section_entry",
+  "size": 118,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 1695
+ },
+ {
+  "cd": "168f:05d4",
+  "name": "inferred_pause_screen",
+  "size": 397,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 22660
+ },
+ {
+  "cd": "168f:0762",
+  "name": "inferred_random",
+  "size": 27,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 23058
+ },
+ {
+  "cd": "168f:077e",
+  "name": "inferred_build_overlay_boxes",
+  "size": 327,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 23086
+ },
+ {
+  "cd": "168f:08c6",
+  "name": "confirmed_depth_list_insert",
+  "size": 114,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 23414
+ },
+ {
+  "cd": "168f:0939",
+  "name": "confirmed_depth_list_seed",
+  "size": 111,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 23529
+ },
+ {
+  "cd": "168f:09a9",
+  "name": "inferred_clear_story_variable_tables",
+  "size": 40,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 23641
+ },
+ {
+  "cd": "168f:09d2",
+  "name": "inferred_decode_text_bytes",
+  "size": 98,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 23682
+ },
+ {
+  "cd": "168f:0a35",
+  "name": "inferred_load_text_table",
+  "size": 97,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 23781
+ },
+ {
+  "cd": "168f:0a97",
+  "name": "inferred_load_text_string",
+  "size": 371,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 23879
+ },
+ {
+  "cd": "168f:0c0b",
+  "name": "confirmed_patch_chapter_digits",
+  "size": 90,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 24251
+ },
+ {
+  "cd": "168f:0c66",
+  "name": "confirmed_free_slots_and_vector_file",
+  "size": 20,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 24342
+ },
+ {
+  "cd": "168f:0c7b",
+  "name": "confirmed_free_slots_and_vector_file_if_set",
+  "size": 34,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 24363
+ },
+ {
+  "cd": "168f:0cb3",
+  "name": "confirmed_set_chapter_files",
+  "size": 25,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 24419
+ },
+ {
+  "cd": "168f:0ccd",
+  "name": "FUN_168f_0ccd",
+  "size": 439,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 24445
+ },
+ {
+  "cd": "168f:0e85",
+  "name": "confirmed_free_far_pointer",
+  "size": 27,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 24885
+ },
+ {
+  "cd": "168f:0ea1",
+  "name": "confirmed_free_session_buffers",
+  "size": 152,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 24913
+ },
+ {
+  "cd": "168f:0f3a",
+  "name": "confirmed_build_floor_line",
+  "size": 24,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 25066
+ },
+ {
+  "cd": "168f:0f53",
+  "name": "confirmed_abs16",
+  "size": 20,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 25091
+ },
+ {
+  "cd": "168f:0f68",
+  "name": "confirmed_actor_set_anim",
+  "size": 112,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 25112
+ },
+ {
+  "cd": "168f:0fd9",
+  "name": "inferred_actor_init",
+  "size": 178,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 25225
+ },
+ {
+  "cd": "168f:108c",
+  "name": "confirmed_actor_set_dir",
+  "size": 42,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 25404
+ },
+ {
+  "cd": "168f:10b7",
+  "name": "confirmed_actor_set_mode",
+  "size": 36,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 25447
+ },
+ {
+  "cd": "168f:10dc",
+  "name": "confirmed_direction_toward",
+  "size": 94,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 25484
+ },
+ {
+  "cd": "168f:113b",
+  "name": "confirmed_actor_face_target",
+  "size": 182,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 25579
+ },
+ {
+  "cd": "168f:11f2",
+  "name": "confirmed_actor_stop",
+  "size": 26,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 25762
+ },
+ {
+  "cd": "168f:120d",
+  "name": "confirmed_actor_step_anim",
+  "size": 227,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 25789
+ },
+ {
+  "cd": "168f:12f1",
+  "name": "inferred_portrait_anim_step_and_pace",
+  "size": 326,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 26017
+ },
+ {
+  "cd": "168f:1438",
+  "name": "confirmed_step_all_anims",
+  "size": 71,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 26344
+ },
+ {
+  "cd": "168f:1480",
+  "name": "confirmed_leave_scene",
+  "size": 216,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 26416
+ },
+ {
+  "cd": "168f:1559",
+  "name": "inferred_find_entry_exit",
+  "size": 403,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 26633
+ },
+ {
+  "cd": "168f:16ed",
+  "name": "confirmed_exit_rect",
+  "size": 172,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 27037
+ },
+ {
+  "cd": "168f:179a",
+  "name": "confirmed_scene_change",
+  "size": 174,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 27210
+ },
+ {
+  "cd": "168f:1849",
+  "name": "confirmed_chapter_change",
+  "size": 34,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 27385
+ },
+ {
+  "cd": "168f:186c",
+  "name": "confirmed_clip_to_target",
+  "size": 126,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 27420
+ },
+ {
+  "cd": "168f:18eb",
+  "name": "FUN_168f_18eb",
+  "size": 103,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 27547
+ },
+ {
+  "cd": "168f:1953",
+  "name": "confirmed_step_adjust",
+  "size": 129,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 27651
+ },
+ {
+  "cd": "168f:19d5",
+  "name": "confirmed_actor_try_move",
+  "size": 339,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 27781
+ },
+ {
+  "cd": "168f:1b29",
+  "name": "confirmed_wall_vertex_fwd",
+  "size": 93,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 28121
+ },
+ {
+  "cd": "168f:1b87",
+  "name": "confirmed_wall_vertex_back",
+  "size": 104,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 28215
+ },
+ {
+  "cd": "168f:1bf0",
+  "name": "confirmed_bump_wall",
+  "size": 206,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 28320
+ },
+ {
+  "cd": "168f:1cbf",
+  "name": "confirmed_bump_rect",
+  "size": 168,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 28527
+ },
+ {
+  "cd": "168f:1d68",
+  "name": "confirmed_actor_bump",
+  "size": 122,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 28696
+ },
+ {
+  "cd": "168f:1de3",
+  "name": "confirmed_actor_after_move",
+  "size": 186,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 28819
+ },
+ {
+  "cd": "168f:1e9e",
+  "name": "confirmed_move_all_actors",
+  "size": 85,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 29006
+ },
+ {
+  "cd": "168f:1ef4",
+  "name": "confirmed_actor_set_position",
+  "size": 57,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 29092
+ },
+ {
+  "cd": "168f:1f2e",
+  "name": "inferred_depth_list_insert_actors",
+  "size": 68,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 29150
+ },
+ {
+  "cd": "168f:1f9f",
+  "name": "confirmed_dismiss_text",
+  "size": 40,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 29263
+ },
+ {
+  "cd": "168f:1fc8",
+  "name": "confirmed_menu_accept",
+  "size": 104,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 29304
+ },
+ {
+  "cd": "168f:2031",
+  "name": "confirmed_mouse_direction",
+  "size": 206,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 29409
+ },
+ {
+  "cd": "168f:2100",
+  "name": "inferred_player_controller",
+  "size": 718,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 29616
+ },
+ {
+  "cd": "168f:23cf",
+  "name": "confirmed_game_tick",
+  "size": 283,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 30335
+ },
+ {
+  "cd": "1758:000e",
+  "name": "(no Ghidra function)",
+  "size": 21,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 24398
+ },
+ {
+  "cd": "1886:0003",
+  "name": "(no Ghidra function)",
+  "size": 40,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 29219
+ },
+ {
+  "cd": "18dd:000b",
+  "name": "confirmed_read_indexed_record",
+  "size": 160,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 30619
+ },
+ {
+  "cd": "18dd:00ac",
+  "name": "confirmed_actor_record_ptr",
+  "size": 17,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 30780
+ },
+ {
+  "cd": "18dd:00be",
+  "name": "inferred_script_reset",
+  "size": 102,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 30798
+ },
+ {
+  "cd": "18dd:0125",
+  "name": "confirmed_script_clear_actor_busy",
+  "size": 46,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 30901
+ },
+ {
+  "cd": "18dd:0154",
+  "name": "confirmed_script_reset_scene_flags",
+  "size": 87,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 30948
+ },
+ {
+  "cd": "18dd:01ac",
+  "name": "confirmed_init_scene_scripts",
+  "size": 72,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 31036
+ },
+ {
+  "cd": "18dd:01f5",
+  "name": "confirmed_load_scene_script",
+  "size": 52,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 31109
+ },
+ {
+  "cd": "18dd:022a",
+  "name": "inferred_script_read_u8",
+  "size": 23,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 31162
+ },
+ {
+  "cd": "18dd:0242",
+  "name": "inferred_script_read_x2",
+  "size": 27,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 31186
+ },
+ {
+  "cd": "18dd:025e",
+  "name": "inferred_script_read_u16",
+  "size": 32,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 31214
+ },
+ {
+  "cd": "18dd:027f",
+  "name": "inferred_script_skip_opcode",
+  "size": 8,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 31247
+ },
+ {
+  "cd": "18dd:0288",
+  "name": "inferred_script_jump",
+  "size": 19,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 31256
+ },
+ {
+  "cd": "18dd:029c",
+  "name": "confirmed_script_compare",
+  "size": 135,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 31276
+ },
+ {
+  "cd": "18dd:0323",
+  "name": "inferred_script_var_address",
+  "size": 96,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 31411
+ },
+ {
+  "cd": "18dd:0384",
+  "name": "inferred_script_read_var_index",
+  "size": 16,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 31508
+ },
+ {
+  "cd": "18dd:0395",
+  "name": "inferred_script_read_var_value",
+  "size": 38,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 31525
+ },
+ {
+  "cd": "18dd:03bc",
+  "name": "inferred_script_read_immediate",
+  "size": 91,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 31564
+ },
+ {
+  "cd": "18dd:0418",
+  "name": "inferred_script_read_value",
+  "size": 46,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 31656
+ },
+ {
+  "cd": "18dd:0447",
+  "name": "confirmed_native_call_1",
+  "size": 31,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 31703
+ },
+ {
+  "cd": "18dd:046d",
+  "name": "confirmed_native_call_3",
+  "size": 41,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 31741
+ },
+ {
+  "cd": "18dd:0496",
+  "name": "confirmed_op_1f_set",
+  "size": 52,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 31782
+ },
+ {
+  "cd": "18dd:04ca",
+  "name": "confirmed_op_20_add",
+  "size": 51,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 31834
+ },
+ {
+  "cd": "18dd:04fe",
+  "name": "confirmed_op_38_or",
+  "size": 51,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 31886
+ },
+ {
+  "cd": "18dd:0532",
+  "name": "confirmed_op_39_and",
+  "size": 51,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 31938
+ },
+ {
+  "cd": "18dd:0566",
+  "name": "confirmed_op_21_sub",
+  "size": 51,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 31990
+ },
+ {
+  "cd": "18dd:059a",
+  "name": "confirmed_op_22_talk_on",
+  "size": 34,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 32042
+ },
+ {
+  "cd": "18dd:05bc",
+  "name": "confirmed_op_23_talk_off",
+  "size": 34,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 32042
+ },
+ {
+  "cd": "18dd:05de",
+  "name": "confirmed_op_0a_if",
+  "size": 75,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 32110
+ },
+ {
+  "cd": "18dd:0631",
+  "name": "confirmed_op_58_anim",
+  "size": 67,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 32193
+ },
+ {
+  "cd": "18dd:0674",
+  "name": "confirmed_op_57_anim_wait",
+  "size": 20,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 32260
+ },
+ {
+  "cd": "18dd:0688",
+  "name": "confirmed_op_56_wait_click",
+  "size": 54,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 32280
+ },
+ {
+  "cd": "18dd:06be",
+  "name": "confirmed_op_2d_actor_anim",
+  "size": 90,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 32334
+ },
+ {
+  "cd": "18dd:0718",
+  "name": "confirmed_op_2e_jingle",
+  "size": 30,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 32424
+ },
+ {
+  "cd": "18dd:0737",
+  "name": "confirmed_op_63_sample",
+  "size": 145,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 32455
+ },
+ {
+  "cd": "18dd:07c9",
+  "name": "confirmed_op_64_sample_repeat",
+  "size": 132,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 32601
+ },
+ {
+  "cd": "18dd:084e",
+  "name": "confirmed_op_4d_music",
+  "size": 42,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 32734
+ },
+ {
+  "cd": "18dd:0879",
+  "name": "confirmed_op_4e_music_volume",
+  "size": 30,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 32424
+ },
+ {
+  "cd": "18dd:0898",
+  "name": "confirmed_op_4f_random",
+  "size": 22,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 32808
+ },
+ {
+  "cd": "18dd:08ae",
+  "name": "confirmed_op_2f_set_3d5e",
+  "size": 14,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 32830
+ },
+ {
+  "cd": "18dd:08bc",
+  "name": "confirmed_op_5b_actor_cmd_5b",
+  "size": 95,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 32844
+ },
+ {
+  "cd": "18dd:091b",
+  "name": "confirmed_op_5c_set_actor_32",
+  "size": 39,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 32939
+ },
+ {
+  "cd": "18dd:0942",
+  "name": "confirmed_palette_fade_in",
+  "size": 207,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 32978
+ },
+ {
+  "cd": "18dd:0a12",
+  "name": "confirmed_fade_palette_group",
+  "size": 98,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 33186
+ },
+ {
+  "cd": "18dd:0a75",
+  "name": "confirmed_palette_fade_out",
+  "size": 134,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 33285
+ },
+ {
+  "cd": "18dd:0afc",
+  "name": "confirmed_op_5d_fade_in",
+  "size": 20,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 33420
+ },
+ {
+  "cd": "18dd:0b10",
+  "name": "confirmed_op_5f_fade_group",
+  "size": 43,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 33440
+ },
+ {
+  "cd": "18dd:0b3b",
+  "name": "confirmed_op_5e_fade_out",
+  "size": 20,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 33420
+ },
+ {
+  "cd": "18dd:0b4f",
+  "name": "confirmed_op_32_native_call",
+  "size": 50,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 33503
+ },
+ {
+  "cd": "18dd:0b81",
+  "name": "confirmed_op_33_zoom",
+  "size": 60,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 33553
+ },
+ {
+  "cd": "18dd:0bbe",
+  "name": "confirmed_op_34_zoom_actor",
+  "size": 84,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 33614
+ },
+ {
+  "cd": "18dd:0c13",
+  "name": "confirmed_op_35_choice_menu",
+  "size": 395,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 33699
+ },
+ {
+  "cd": "18dd:0d9f",
+  "name": "confirmed_op_37_set_3d3e",
+  "size": 11,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 34095
+ },
+ {
+  "cd": "18dd:0daa",
+  "name": "confirmed_op_3a_background",
+  "size": 23,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 34106
+ },
+ {
+  "cd": "18dd:0dc1",
+  "name": "confirmed_op_3b_set_2e2a",
+  "size": 12,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 34129
+ },
+ {
+  "cd": "18dd:0dcd",
+  "name": "confirmed_op_30_place_at_player",
+  "size": 32,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 34141
+ },
+ {
+  "cd": "18dd:0ded",
+  "name": "confirmed_op_01_actor_turn_anim",
+  "size": 67,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 34173
+ },
+ {
+  "cd": "18dd:0e30",
+  "name": "confirmed_op_14_face_player",
+  "size": 98,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 34240
+ },
+ {
+  "cd": "18dd:0e93",
+  "name": "confirmed_op_16_set_walk_area",
+  "size": 93,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 34339
+ },
+ {
+  "cd": "18dd:0ef1",
+  "name": "confirmed_op_17_set_exits",
+  "size": 112,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 34433
+ },
+ {
+  "cd": "18dd:0f62",
+  "name": "inferred_find_free_hotspot",
+  "size": 58,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 34546
+ },
+ {
+  "cd": "18dd:0f9d",
+  "name": "inferred_script_add_hotspot",
+  "size": 98,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 34605
+ },
+ {
+  "cd": "18dd:1000",
+  "name": "confirmed_op_62_remove_hotspot",
+  "size": 73,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 34704
+ },
+ {
+  "cd": "18dd:104a",
+  "name": "confirmed_op_19_add_hotspot_b",
+  "size": 10,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 34778
+ },
+ {
+  "cd": "18dd:1054",
+  "name": "confirmed_op_54_add_hotspot_w",
+  "size": 11,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 34788
+ },
+ {
+  "cd": "18dd:105f",
+  "name": "confirmed_op_1e_effect_seq",
+  "size": 112,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 34799
+ },
+ {
+  "cd": "18dd:10cf",
+  "name": "confirmed_op_29_actor_release",
+  "size": 70,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 34911
+ },
+ {
+  "cd": "18dd:1116",
+  "name": "confirmed_op_2a_set_actor_2c",
+  "size": 57,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 34982
+ },
+ {
+  "cd": "18dd:1150",
+  "name": "confirmed_op_2b_set_actor_30",
+  "size": 57,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 35040
+ },
+ {
+  "cd": "18dd:118a",
+  "name": "confirmed_op_2c_next_scene",
+  "size": 38,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 35098
+ },
+ {
+  "cd": "18dd:11b1",
+  "name": "confirmed_op_50_next_chapter",
+  "size": 20,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 33420
+ },
+ {
+  "cd": "18dd:11c5",
+  "name": "confirmed_op_1a_set_3d60",
+  "size": 11,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 35157
+ },
+ {
+  "cd": "18dd:11d0",
+  "name": "confirmed_op_02_end",
+  "size": 16,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 35168
+ },
+ {
+  "cd": "18dd:11e0",
+  "name": "confirmed_op_1b_start_script",
+  "size": 59,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 35184
+ },
+ {
+  "cd": "18dd:121b",
+  "name": "confirmed_op_1c_stop_script",
+  "size": 42,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 35243
+ },
+ {
+  "cd": "18dd:1246",
+  "name": "confirmed_op_1d_start_scripts",
+  "size": 65,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 35286
+ },
+ {
+  "cd": "18dd:1288",
+  "name": "confirmed_op_03_jump",
+  "size": 9,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 35352
+ },
+ {
+  "cd": "18dd:1291",
+  "name": "confirmed_op_48_anim0_jump",
+  "size": 15,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 35361
+ },
+ {
+  "cd": "18dd:12a0",
+  "name": "confirmed_op_24_walk_to",
+  "size": 104,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 35376
+ },
+ {
+  "cd": "18dd:1308",
+  "name": "confirmed_op_walk_axis",
+  "size": 162,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 35480
+ },
+ {
+  "cd": "18dd:13ab",
+  "name": "confirmed_op_04_walk_x",
+  "size": 10,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 34778
+ },
+ {
+  "cd": "18dd:13b5",
+  "name": "confirmed_op_05_walk_y",
+  "size": 11,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 34788
+ },
+ {
+  "cd": "18dd:13c0",
+  "name": "confirmed_op_walk_rel_axis",
+  "size": 165,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 35664
+ },
+ {
+  "cd": "18dd:1465",
+  "name": "confirmed_op_0f_walk_rel_x",
+  "size": 10,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 34778
+ },
+ {
+  "cd": "18dd:146f",
+  "name": "confirmed_op_10_walk_rel_y",
+  "size": 11,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 34788
+ },
+ {
+  "cd": "18dd:147a",
+  "name": "confirmed_op_11_walk_rel",
+  "size": 165,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 35850
+ },
+ {
+  "cd": "18dd:1524",
+  "name": "confirmed_op_4a_set_actor_0a",
+  "size": 47,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 36020
+ },
+ {
+  "cd": "18dd:1553",
+  "name": "confirmed_op_51_skip_xbxb",
+  "size": 21,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 36067
+ },
+ {
+  "cd": "18dd:156d",
+  "name": "confirmed_op_4c_op4c",
+  "size": 41,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 36093
+ },
+ {
+  "cd": "18dd:1597",
+  "name": "confirmed_op_06_loop",
+  "size": 68,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 36135
+ },
+ {
+  "cd": "18dd:15dc",
+  "name": "confirmed_op_07_set_pos",
+  "size": 51,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 36204
+ },
+ {
+  "cd": "18dd:1610",
+  "name": "confirmed_op_08_sync",
+  "size": 30,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 36256
+ },
+ {
+  "cd": "18dd:162e",
+  "name": "confirmed_script_read_rect_test",
+  "size": 244,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 36286
+ },
+ {
+  "cd": "18dd:1722",
+  "name": "confirmed_actors_near",
+  "size": 283,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 36530
+ },
+ {
+  "cd": "18dd:183e",
+  "name": "confirmed_op_0e_if_player_in_rect",
+  "size": 28,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 36814
+ },
+ {
+  "cd": "18dd:185a",
+  "name": "confirmed_op_3d_if_flag_60e4",
+  "size": 33,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 36842
+ },
+ {
+  "cd": "18dd:187b",
+  "name": "confirmed_op_3f_if_flag_60e4_rect",
+  "size": 52,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 36875
+ },
+ {
+  "cd": "18dd:18af",
+  "name": "confirmed_op_3e_if_flag_60e4_near",
+  "size": 65,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 36927
+ },
+ {
+  "cd": "18dd:18f0",
+  "name": "confirmed_op_61_if_near",
+  "size": 84,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 36992
+ },
+ {
+  "cd": "18dd:1944",
+  "name": "confirmed_op_40_if_flag_60e2",
+  "size": 33,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 36842
+ },
+ {
+  "cd": "18dd:1965",
+  "name": "confirmed_op_42_if_flag_60e2_rect",
+  "size": 52,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 36875
+ },
+ {
+  "cd": "18dd:1999",
+  "name": "confirmed_op_41_if_flag_60e2_near",
+  "size": 65,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 36927
+ },
+ {
+  "cd": "18dd:19da",
+  "name": "confirmed_op_43_add_verb_5ef2",
+  "size": 89,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 37226
+ },
+ {
+  "cd": "18dd:1a33",
+  "name": "confirmed_op_49_set_rect_5e4c",
+  "size": 43,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 37315
+ },
+ {
+  "cd": "18dd:1a5e",
+  "name": "confirmed_op_3c_add_table_3544",
+  "size": 101,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 37358
+ },
+ {
+  "cd": "18dd:1ac4",
+  "name": "confirmed_op_44_patch_table_3544",
+  "size": 112,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 37460
+ },
+ {
+  "cd": "18dd:1b35",
+  "name": "confirmed_script_rect_test",
+  "size": 203,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 37573
+ },
+ {
+  "cd": "18dd:1c01",
+  "name": "confirmed_op_27_wait_player_out_of_rect",
+  "size": 44,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 37777
+ },
+ {
+  "cd": "18dd:1c2d",
+  "name": "confirmed_op_28_wait_player_in_rect",
+  "size": 114,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 37821
+ },
+ {
+  "cd": "18dd:1c9f",
+  "name": "confirmed_op_12_player_control",
+  "size": 70,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 37935
+ },
+ {
+  "cd": "18dd:1ce6",
+  "name": "inferred_script_player_free",
+  "size": 19,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 38006
+ },
+ {
+  "cd": "18dd:1cfa",
+  "name": "confirmed_op_13_player_free",
+  "size": 9,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 19250
+ },
+ {
+  "cd": "18dd:1d03",
+  "name": "confirmed_menu_text_pointer",
+  "size": 69,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 38035
+ },
+ {
+  "cd": "18dd:1d49",
+  "name": "confirmed_show_text",
+  "size": 167,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 38105
+ },
+ {
+  "cd": "18dd:1df1",
+  "name": "confirmed_op_45_set_actor_1c",
+  "size": 39,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 32939
+ },
+ {
+  "cd": "18dd:1e18",
+  "name": "confirmed_say_actor_text",
+  "size": 126,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 38312
+ },
+ {
+  "cd": "18dd:1e97",
+  "name": "confirmed_op_53_set_3d4a",
+  "size": 17,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 38439
+ },
+ {
+  "cd": "18dd:1ea8",
+  "name": "confirmed_op_60_set_text_table",
+  "size": 19,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 38456
+ },
+ {
+  "cd": "18dd:1ebb",
+  "name": "confirmed_op_52_say_actor",
+  "size": 58,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 38475
+ },
+ {
+  "cd": "18dd:1ef6",
+  "name": "confirmed_op_set_red_palette",
+  "size": 30,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 32424
+ },
+ {
+  "cd": "18dd:1f15",
+  "name": "confirmed_op_set_white_palette",
+  "size": 30,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 32424
+ },
+ {
+  "cd": "18dd:1f34",
+  "name": "confirmed_op_59_dialogue_line",
+  "size": 193,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 38596
+ },
+ {
+  "cd": "18dd:1ff6",
+  "name": "confirmed_op_36_say",
+  "size": 87,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 38790
+ },
+ {
+  "cd": "18dd:204e",
+  "name": "confirmed_op_46_set_actor_1e",
+  "size": 59,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 38878
+ },
+ {
+  "cd": "18dd:208a",
+  "name": "confirmed_op_26_brightness",
+  "size": 62,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 38938
+ },
+ {
+  "cd": "18dd:20c8",
+  "name": "confirmed_script_wait_sync",
+  "size": 92,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 39000
+ },
+ {
+  "cd": "18dd:2125",
+  "name": "confirmed_op_09_sleep",
+  "size": 30,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 36256
+ },
+ {
+  "cd": "18dd:2148",
+  "name": "confirmed_op_15_set_owner",
+  "size": 17,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 39128
+ },
+ {
+  "cd": "18dd:2159",
+  "name": "confirmed_op_5a_set_owner_release",
+  "size": 34,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 39145
+ },
+ {
+  "cd": "18dd:217b",
+  "name": "confirmed_op_25_black_screen",
+  "size": 16,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 39179
+ },
+ {
+  "cd": "18dd:218b",
+  "name": "confirmed_script_wait_anim",
+  "size": 64,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 39195
+ },
+ {
+  "cd": "18dd:21cc",
+  "name": "confirmed_script_wait_walk",
+  "size": 108,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 39260
+ },
+ {
+  "cd": "18dd:2239",
+  "name": "confirmed_script_wait_sleep",
+  "size": 39,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 39369
+ },
+ {
+  "cd": "18dd:2261",
+  "name": "confirmed_script_wait_speech",
+  "size": 147,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 39409
+ },
+ {
+  "cd": "18dd:22f5",
+  "name": "confirmed_script_wait_menu",
+  "size": 66,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 39557
+ },
+ {
+  "cd": "18dd:2338",
+  "name": "confirmed_script_error_screen",
+  "size": 337,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 39624
+ },
+ {
+  "cd": "18dd:2489",
+  "name": "inferred_run_script",
+  "size": 195,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 39961
+ },
+ {
+  "cd": "18dd:254d",
+  "name": "confirmed_run_all_scripts",
+  "size": 37,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 40157
+ },
+ {
+  "cd": "1b34:0003",
+  "name": "inferred_frame_flip",
+  "size": 800,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 40195
+ },
+ {
+  "cd": "1b34:0324",
+  "name": "confirmed_set_font_colour",
+  "size": 22,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 40996
+ },
+ {
+  "cd": "1b34:033b",
+  "name": "confirmed_set_clip_window",
+  "size": 30,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 41019
+ },
+ {
+  "cd": "1b34:035a",
+  "name": "confirmed_reset_clip_full",
+  "size": 19,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 41050
+ },
+ {
+  "cd": "1b34:036e",
+  "name": "confirmed_clip_reset_full_screen",
+  "size": 20,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 41050
+ },
+ {
+  "cd": "1b34:0382",
+  "name": "confirmed_draw_text_line",
+  "size": 40,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 41090
+ },
+ {
+  "cd": "1b34:03ab",
+  "name": "confirmed_text_next_line",
+  "size": 22,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 41131
+ },
+ {
+  "cd": "1b34:03c2",
+  "name": "confirmed_draw_text_block",
+  "size": 192,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 41154
+ },
+ {
+  "cd": "1b34:0483",
+  "name": "confirmed_measure_text_block",
+  "size": 223,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 41347
+ },
+ {
+  "cd": "1b34:0563",
+  "name": "confirmed_draw_speech_frame",
+  "size": 536,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 41571
+ },
+ {
+  "cd": "1b34:077c",
+  "name": "confirmed_text_state_reset",
+  "size": 17,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 42108
+ },
+ {
+  "cd": "1b34:078e",
+  "name": "confirmed_draw_menu_text",
+  "size": 471,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 42126
+ },
+ {
+  "cd": "1b34:0966",
+  "name": "confirmed_menu_update",
+  "size": 491,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 42598
+ },
+ {
+  "cd": "1b34:0b52",
+  "name": "confirmed_speech_text_tick",
+  "size": 348,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 43090
+ },
+ {
+  "cd": "1b34:0caf",
+  "name": "confirmed_frame_housekeeping",
+  "size": 29,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 43439
+ },
+ {
+  "cd": "1b34:0ccd",
+  "name": "inferred_scroll_transition",
+  "size": 121,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 43469
+ },
+ {
+  "cd": "1b34:0d47",
+  "name": "inferred_scroll_transition_from_right",
+  "size": 10,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 2363
+ },
+ {
+  "cd": "1b34:0d52",
+  "name": "inferred_scroll_transition_from_left",
+  "size": 9,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 34778
+ },
+ {
+  "cd": "1b34:0d5c",
+  "name": "inferred_get_section_table",
+  "size": 24,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 43612
+ },
+ {
+  "cd": "1b34:0d75",
+  "name": "inferred_draw_animation_record",
+  "size": 424,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 43637
+ },
+ {
+  "cd": "1b34:0f1e",
+  "name": "inferred_draw_target_line",
+  "size": 125,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 44062
+ },
+ {
+  "cd": "1b34:0f9c",
+  "name": "inferred_draw_actor",
+  "size": 284,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 44188
+ },
+ {
+  "cd": "1b34:10b9",
+  "name": "confirmed_fill_work_screen_black",
+  "size": 23,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 44473
+ },
+ {
+  "cd": "1b34:10d1",
+  "name": "confirmed_effect_clip_player",
+  "size": 788,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 44497
+ },
+ {
+  "cd": "1b34:1143",
+  "name": "caseD_0",
+  "size": 673,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 44611
+ },
+ {
+  "cd": "1b34:13e5",
+  "name": "confirmed_draw_layers",
+  "size": 286,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 45285
+ },
+ {
+  "cd": "1b34:1504",
+  "name": "confirmed_draw_overlay_element0",
+  "size": 66,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 45572
+ },
+ {
+  "cd": "1b34:1547",
+  "name": "inferred_load_background_raw",
+  "size": 28,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 45639
+ },
+ {
+  "cd": "1b34:1564",
+  "name": "confirmed_load_background_overlay",
+  "size": 53,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 45668
+ },
+ {
+  "cd": "1b34:159a",
+  "name": "confirmed_load_background",
+  "size": 89,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 45722
+ },
+ {
+  "cd": "1b34:15f4",
+  "name": "inferred_draw_exit_box_outlines",
+  "size": 126,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 45812
+ },
+ {
+  "cd": "1c9b:0003",
+  "name": "(no Ghidra function)",
+  "size": 25,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 45939
+ },
+ {
+  "cd": "1c9c:000c",
+  "name": "inferred_show_text_timed",
+  "size": 62,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 45964
+ },
+ {
+  "cd": "1c9c:004b",
+  "name": "inferred_reach_rect",
+  "size": 228,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 46027
+ },
+ {
+  "cd": "1c9c:0130",
+  "name": "inferred_hover_hotspot",
+  "size": 196,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 46256
+ },
+ {
+  "cd": "1c9c:01f5",
+  "name": "inferred_take_hotspot",
+  "size": 165,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 46453
+ },
+ {
+  "cd": "1c9c:029b",
+  "name": "inferred_look_hotspot",
+  "size": 10,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 2363
+ },
+ {
+  "cd": "1cc6:0008",
+  "name": "confirmed_equal_flags",
+  "size": 43,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 46632
+ },
+ {
+  "cd": "1cc6:0034",
+  "name": "confirmed_filter_walk_dest",
+  "size": 315,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 46676
+ },
+ {
+  "cd": "1cc6:0170",
+  "name": "confirmed_clamp_to_walk_area",
+  "size": 177,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 46992
+ },
+ {
+  "cd": "1cc6:0222",
+  "name": "confirmed_save_walk_target",
+  "size": 45,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 47170
+ },
+ {
+  "cd": "1cc6:0250",
+  "name": "confirmed_actor_walk_to",
+  "size": 237,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 47216
+ },
+ {
+  "cd": "1cc6:033e",
+  "name": "confirmed_collide_edges",
+  "size": 181,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 47454
+ },
+ {
+  "cd": "1cc6:03f4",
+  "name": "confirmed_collide_actors",
+  "size": 194,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 47636
+ },
+ {
+  "cd": "1cc6:04b7",
+  "name": "confirmed_collide_blocks",
+  "size": 186,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 47831
+ },
+ {
+  "cd": "1cc6:0572",
+  "name": "inferred_hotspot_hit",
+  "size": 120,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 48018
+ },
+ {
+  "cd": "1cc6:05eb",
+  "name": "confirmed_collide_exits",
+  "size": 228,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 48139
+ },
+ {
+  "cd": "1cc6:06d0",
+  "name": "confirmed_collide",
+  "size": 149,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 48368
+ },
+ {
+  "cd": "1cc6:0766",
+  "name": "confirmed_collide_react",
+  "size": 160,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 48518
+ },
+ {
+  "cd": "1d46:0007",
+  "name": "(no Ghidra function)",
+  "size": 19,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 48679
+ },
+ {
+  "cd": "1d46:0036",
+  "name": "FUN_1d46_0036",
+  "size": 71,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 48726
+ },
+ {
+  "cd": "1d46:007e",
+  "name": "FUN_1d46_007e",
+  "size": 55,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 48798
+ },
+ {
+  "cd": "1d46:00b6",
+  "name": "FUN_1d46_00b6",
+  "size": 56,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 48854
+ },
+ {
+  "cd": "1d54:000f",
+  "name": "inferred_music_set_volume",
+  "size": 28,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 48911
+ },
+ {
+  "cd": "1d54:002c",
+  "name": "inferred_music_stop",
+  "size": 16,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 48940
+ },
+ {
+  "cd": "1d54:006e",
+  "name": "confirmed_music_play",
+  "size": 148,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 49006
+ },
+ {
+  "cd": "1d54:0103",
+  "name": "confirmed_music_jingle",
+  "size": 79,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 49155
+ },
+ {
+  "cd": "1d54:0153",
+  "name": "inferred_music_jingle_loop",
+  "size": 79,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 49155
+ },
+ {
+  "cd": "1d54:01b4",
+  "name": "confirmed_set_white_palette",
+  "size": 92,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 49332
+ },
+ {
+  "cd": "1d54:0211",
+  "name": "confirmed_set_red_palette",
+  "size": 49,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 49425
+ },
+ {
+  "cd": "1d54:0243",
+  "name": "inferred_spark_respawn",
+  "size": 93,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 49475
+ },
+ {
+  "cd": "1d54:02a1",
+  "name": "inferred_sparks_start",
+  "size": 79,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 49569
+ },
+ {
+  "cd": "1d54:02f1",
+  "name": "inferred_sparks_tick",
+  "size": 252,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 49649
+ },
+ {
+  "cd": "1d54:03ee",
+  "name": "inferred_lightning_bolt",
+  "size": 181,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 49902
+ },
+ {
+  "cd": "1d54:04a4",
+  "name": "inferred_lightning_tick",
+  "size": 104,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 50084
+ },
+ {
+  "cd": "1d54:050d",
+  "name": "inferred_noise_rect",
+  "size": 216,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 50189
+ },
+ {
+  "cd": "1d54:05e6",
+  "name": "inferred_noise_rect_from_vars",
+  "size": 29,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 50406
+ },
+ {
+  "cd": "1d54:0614",
+  "name": "inferred_energy_counter_tick",
+  "size": 48,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 50452
+ },
+ {
+  "cd": "1d54:0645",
+  "name": "confirmed_sub_clamped_at_0x1a",
+  "size": 46,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 50501
+ },
+ {
+  "cd": "1d54:0674",
+  "name": "confirmed_set_palette",
+  "size": 24,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 50548
+ },
+ {
+  "cd": "1d57:000d",
+  "name": "(no Ghidra function)",
+  "size": 49,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 48957
+ },
+ {
+  "cd": "1d6e:0003",
+  "name": "(no Ghidra function)",
+  "size": 17,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 48940
+ },
+ {
+  "cd": "1db4:0004",
+  "name": "(no Ghidra function)",
+  "size": 16,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 18675
+ },
+ {
+  "cd": "1dbc:000d",
+  "name": "(no Ghidra function)",
+  "size": 128,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 19302
+ },
+ {
+  "cd": "1dbc:008d",
+  "name": "inferred_dialog_frame_draw",
+  "size": 230,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 50701
+ },
+ {
+  "cd": "1dbc:0174",
+  "name": "inferred_menu_return_to_dos_confirm",
+  "size": 795,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 50932
+ },
+ {
+  "cd": "1dbc:0490",
+  "name": "inferred_file_error_prompt_hook",
+  "size": 220,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 51728
+ },
+ {
+  "cd": "1dbc:056d",
+  "name": "confirmed_rebase_script_records",
+  "size": 122,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 51949
+ },
+ {
+  "cd": "1dbc:05e8",
+  "name": "inferred_reload_resource_slots",
+  "size": 117,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 52072
+ },
+ {
+  "cd": "1dbc:065e",
+  "name": "confirmed_free_resource_slots_and_reload",
+  "size": 76,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 52190
+ },
+ {
+  "cd": "1dbc:06ab",
+  "name": "inferred_xor_scramble",
+  "size": 52,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 52267
+ },
+ {
+  "cd": "1dbc:06e0",
+  "name": "confirmed_exit_random_wipe",
+  "size": 533,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 52320
+ },
+ {
+  "cd": "1dbc:08f6",
+  "name": "inferred_game_state_read",
+  "size": 320,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 52854
+ },
+ {
+  "cd": "1dbc:0a37",
+  "name": "inferred_game_state_write",
+  "size": 149,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 53175
+ },
+ {
+  "cd": "1e68:000d",
+  "name": "confirmed_build_morph_element",
+  "size": 1612,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 53325
+ },
+ {
+  "cd": "1ecd:000a",
+  "name": "inferred_pak_load_entry",
+  "size": 880,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 54938
+ },
+ {
+  "cd": "1f04:000b",
+  "name": "inferred_ems_map_four_pages",
+  "size": 59,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 55819
+ },
+ {
+  "cd": "1f04:0047",
+  "name": "inferred_voice_patch_header",
+  "size": 95,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 55879
+ },
+ {
+  "cd": "1f04:00a7",
+  "name": "inferred_voice_file_close",
+  "size": 49,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 8776
+ },
+ {
+  "cd": "1f04:00d9",
+  "name": "inferred_voice_file_open",
+  "size": 250,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 56025
+ },
+ {
+  "cd": "1f04:01d4",
+  "name": "inferred_voice_stop",
+  "size": 47,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 56276
+ },
+ {
+  "cd": "1f04:0204",
+  "name": "inferred_voice_load_and_start",
+  "size": 547,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 56324
+ },
+ {
+  "cd": "1f04:0428",
+  "name": "inferred_voice_play_entry",
+  "size": 156,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 56872
+ },
+ {
+  "cd": "1f04:04c5",
+  "name": "inferred_voice_next_piece",
+  "size": 80,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 57029
+ },
+ {
+  "cd": "1f04:0516",
+  "name": "inferred_voice_tick",
+  "size": 98,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 57110
+ },
+ {
+  "cd": "1f04:0579",
+  "name": "confirmed_voice_only_menu_draw",
+  "size": 543,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 57209
+ },
+ {
+  "cd": "1f04:0799",
+  "name": "FUN_1f04_0799",
+  "size": 108,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 57753
+ },
+ {
+  "cd": "1f04:0806",
+  "name": "FUN_1f04_0806",
+  "size": 121,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 57862
+ },
+ {
+  "cd": "1f8c:0000",
+  "name": "(no Ghidra function)",
+  "size": 63,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 57984
+ },
+ {
+  "cd": "1f8c:003f",
+  "name": "FUN_1f8c_003f",
+  "size": 35,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 58047
+ },
+ {
+  "cd": "1f8c:0063",
+  "name": "FUN_1f8c_0063",
+  "size": 20,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 4028
+ },
+ {
+  "cd": "1f8c:0078",
+  "name": "inferred_voice_reset_peek_offset",
+  "size": 12,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 58104
+ },
+ {
+  "cd": "1f8c:0085",
+  "name": "inferred_voice_peek_byte",
+  "size": 25,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 58117
+ },
+ {
+  "cd": "1f95:000f",
+  "name": "confirmed_hit_test_rects",
+  "size": 139,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 58143
+ },
+ {
+  "cd": "1f9e:000b",
+  "name": "FUN_1f9e_000b",
+  "size": 291,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 58283
+ },
+ {
+  "cd": "1fb1:0000",
+  "name": "inferred_sample_driver_detect",
+  "size": 53,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 58576
+ },
+ {
+  "cd": "1fb1:0036",
+  "name": "inferred_sample_play_once",
+  "size": 27,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 58630
+ },
+ {
+  "cd": "1fb1:0052",
+  "name": "inferred_sample_play_repeat",
+  "size": 27,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 58658
+ },
+ {
+  "cd": "1fb1:006e",
+  "name": "inferred_sample_driver_detach",
+  "size": 13,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 58686
+ },
+ {
+  "cd": "1fb1:007c",
+  "name": "inferred_sample_stop",
+  "size": 13,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 58686
+ },
+ {
+  "cd": "1fb1:00b5",
+  "name": "inferred_sample_is_playing",
+  "size": 13,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 58686
+ },
+ {
+  "cd": "1fb1:00e3",
+  "name": "inferred_dos_set_drive",
+  "size": 21,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 58803
+ },
+ {
+  "cd": "1fb1:00f9",
+  "name": "inferred_dos_get_cwd",
+  "size": 21,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 58825
+ },
+ {
+  "cd": "1fb1:010f",
+  "name": "inferred_dos_chdir",
+  "size": 26,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 58847
+ },
+ {
+  "cd": "1fb9:000a",
+  "name": "(no Ghidra function)",
+  "size": 21,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 58714
+ },
+ {
+  "cd": "1fbb:0000",
+  "name": "(no Ghidra function)",
+  "size": 21,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 58736
+ },
+ {
+  "cd": "1fbd:0003",
+  "name": "(no Ghidra function)",
+  "size": 16,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 58771
+ },
+ {
+  "cd": "1fbe:0004",
+  "name": "(no Ghidra function)",
+  "size": 15,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 58788
+ },
+ {
+  "cd": "1fc3:000a",
+  "name": "confirmed_poly_fill",
+  "size": 562,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 58874
+ },
+ {
+  "cd": "1fc3:023d",
+  "name": "FUN_1fc3_023d",
+  "size": 122,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 59437
+ },
+ {
+  "cd": "1fc3:02b8",
+  "name": "FUN_1fc3_02b8",
+  "size": 123,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 59560
+ },
+ {
+  "cd": "1fc3:0334",
+  "name": "FUN_1fc3_0334",
+  "size": 113,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 59684
+ },
+ {
+  "cd": "1fc3:03a6",
+  "name": "FUN_1fc3_03a6",
+  "size": 105,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 59798
+ },
+ {
+  "cd": "2003:000f",
+  "name": "(no Ghidra function)",
+  "size": 9,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 59551
+ },
+ {
+  "cd": "2004:0008",
+  "name": "FUN_2004_0008",
+  "size": 18,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 59912
+ },
+ {
+  "cd": "2004:001b",
+  "name": "inferred_screen_shift_left",
+  "size": 61,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 59931
+ },
+ {
+  "cd": "2004:0059",
+  "name": "inferred_screen_shift_right",
+  "size": 60,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 59993
+ },
+ {
+  "cd": "2004:0096",
+  "name": "inferred_screen_edge_from_bg_right",
+  "size": 70,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 60054
+ },
+ {
+  "cd": "2004:00dd",
+  "name": "inferred_screen_edge_from_bg_left",
+  "size": 72,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 60125
+ },
+ {
+  "cd": "2004:0126",
+  "name": "confirmed_copy_background_to_screen",
+  "size": 50,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 60198
+ },
+ {
+  "cd": "2004:0190",
+  "name": "inferred_dissolve_transition",
+  "size": 71,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 60304
+ },
+ {
+  "cd": "2004:01d8",
+  "name": "FUN_2004_01d8",
+  "size": 32,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 60376
+ },
+ {
+  "cd": "2004:01f9",
+  "name": "inferred_background_gradient_colour15",
+  "size": 60,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 60409
+ },
+ {
+  "cd": "2004:0236",
+  "name": "inferred_zoom_4x",
+  "size": 114,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 60470
+ },
+ {
+  "cd": "2004:02a9",
+  "name": "inferred_zoom_3x",
+  "size": 120,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 60585
+ },
+ {
+  "cd": "2004:0322",
+  "name": "inferred_zoom_2x",
+  "size": 95,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 60706
+ },
+ {
+  "cd": "2004:0382",
+  "name": "FUN_2004_0382",
+  "size": 40,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 60802
+ },
+ {
+  "cd": "2004:03ab",
+  "name": "FUN_2004_03ab",
+  "size": 105,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 60843
+ },
+ {
+  "cd": "2004:0415",
+  "name": "confirmed_palette_tint_red",
+  "size": 104,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 60949
+ },
+ {
+  "cd": "2004:047e",
+  "name": "confirmed_floor_line",
+  "size": 105,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 61054
+ },
+ {
+  "cd": "2004:04e8",
+  "name": "confirmed_draw_dotted_line_clipped",
+  "size": 498,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 61160
+ },
+ {
+  "cd": "2004:06db",
+  "name": "FUN_2004_06db",
+  "size": 34,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 61659
+ },
+ {
+  "cd": "2019:0009",
+  "name": "(no Ghidra function)",
+  "size": 55,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 60249
+ },
+ {
+  "cd": "2073:000e",
+  "name": "confirmed_scale_palette",
+  "size": 50,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 61694
+ },
+ {
+  "cd": "2073:0041",
+  "name": "confirmed_set_dac_outsb_unused",
+  "size": 31,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 61745
+ },
+ {
+  "cd": "2073:0061",
+  "name": "confirmed_shift_palette_unused",
+  "size": 37,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 61777
+ },
+ {
+  "cd": "2073:0087",
+  "name": "confirmed_wait_vretrace_2073",
+  "size": 17,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 61815
+ },
+ {
+  "cd": "207c:0413",
+  "name": "confirmed_patch_flip_code_a",
+  "size": 55,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 62867
+ },
+ {
+  "cd": "207c:044b",
+  "name": "confirmed_patch_flip_code_b",
+  "size": 55,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 62867
+ },
+ {
+  "cd": "207c:0483",
+  "name": "confirmed_draw_element",
+  "size": 135,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 62979
+ },
+ {
+  "cd": "207c:050b",
+  "name": "confirmed_draw_element_scaled",
+  "size": 147,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 63115
+ },
+ {
+  "cd": "207c:059f",
+  "name": "confirmed_draw_element_rotated",
+  "size": 269,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 63263
+ },
+ {
+  "cd": "207c:06ad",
+  "name": "confirmed_draw_element_interpolated",
+  "size": 146,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 63533
+ },
+ {
+  "cd": "207c:0740",
+  "name": "inferred_draw_cmd_polygon",
+  "size": 63,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 63680
+ },
+ {
+  "cd": "207c:0780",
+  "name": "inferred_draw_cmd_rect",
+  "size": 67,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 63744
+ },
+ {
+  "cd": "207c:07c4",
+  "name": "inferred_draw_cmd_polyline",
+  "size": 42,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 63812
+ },
+ {
+  "cd": "207c:07ef",
+  "name": "inferred_draw_cmd_pixels",
+  "size": 41,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 63855
+ },
+ {
+  "cd": "207c:0819",
+  "name": "confirmed_draw_cmd_subelement",
+  "size": 60,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 63897
+ },
+ {
+  "cd": "207c:0856",
+  "name": "confirmed_draw_cmd_bitmap",
+  "size": 93,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 63958
+ },
+ {
+  "cd": "207c:08b4",
+  "name": "inferred_draw_cmd_bitmap2",
+  "size": 61,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 64052
+ },
+ {
+  "cd": "207c:08f2",
+  "name": "inferred_draw_cmd_skip256",
+  "size": 12,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 64114
+ },
+ {
+  "cd": "210c:0678",
+  "name": "confirmed_blit_bitmap_type10",
+  "size": 106,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 65784
+ },
+ {
+  "cd": "210c:06e3",
+  "name": "inferred_blit_bitmap_type10_draw_only",
+  "size": 106,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 65784
+ },
+ {
+  "cd": "210c:074e",
+  "name": "inferred_type10_fragment_00_draw",
+  "size": 113,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 65998
+ },
+ {
+  "cd": "210c:07c0",
+  "name": "inferred_type10_fragment_01_draw",
+  "size": 113,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 66112
+ },
+ {
+  "cd": "210c:0832",
+  "name": "inferred_type10_fragment_02_draw",
+  "size": 123,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 66226
+ },
+ {
+  "cd": "210c:08ae",
+  "name": "inferred_type10_fragment_03_draw",
+  "size": 123,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 66350
+ },
+ {
+  "cd": "210c:092a",
+  "name": "inferred_type10_fragment_04_draw",
+  "size": 78,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 66474
+ },
+ {
+  "cd": "210c:0979",
+  "name": "inferred_type10_fragment_05_draw",
+  "size": 78,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 66553
+ },
+ {
+  "cd": "210c:09c8",
+  "name": "inferred_type10_fragment_06_draw",
+  "size": 84,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 66632
+ },
+ {
+  "cd": "210c:0a1d",
+  "name": "inferred_type10_fragment_07_draw",
+  "size": 53,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 66717
+ },
+ {
+  "cd": "210c:0a53",
+  "name": "inferred_type10_fragment_08_draw",
+  "size": 53,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 66771
+ },
+ {
+  "cd": "210c:0a89",
+  "name": "inferred_type10_fragment_09_draw",
+  "size": 70,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 66825
+ },
+ {
+  "cd": "210c:0ad0",
+  "name": "inferred_type10_fragment_10_draw",
+  "size": 70,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 66896
+ },
+ {
+  "cd": "210c:0b17",
+  "name": "inferred_type10_fragment_11_draw",
+  "size": 78,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 66967
+ },
+ {
+  "cd": "210c:0b66",
+  "name": "inferred_type10_fragment_12_draw",
+  "size": 21,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 67046
+ },
+ {
+  "cd": "210c:0b7c",
+  "name": "inferred_type10_fragment_00_skip",
+  "size": 113,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 67068
+ },
+ {
+  "cd": "210c:0bee",
+  "name": "inferred_type10_fragment_01_skip",
+  "size": 113,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 67182
+ },
+ {
+  "cd": "210c:0c60",
+  "name": "inferred_type10_fragment_02_skip",
+  "size": 123,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 67296
+ },
+ {
+  "cd": "210c:0cdc",
+  "name": "inferred_type10_fragment_03_skip",
+  "size": 123,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 67420
+ },
+ {
+  "cd": "210c:0d58",
+  "name": "inferred_type10_fragment_04_skip",
+  "size": 78,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 67544
+ },
+ {
+  "cd": "210c:0da7",
+  "name": "inferred_type10_fragment_05_skip",
+  "size": 78,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 67623
+ },
+ {
+  "cd": "210c:0df6",
+  "name": "inferred_type10_fragment_06_skip",
+  "size": 49,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 67702
+ },
+ {
+  "cd": "210c:0e4b",
+  "name": "inferred_type10_fragment_07_skip",
+  "size": 53,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 67787
+ },
+ {
+  "cd": "210c:0e81",
+  "name": "inferred_type10_fragment_08_skip",
+  "size": 53,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 67841
+ },
+ {
+  "cd": "210c:0eb7",
+  "name": "inferred_type10_fragment_09_skip",
+  "size": 70,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 67895
+ },
+ {
+  "cd": "210c:0efe",
+  "name": "inferred_type10_fragment_10_skip",
+  "size": 70,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 67966
+ },
+ {
+  "cd": "210c:0f45",
+  "name": "inferred_type10_fragment_11_skip",
+  "size": 78,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 68037
+ },
+ {
+  "cd": "210c:0f94",
+  "name": "inferred_type10_fragment_12_skip",
+  "size": 10,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 68116
+ },
+ {
+  "cd": "21ee:0007",
+  "name": "(no Ghidra function)",
+  "size": 36,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 67751
+ },
+ {
+  "cd": "2205:000e",
+  "name": "(no Ghidra function)",
+  "size": 121,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 68126
+ },
+ {
+  "cd": "220d:000d",
+  "name": "(no Ghidra function)",
+  "size": 138,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 68253
+ },
+ {
+  "cd": "2216:0008",
+  "name": "FUN_2216_0008",
+  "size": 28,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 68392
+ },
+ {
+  "cd": "2216:006f",
+  "name": "inferred_mscdex_first_cd_drive",
+  "size": 24,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 68495
+ },
+ {
+  "cd": "2216:00e5",
+  "name": "FUN_2216_00e5",
+  "size": 48,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 68564
+ },
+ {
+  "cd": "2216:0116",
+  "name": "FUN_2216_0116",
+  "size": 78,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 68662
+ },
+ {
+  "cd": "2216:0165",
+  "name": "FUN_2216_0165",
+  "size": 78,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 68741
+ },
+ {
+  "cd": "2216:01b4",
+  "name": "inferred_cd_stop_audio_retry",
+  "size": 22,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 68590
+ },
+ {
+  "cd": "2216:01cb",
+  "name": "FUN_2216_01cb",
+  "size": 60,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 68843
+ },
+ {
+  "cd": "2216:0208",
+  "name": "FUN_2216_0208",
+  "size": 23,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 68904
+ },
+ {
+  "cd": "2218:0005",
+  "name": "(no Ghidra function)",
+  "size": 74,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 68421
+ },
+ {
+  "cd": "221e:0008",
+  "name": "(no Ghidra function)",
+  "size": 93,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 68520
+ },
+ {
+  "cd": "2238:0000",
+  "name": "(no Ghidra function)",
+  "size": 48,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 68928
+ },
+ {
+  "cd": "2238:0030",
+  "name": "FUN_2238_0030",
+  "size": 8,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 68976
+ },
+ {
+  "cd": "2238:0040",
+  "name": "FUN_2238_0040",
+  "size": 13,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 68992
+ },
+ {
+  "cd": "2238:004e",
+  "name": "inferred_ems_release_handle",
+  "size": 12,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 69006
+ },
+ {
+  "cd": "2238:005b",
+  "name": "inferred_ems_map_page",
+  "size": 18,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 69019
+ },
+ {
+  "cd": "223e:01d4",
+  "name": "inferred_keyboard_isr",
+  "size": 223,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 69492
+ },
+ {
+  "cd": "223e:02d3",
+  "name": "inferred_key_table_install",
+  "size": 41,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 69747
+ },
+ {
+  "cd": "223e:0303",
+  "name": "inferred_keyboard_hook_install",
+  "size": 48,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 69795
+ },
+ {
+  "cd": "223e:0334",
+  "name": "inferred_input_init",
+  "size": 48,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 69844
+ },
+ {
+  "cd": "223e:0365",
+  "name": "inferred_keyboard_hook_remove",
+  "size": 14,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 69893
+ },
+ {
+  "cd": "223e:0374",
+  "name": "inferred_key_cursor_hook",
+  "size": 13,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 69908
+ },
+ {
+  "cd": "223e:0381",
+  "name": "inferred_key_cursor_step",
+  "size": 43,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 69921
+ },
+ {
+  "cd": "223e:03ac",
+  "name": "inferred_cursor_clamp",
+  "size": 59,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 69964
+ },
+ {
+  "cd": "223e:03e7",
+  "name": "inferred_mouse_poll_hook",
+  "size": 64,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 70023
+ },
+ {
+  "cd": "223e:0427",
+  "name": "inferred_key_table_clear",
+  "size": 24,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 70087
+ },
+ {
+  "cd": "2282:041b",
+  "name": "inferred_cursor_set_shape",
+  "size": 104,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 71163
+ },
+ {
+  "cd": "2282:0485",
+  "name": "inferred_cursor_show_hide",
+  "size": 103,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 71269
+ },
+ {
+  "cd": "2282:04ed",
+  "name": "inferred_cursor_install_hooks",
+  "size": 66,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 71373
+ },
+ {
+  "cd": "2282:0530",
+  "name": "inferred_cursor_hook_before_flip",
+  "size": 19,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 71440
+ },
+ {
+  "cd": "2282:0543",
+  "name": "inferred_cursor_hook_after_flip",
+  "size": 60,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 71459
+ },
+ {
+  "cd": "2282:057f",
+  "name": "inferred_pointer_draw_on_display",
+  "size": 53,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 71519
+ },
+ {
+  "cd": "2282:05b4",
+  "name": "inferred_pointer_hook_draw_work",
+  "size": 156,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 71572
+ },
+ {
+  "cd": "2282:0650",
+  "name": "inferred_cursor_restore_background",
+  "size": 56,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 71728
+ },
+ {
+  "cd": "2282:0689",
+  "name": "inferred_pointer_save_under",
+  "size": 94,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 71785
+ },
+ {
+  "cd": "2282:06e7",
+  "name": "inferred_cursor_timer_draw",
+  "size": 175,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 71879
+ },
+ {
+  "cd": "2282:0796",
+  "name": "inferred_pointer_draw_shape",
+  "size": 188,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 72054
+ },
+ {
+  "cd": "2307:0002",
+  "name": "inferred_unload_sound_drivers",
+  "size": 109,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 72242
+ },
+ {
+  "cd": "230e:0004",
+  "name": "inferred_fps_hook_install",
+  "size": 46,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 72356
+ },
+ {
+  "cd": "230e:0033",
+  "name": "FUN_230e_0033",
+  "size": 23,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 72403
+ },
+ {
+  "cd": "230e:004b",
+  "name": "inferred_fps_timer_hook",
+  "size": 43,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 72427
+ },
+ {
+  "cd": "2315:0006",
+  "name": "inferred_file_seek",
+  "size": 42,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 72470
+ },
+ {
+  "cd": "2315:0031",
+  "name": "inferred_file_open",
+  "size": 222,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 72513
+ },
+ {
+  "cd": "2315:0114",
+  "name": "inferred_file_write",
+  "size": 124,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 72740
+ },
+ {
+  "cd": "2315:0191",
+  "name": "inferred_file_read",
+  "size": 124,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 72865
+ },
+ {
+  "cd": "2315:020e",
+  "name": "FUN_2315_020e",
+  "size": 10,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 72990
+ },
+ {
+  "cd": "2315:0219",
+  "name": "FUN_2315_0219",
+  "size": 19,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 73001
+ },
+ {
+  "cd": "2315:022d",
+  "name": "inferred_file_close",
+  "size": 25,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 73021
+ },
+ {
+  "cd": "2315:0247",
+  "name": "FUN_2315_0247",
+  "size": 50,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 73047
+ },
+ {
+  "cd": "2315:027a",
+  "name": "FUN_2315_027a",
+  "size": 52,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 73047
+ },
+ {
+  "cd": "2315:02af",
+  "name": "FUN_2315_02af",
+  "size": 72,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 73151
+ },
+ {
+  "cd": "2315:02f8",
+  "name": "FUN_2315_02f8",
+  "size": 76,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 73151
+ },
+ {
+  "cd": "2315:0345",
+  "name": "FUN_2315_0345",
+  "size": 24,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 73301
+ },
+ {
+  "cd": "234a:000e",
+  "name": "confirmed_boxes_overlap",
+  "size": 65,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 73326
+ },
+ {
+  "cd": "234f:0005",
+  "name": "inferred_music_command",
+  "size": 45,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 73397
+ },
+ {
+  "cd": "234f:0033",
+  "name": "inferred_music_sfx_command",
+  "size": 45,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 73397
+ },
+ {
+  "cd": "234f:0061",
+  "name": "confirmed_music_sfx_start",
+  "size": 81,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 73489
+ },
+ {
+  "cd": "234f:00b3",
+  "name": "inferred_music_driver_init",
+  "size": 84,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 73571
+ },
+ {
+  "cd": "234f:0108",
+  "name": "inferred_music_tick_hook",
+  "size": 9,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 73656
+ },
+ {
+  "cd": "234f:0111",
+  "name": "inferred_music_driver_shutdown",
+  "size": 36,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 73665
+ },
+ {
+  "cd": "234f:0170",
+  "name": "inferred_music_load_sfx_bank",
+  "size": 41,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 73760
+ },
+ {
+  "cd": "234f:019a",
+  "name": "inferred_music_load_song",
+  "size": 35,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 73802
+ },
+ {
+  "cd": "2362:0006",
+  "name": "(no Ghidra function)",
+  "size": 58,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 73702
+ },
+ {
+  "cd": "236a:0031",
+  "name": "inferred_timer_set_divisor",
+  "size": 25,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 73873
+ },
+ {
+  "cd": "236a:004b",
+  "name": "inferred_timer_install",
+  "size": 145,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 73899
+ },
+ {
+  "cd": "236a:00de",
+  "name": "inferred_timer_isr",
+  "size": 122,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 74046
+ },
+ {
+  "cd": "236a:0158",
+  "name": "inferred_timer_hook_add",
+  "size": 22,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 74168
+ },
+ {
+  "cd": "236a:016f",
+  "name": "inferred_timer_hook_add_b",
+  "size": 22,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 74168
+ },
+ {
+  "cd": "236a:0186",
+  "name": "inferred_timer_hook_insert",
+  "size": 36,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 74214
+ },
+ {
+  "cd": "236a:01ab",
+  "name": "inferred_timer_hook_remove",
+  "size": 20,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 74251
+ },
+ {
+  "cd": "236a:01c0",
+  "name": "inferred_timer_hook_remove_b",
+  "size": 20,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 74251
+ },
+ {
+  "cd": "236a:01d5",
+  "name": "inferred_timer_hook_remove_entry",
+  "size": 44,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 74293
+ },
+ {
+  "cd": "236a:0202",
+  "name": "inferred_timer_restore",
+  "size": 48,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 74338
+ },
+ {
+  "cd": "238d:0004",
+  "name": "confirmed_rng_shift_register",
+  "size": 30,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 74388
+ },
+ {
+  "cd": "238f:000a",
+  "name": "inferred_dos_alloc",
+  "size": 92,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 74426
+ },
+ {
+  "cd": "238f:0067",
+  "name": "confirmed_dos_free",
+  "size": 23,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 74519
+ },
+ {
+  "cd": "238f:007f",
+  "name": "inferred_dos_resize",
+  "size": 67,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 74543
+ },
+ {
+  "cd": "239b:0004",
+  "name": "FUN_239b_0004",
+  "size": 29,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 74612
+ },
+ {
+  "cd": "239d:0002",
+  "name": "(no Ghidra function)",
+  "size": 23,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 74642
+ },
+ {
+  "cd": "239e:000a",
+  "name": "(no Ghidra function)",
+  "size": 245,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 74666
+ },
+ {
+  "cd": "23ae:0001",
+  "name": "(no Ghidra function)",
+  "size": 15,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 74913
+ },
+ {
+  "cd": "23af:0005",
+  "name": "(no Ghidra function)",
+  "size": 15,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 74933
+ },
+ {
+  "cd": "23b0:0006",
+  "name": "(no Ghidra function)",
+  "size": 19,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 74950
+ },
+ {
+  "cd": "23b4:000a",
+  "name": "(no Ghidra function)",
+  "size": 215,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 75018
+ },
+ {
+  "cd": "23c5:0002",
+  "name": "(no Ghidra function)",
+  "size": 31,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 75282
+ },
+ {
+  "cd": "23c7:0001",
+  "name": "inferred_add_default_extension",
+  "size": 118,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 75313
+ },
+ {
+  "cd": "23ce:0008",
+  "name": "confirmed_int_to_decimal_text",
+  "size": 77,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 75432
+ },
+ {
+  "cd": "23ce:0056",
+  "name": "confirmed_long_to_decimal_text",
+  "size": 128,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 75510
+ },
+ {
+  "cd": "23ce:00d7",
+  "name": "FUN_23ce_00d7",
+  "size": 8,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 75639
+ },
+ {
+  "cd": "23dc:002d",
+  "name": "confirmed_implode_build_tree",
+  "size": 641,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 75693
+ },
+ {
+  "cd": "23dc:02af",
+  "name": "confirmed_implode_decode_symbol",
+  "size": 104,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 76335
+ },
+ {
+  "cd": "23dc:0318",
+  "name": "confirmed_pak_implode",
+  "size": 656,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 76440
+ },
+ {
+  "cd": "2436:000c",
+  "name": "confirmed_pak_load_entry_into",
+  "size": 799,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 77100
+ },
+ {
+  "cd": "2436:032c",
+  "name": "FUN_2436_032c",
+  "size": 304,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 77900
+ },
+ {
+  "cd": "247b:01b0",
+  "name": "inferred_set_clip_x",
+  "size": 18,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 78624
+ },
+ {
+  "cd": "247b:01c3",
+  "name": "inferred_set_clip_y",
+  "size": 18,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 78624
+ },
+ {
+  "cd": "247b:01d6",
+  "name": "inferred_blit_runcoded_bitmap",
+  "size": 822,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 78662
+ },
+ {
+  "cd": "24cb:000e",
+  "name": "inferred_copy_screen",
+  "size": 23,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 79486
+ },
+ {
+  "cd": "24cb:0026",
+  "name": "FUN_24cb_0026",
+  "size": 48,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 79510
+ },
+ {
+  "cd": "24d0:0008",
+  "name": "FUN_24d0_0008",
+  "size": 81,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 79560
+ },
+ {
+  "cd": "24d5:000a",
+  "name": "confirmed_draw_line",
+  "size": 563,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 79642
+ },
+ {
+  "cd": "24d5:023e",
+  "name": "confirmed_draw_hline",
+  "size": 104,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 80206
+ },
+ {
+  "cd": "24ff:000a",
+  "name": "(no Ghidra function)",
+  "size": 31,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 80314
+ },
+ {
+  "cd": "24ff:002a",
+  "name": "confirmed_fill_rect",
+  "size": 144,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 80346
+ },
+ {
+  "cd": "250a:000d",
+  "name": "confirmed_plot_pixel",
+  "size": 69,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 80493
+ },
+ {
+  "cd": "250a:0053",
+  "name": "FUN_250a_0053",
+  "size": 68,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 80563
+ },
+ {
+  "cd": "250a:0098",
+  "name": "FUN_250a_0098",
+  "size": 41,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 80632
+ },
+ {
+  "cd": "250a:00c2",
+  "name": "confirmed_set_draw_colour",
+  "size": 11,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 80674
+ },
+ {
+  "cd": "2516:000e",
+  "name": "confirmed_bitmap_width_pixels",
+  "size": 71,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 80686
+ },
+ {
+  "cd": "2516:0056",
+  "name": "confirmed_bitmap_height",
+  "size": 64,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 80758
+ },
+ {
+  "cd": "2516:0097",
+  "name": "inferred_bitmap_size",
+  "size": 85,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 80823
+ },
+ {
+  "cd": "2524:000e",
+  "name": "confirmed_rect_outline",
+  "size": 69,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 80910
+ },
+ {
+  "cd": "2529:0014",
+  "name": "confirmed_font_draw_string",
+  "size": 195,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 80996
+ },
+ {
+  "cd": "2529:011f",
+  "name": "confirmed_font_set",
+  "size": 91,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 81263
+ },
+ {
+  "cd": "2529:017b",
+  "name": "inferred_font_set_spacing",
+  "size": 18,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 81355
+ },
+ {
+  "cd": "2529:018e",
+  "name": "confirmed_font_string_width",
+  "size": 67,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 81374
+ },
+ {
+  "cd": "2536:000f",
+  "name": "(no Ghidra function)",
+  "size": 64,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 81199
+ },
+ {
+  "cd": "2546:0006",
+  "name": "inferred_video_init",
+  "size": 176,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 81446
+ },
+ {
+  "cd": "2546:00b7",
+  "name": "inferred_int24_critical_error_handler",
+  "size": 24,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 81623
+ },
+ {
+  "cd": "2546:00cf",
+  "name": "inferred_video_restore_mode",
+  "size": 16,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 81647
+ },
+ {
+  "cd": "2546:00e0",
+  "name": "confirmed_wait_vretrace",
+  "size": 24,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 81664
+ },
+ {
+  "cd": "2546:00f9",
+  "name": "inferred_clear_work_screen",
+  "size": 15,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 81689
+ },
+ {
+  "cd": "2546:0109",
+  "name": "confirmed_present_frame",
+  "size": 49,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 81705
+ },
+ {
+  "cd": "2546:0186",
+  "name": "confirmed_set_dac_rgb6_unused",
+  "size": 38,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 81830
+ },
+ {
+  "cd": "2546:01ad",
+  "name": "confirmed_set_dac_from_rgb8",
+  "size": 44,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 81869
+ },
+ {
+  "cd": "2546:01da",
+  "name": "confirmed_set_dac_single_buggy_unused",
+  "size": 26,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 81914
+ },
+ {
+  "cd": "2546:01f5",
+  "name": "confirmed_set_dac_rgb444_unused",
+  "size": 61,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 81941
+ },
+ {
+  "cd": "2559:000b",
+  "name": "(no Ghidra function)",
+  "size": 75,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 81755
+ },
+ {
+  "cd": "2569:0003",
+  "name": "FUN_2569_0003",
+  "size": 65,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 82003
+ },
+ {
+  "cd": "2569:0045",
+  "name": "FUN_2569_0045",
+  "size": 25,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 82069
+ },
+ {
+  "cd": "256f:000f",
+  "name": "confirmed_text_clip_rows",
+  "size": 64,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 82111
+ },
+ {
+  "cd": "256f:0050",
+  "name": "confirmed_text_opaque_on",
+  "size": 8,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 82176
+ },
+ {
+  "cd": "256f:0058",
+  "name": "confirmed_text_transparent_on",
+  "size": 8,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 82184
+ },
+ {
+  "cd": "256f:0060",
+  "name": "FUN_256f_0060",
+  "size": 18,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 81355
+ },
+ {
+  "cd": "256f:0073",
+  "name": "FUN_256f_0073",
+  "size": 29,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 82211
+ },
+ {
+  "cd": "256f:0091",
+  "name": "confirmed_text_format_draw",
+  "size": 98,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 82241
+ },
+ {
+  "cd": "256f:00f4",
+  "name": "confirmed_text_draw_char_8x8",
+  "size": 83,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 82340
+ },
+ {
+  "cd": "256f:0148",
+  "name": "confirmed_text_format_letter_handlers",
+  "size": 530,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 82424
+ },
+ {
+  "cd": "25a4:000a",
+  "name": "FUN_25a4_000a",
+  "size": 56,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 82954
+ },
+ {
+  "cd": "25a8:0006",
+  "name": "FUN_25a8_0006",
+  "size": 50,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 83014
+ },
+ {
+  "cd": "25a8:0039",
+  "name": "FUN_25a8_0039",
+  "size": 46,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 83065
+ },
+ {
+  "cd": "25ae:0008",
+  "name": "FUN_25ae_0008",
+  "size": 20,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 83112
+ },
+ {
+  "cd": "25ae:001d",
+  "name": "FUN_25ae_001d",
+  "size": 103,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 83133
+ },
+ {
+  "cd": "25ae:0085",
+  "name": "FUN_25ae_0085",
+  "size": 175,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 83237
+ },
+ {
+  "cd": "25ae:0135",
+  "name": "FUN_25ae_0135",
+  "size": 109,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 83413
+ },
+ {
+  "cd": "25ae:01a3",
+  "name": "FUN_25ae_01a3",
+  "size": 101,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 83523
+ },
+ {
+  "cd": "25ae:0209",
+  "name": "FUN_25ae_0209",
+  "size": 270,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 83625
+ },
+ {
+  "cd": "25df:0008",
+  "name": "FUN_25df_0008",
+  "size": 141,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 83896
+ },
+ {
+  "cd": "25df:0098",
+  "name": "FUN_25df_0098",
+  "size": 70,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 84040
+ },
+ {
+  "cd": "25df:00df",
+  "name": "FUN_25df_00df",
+  "size": 122,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 84111
+ },
+ {
+  "cd": "25f4:000a",
+  "name": "FUN_25f4_000a",
+  "size": 31,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 84234
+ },
+ {
+  "cd": "25f6:000a",
+  "name": "FUN_25f6_000a",
+  "size": 28,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 84266
+ },
+ {
+  "cd": "25f6:0029",
+  "name": "FUN_25f6_0029",
+  "size": 17,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 84297
+ },
+ {
+  "cd": "25f6:003d",
+  "name": "FUN_25f6_003d",
+  "size": 364,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 84317
+ },
+ {
+  "cd": "2610:000a",
+  "name": "FUN_2610_000a",
+  "size": 76,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 84682
+ },
+ {
+  "cd": "2615:0007",
+  "name": "FUN_2615_0007",
+  "size": 75,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 84759
+ },
+ {
+  "cd": "2615:0055",
+  "name": "FUN_2615_0055",
+  "size": 141,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 84837
+ },
+ {
+  "cd": "2615:00e3",
+  "name": "FUN_2615_00e3",
+  "size": 112,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 84979
+ },
+ {
+  "cd": "262a:0004",
+  "name": "FUN_262a_0004",
+  "size": 44,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 85092
+ },
+ {
+  "cd": "262d:0001",
+  "name": "FUN_262d_0001",
+  "size": 23,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 85137
+ },
+ {
+  "cd": "262e:0009",
+  "name": "FUN_262e_0009",
+  "size": 321,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 85161
+ },
+ {
+  "cd": "2642:000b",
+  "name": "FUN_2642_000b",
+  "size": 48,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 85483
+ },
+ {
+  "cd": "2645:000c",
+  "name": "FUN_2645_000c",
+  "size": 37,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 85532
+ },
+ {
+  "cd": "2648:0002",
+  "name": "(no Ghidra function)",
+  "size": 20,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 85570
+ },
+ {
+  "cd": "264b:000c",
+  "name": "FUN_264b_000c",
+  "size": 196,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 85628
+ },
+ {
+  "cd": "2658:0001",
+  "name": "FUN_2658_0001",
+  "size": 31,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 85825
+ },
+ {
+  "cd": "265a:0001",
+  "name": "FUN_265a_0001",
+  "size": 357,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 85857
+ },
+ {
+  "cd": "2670:0007",
+  "name": "FUN_2670_0007",
+  "size": 75,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 86215
+ },
+ {
+  "cd": "2675:0003",
+  "name": "FUN_2675_0003",
+  "size": 44,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 86291
+ },
+ {
+  "cd": "2678:0000",
+  "name": "FUN_2678_0000",
+  "size": 129,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 86336
+ },
+ {
+  "cd": "2678:0084",
+  "name": "FUN_2678_0084",
+  "size": 44,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 86468
+ },
+ {
+  "cd": "2678:00b1",
+  "name": "FUN_2678_00b1",
+  "size": 31,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 86513
+ },
+ {
+  "cd": "2678:00d1",
+  "name": "FUN_2678_00d1",
+  "size": 42,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 86545
+ },
+ {
+  "cd": "2687:000c",
+  "name": "FUN_2687_000c",
+  "size": 65,
+  "tier": "runtime",
+  "ratio": 0.0,
+  "museum": null
+ },
+ {
+  "cd": "268b:000e",
+  "name": "inferred_c_strlen",
+  "size": 26,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 86588
+ },
+ {
+  "cd": "268d:0009",
+  "name": "inferred_c_strcmp_prefix",
+  "size": 49,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 86615
+ },
+ {
+  "cd": "2690:000b",
+  "name": "inferred_c_strcpy",
+  "size": 40,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 86665
+ },
+ {
+  "cd": "2693:0004",
+  "name": "inferred_c_memcpy",
+  "size": 37,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 86706
+ },
+ {
+  "cd": "2695:000a",
+  "name": "FUN_2695_000a",
+  "size": 37,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 86744
+ },
+ {
+  "cd": "2695:0030",
+  "name": "FUN_2695_0030",
+  "size": 30,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 86782
+ },
+ {
+  "cd": "2699:000f",
+  "name": "inferred_memmove_far",
+  "size": 83,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 86813
+ },
+ {
+  "cd": "2699:0063",
+  "name": "FUN_2699_0063",
+  "size": 31,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 86897
+ },
+ {
+  "cd": "26a1:0003",
+  "name": "FUN_26a1_0003",
+  "size": 32,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 86929
+ },
+ {
+  "cd": "26a3:0004",
+  "name": "FUN_26a3_0004",
+  "size": 231,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 86962
+ },
+ {
+  "cd": "26b1:000c",
+  "name": "FUN_26b1_000c",
+  "size": 35,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 87194
+ },
+ {
+  "cd": "26b4:0000",
+  "name": "FUN_26b4_0000",
+  "size": 30,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 87230
+ },
+ {
+  "cd": "26b4:001f",
+  "name": "FUN_26b4_001f",
+  "size": 417,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 87261
+ },
+ {
+  "cd": "26b4:01c1",
+  "name": "FUN_26b4_01c1",
+  "size": 24,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 87679
+ },
+ {
+  "cd": "26b4:01da",
+  "name": "FUN_26b4_01da",
+  "size": 229,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 87704
+ },
+ {
+  "cd": "26e0:000b",
+  "name": "FUN_26e0_000b",
+  "size": 40,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 87945
+ },
+ {
+  "cd": "26e0:0036",
+  "name": "FUN_26e0_0036",
+  "size": 18,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 87988
+ },
+ {
+  "cd": "26e0:004a",
+  "name": "FUN_26e0_004a",
+  "size": 12,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 88008
+ },
+ {
+  "cd": "26e0:0060",
+  "name": "FUN_26e0_0060",
+  "size": 38,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 88029
+ },
+ {
+  "cd": "26e0:0087",
+  "name": "FUN_26e0_0087",
+  "size": 1224,
+  "tier": "runtime",
+  "ratio": 0.953,
+  "museum": 88069
+ },
+ {
+  "cd": "2735:000d",
+  "name": "FUN_2735_000d",
+  "size": 17,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 89307
+ },
+ {
+  "cd": "2735:001f",
+  "name": "FUN_2735_001f",
+  "size": 158,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 89325
+ },
+ {
+  "cd": "2735:00be",
+  "name": "FUN_2735_00be",
+  "size": 119,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 89484
+ },
+ {
+  "cd": "2735:0136",
+  "name": "FUN_2735_0136",
+  "size": 228,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 89604
+ },
+ {
+  "cd": "2735:021b",
+  "name": "FUN_2735_021b",
+  "size": 203,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 89833
+ },
+ {
+  "cd": "2735:02e7",
+  "name": "FUN_2735_02e7",
+  "size": 73,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 90037
+ },
+ {
+  "cd": "2768:0001",
+  "name": "confirmed_crt_abs",
+  "size": 15,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 90111
+ },
+ {
+  "cd": "2769:0001",
+  "name": "(no Ghidra function)",
+  "size": 18,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 90127
+ },
+ {
+  "cd": "2769:001d",
+  "name": "FUN_2769_001d",
+  "size": 8,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 90155
+ },
+ {
+  "cd": "2769:0026",
+  "name": "inferred_dos_select_drive",
+  "size": 15,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 90164
+ },
+ {
+  "cd": "276c:0006",
+  "name": "FUN_276c_0006",
+  "size": 328,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 90180
+ },
+ {
+  "cd": "2781:000f",
+  "name": "FUN_2781_000f",
+  "size": 32,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 90525
+ },
+ {
+  "cd": "2784:0000",
+  "name": "FUN_2784_0000",
+  "size": 114,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 90558
+ },
+ {
+  "cd": "2784:0073",
+  "name": "FUN_2784_0073",
+  "size": 11,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 90673
+ },
+ {
+  "cd": "278b:000f",
+  "name": "(no Ghidra function)",
+  "size": 13,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 90685
+ },
+ {
+  "cd": "278c:000c",
+  "name": "FUN_278c_000c",
+  "size": 17,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 90698
+ },
+ {
+  "cd": "278c:001e",
+  "name": "FUN_278c_001e",
+  "size": 16,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 90716
+ },
+ {
+  "cd": "278e:000f",
+  "name": "FUN_278e_000f",
+  "size": 51,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 90733
+ },
+ {
+  "cd": "278e:0043",
+  "name": "FUN_278e_0043",
+  "size": 156,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 90785
+ },
+ {
+  "cd": "279c:0000",
+  "name": "(no Ghidra function)",
+  "size": 45,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 90942
+ },
+ {
+  "cd": "279c:0031",
+  "name": "FUN_279c_0031",
+  "size": 99,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 90991
+ },
+ {
+  "cd": "27a5:0005",
+  "name": "FUN_27a5_0005",
+  "size": 164,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 91091
+ },
+ {
+  "cd": "27af:000a",
+  "name": "FUN_27af_000a",
+  "size": 41,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 91256
+ },
+ {
+  "cd": "27b2:0004",
+  "name": "FUN_27b2_0004",
+  "size": 43,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 91298
+ },
+ {
+  "cd": "27b5:0000",
+  "name": "(no Ghidra function)",
+  "size": 17,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 91342
+ },
+ {
+  "cd": "27b5:0011",
+  "name": "confirmed_crt_rand",
+  "size": 39,
+  "tier": "game",
+  "ratio": 1.0,
+  "museum": 91359
+ },
+ {
+  "cd": "27b8:0009",
+  "name": "FUN_27b8_0009",
+  "size": 28,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 91399
+ },
+ {
+  "cd": "27ba:0006",
+  "name": "FUN_27ba_0006",
+  "size": 55,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 91428
+ },
+ {
+  "cd": "27bd:000e",
+  "name": "FUN_27bd_000e",
+  "size": 57,
+  "tier": "runtime",
+  "ratio": 1.0,
+  "museum": 91484
+ },
+ {
+  "cd": "27c4:6f91",
+  "name": "caseD_0",
+  "size": 374,
+  "tier": "runtime",
+  "ratio": 0.98,
+  "museum": 119713
+ },
+ {
+  "cd": "27c4:7109",
+  "name": "FUN_27c4_7109",
+  "size": 746,
+  "tier": "runtime",
+  "ratio": 0.928,
+  "museum": 120089
+ }
+]

@@ -4,6 +4,16 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <vector>
+#include <string>
+#include <deque>
+#include <functional>
+#include <queue>
+#include <set>
+
+#include "common/events.h"
+#include "common/system.h"
+#include "graphics/paletteman.h"
+#include "graphics/surface.h"
 
 #include "comet/autoplay.h"
 #include "comet/comet.h"
@@ -11,6 +21,9 @@
 #include "comet/dialog.h"
 #include "comet/input.h"
 #include "comet/inventory.h"
+#include "comet/resourcemgr.h"
+#include "comet/scene.h"
+#include "comet/script.h"
 #include "comet/talktext.h"
 
 namespace Comet {
@@ -69,7 +82,7 @@ bool replaying() {
 }
 
 bool fast() {
-	return replaying() && getenv("COMET_FAST");
+	return (replaying() || getenv("COMET_DRIVE")) && getenv("COMET_FAST");
 }
 
 static void write(const Event &ev) {
@@ -262,6 +275,625 @@ static void replayTick(CometEngine *vm) {
 	}
 }
 
+// Drive mode (COMET_DRIVE=<command file>): runs one command per line, in order, and keeps reading as lines
+// are appended, so the same file serves a prepared route and a live session. See README.md.
+namespace Drive {
+
+static FILE *file;
+static std::string &partial = *new std::string();
+static std::deque<std::string> &queue = *new std::deque<std::string>();
+static bool on, started;
+static int number, ticks, lastHeroX, lastHeroY, startRoom;
+static uint32 sleepUntil;
+static bool keyDown, mouseDown;
+static Common::KeyState heldKey;
+static Common::Point heldMouse;
+
+static void say(const char *what, const char *detail) {
+	printf("drive: %s %d %s\n", what, number, detail);
+	fflush(stdout);
+}
+
+static void init() {
+	static bool done;
+	if (done)
+		return;
+	done = true;
+	const char *path = getenv("COMET_DRIVE");
+	if (!path)
+		return;
+	file = fopen(path, "r");
+	on = file != nullptr;
+	printf("drive: %s %s\n", on ? "reading" : "cannot open", path);
+	fflush(stdout);
+}
+
+static void readMore() {
+	char buf[256];
+	clearerr(file);
+	while (fgets(buf, sizeof(buf), file)) {
+		partial += buf;
+		if (partial[partial.size() - 1] != '\n')
+			continue;
+		partial.erase(partial.size() - 1);
+		if (!partial.empty() && partial[0] != '#')
+			queue.push_back(partial);
+		partial.clear();
+	}
+}
+
+static int room(CometEngine *vm) {
+	return vm->_currentModuleNumber * 1000 + vm->_currentSceneNumber;
+}
+
+static void finish(const char *what, const std::string &detail) {
+	say(what, detail.c_str());
+	queue.pop_front();
+	++number;
+	ticks = 0;
+	started = false;
+}
+
+// A failed step ends a route: what follows assumes it worked. A live session keeps going.
+static void giveUp() {
+	queue.clear();
+	if (!getenv("COMET_DRIVE_LIVE"))
+		Engine::quitGame();
+}
+
+static void ok() {
+	finish("ok", queue.front());
+}
+
+static void dumpState(CometEngine *vm) {
+	Actor *hero = vm->_actors->getActor(0);
+	printf("state: room %d/%d hero %d,%d dir %d blocked %d input %d talk %d dialog %d\n", vm->_currentModuleNumber,
+		vm->_currentSceneNumber, hero->_x, hero->_y, hero->_direction, vm->_input->getBlockedInput(),
+		vm->isKeyInputEnabled(), vm->_talkText->isActive(), vm->_dialog->isRunning());
+	for (uint i = 0; i < vm->_scene->_exits.size(); i++) {
+		int x1, y1, x2, y2;
+		vm->_scene->getExitRect(i, x1, y1, x2, y2);
+		printf("state: exit %d/%d dir %d at %d,%d..%d,%d\n", vm->_scene->_exits[i].moduleNumber,
+			vm->_scene->_exits[i].sceneNumber, vm->_scene->_exits[i].directionIndex, x1, y1, x2, y2);
+	}
+	for (uint i = 0; i < vm->_scene->_sceneItems.size(); i++) {
+		const SceneItem &item = vm->_scene->_sceneItems[i];
+		if (item.active)
+			printf("state: hotspot %d at %d,%d (%s)\n", item.itemIndex, item.x, item.y,
+				item.paramType ? "?" : (const char *)vm->_inventoryItemNames->getString(item.itemIndex));
+	}
+	for (int i = 0; i < 256; i++)
+		if (vm->_inventory.getStatus(i) > 0)
+			printf("state: carrying %d (%s)%s\n", i, (const char *)vm->_inventoryItemNames->getString(i),
+				vm->_inventory.getSelectedItem() == i ? " in hand" : "");
+	fflush(stdout);
+}
+
+// The game screen as a 24-bit BMP, without needing any screen recording permission
+static bool shot(const char *path) {
+	Graphics::Surface *screen = g_system->lockScreen();
+	if (!screen)
+		return false;
+	byte palette[768];
+	g_system->getPaletteManager()->grabPalette(palette, 0, 256);
+	FILE *f = screen->format.bytesPerPixel == 1 ? fopen(path, "wb") : nullptr;
+	if (f) {
+		const int w = screen->w, h = screen->h, row = (w * 3 + 3) & ~3;
+		byte header[54] = { 'B', 'M' };
+		const uint32 values[][2] = { { 2, 54 + (uint32)row * h }, { 10, 54 }, { 14, 40 }, { 18, (uint32)w }, { 22, (uint32)h }, { 26, 1 | (24 << 16) } };
+		for (int i = 0; i < 6; i++)
+			WRITE_LE_UINT32(header + values[i][0], values[i][1]);
+		fwrite(header, 1, 54, f);
+		std::vector<byte> line(row);
+		for (int y = h - 1; y >= 0; y--) {
+			const byte *src = (const byte *)screen->getBasePtr(0, y);
+			for (int x = 0; x < w; x++)
+				for (int c = 0; c < 3; c++)
+					line[x * 3 + c] = palette[src[x] * 3 + 2 - c];
+			fwrite(line.data(), 1, row, f);
+		}
+		fclose(f);
+	}
+	g_system->unlockScreen();
+	return f != nullptr;
+}
+
+static void pushKey(Common::EventType type) {
+	Common::Event event;
+	event.type = type;
+	event.kbd = heldKey;
+	g_system->getEventManager()->pushEvent(event);
+}
+
+static void pushMouse(Common::EventType type) {
+	Common::Event event;
+	event.type = type;
+	event.mouse = heldMouse;
+	g_system->getEventManager()->pushEvent(event);
+}
+
+static bool parseKey(const char *name, Common::KeyState &key) {
+	static const struct { const char *name; Common::KeyCode code; uint16 ascii; } kKeys[] = {
+		{ "return", Common::KEYCODE_RETURN, 13 }, { "escape", Common::KEYCODE_ESCAPE, 27 }, { "space", Common::KEYCODE_SPACE, 32 },
+		{ "up", Common::KEYCODE_UP, 0 }, { "down", Common::KEYCODE_DOWN, 0 }, { "left", Common::KEYCODE_LEFT, 0 },
+		{ "right", Common::KEYCODE_RIGHT, 0 }, { "backspace", Common::KEYCODE_BACKSPACE, 8 }
+	};
+	for (uint i = 0; i < ARRAYSIZE(kKeys); i++)
+		if (!strcmp(name, kKeys[i].name)) {
+			key = Common::KeyState(kKeys[i].code, kKeys[i].ascii);
+			return true;
+		}
+	if (strlen(name) != 1)
+		return false;
+	key = Common::KeyState((Common::KeyCode)name[0], name[0]);
+	return true;
+}
+
+// Commands that make sense inside menus and puzzles too
+static void pump(CometEngine *vm) {
+	init();
+	if (!on)
+		return;
+	readMore();
+	if (g_system->getMillis() < sleepUntil)
+		return;
+	if (keyDown) {
+		pushKey(Common::EVENT_KEYUP);
+		keyDown = false;
+		sleepUntil = g_system->getMillis() + 150;
+		ok();
+		return;
+	}
+	if (mouseDown) {
+		pushMouse(Common::EVENT_LBUTTONUP);
+		mouseDown = false;
+		sleepUntil = g_system->getMillis() + 150;
+		ok();
+		return;
+	}
+	if (queue.empty())
+		return;
+	char cmd[32] = "", arg[200] = "";
+	int a = 0, b = 0;
+	sscanf(queue.front().c_str(), "%31s %199s", cmd, arg);
+	sscanf(queue.front().c_str(), "%*s %d %d", &a, &b);
+	if (!strcmp(cmd, "key")) {
+		if (!parseKey(arg, heldKey)) {
+			finish("FAIL", "unknown key: " + queue.front());
+			return;
+		}
+		pushKey(Common::EVENT_KEYDOWN);
+		keyDown = true;
+		sleepUntil = g_system->getMillis() + 100;
+	} else if (!strcmp(cmd, "click") || !strcmp(cmd, "move")) {
+		heldMouse = Common::Point(a, b);
+		g_system->warpMouse(a, b);
+		pushMouse(Common::EVENT_MOUSEMOVE);
+		if (cmd[0] == 'c') {
+			pushMouse(Common::EVENT_LBUTTONDOWN);
+			mouseDown = true;
+			sleepUntil = g_system->getMillis() + 100;
+		} else {
+			ok();
+		}
+	} else if (!strcmp(cmd, "msleep")) {
+		sleepUntil = g_system->getMillis() + a;
+		ok();
+	} else if (!strcmp(cmd, "shot")) {
+		finish(shot(arg) ? "ok" : "FAIL", queue.front());
+	} else if (!strcmp(cmd, "state")) {
+		dumpState(vm);
+		ok();
+	} else if (!strcmp(cmd, "quit")) {
+		ok();
+		Engine::quitGame();
+	}
+}
+
+// Path finding over a 2 pixel grid, asking the engine's own collision tests where the hero's feet fit.
+// Directions are the game's: 1 up, 2 right, 3 down, 4 left.
+static const int kStepX[] = { 0, 0, 2, 0, -2 }, kStepY[] = { 0, -2, 0, 2, 0 };
+static const int kArrows[] = { 0, 1, 8, 2, 4 };
+static const int kCols = 160, kRows = 100;
+
+struct Goal {
+	char type;	// 'p' point, 'e' exit, 'i' item
+	int x, y, exit, item;
+};
+struct Waypoint {
+	int x, y, dir;
+};
+
+static std::vector<Waypoint> &route = *new std::vector<Waypoint>();
+static std::set<int> &obstacles = *new std::set<int>();	// cells found blocked while walking
+static uint leg;
+static int stalled, replans, goalDir;
+static bool planned;
+
+static Common::Rect feet(const Actor *hero, int x, int y) {
+	return Common::Rect(x - hero->_deltaX, y - hero->_deltaY, x + hero->_deltaX, y);
+}
+
+static bool onGround(CometEngine *vm, const Common::Rect &rect) {
+	return rect.left >= 1 && rect.right <= 318 && rect.bottom <= 199 && !vm->_scene->checkCollisionWithBounds(rect, 1);
+}
+
+static bool unobstructed(CometEngine *vm, Common::Rect rect) {
+	Common::Rect other;
+	return !vm->_scene->checkCollisionWithBlockingRects(rect, other) && !vm->_actors->checkCollisionWithActors(0, rect, other);
+}
+
+static bool fits(CometEngine *vm, int x, int y) {
+	const Common::Rect rect = feet(vm->_actors->getActor(0), x, y);
+	return onGround(vm, rect) && unobstructed(vm, rect) && !obstacles.count(y / 2 * kCols + x / 2);
+}
+
+// Whether pushing on in dir from here ends in the wanted exit
+static bool leadsToExit(CometEngine *vm, int x, int y, int dir, int exit) {
+	const Actor *hero = vm->_actors->getActor(0);
+	for (int i = 0; i < 200; i++) {
+		x += kStepX[dir];
+		y += kStepY[dir];
+		const Common::Rect rect = feet(hero, x, y);
+		if (!unobstructed(vm, rect))
+			return false;
+		const uint16 hit = vm->_scene->checkCollisionWithExits(rect, dir);
+		const bool wall = vm->_scene->checkCollisionWithBounds(rect, dir) != 0;
+		if (wall)
+			return hit && COLLISION_INDEX(hit) == exit;
+		if (x < 0 || x > 319 || y < 0 || y > 199)
+			return false;
+	}
+	return false;
+}
+
+static bool seesItem(CometEngine *vm, int x, int y, int dir, int item) {
+	Actor *hero = vm->_actors->getActor(0);
+	const int oldX = hero->_x, oldY = hero->_y, oldDir = hero->_direction;
+	hero->_x = x;
+	hero->_y = y;
+	hero->_direction = dir;
+	const SceneItem *found = vm->_scene->getSceneItemAt(hero->calcSightRect(0, 50));
+	hero->_x = oldX;
+	hero->_y = oldY;
+	hero->_direction = oldDir;
+	return found && found->itemIndex == item;
+}
+
+static bool reached(CometEngine *vm, const Goal &goal, int x, int y, int dir) {
+	if (goal.type == 'e')
+		return leadsToExit(vm, x, y, goalDir, goal.exit) && dir == goalDir;
+	if (goal.type == 'i')
+		return seesItem(vm, x, y, dir, goal.item);
+	return ABS(x - goal.x) <= 2 && ABS(y - goal.y) <= 2;
+}
+
+// Cheapest way to the goal, turns and walls being dear. A point that cannot be reached is
+// replaced by the nearest place that can, if that is close.
+static bool plan(CometEngine *vm, const Goal &goal) {
+	const Actor *hero = vm->_actors->getActor(0);
+	const int states = kCols * kRows * 4;
+	std::vector<int> cost(states, 1 << 30), from(states, -1);
+	typedef std::pair<int, int> Entry;
+	std::priority_queue<Entry, std::vector<Entry>, std::greater<Entry> > open;
+	const int startCell = CLIP(hero->_y / 2, 0, kRows - 1) * kCols + CLIP(hero->_x / 2, 0, kCols - 1);
+	for (int dir = 1; dir <= 4; dir++) {
+		const int state = startCell * 4 + dir - 1;
+		cost[state] = dir == hero->_direction ? 0 : 10;
+		open.push(Entry(cost[state], state));
+	}
+	int found = -1, closest = -1, closestDist = 1 << 30;
+	while (!open.empty()) {
+		const Entry entry = open.top();
+		open.pop();
+		const int state = entry.second;
+		if (entry.first > cost[state])
+			continue;
+		const int cell = state / 4, dir = state % 4 + 1;
+		const int x = cell % kCols * 2, y = cell / kCols * 2;
+		if (reached(vm, goal, x, y, dir)) {
+			found = state;
+			break;
+		}
+		const int dist = ABS(x - goal.x) + ABS(y - goal.y);
+		if (goal.type == 'p' && dist < closestDist) {
+			closest = state;
+			closestDist = dist;
+		}
+		for (int next = 1; next <= 4; next++) {
+			const int nx = x + kStepX[next], ny = y + kStepY[next];
+			if (nx < 0 || nx > 318 || ny < 0 || ny > 198 || !fits(vm, nx, ny))
+				continue;
+			const bool tight = !fits(vm, MAX(nx - 4, 0), ny) || !fits(vm, nx + 4, ny) ||
+				!fits(vm, nx, MAX(ny - 4, 0)) || !fits(vm, nx, ny + 4);
+			const int total = entry.first + 2 + (next != dir ? 12 : 0) + (tight ? 3 : 0);
+			const int to = (ny / 2 * kCols + nx / 2) * 4 + next - 1;
+			if (total < cost[to]) {
+				cost[to] = total;
+				from[to] = state;
+				open.push(Entry(total, to));
+			}
+		}
+	}
+	if (found < 0 && goal.type == 'p' && closestDist <= 12)
+		found = closest;
+	route.clear();
+	leg = 0;
+	if (found < 0)
+		return false;
+	int lastDir = 0;
+	for (int state = found; from[state] >= 0; state = from[state]) {
+		const int cell = state / 4, dir = state % 4 + 1;
+		if (dir != lastDir) {
+			const Waypoint point = { cell % kCols * 2, cell / kCols * 2, dir };
+			route.insert(route.begin(), point);
+			lastDir = dir;
+		}
+	}
+	return true;
+}
+
+static void forgetPath() {
+	obstacles.clear();
+	route.clear();
+	leg = stalled = replans = 0;
+	planned = false;
+}
+
+// One tick towards the goal: the arrow bits to hold, 0 once there, -1 when there is no way
+static int follow(CometEngine *vm, const Goal &goal) {
+	const Actor *hero = vm->_actors->getActor(0);
+	if (planned && hero->_x == lastHeroX && hero->_y == lastHeroY) {
+		if (++stalled > 12) {
+			// something is in the way that the search did not see
+			const int dir = leg < route.size() ? route[leg].dir : goal.type == 'e' ? goalDir : hero->_direction;
+			const int ax = CLIP(hero->_x + 3 * kStepX[dir], 0, 319), ay = CLIP(hero->_y + 3 * kStepY[dir], 0, 199);
+			obstacles.insert(ay / 2 * kCols + ax / 2);
+			planned = false;
+			stalled = 0;
+			if (++replans > 8)
+				return -1;
+		}
+	} else {
+		stalled = 0;
+	}
+	lastHeroX = hero->_x;
+	lastHeroY = hero->_y;
+	if (!planned) {
+		if (!plan(vm, goal))
+			return -1;
+		planned = true;
+	}
+	while (leg < route.size()) {
+		const Waypoint &point = route[leg];
+		const bool passed = point.dir == 1 ? hero->_y <= point.y : point.dir == 2 ? hero->_x >= point.x :
+			point.dir == 3 ? hero->_y >= point.y : hero->_x <= point.x;
+		if (!passed)
+			return kArrows[point.dir];
+		++leg;
+	}
+	if (goal.type == 'e')
+		return kArrows[goalDir];
+	if (goal.type == 'p' && ABS(hero->_x - goal.x) <= 10 && ABS(hero->_y - goal.y) <= 10)
+		return 0;
+	if (goal.type == 'i' && seesItem(vm, hero->_x, hero->_y, hero->_direction, goal.item))
+		return 0;
+	// drifted off: search again from here
+	planned = false;
+	if (++replans > 8)
+		return -1;
+	return follow(vm, goal);
+}
+
+static void tick(CometEngine *vm) {
+	if (!on)
+		return;
+	Input *input = vm->_input;
+	Actor *hero = vm->_actors->getActor(0);
+
+	// speech is skipped so that a route does not depend on how long it lasts
+	if (vm->_talkText->isActive() && !vm->_dialog->isRunning()) {
+		static int talkTicks;
+		if (++talkTicks % 8 == 0)
+			vm->_talkText->stopText();
+	}
+	if (queue.empty())
+		return;
+
+	const std::string line = queue.front();
+	char cmd[32] = "", arg[200] = "";
+	int a = 0, b = 0, c = 0;
+	sscanf(line.c_str(), "%31s %199s", cmd, arg);
+	if (!strcmp(cmd, "key") || !strcmp(cmd, "click") || !strcmp(cmd, "move") || !strcmp(cmd, "msleep") ||
+		!strcmp(cmd, "shot") || !strcmp(cmd, "state") || !strcmp(cmd, "quit"))
+		return;
+	sscanf(line.c_str(), "%*s %d %d %d", &a, &b, &c);
+	if (!started) {
+		started = true;
+		forgetPath();
+		startRoom = room(vm);
+	}
+	++ticks;
+
+	const bool free = vm->isKeyInputEnabled() && input->getBlockedInput() != 15 && !(hero->_walkStatus & 3);
+	const std::string where = line + " (room " + std::to_string(vm->_currentModuleNumber) + "/" +
+		std::to_string(vm->_currentSceneNumber) + " hero " + std::to_string(hero->_x) + "," + std::to_string(hero->_y) + ")";
+
+	if (ticks > 900) {
+		dumpState(vm);
+		finish("FAIL", "timed out: " + where);
+		giveUp();
+		return;
+	}
+
+	if (!strcmp(cmd, "intro")) {
+		vm->_endIntroLoop = true;
+		ok();
+	} else if (!strcmp(cmd, "ticks")) {
+		if (ticks > a)
+			ok();
+	} else if (!strcmp(cmd, "idle")) {
+		// control has been the player's for a moment: cut scenes hand it back and forth
+		static int calm;
+		calm = (free && !vm->_dialog->isRunning()) ? calm + 1 : 0;
+		if (calm > 20) {
+			calm = 0;
+			ok();
+		}
+	} else if (!strcmp(cmd, "room")) {
+		if (sscanf(line.c_str(), "%*s %d/%d", &a, &b) == 2 && room(vm) == a * 1000 + b)
+			ok();
+	} else if (!strcmp(cmd, "walk")) {
+		// a cut scene may take the hero to another room before the target is reached
+		if (room(vm) != startRoom) {
+			ok();
+			return;
+		}
+		if (!free)
+			return;
+		const Goal goal = { 'p', a, b, 0, 0 };
+		const int bits = follow(vm, goal);
+		if (bits < 0) {
+			finish("FAIL", "no way: " + where);
+			giveUp();
+			return;
+		}
+		input->_arrowDirection = bits;
+		input->_scriptKeybFlag = 0;
+		if (!bits)
+			ok();
+	} else if (!strcmp(cmd, "exit")) {
+		if (sscanf(line.c_str(), "%*s %d/%d", &a, &b) != 2) {
+			finish("FAIL", "exit needs chapter/room: " + line);
+			giveUp();
+			return;
+		}
+		if (room(vm) == a * 1000 + b) {
+			if (free)
+				ok();
+			return;
+		}
+		if (!free)
+			return;
+		for (uint i = 0; i < vm->_scene->_exits.size(); i++) {
+			const SceneExitItem &item = vm->_scene->_exits[i];
+			if (item.moduleNumber != a || item.sceneNumber != b || item.directionIndex < 1 || item.directionIndex > 4)
+				continue;
+			goalDir = item.directionIndex;
+			int x1, y1, x2, y2;
+			vm->_scene->getExitRect(i, x1, y1, x2, y2);
+			const Goal goal = { 'e', (x1 + x2) / 2, (y1 + y2) / 2, (int)i, 0 };
+			const int bits = follow(vm, goal);
+			if (bits < 0) {
+				finish("FAIL", "no way to the exit: " + where);
+				giveUp();
+				return;
+			}
+			input->_arrowDirection = bits;
+			input->_scriptKeybFlag = 0;
+			return;
+		}
+		finish("FAIL", "no such exit here: " + where);
+		giveUp();
+	} else if (!strcmp(cmd, "take")) {
+		// walk to where item a is in sight, press get, wait until it is carried
+		if (vm->_inventory.getStatus(a) > 0) {
+			if (free)
+				ok();
+			return;
+		}
+		if (!free || verb >= 0)
+			return;
+		const Goal goal = { 'i', 0, 0, 0, a };
+		const int bits = follow(vm, goal);
+		if (bits < 0) {
+			finish("FAIL", "cannot get to the item: " + where);
+			giveUp();
+			return;
+		}
+		input->_arrowDirection = bits;
+		input->_scriptKeybFlag = 0;
+		if (!bits && ticks % 20 == 0)
+			verb = 1;
+	} else if (!strcmp(cmd, "look") || !strcmp(cmd, "get") || !strcmp(cmd, "talk")) {
+		if (!free)
+			return;
+		verb = cmd[0] == 'l' ? 0 : cmd[0] == 'g' ? 1 : 2;
+		ok();
+	} else if (!strcmp(cmd, "button")) {
+		input->_scriptKeybFlag = 1;
+		if (ticks > 2)
+			ok();
+	} else if (!strcmp(cmd, "hold") || !strcmp(cmd, "use")) {
+		if (!free || vm->_inventory.getStatus(a) < 1)
+			return;
+		vm->_inventory.selectItem(a);
+		if (cmd[0] == 'u')
+			vm->useCurrentInventoryItem();
+		ok();
+	} else if (!strcmp(cmd, "choose")) {
+		// taken by the dialogue menu, see dialogChoice
+	} else if (!strcmp(cmd, "expect")) {
+		// expect item N VALUE | expect var N VALUE (script numbering: v1000.. are vars)
+		if (sscanf(line.c_str(), "%*s %31s %d %d", arg, &a, &b) != 3) {
+			finish("FAIL", "bad expect: " + line);
+			return;
+		}
+		const int value = !strcmp(arg, "item") ? vm->_inventory.getStatus(a) : *vm->_script->getVarPointer(a);
+		if (value == b) {
+			ok();
+		} else if (ticks > 60) {
+			finish("FAIL", line + " is " + std::to_string(value));
+			giveUp();
+		}
+	} else if (!strcmp(cmd, "save") || !strcmp(cmd, "load")) {
+		if (!free)
+			return;
+		const bool done = (cmd[0] == 's' ? vm->saveGameState(a, "drive") : vm->loadGameState(a)).getCode() == Common::kNoError;
+		finish(done ? "ok" : "FAIL", line);
+	} else if (!strcmp(cmd, "cheatitem")) {
+		vm->_inventory.setStatus(a, b);
+		ok();
+	} else if (!strcmp(cmd, "cheatvar")) {
+		*vm->_script->getVarPointer(a) = b;
+		ok();
+	} else if (!strcmp(cmd, "goto")) {
+		// cheat: jump to a room
+		if (sscanf(line.c_str(), "%*s %d/%d", &a, &b) == 2) {
+			vm->_moduleNumber = a;
+			vm->_sceneNumber = b;
+		}
+		ok();
+	} else {
+		finish("FAIL", "unknown command: " + line);
+		giveUp();
+	}
+}
+
+static bool dialogChoice(int &selected, int count) {
+	int a = 0;
+	if (!on || queue.empty() || sscanf(queue.front().c_str(), "choose %d", &a) != 1)
+		return false;
+	static int wait;
+	if (++wait < 15)
+		return false;
+	wait = 0;
+	if (a >= count) {
+		finish("FAIL", "only " + std::to_string(count) + " choices: " + queue.front());
+		giveUp();
+		return false;
+	}
+	selected = a;
+	ok();
+	return true;
+}
+
+} // End of namespace Drive
+
+void pump(CometEngine *vm) {
+	Drive::pump(vm);
+}
+
 void requestVerb(CometEngine *vm) {
 	if (verb == 0)
 		vm->_verbs.requestLook();
@@ -284,9 +916,12 @@ void tick(CometEngine *vm) {
 		replayTick(vm);
 	if (record)
 		recordTick(vm);
+	Drive::tick(vm);
 }
 
 bool dialogChoice(int &selected, int count) {
+	if (Drive::dialogChoice(selected, count))
+		return true;
 	if (!playing || !synced || events[pos].type != 'C' || ++held < 15)
 		return false;
 	if (events[pos].a >= count) {

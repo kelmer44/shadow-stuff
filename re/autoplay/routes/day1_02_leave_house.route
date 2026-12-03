@@ -1,0 +1,39 @@
+# Day 1, as far as the village: starts like day1_01, then reads the telegram and the diary (the
+# game keeps Parker in his room until both are read), leaves the house and walks there and back.
+intro
+idle
+# going to Dr. Cobble starts the meeting; the ride follows by itself
+walk 118 185
+choose 0
+choose 0
+idle
+room 1/2
+take 1
+expect item 1 1
+idle
+take 2
+expect item 2 1
+idle
+use 2
+ticks 40
+idle
+use 1
+ticks 40
+idle
+walk 44 134
+room 1/1
+idle
+exit 1/0
+exit 0/17
+exit 0/14
+exit 0/17
+exit 1/0
+exit 1/1
+exit 1/2
+exit 1/1
+exit 1/0
+exit 0/17
+shot day1_02.bmp
+state
+save 2
+quit

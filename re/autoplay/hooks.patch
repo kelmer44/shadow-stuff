@@ -1,5 +1,67 @@
-diff --git a/engines/comet/comet_gui.cpp b/engines/comet/comet_gui.cpp
-index 00190c320e6..ab081b105f5 100644
+--- a/engines/comet/module.mk
++++ b/engines/comet/module.mk
+@@ -3,6 +3,7 @@
+ MODULE_OBJS = \
+ 	actor.o \
+ 	animationmgr.o \
++	autoplay.o \
+ 	console.o \
+ 	comet.o \
+ 	comet_gui.o \
+--- a/engines/comet/shadow.cpp
++++ b/engines/comet/shadow.cpp
+@@ -31,6 +31,7 @@
+ #include "audio/softsynth/pcspk.h"
+ 
+ #include "comet/comet.h"
++#include "comet/autoplay.h"
+ #include "common/config-manager.h"
+ #include "comet/pacing.h"
+ #include "comet/actor.h"
+@@ -242,6 +243,8 @@
+ 		tickMillis = 0;
+ 	else if (fastMode & 1)
+ 		tickMillis /= 2;
++	if (Autoplay::fast())
++		tickMillis = 0;
+ 	if (!isTickDue(tickMillis)) {
+ 		_system->updateScreen();
+ 		_system->delayMillis(1);
+@@ -258,6 +261,8 @@
+ 		updateSceneNumber();
+ 
+ 	_screen->copyFromScreenResource(_sceneBackgroundResource);
++
++	Autoplay::requestVerb(this);
+ 
+ 	if (_verbs.isLookRequested())
+ 		lookAtItemInSight(true);
+@@ -269,6 +274,7 @@
+ 	if (isKeyInputEnabled())
+ 		_input->latchDispatchedKey();
+ 	_input->_scriptKeybFlag = _input->isButtonPressed() ? 1 : 0;
++	Autoplay::tick(this);
+ 	updateWalkToDirection(_input->getWalkDirection());
+ 
+ 	_script->runAllScripts();
+@@ -1019,6 +1025,7 @@
+ void CometEngine::useCurrentInventoryItem() {
+ 	_inventory.resetStatus();
+ 	_inventory.requestUseSelectedItem();
++	Autoplay::itemUsed(this);
+ }
+ 
+ void CometEngine::checkCurrentInventoryItem() {
+@@ -1055,6 +1062,9 @@
+ 		if (_currentSceneNumber == 0 && _currentModuleNumber == 0)
+ 			_endIntroLoop = true;
+ 
++		if (Autoplay::replaying())
++			_endIntroLoop = true;
++
+ 		updateGame();
+ 
+ 	}
 --- a/engines/comet/comet_gui.cpp
 +++ b/engines/comet/comet_gui.cpp
 @@ -27,6 +27,7 @@
@@ -10,7 +72,7 @@ index 00190c320e6..ab081b105f5 100644
  #include "comet/animationmgr.h"
  #include "comet/input.h"
  #include "comet/resource.h"
-@@ -299,9 +300,13 @@ int GuiInventory::run() {
+@@ -330,9 +331,13 @@
  		case kIAUse:
  			_vm->_inventory.resetStatus();
  			_vm->_inventory.selectItem(items[currentItem]);
@@ -25,8 +87,6 @@ index 00190c320e6..ab081b105f5 100644
  			inventoryStatus = 1;
  			break;
  		default:
-diff --git a/engines/comet/dialog.cpp b/engines/comet/dialog.cpp
-index d5b26574984..6d5c25d2c9a 100644
 --- a/engines/comet/dialog.cpp
 +++ b/engines/comet/dialog.cpp
 @@ -21,6 +21,7 @@
@@ -37,7 +97,7 @@ index d5b26574984..6d5c25d2c9a 100644
  #include "comet/actor.h"
  #include "comet/comet.h"
  #include "comet/input.h"
-@@ -146,7 +147,10 @@ void Dialog::update() {
+@@ -152,7 +153,10 @@
  
  	drawTextBubbles();
  
@@ -49,71 +109,31 @@ index d5b26574984..6d5c25d2c9a 100644
  		if (_vm->_talkText->getTalkieMode() == 1) {
  			_vm->_talkText->actorTalkWithAnim(0, _items[_selectedItemIndex].index, 0);
  			while (_vm->_mixer->isSoundHandleActive(_vm->_sampleHandle)) {
-diff --git a/engines/comet/module.mk b/engines/comet/module.mk
-index cfc7589c4da..3c0bb30ddd3 100644
---- a/engines/comet/module.mk
-+++ b/engines/comet/module.mk
-@@ -3,6 +3,7 @@ MODULE := engines/comet
- MODULE_OBJS = \
- 	actor.o \
- 	animationmgr.o \
-+	autoplay.o \
- 	console.o \
- 	comet.o \
- 	comet_gui.o \
-diff --git a/engines/comet/shadow.cpp b/engines/comet/shadow.cpp
-index 43434d575aa..7caf755c505 100644
---- a/engines/comet/shadow.cpp
-+++ b/engines/comet/shadow.cpp
-@@ -31,6 +31,7 @@
- #include "audio/softsynth/pcspk.h"
+--- a/engines/comet/input.cpp
++++ b/engines/comet/input.cpp
+@@ -21,6 +21,7 @@
+  */
  
- #include "comet/comet.h"
+ #include "comet/input.h"
 +#include "comet/autoplay.h"
- #include "common/config-manager.h"
- #include "comet/pacing.h"
+ #include "comet/comet.h"
  #include "comet/actor.h"
-@@ -242,6 +243,8 @@ void CometEngine::updateGame() {
- 		tickMillis = 0;
- 	else if (fastMode & 1)
- 		tickMillis /= 2;
-+	if (Autoplay::fast())
-+		tickMillis = 0;
- 	if (!isTickDue(tickMillis)) {
- 		_system->updateScreen();
- 		_system->delayMillis(1);
-@@ -259,6 +262,8 @@ void CometEngine::updateGame() {
- 
- 	_screen->copyFromScreenResource(_sceneBackgroundResource);
- 
-+	Autoplay::requestVerb(this);
-+
- 	if (_verbs.isLookRequested())
- 		lookAtItemInSight(true);
- 
-@@ -269,6 +274,7 @@ void CometEngine::updateGame() {
- 	if (isKeyInputEnabled())
- 		_input->latchDispatchedKey();
- 	_input->_scriptKeybFlag = _input->isButtonPressed() ? 1 : 0;
-+	Autoplay::tick(this);
- 	updateWalkToDirection(_input->getWalkDirection());
- 
- 	_script->runAllScripts();
-@@ -1010,6 +1016,7 @@ void CometEngine::initSystemVars() {
- void CometEngine::useCurrentInventoryItem() {
- 	_inventory.resetStatus();
- 	_inventory.requestUseSelectedItem();
-+	Autoplay::itemUsed(this);
+ #include "comet/animationmgr.h"
+@@ -112,6 +113,7 @@
  }
  
- void CometEngine::checkCurrentInventoryItem() {
-@@ -1044,6 +1051,9 @@ void CometEngine::introMainLoop() {
- 		if (_currentSceneNumber == 0 && _currentModuleNumber == 0)
- 			_endIntroLoop = true;
- 
-+		if (Autoplay::replaying())
-+			_endIntroLoop = true;
-+
- 		updateGame();
- 
- 	}
+ void Input::handleEvents() {
++	Autoplay::pump(_vm);
+ 	Common::Event event;
+ 	while (_vm->_system->getEventManager()->pollEvent(event)) {
+ 		handleEvent(event);
+--- a/engines/comet/scene.h
++++ b/engines/comet/scene.h
+@@ -84,6 +84,7 @@
+     void sync(Common::Serializer &s);
+ protected:
+ 	CometEngine *_vm;
++public:	// for the drive tool
+ 	Common::Array<Common::Rect> _blockingRects;
+ 	Common::Array<SceneExitItem> _exits;
+ 	Common::Array<SceneItem> _sceneItems;

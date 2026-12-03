@@ -1,0 +1,344 @@
+&)7V
+hYPV
+~&SQR
+Turbo-C - Copyright (c) 1988 Borland Intl.
+Divide error
+Abnormal program termination
+cd..>NUL
+Pas assez de m
+moire conventionelle 
+%d Ko trouv
+Vous avez besoin d'au moins 560 Ko
+Not Enough Conventionnal Memory
+%d Kb found
+You need at least 560 Kb
+Insuficiente memoria convencional
+%d de Kb hallado
+Necesita como m
+nimo 560 KB
+Konventionneller Speicher unzureichend
+%d KB verf
+gbar
+Sie ben
+tigen mindestens 560 KB
+Memoria convenzionale insufficiente
+%d KB disponibili
+Sono necessari almeno 560 KB
+Aucun driver EMS disponible
+No EMS driver available
+Driver EMS no disponible
+ Kein EMS Driver verf
+gbar
+Nessun driver di EMS disponibile
+Driver EMS d
+tect
+ mais pas de EMS d
+clar
+Driver EMS found but NOEMS specified
+Hallado driver EMS pero NOEMS especificado
+Trovato driver di EMS, ma NOEMS specificato
+Pas de m
+moire EMS
+Vous avez besoin d'au moins 256 Ko
+Not Enough EMS Memory
+You need at least 256 Kb
+Insuficiente memoria EMS
+Necesita como m
+nimo 256 KB
+Nicht genug EMS-Speicher
+Sie ben
+tigen mindestens 256 KB
+Memoria EMS insufficiente
+Sono necessari almeno 256 KB
+C:\INFOGRAM\SHADOW.CD\SHADO_CD.CFG
+You must install the game before playing!
+d03t000.voc
+RES.PAK
+cdrom not available
+\MUSEE
+cd musee
+$%&'1
+c:\infogram\shadow.cd\mus0.sav
+PTESDI
+init.sav
+Test OK
+A07.PAK
+SMP.PAK
+A05.PAK
+a05.pak
+EMMXXXX0B*\
+drv_bz.com
+adlibm.com
+adlibm.com
+adlibm.com
+drv_bz.com
+drv_ss.com
+drv_sb.com
+drv_sb.com
+drv_sbd.com
+Buzzer
+Tandy
+Adlib
+Sound Blaster
+Sound Master II
+Sound Blaster Pro
+Sound Master +
+Buzzer (386DX)
+Sound Source
+Sound Blaster (DMA)
+Sound Master II
+Sound Blaster Pro
+Internal Voice Master
+Voice Master II / Speech Thing / DAC
+Sound Master +
+Sound Blaster (no DMA)
+TEXTE    16  
+HERCULES 2   
+CGA      4   
+TANDY    16  
+EGA      16  
+VGA      16  
+MCGA     256 
+New Engine Work Version 06-08-92
+TEDIS
+RES.PAK
+A00.PAK
+D00.PAK
+R00.CC4
+T.CC4
+MUS.PAK
+D06.NAR
+D01.NAR
+D02.NAR
+D03.NAR
+D04.NAR
+D05.NAR
+D06.NAR
+D07.NAR
+Game Paused
+cd..>NUL
+NO SLOT FREE !!
+OUT OF MEMORY
+The End
+SMP.PAK
+SMP.PAK
+WARNING:OVERFLOW DETECTION!
+PLEASE, PUT A 'TEMPO n'
+TOO MANY OBJECT
+IN .RUL FILE MODULE:
+Room :
+SEQUENCE : 
+SMP.PAK
+.PAK
+No Sample for the following Text
+*!,A-Y.k/u0x1t2g3S465
+7q8*9
+9*9q8
+675S4h3t2y1v0l/Z.A-",
+(`' &
+IFGM
+IFGM
+place de atoi
+*Overflow*
+.PAK
+.PAK
+place de atoi
+print scanf : floating point formats not linked
+(null)
+0123456789ABCDEF
+COMSPEC
+FLAGDRIVER 
+_InitDriverSample
+NODRV
+_PlaySample
+SAMPLE
+NOPLAY
+_RepPlaySample
+SAMPLE
+REPET
+NOREPPLAY
+_ClrDriverSample
+NOCLR
+_StopSample
+NOSTOP
+_GetSampleValue
+DMA1
+NOGET
+_Frequence
+DECAL
+NOFREQ
+_StateSample
+NOSTATE
+_GetPtrFlagSample
+NOPTR
+_SetCurrentDrive
+LECTEUR
+_GetCurrentPath
+CHAINEPATH
+_SetCurrentPath
+CHAINEPATH
+NOERROR
+_Check_Video_Card
+END_DETECTION
+_Detect_Hercules
+TEST_HGC
+IS_HGC
+_Detect_CGA
+_Detect_Tandy
+ERREUR
+_Detect_EGA
+_Detect_VGA
+_Detect_MCGA
+NBBYTE
+STATUS
+COMMAND
+SUBUNIT
+DRIVECDR
+RESERVED
+STARTING
+TRANSPTR
+PTRREQUEST
+MEDIA
+DUMMY
+LENHDR
+_AudioInfoCDR
+RETRY
+NOERROR
+_InitCDR
+NOCDROM
+_EjectCDR
+RETRY
+NOERROR
+_LockCDR
+RETRY
+NOERROR
+_UnLockCDR
+RETRY
+NOERROR
+_PlayCDR
+DEBUT_L
+DEBUT_H
+DUREE_L
+DUREE_H
+RETRY
+_PlayTrackCDR
+TRACK
+LEN_L
+LEN_H
+RETRY
+NOERROR
+_StopCDR
+RETRY
+NOERROR
+_StartTrackCDR
+TRACK
+RETRY
+NOERROR
+_GetMyPort
+MYPORT
+TABLETYPEKEY
+IPBX_CLAVIER
+TRANSX
+TRANSY
+QWERTY
+TABJOYD
+FONCJOYG
+FLAGCLICK
+TABLETYPEFLGKEY
+TABCONVCLIC
+ENDTABLETYPEFLGKEY
+_Inter_Clavier
+PASSE_QWERTY
+NORESET
+CLR_KEY
+NOTRANSFER
+INTER_EXIT
+PASSE_DEBUG2
+_FoncShift
+CLR_KEYS
+_FoncClick
+CLR_KEYS
+_FoncJoyD
+GERDIRECTION
+CLR_KEYJ
+_AddKey
+PTRDEFKEY
+NEXT
+FINKEY
+_InitMouse3
+PAS_PRESENT
+_TesteBorne
+PAS_ZEROY
+PAS_199Y
+PAS_ZEROX
+PAS_199X
+PAS_TEST_BORNE
+_GesSouris
+PASMEMO
+GERCUR
+BUFCLIPMOUSE
+INCRUSTATION
+FLECHE_GAUCHE
+SAUVEF0
+TABSAVE
+FLECHE_DROITE
+BOUCLEX
+BOUCLEY
+ADRCURS
+AFF_MOUSE_LOG
+BOUCLECX
+BOUCLECY
+SAVEFOND
+RESTFOND
+AFF_MOUSE_PHYS
+BOUCLECAX
+BOUCLECAY
+CLIPMOUSE
+SUITE_AFF
+FLECHE_BAS
+FLGC
+NBCL
+NBLG
+VIDE
+DISK
+OLDS
+AFFCURSEUR
+OLDX
+OLDY
+USER
+NEWX
+NEWY
+GERCURSEUR
+FLECHE_HAUT
+LOUPE
+CROIX
+SUITE
+GEREC0
+GEREC1
+GEREC2
+GEREC3
+GEREC4
+GEREC5
+GEREC9
+SAVEF1
+TABDEF
+FLECHE
+FINAFF
+RESTF0
+RESTF1
+GERECU
+_NewMouse
+VECTEUR
+NEXT
+CURSONO
+RETOURNEW
+USERDEF
+_ShowMouse
+FLAG
+CURSONO
+CURSOFF
+CURSOFFO
+_ShoMouse1
+GERE
+_ShoMouse2
+GERE1

@@ -445,3 +445,113 @@ User asked for a plain flag instead of the scope class: `_ownLoopDepth` / `OwnLo
 **What we did.**     built a test (`port_tests`, kind `walk`: `gen/gen_walk.py`, `build_walk.sh`) that places characters on real CD scenes, gives them walk orders and compares every tick between the original routines in the emulator and the unchanged engine. The engine was given the original's random generator, so only logic can differ. Temporary patched copies of engine files, one per suspected cause, show which cause explains what.
 **What we learned.** with a single order per character about one run in six differs; with a new order while walking, about 19 in 20. With the three Step 201 points patched in the copies, all runs agree (two random seeds, 2,000 runs each), so the test found no fourth difference. The rectangle detour (P108) explains most single-order differences, the walk-to command (P107) most of the others, the wall detour (P106) the fewest. Each is needed: leaving any one out leaves differences.
 **Not certain.**     the random orders are far more frequent than the game's, so these shares are not how often a player sees it. The random-generator difference was removed on purpose. Not covered: other walk commands, keyboard walking, exit placement in the next scene, loading a game, the floppy. A suspected fourth point (an exit value of 255 or more than 127 read without its sign) does not matter: no exit row in the CD scripts has such a value. Engine unchanged. Results: `port_walk_result.txt`, `port_walk_seed7_result.txt`.
+
+## Step 204: a first look at the Lovecraft Museum (3 Dec 2026, analysis only, engine untouched)
+**Question.**        the CD also carries a small second program, the Lovecraft Museum. How much of what we learned about Shadow carries over to it?
+**What we did.**     the same moves as for the floppy: compare the two programs function by function by their "skeleton" (the instructions with the numbers blanked out), run our script and text readers over the museum's data, then read only the parts that did not match. Finally we pointed the port at the museum folder.
+**What we learned.** it is the Shadow CD engine almost unchanged. What is missing is what a museum does not need (inventory, journal, map), the key handling and verb popup are cut down to match, and it starts in a short street sequence before the rooms. Its data read with our existing tools without changes. The port already had partial support inherited from sev's engine; it only recognises the English files and accepts some keys the original ignores.
+**Not certain.**     everything about behaviour is from reading only; nothing was run in the emulator or DOSBox. Matching skeletons hides differences in constants. Notes and the list of gaps: `re/MUSEUM_ANALYSIS.md`.
+
+## Step 205: the museum's menus and saves (3 Dec 2026, analysis only)
+**Question.**        which of the museum's menus differ from Shadow's, and does the port already follow them?
+**What we did.**     wrote a small disassembler that names each call after the matching Shadow function (the decompiler gave up on the main menu), compared the rectangle tables in both programs' data, and decoded the save file shipped with the museum.
+**What we learned.** the main menu and verb popup use the same places as Shadow, and the port's popup rectangles agree. The differences that matter are small: the port accepts more keys than the museum does, the shipped save (a ready-made entry just inside the front door) is not offered, and the menus are coloured for a different palette. Restarting a game turns out not to arise in the museum.
+**Not certain.**     read only; no screen was looked at. Notes: `re/MUSEUM_ANALYSIS.md`.
+
+## Step 206: the museum's menu colours (3 Dec 2026, analysis only)
+**Question.**        the museum has its own palette, so do its menus use different colour numbers from Shadow's?
+**What we did.**     listed every small number that differs between matching functions of the two programs, then looked up the colours in the museum's palette.
+**What we learned.** yes: boxes, text, shadows and selection frames all use other numbers, and the save list draws its names once instead of twice. The port still uses Shadow's numbers. The same list also produced a convincing but wrong result: two identical-looking functions had been paired the wrong way round. Lesson: when two functions have the same skeleton, check the address by hand before believing a difference.
+**Not certain.**     nothing seen on screen. Notes: section 7 of `re/MUSEUM_ANALYSIS.md`.
+
+## Step 207: first museum changes, and looking at them (3 Dec 2026)
+**Question.**        do the colour, key and language fixes work in the running port?
+**What we did.**     made the changes, then drove the port with a small add-on that presses keys on a timetable and saves the picture, and looked at the menus. Added a DOSBox-X shortcut for the original museum so the two can be compared by eye.
+**What we learned.** the five languages are recognised and the menus are readable in the museum's palette. The museum has no inventory, so the port no longer offers the inventory-arrow option for it.
+**Not certain.**     not yet compared side by side with the original; only the English files were run; port tests not completed.
+
+## Step 208: the shipped save, every exhibit, every language (3 Dec 2026)
+**Question.**        can the port offer the museum's ready-made save, and does every exhibit and language show properly?
+**What we did.**     the port's own load and save screens now list the shipped save in the first slot until the player saves over it. For the tour we added a temporary shortcut that jumps from exhibit to exhibit, took a picture of each, and removed the shortcut afterwards.
+**What we learned.** the shipped save loads. All thirty exhibits show picture and text; the other four languages show theirs. The first tour crashed because it jumped past the street scene that prepares the narration: a shortcut can create states the game never reaches.
+**Not certain.**     voices not heard (audio was switched off), walking between rooms not played through, no side-by-side comparison with the original; the ScummVM-style load window does not list the shipped save.
+
+*Correction to Step 208 (3 Dec 2026).* The shipped "INIT" entry was taken out of the port again. The museum reads its save slots from the install folder on C:, while the file is in the game folder; that the installer copies it across was an assumption, never shown. The copy put into the DOSBox drive was removed too.
+
+## Step 209: the museum's options and quitting (3 Dec 2026, no engine change)
+**Question.**        do the options screen and the way out behave like Shadow's, in the original's code and in the port?
+**What we did.**     compared the functions, then drove the port: changed the language, answered the quit question both ways.
+**What we learned.** the code is the same as Shadow's apart from a colour, and the port behaves: the language changes, "no" returns, "yes" ends.
+**Not certain.**     the exit wipe was not captured; sound sliders and voice mode not tried.
+
+## Step 210: Enter in the museum's popup (3 Dec 2026, no engine change)
+**Question.**        does Enter really stop working after the disk menu was opened from the popup?
+**What we did.**     followed the one number that remembers the highlighted button through the popup's machine code.
+**What we learned.** yes. The two buttons are numbered 0 and 1, but the two keys store the old Shadow numbers 3 and 6, and the Enter test knows 3 but not 6. A leftover from cutting the popup down from seven buttons.
+**Not certain.**     read only; not run in the emulator or in DOSBox. In DOSBox: press D in the popup, close the disk menu, press Enter.
+
+*Correction to Step 210 (3 Dec 2026).* The user pressed D and then Enter in DOSBox and Enter worked. The claim that Enter stops working is withdrawn and the port stays as it is. I stated a behaviour as confirmed from reading alone, without running it; whether the tried steps match the case I read (closing the disk menu, then Enter in the popup, pointer away from the buttons) is still open.
+
+## Step 211: a reported difference in "look" (3 Dec 2026, no engine change)
+**Question.**        the number comparison listed a difference in the museum's "look" routine; is it real?
+**What we did.**     disassembled both places by hand.
+**What we learned.** no. The routine is only ten bytes long, and the matching tool had paired it with an unrelated piece of code. The real one sits next to its neighbours and is identical. Very short functions cannot be matched by shape.
+**Not certain.**     pause and sample routines are still unchecked.
+
+## Step 212: one more pass over the engine, side by side with the machine code (3 Dec 2026, no engine change)
+**Question.**        after all the testing and a full playthrough, what still differs?
+**What we did.**     read the engine's game logic file by file against the original's instructions, and for each suspect asked the game scripts whether they ever reach it. The strongest one was then run on both sides: the original routine in the emulator and the engine's own source compiled alone.
+**What we learned.** one difference worth fixing first. The scripts usually take an item away by giving it the value minus one, and the original treats anything below one as gone; the engine only treats zero that way, so a used item stays selected. Four small ones besides (a replay key in voice-only menus, a missing wait after choosing a line, a hero state cleared on room changes, two script commands that do slightly less). Lesson: the routine had been verified in the emulator long ago, but only against our model, never against the engine; and a test with the "obvious" value (zero) would have passed.
+**Not certain.**     only the item difference was run; the rest is reading. Several engine files were not re-read, the floppy was checked only in two places, and nothing was seen in a running game. List and limits: `FINAL_AUDIT.md`.
+
+## Step 212: why one Return leaves an exhibit (3 Dec 2026)
+**Question.**        the user saw that the original leaves an exhibit as soon as Return dismisses the voice, while the port wanted a second press; a click needs two in both.
+**What we did.**     read the dismiss routine again, with the museum's exhibit script beside it, then reproduced and fixed it in the port.
+**What we learned.** the routine waits for the mouse to be released but, when there is a mouse, not for the key. The key is still down on the next turn of the loop and counts as "action", which the script is waiting for. Our earlier note on this routine had the condition's meaning wrong ("game running" instead of "mouse present"). The port also needed one game tick to pass before reading keys again.
+**Not certain.**     the click case and Shadow itself were not run after the change.
+
+*Note to Step 212 (3 Dec 2026).* The user tried two of the findings in DOSBox and saw otherwise: the used item behaviour also happens in the original, and Left does nothing. The item rule was run again with the whole original in the emulator and still deselects the item (with values written by the test, not by a script). Neither is settled; the next thing needed is exactly what was done in DOSBox.
+
+*Second note to Step 212 (3 Dec 2026).* With the telegram and the diary named, the room's own removal scripts were run in the emulated original (started by the test): the selection moves off the removed item on the next frame. The verb bar picture was not produced, so the user's report is still unexplained.
+
+## Step 213: the used item that stayed selected, fixed (3 Dec 2026)
+**Question.**        which icon does the original show after the telegram and diary are used?
+**What we did.**     the user looked again: it is the notebook. Read the verb bar's own selection rule in both versions, changed the engine, and ran its rules and the original routines on the same random inventories; rebuilt and re-ran the verb bar and inventory screen tests.
+**What we learned.** the original was as read; the notebook looked like the used diary. The CD and floppy differ in one point: when nothing is selected the CD verb bar picks the first item, the floppy shows none. Both rules now agree with the originals on every random case; the screen tests are as before (the known held-arrow differences remain).
+**Not certain.**     not played in ScummVM; not committed.
+
+## Step 214: Left replays a spoken choice (3 Dec 2026)
+**Question.**        is the replay key really there in voice-only menus?
+**What we did.**     the user tried it in the original: yes. Checked that the floppy menu has no such key, added it to the engine and built.
+**What we learned.** the earlier "Left does nothing" was most likely a text mode, where the key has nothing to replay.
+**Not certain.**     the engine change was not played and has no test of its own; not committed.
+
+## Step 215: one press, several lines skipped (3 Dec 2026)
+**Question.**        does the missing wait after choosing a line show in play?
+**What we did.**     the user saw it: in text-only mode one Enter skips several lines. Moved the engine's wait so that it happens in every voice mode, as in the original; built.
+**What we learned.** a gap that had been listed as unproven since the screen-loop tests was real. Reading the original's two wait loops would have been enough to settle it then.
+**Not certain.**     not played after the change; no test drives the choice accept.
+
+## Step 216: one Enter skips several lines of speech (3 Dec 2026, no engine change)
+**Question.**        the user sees it in ScummVM in text and in text with voice; did a museum fix cause it?
+**What we did.**     read the day's commits, then the original's dismiss routine again.
+**What we learned.** yes, the museum "Enter to dismiss exhibits" commit changes code Shadow shares. Dismissing no longer waits for the key on the CD (the original with a mouse indeed waits only for its buttons), and the same commit makes the next game tick run at once. While Enter stays down the engine can therefore dismiss a new line on every pass of its loop, not once per game tick as the original could at most.
+**Not certain.**     read only. Whether a held Enter also runs through lines in the original, one per tick, has not been tried in DOSBox.
+
+## Step 217: the museum Enter commit removed from history (3 Dec 2026)
+**Question.**        how to undo the skipping?
+**What we did.**     at the user's request, rewrote the branch without that one commit and renamed the museum commit prefix to MUSEE; checked that old and new tips differ by exactly the removed change, and built.
+**What we learned.** the later two fixes applied cleanly without it. The choice-accept fix (P112), never committed, was already absent from the tree.
+**Not certain.**     not played. In the museum, Enter on an exhibit behaves as before that commit again.
+
+## Step 218: a harness that plays the game from a written route (3 Dec 2026)
+**Question.**        can the game be played automatically, following a walkthrough, to test the port?
+**What we did.**     first tried the window helper script (it can list windows, but this app lacks the macOS permissions to capture or click, and it only clicks blindly anyway). Wrote a tool that reads what every room's scripts do out of the CD data, and read a written fan walkthrough for the order of actions (the video was only opened, not watched). Then extended the test copy of the engine from Step 193 so that it obeys a list of commands: walk, take, choose, check an item, save a picture of the screen.
+**What we learned.** a command driver inside the engine works where outside clicking cannot, because it knows when the game is ready and can check the result. The opening (arrival, ride to the lodgings, diary and telegram) now replays from a fresh start. Two dead ends: walking has no path finding, and the meeting at the start only happens if Parker goes round two invisible walls, which we found by reading the zone test, after wrong guesses.
+**Not certain.**     everything after the opening; room exits, menus, map and puzzle commands are untried. The window sometimes fails to draw at start-up. Usage: `autoplay/README.md`.
+
+## Step 219: path finding for the harness (3 Dec 2026)
+**Question.**        straight-line walking needed hand-placed waypoints round every obstacle; can the harness find its own way?
+**What we did.**     read how the engine decides whether a step is blocked (room boundary, blocking boxes, other characters, exits), then added a search over a small grid that asks those same tests, plus a command that walks to an item and picks it up.
+**What we learned.** the opening now needs no waypoints, and leaving the house and returning works through exits in all four directions. The game keeps Parker in his room until the diary and telegram have been read, which the harness can do by using the item.
+**Not certain.**     only a handful of rooms were walked. Areas that start a scene are not avoided. The occasional failed start-up is still unexplained.

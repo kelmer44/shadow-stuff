@@ -13,6 +13,8 @@ bool fast();
 // Once per game tick, after input was turned into flags and before scripts run
 void requestVerb(CometEngine *vm);
 void tick(CometEngine *vm);
+// Wherever input is read, menus included: runs the drive commands that work anywhere
+void pump(CometEngine *vm);
 // From the dialogue menu each tick; true when the replay confirms a choice
 bool dialogChoice(int &selected, int count);
 void dialogConfirmed(CometEngine *vm, int selected);
