@@ -309,3 +309,12 @@ Save screen at `108b:093f`: when the slot file cannot be created it shows messag
 `108b:0075`, which waits for a key; no "game saved" message after a successful save. Load screen at `108b:0b48`: no signature
 check and **no message 1**; a file that cannot be opened is ignored silently (the screen closes as after a load). Message 7 is
 shown when there is no save.
+
+## Five 3.5" disk images compared (4 Dec 2026)
+Images `Comet1.img` to `Comet5.img` (from the user's Downloads; image SHA-1 prefixes 03b7544b9653, f37f357964fb, 7cd298db7507,
+16bffdcc433a, 2269e155675e). Plain FAT12, no installer archive: 36 files, all **byte-identical** to the same files in
+`ags/SHADOW`, including `CTUS.CC1`, `TATOU.COM` and `INFO.TAT`. Only `SHADOW.COM` and `CONFIG.TAT` are not on the disks. So the
+analysis made on that copy applies to the disks. This corrects the section 10 note: the 2021 file dates in the install do not
+show a changed content relative to these images, which date `CTUS.CC1` 7 June 1993. It does not show that the images are an
+untouched release (their origin is unknown; two image files are dated 2020 and disk 5 has a different boot record maker).
+`INFO.TAT` carries "(c)Infogrames 1993".

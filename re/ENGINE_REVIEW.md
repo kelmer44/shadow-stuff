@@ -47,7 +47,7 @@ Status: `open`, `parked`, `done`.
 | W06 | Global mutable state (`console.cpp`, `music.cpp` tables, `_driveLetter`) | medium | open |
 | W07 | Cancelling the options screen leaves the previewed music volume: check against the original (`contracts/menus.md` records that the original does too) | tiny | open |
 | W08 | Console `viewCursor` can step past the last cel | tiny | open |
-| W09 | Submission chores: detection file sizes, `ADGF_UNSTABLE`, copyright string, credits and NEWS, whitespace, unused `GF_*` | small, tedious | open |
+| W09 | Submission chores: detection sizes for the English floppy and the 2011 Spanish CD text file (`s.cc4` 95d64f49) (others added, with `ADGF_UNSTABLE`, 4 Dec), NEWS (credits added 4 Dec: `engines/comet/credits.pl`) | small, tedious | open |
 | W10 | Cleanup (see "Cleanup") | gradual | open |
 | W11 | Test harnesses after the save change. Port tests done: they have a meta engine, `saveui` 54 / 54 and load screen 34 / 34 agree. Autoplay not checked: its engine copy and checkpoints still need updating | small | open |
 | W12 | Play-test the fixes of 3 and 4 December on CD and floppy | | open |

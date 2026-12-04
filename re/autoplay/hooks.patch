@@ -18,7 +18,7 @@
  #include "common/config-manager.h"
  #include "comet/pacing.h"
  #include "comet/actor.h"
-@@ -242,6 +243,8 @@
+@@ -246,6 +247,8 @@
  		tickMillis = 0;
  	else if (fastMode & 1)
  		tickMillis /= 2;
@@ -27,24 +27,24 @@
  	if (!isTickDue(tickMillis)) {
  		_system->updateScreen();
  		_system->delayMillis(1);
-@@ -258,6 +261,8 @@
+@@ -264,6 +267,8 @@
  		updateSceneNumber();
  
  	_screen->copyFromScreenResource(_sceneBackgroundResource);
 +
 +	Autoplay::requestVerb(this);
  
- 	if (_verbs.isLookRequested())
- 		lookAtItemInSight(true);
-@@ -269,6 +274,7 @@
- 	if (isKeyInputEnabled())
- 		_input->latchDispatchedKey();
- 	_input->_scriptKeybFlag = _input->isButtonPressed() ? 1 : 0;
+ 	// The banner is part of the background, so a newly loaded room lacks it for one frame
+ 	if (isDemo() && !newRoom)
+@@ -283,6 +288,7 @@
+ 	// The newer demo then holds the game until the keys are let go
+ 	if (isDemo() && !isEarlyDemo() && _input->_scriptKeybFlag)
+ 		_input->waitForKeys();
 +	Autoplay::tick(this);
  	updateWalkToDirection(_input->getWalkDirection());
  
  	_script->runAllScripts();
-@@ -1019,6 +1025,7 @@
+@@ -1063,6 +1069,7 @@
  void CometEngine::useCurrentInventoryItem() {
  	_inventory.resetStatus();
  	_inventory.requestUseSelectedItem();
@@ -52,7 +52,7 @@
  }
  
  void CometEngine::checkCurrentInventoryItem() {
-@@ -1055,6 +1062,9 @@
+@@ -1099,6 +1106,9 @@
  		if (_currentSceneNumber == 0 && _currentModuleNumber == 0)
  			_endIntroLoop = true;
  
@@ -64,15 +64,15 @@
  	}
 --- a/engines/comet/comet_gui.cpp
 +++ b/engines/comet/comet_gui.cpp
-@@ -27,6 +27,7 @@
+@@ -28,6 +28,7 @@
  
  #include "comet/comet.h"
  #include "comet/comet_gui.h"
 +#include "comet/autoplay.h"
  #include "comet/animationmgr.h"
  #include "comet/input.h"
- #include "comet/resource.h"
-@@ -330,9 +331,13 @@
+ #include "comet/music.h"
+@@ -334,9 +335,13 @@
  		case kIAUse:
  			_vm->_inventory.resetStatus();
  			_vm->_inventory.selectItem(items[currentItem]);
@@ -108,7 +108,7 @@
 +		Autoplay::dialogConfirmed(_vm, _selectedItemIndex);
  		if (_vm->_talkText->getTalkieMode() == 1) {
  			_vm->_talkText->actorTalkWithAnim(0, _items[_selectedItemIndex].index, 0);
- 			while (_vm->_mixer->isSoundHandleActive(_vm->_sampleHandle)) {
+ 			while (_vm->_mixer->isSoundHandleActive(_vm->_sampleHandle) && !_vm->shouldQuit()) {
 --- a/engines/comet/input.cpp
 +++ b/engines/comet/input.cpp
 @@ -21,6 +21,7 @@
@@ -130,7 +130,7 @@
 --- a/engines/comet/scene.h
 +++ b/engines/comet/scene.h
 @@ -84,6 +84,7 @@
-     void sync(Common::Serializer &s);
+ 	void sync(Common::Serializer &s);
  protected:
  	CometEngine *_vm;
 +public:	// for the drive tool

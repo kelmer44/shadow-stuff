@@ -34,7 +34,7 @@ expand() {
 }
 if [ -z "$COMET_DRIVE_LIVE" ]; then
   # every route ends by saving its checkpoint
-  expand "$route" | awk '$1 == "quit" { print "idle"; print "save 9" } { print }' > "$out/route"
+  expand "$route" | awk '$0 == "# nosave" { nosave = 1 } $1 == "quit" && !nosave { print "idle"; print "save 9" } { print }' > "$out/route"
   route=$out/route
 fi
 [ -n "$fast" ] && export COMET_FAST=1

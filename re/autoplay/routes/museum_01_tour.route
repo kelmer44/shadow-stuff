@@ -1,0 +1,315 @@
+# Museum: every room and exhibit, a picture of each (generated)
+room 0/0
+idle
+ticks 40
+shot room0.bmp
+zone 157 168 163 187
+look
+room 0/10
+ticks 4
+shot ex10.bmp
+ticks 850
+button
+room 0/0
+idle
+exit 0/1
+room 0/1
+idle
+ticks 40
+shot room1.bmp
+zone 165 162 171 183
+look
+room 0/11
+ticks 4
+shot ex11.bmp
+ticks 850
+button
+room 0/1
+idle
+zone 218 162 224 189
+look
+room 0/12
+ticks 4
+shot ex12.bmp
+ticks 850
+button
+room 0/1
+idle
+zone 264 162 270 181
+look
+room 0/13
+ticks 4
+shot ex13.bmp
+ticks 850
+button
+room 0/1
+idle
+zone 299 162 305 181
+look
+room 0/40
+ticks 4
+shot ex40.bmp
+ticks 850
+button
+room 0/1
+idle
+exit 0/2
+room 0/2
+idle
+ticks 40
+shot room2.bmp
+zone 23 162 29 183
+look
+room 0/35
+ticks 4
+shot ex35.bmp
+ticks 850
+button
+room 0/2
+idle
+zone 93 169 99 183
+look
+room 0/19
+ticks 4
+shot ex19.bmp
+ticks 850
+button
+room 0/2
+idle
+zone 150 171 156 185
+look
+room 0/20
+ticks 4
+shot ex20.bmp
+ticks 850
+button
+room 0/2
+idle
+zone 206 165 212 183
+look
+room 0/28
+ticks 4
+shot ex28.bmp
+ticks 850
+button
+room 0/2
+idle
+exit 0/1
+room 0/1
+idle
+exit 0/6
+room 0/6
+idle
+ticks 40
+shot room6.bmp
+zone 70 167 76 179
+look
+room 0/30
+ticks 4
+shot ex30.bmp
+ticks 850
+button
+room 0/31
+ticks 4
+shot ex31.bmp
+ticks 850
+button
+room 0/6
+idle
+zone 114 167 120 179
+look
+room 0/33
+ticks 4
+shot ex33.bmp
+ticks 850
+button
+room 0/18
+ticks 4
+shot ex18.bmp
+ticks 850
+button
+room 0/6
+idle
+zone 207 180 213 188
+look
+room 0/34
+ticks 4
+shot ex34.bmp
+ticks 850
+button
+room 0/6
+idle
+exit 0/7
+room 0/7
+idle
+ticks 40
+shot room7.bmp
+zone 155 191 161 198
+look
+room 0/23
+ticks 4
+shot ex23.bmp
+ticks 850
+button
+room 0/7
+idle
+exit 0/6
+room 0/6
+idle
+exit 0/5
+room 0/5
+idle
+ticks 40
+shot room5.bmp
+zone 113 163 119 182
+look
+room 0/25
+ticks 4
+shot ex25.bmp
+ticks 850
+button
+room 0/5
+idle
+zone 138 166 144 182
+look
+room 0/29
+ticks 4
+shot ex29.bmp
+ticks 850
+button
+room 0/5
+idle
+zone 167 166 173 182
+look
+room 0/38
+ticks 4
+shot ex38.bmp
+ticks 850
+button
+room 0/5
+idle
+zone 210 171 216 189
+look
+room 0/26
+ticks 4
+shot ex26.bmp
+ticks 850
+button
+room 0/5
+idle
+zone 261 171 267 189
+look
+room 0/27
+ticks 4
+shot ex27.bmp
+ticks 850
+button
+room 0/5
+idle
+exit 0/3
+room 0/3
+idle
+ticks 40
+shot room3.bmp
+zone 11 164 17 180
+look
+room 0/22
+ticks 4
+shot ex22.bmp
+ticks 850
+button
+room 0/3
+idle
+zone 48 164 54 180
+look
+room 0/14
+ticks 4
+shot ex14.bmp
+ticks 850
+button
+room 0/3
+idle
+zone 88 164 94 180
+look
+room 0/16
+ticks 4
+shot ex16.bmp
+ticks 850
+button
+room 0/3
+idle
+zone 137 164 143 180
+look
+room 0/15
+ticks 4
+shot ex15.bmp
+ticks 850
+button
+room 0/3
+idle
+exit 0/4
+room 0/4
+idle
+ticks 40
+shot room4.bmp
+zone 111 166 117 182
+look
+room 0/32
+ticks 4
+shot ex32.bmp
+ticks 850
+button
+room 0/4
+idle
+zone 155 166 161 176
+look
+room 0/21
+ticks 4
+shot ex21.bmp
+ticks 850
+button
+room 0/4
+idle
+zone 200 166 206 183
+look
+room 0/24
+ticks 4
+shot ex24.bmp
+ticks 850
+button
+room 0/4
+idle
+zone 250 166 256 179
+look
+room 0/37
+ticks 4
+shot ex37.bmp
+ticks 850
+button
+room 0/4
+idle
+zone 294 166 300 183
+look
+room 0/36
+ticks 4
+shot ex36.bmp
+ticks 850
+button
+room 0/4
+idle
+zone 78 165 84 178
+look
+room 0/39
+ticks 4
+shot ex39.bmp
+ticks 850
+button
+room 0/4
+idle
+exit 0/3
+room 0/3
+idle
+exit 0/0
+room 0/0
+idle
+quit

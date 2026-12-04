@@ -1,0 +1,36 @@
+    C++      engines/comet/autoplay.o
+engines/comet/autoplay.cpp:43:28: warning: declaration requires a global constructor [-Wglobal-constructors]
+   43 | static std::vector<Event> &events = *new std::vector<Event>();
+      |                            ^        ~~~~~~~~~~~~~~~~~~~~~~~~~
+engines/comet/autoplay.cpp:129:13: warning: declaration shadows a variable in namespace 'Comet::Autoplay' [-Wshadow]
+  129 |         const bool verb[3] = { vm->_verbs.isLookRequested(), vm->_verbs.isGetRequested(), vm->_verbs.isTalkRequested() };
+      |                    ^
+engines/comet/autoplay.cpp:49:12: note: previous declaration is here
+   49 | static int verb = -1;
+      |            ^
+engines/comet/autoplay.cpp:283:21: warning: declaration requires a global constructor [-Wglobal-constructors]
+  283 | static std::string &partial = *new std::string();
+      |                     ^         ~~~~~~~~~~~~~~~~~~
+engines/comet/autoplay.cpp:284:33: warning: declaration requires a global constructor [-Wglobal-constructors]
+  284 | static std::deque<std::string> &queue = *new std::deque<std::string>();
+      |                                 ^       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engines/comet/autoplay.cpp:289:25: warning: declaration requires a global constructor [-Wglobal-constructors]
+  289 | static Common::KeyState heldKey;
+      |                         ^~~~~~~
+engines/comet/autoplay.cpp:512:31: warning: declaration requires a global constructor [-Wglobal-constructors]
+  512 | static std::vector<Waypoint> &route = *new std::vector<Waypoint>();
+      |                               ^       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+engines/comet/autoplay.cpp:513:23: warning: declaration requires a global constructor [-Wglobal-constructors]
+  513 | static std::set<int> &obstacles = *new std::set<int>(); // cells found blocked while walking
+      |                       ^           ~~~~~~~~~~~~~~~~~~~~
+engines/comet/autoplay.cpp:523:52: warning: declaration requires a global constructor [-Wglobal-constructors]
+  523 | static std::vector<std::pair<int, Common::Rect> > &avoided = *new std::vector<std::pair<int, Common::Rect> >();
+      |                                                    ^         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+8 warnings generated.
+    AR       engines/comet/libcomet.a
+    RANLIB   engines/comet/libcomet.a
+    C++      base/version.o
+    AR       base/libbase.a
+    RANLIB   base/libbase.a
+    LINK     scummvm
+ld: warning: ignoring duplicate libraries: '-lSDL2', '-lz'

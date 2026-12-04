@@ -809,6 +809,10 @@ static void tick(CometEngine *vm) {
 		}
 		input->_arrowDirection = bits;
 		input->_scriptKeybFlag = 0;
+	} else if (!strcmp(cmd, "seed")) {
+		// restart the random numbers here, so that creatures behave the same however this room was reached
+		vm->_rnd->setSeed(a);
+		ok();
 	} else if (!strcmp(cmd, "avoid")) {
 		int x1, y1, x2, y2;
 		if (sscanf(line.c_str(), "%*s %d %d %d %d", &x1, &y1, &x2, &y2) != 4) {

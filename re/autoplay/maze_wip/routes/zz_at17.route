@@ -1,0 +1,9 @@
+include day2_25_statues
+exit 4/15
+ticks 40
+idle
+avoid 248 163 292 181
+avoid 46 146 76 176
+exit 4/17
+ticks 40
+idle

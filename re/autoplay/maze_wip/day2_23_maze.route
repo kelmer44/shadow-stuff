@@ -1,0 +1,337 @@
+# Day 2: through the whole crypt maze, to the four statues in 4/37 and out again to the cemetery.
+# Needs random_seed=1: the creatures and bats must behave the same on every run.
+# Day 2, maze: swap the two statues between their stands.
+# Day 2, maze: the first floor slab and the room of four slabs.
+# Day 2, maze: fetch the two skulls and set them on the two columns.
+include day2_22_crypt
+exit 4/5
+ticks 40
+idle
+take 44
+idle
+expect item 44 1
+exit 4/4
+ticks 40
+idle
+exit 4/3
+ticks 40
+idle
+exit 4/2
+ticks 40
+idle
+walk 240 175
+walk 110 175
+walk 110 135
+walk 130 124
+walk 158 122
+exit 4/7
+ticks 40
+idle
+take 45
+idle
+expect item 45 1
+exit 4/2
+ticks 40
+idle
+walk 158 122
+walk 130 124
+walk 110 135
+walk 110 175
+walk 240 175
+exit 4/3
+ticks 40
+idle
+exit 4/4
+ticks 40
+idle
+exit 4/0
+ticks 40
+idle
+zone 118 118 134 128
+use 44
+ticks 150
+idle
+zone 188 118 204 128
+use 45
+ticks 150
+idle
+expect var 1123 3
+exit 4/9
+ticks 40
+idle
+avoid 138 140 174 160
+exit 4/10
+ticks 40
+idle
+exit 4/11
+dodge 163 172
+expect var 1126 1
+dodge 160 122
+exit 4/10
+ticks 40
+idle
+exit 4/12
+ticks 40
+idle
+zone 178 166 182 172
+ticks 30
+zone 146 148 150 150
+ticks 30
+zone 172 148 176 150
+ticks 30
+zone 140 168 144 172
+ticks 30
+expect var 1127 15
+exit 4/13
+ticks 40
+idle
+exit 4/14
+ticks 40
+idle
+take 46
+idle
+expect item 46 1
+take 47
+idle
+expect item 47 1
+zone 90 134 104 146
+use 47
+ticks 100
+idle
+zone 208 134 222 146
+use 46
+ticks 100
+idle
+expect var 1125 12
+# the far door opens once Parker steps off the stand
+walk 160 170
+ticks 40
+idle
+exit 4/15
+ticks 40
+idle
+avoid 248 163 292 181
+avoid 46 146 76 176
+exit 4/17
+ticks 40
+idle
+exit 4/18
+walk 235 160
+walk 210 138
+walk 130 138
+walk 115 172
+walk 163 172
+expect var 1126 5
+exit 4/1
+ticks 40
+idle
+exit 4/14
+ticks 40
+idle
+exit 4/15
+ticks 40
+idle
+avoid 248 163 292 181
+avoid 46 146 76 176
+exit 4/17
+ticks 40
+idle
+exit 4/19
+ticks 40
+idle
+exit 4/20
+ticks 40
+idle
+exit 4/21
+ticks 40
+idle
+exit 4/22
+ticks 40
+idle
+avoid 138 140 174 160
+exit 4/24
+walk 115 140
+walk 100 170
+walk 130 188
+exit 4/25
+ticks 1
+walk 165 136
+walk 215 136
+walk 225 175
+exit 4/26
+walk 85 155
+walk 120 130
+walk 200 130
+walk 220 160
+walk 200 185
+walk 163 172
+expect var 1126 7
+exit 4/1
+ticks 40
+idle
+exit 4/14
+ticks 40
+idle
+exit 4/15
+ticks 40
+idle
+avoid 248 163 292 181
+avoid 46 146 76 176
+exit 4/17
+ticks 40
+idle
+exit 4/19
+ticks 40
+idle
+exit 4/20
+ticks 40
+idle
+exit 4/21
+ticks 40
+idle
+exit 4/22
+ticks 40
+idle
+avoid 138 140 174 160
+exit 4/23
+ticks 40
+idle
+exit 4/27
+ticks 40
+idle
+walk 165 136
+walk 215 136
+walk 225 175
+exit 4/28
+ticks 40
+idle
+exit 4/29
+ticks 40
+idle
+walk 159 166
+expect var 1128 464
+walk 183 166
+expect var 1128 264
+walk 183 148
+expect var 1128 321
+walk 183 136
+expect var 1128 346
+walk 159 136
+expect var 1128 349
+walk 136 136
+expect var 1128 363
+walk 136 148
+expect var 1128 79
+walk 136 166
+expect var 1128 511
+ticks 40
+walk 159 148
+walk 159 166
+exit 4/28
+ticks 40
+idle
+exit 4/30
+ticks 40
+idle
+exit 4/32
+walk 120 140
+walk 115 155
+walk 136 150
+walk 110 160
+exit 4/34
+walk 163 172
+expect var 1126 31
+exit 4/32
+walk 100 140
+walk 140 130
+exit 4/30
+ticks 40
+idle
+exit 4/28
+ticks 40
+idle
+exit 4/29
+ticks 40
+idle
+walk 159 148
+walk 159 125
+exit 4/31
+ticks 40
+idle
+walk 155 136
+walk 105 136
+walk 95 175
+exit 4/33
+ticks 40
+idle
+exit 4/35
+ticks 40
+idle
+walk 185 146
+walk 185 134
+walk 135 134
+walk 135 146
+walk 185 146
+walk 185 134
+walk 135 134
+walk 135 146
+walk 185 146
+walk 185 134
+walk 135 134
+walk 135 146
+walk 185 146
+ticks 20
+expect var 1126 63
+exit 4/36
+ticks 40
+idle
+expect var 1029 0
+exit 4/37
+idle
+take 79
+idle
+expect item 79 1
+take 80
+idle
+expect item 80 1
+take 81
+idle
+expect item 81 1
+take 82
+idle
+expect item 82 1
+exit 4/36
+exit 4/35
+exit 4/33
+walk 165 136
+walk 215 136
+walk 225 175
+exit 4/31
+exit 4/29
+exit 4/28
+exit 4/27
+exit 4/23
+exit 4/22
+exit 4/21
+exit 4/20
+exit 4/19
+exit 4/17
+exit 4/15
+exit 4/14
+exit 4/13
+exit 4/12
+exit 4/10
+exit 4/9
+exit 4/0
+exit 4/4
+walk 159 160
+ticks 100
+ticks 100
+room 4/46
+expect item 79 1
+expect item 80 1
+expect item 81 1
+expect item 82 1
+state
+shot day2_23_maze.bmp
+quit

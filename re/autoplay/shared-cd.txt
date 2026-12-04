@@ -1,0 +1,9 @@
+drive: reading /var/folders/vh/lzdr2p_55zl_wb9_v5_4p4yh0000gn/T/tmp.Wfw8cY3wWI/route
+drive: ok 0 intro
+drive: ok 1 idle
+WARNING: Error loading savegame 'comet-cd-en.001'!
+drive: FAIL 2 load 1
+drive: ok 3 ticks 40
+drive: ok 4 idle
+drive: FAIL 5 no such exit here: exit 4/5 (room 0/0 hero 220,151)
+output: /var/folders/vh/lzdr2p_55zl_wb9_v5_4p4yh0000gn/T/tmp.Wfw8cY3wWI (exit 0)

@@ -1,0 +1,127 @@
+include day2_29_slab3
+exit 4/14
+ticks 40
+idle
+exit 4/15
+ticks 40
+idle
+avoid 248 163 292 181
+avoid 46 146 76 176
+exit 4/17
+ticks 40
+idle
+exit 4/19
+ticks 40
+idle
+exit 4/20
+ticks 40
+idle
+exit 4/21
+ticks 40
+idle
+exit 4/22
+ticks 40
+idle
+avoid 138 140 174 160
+exit 4/23
+ticks 40
+idle
+exit 4/27
+ticks 40
+idle
+walk 165 136
+walk 215 136
+walk 225 175
+exit 4/28
+ticks 40
+idle
+exit 4/29
+ticks 40
+idle
+walk 159 166
+expect var 1128 464
+walk 183 166
+expect var 1128 264
+walk 183 148
+expect var 1128 321
+walk 183 136
+expect var 1128 346
+walk 159 136
+expect var 1128 349
+walk 136 136
+expect var 1128 363
+walk 136 148
+expect var 1128 79
+walk 136 166
+expect var 1128 511
+ticks 40
+walk 159 148
+walk 159 166
+exit 4/28
+ticks 40
+idle
+exit 4/30
+ticks 40
+idle
+exit 4/32
+walk 120 140
+walk 115 155
+walk 136 150
+walk 110 160
+exit 4/34
+walk 163 172
+expect var 1126 31
+exit 4/32
+walk 100 140
+walk 140 130
+exit 4/30
+ticks 40
+idle
+state
+exit 4/28
+ticks 40
+idle
+state
+exit 4/29
+ticks 40
+idle
+state
+walk 159 148
+walk 159 125
+exit 4/31
+ticks 40
+idle
+state
+walk 155 136
+walk 105 136
+walk 95 175
+exit 4/33
+ticks 40
+idle
+state
+exit 4/35
+ticks 40
+idle
+state
+walk 185 146
+walk 185 134
+walk 135 134
+walk 135 146
+walk 185 146
+walk 185 134
+walk 135 134
+walk 135 146
+walk 185 146
+walk 185 134
+walk 135 134
+walk 135 146
+walk 185 146
+ticks 20
+state
+expect var 1126 63
+exit 4/36
+ticks 40
+idle
+state
+expect var 1029 0
+quit

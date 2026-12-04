@@ -40,3 +40,8 @@ re/autoplay/saves/
 # extracted game text
 re/autoplay/events/
 re/autoplay/checkpoints/
+
+# unpacked demo programs and their symbol list (game-derived)
+re/demo/
+sotcdemo1/
+sotcdemo2/

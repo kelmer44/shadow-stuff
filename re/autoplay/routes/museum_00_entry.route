@@ -1,0 +1,7 @@
+msleep 8000
+shot b.bmp
+state
+msleep 8000
+shot c.bmp
+state
+quit

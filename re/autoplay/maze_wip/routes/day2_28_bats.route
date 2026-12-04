@@ -1,0 +1,8 @@
+include day2_27_slabs3
+ticks 1
+walk 165 136
+walk 215 136
+walk 225 175
+exit 4/26
+state
+quit

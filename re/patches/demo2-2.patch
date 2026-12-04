@@ -1,0 +1,137 @@
+diff --git a/engines/comet/comet.cpp b/engines/comet/comet.cpp
+index f31f9d4..023d46a 100644
+--- a/engines/comet/comet.cpp
++++ b/engines/comet/comet.cpp
+@@ -136,11 +136,18 @@ char CometEngine::languageLetter(Common::Language language) {
+ 	}
+ }
+ 
++char CometEngine::textFileLetter(Common::Language language) const {
++	// The older demo names its English file A.CC4
++	if (isEarlyDemo() && language == Common::EN_ANY)
++		return 'A';
++	return languageLetter(language);
++}
++
+ // The text file and the two global tables (messages, object names) of a language, as the original's language select loads them
+ void CometEngine::setLanguage(Common::Language language) {
+ 	_language = language;
+ 	Common::String file;
+-	file += languageLetter(language);
++	file += textFileLetter(language);
+ 	file += ".cc4";
+ 	_textReader->setTextFilename(file.c_str());
+ 	delete _globalStrings;
+@@ -236,7 +243,7 @@ Common::Error CometEngine::run() {
+ 
+ 	_textReader = new TextReader(this);
+ 	Common::String langText;
+-	langText += languageLetter(getLanguage());
++	langText += textFileLetter(getLanguage());
+ 	langText += ".cc4";
+ 	_textReader->setTextFilename(langText.c_str());
+ 
+diff --git a/engines/comet/comet.h b/engines/comet/comet.h
+index 349750b..5d89eaf 100644
+--- a/engines/comet/comet.h
++++ b/engines/comet/comet.h
+@@ -168,6 +168,9 @@ public:
+ 	bool isFloppy() const { return getFeatures() & GF_FLOPPY; }
+ 	// The playable demo is the floppy game with its own start, banner and no saved games
+ 	bool isDemo() const { return getFeatures() & GF_DEMO; }
++	bool isEarlyDemo() const { return getFeatures() & GF_DEMO_EARLY; }
++	// First letter of a language's text file in this version
++	char textFileLetter(Common::Language language) const;
+ 
+ 	const char *getGameFile(int fileType);
+ 
+diff --git a/engines/comet/comet_gui.cpp b/engines/comet/comet_gui.cpp
+index 4266b78..6281ac4 100644
+--- a/engines/comet/comet_gui.cpp
++++ b/engines/comet/comet_gui.cpp
+@@ -1085,7 +1085,7 @@ int GuiOptionsMenu::nextLanguage(int index, int action, const bool available[5])
+ 	return index;
+ }
+ 
+-void GuiOptionsMenu::languagesAvailable(bool available[5]) {
++void GuiOptionsMenu::languagesAvailable(const CometEngine *vm, bool available[5]) {
+ 	for (int i = 0; i < 5; i++) {
+ 		Common::String file;
+ 		file += CometEngine::languageLetter(languageOfIndex(i));
+@@ -1252,7 +1252,7 @@ int GuiOptionsMenu::run() {
+ 	currMusicVolumeDiv = options.music;
+ 	textSpeed = ConfMan.getInt("text_speed");
+ 	bool languageAvailable[5];
+-	languagesAvailable(languageAvailable);
++	languagesAvailable(_vm, languageAvailable);
+ 
+ 	_vm->_input->waitForKeys();
+ 
+diff --git a/engines/comet/comet_gui.h b/engines/comet/comet_gui.h
+index 6dc32fd..d3a0537 100644
+--- a/engines/comet/comet_gui.h
++++ b/engines/comet/comet_gui.h
+@@ -174,7 +174,7 @@ public:
+ 	// Next language in the options menu, skips unavailable.
+ 	static int nextLanguage(int index, int action, const bool available[5]);
+ 	// A language is available when its text file is in the game folder
+-	static void languagesAvailable(bool available[5]);
++	static void languagesAvailable(const CometEngine *vm, bool available[5]);
+ 	static Common::Language languageOfIndex(int index);
+ 	// The CD's voice mode row: 0, 1, 2 and round to 0
+ 	static int nextVoiceMode(int mode);
+diff --git a/engines/comet/detection.h b/engines/comet/detection.h
+index 3a9457c..6642b3e 100644
+--- a/engines/comet/detection.h
++++ b/engines/comet/detection.h
+@@ -40,7 +40,8 @@ enum CometGameFeatures {
+ 	GF_DEMO				= 1 << 0,
+ 	GF_CD				= 1 << 1,
+ 	GF_CD_COMPRESSED	= 1 << 2,
+-	GF_FLOPPY			= 1 << 3
++	GF_FLOPPY			= 1 << 3,
++	GF_DEMO_EARLY		= 1 << 4	// the older of the two playable demos
+ };
+ 
+ // Engine Debug Flags
+diff --git a/engines/comet/saveload.cpp b/engines/comet/saveload.cpp
+index 6d5b2f9..dbf4d4b 100644
+--- a/engines/comet/saveload.cpp
++++ b/engines/comet/saveload.cpp
+@@ -185,7 +185,7 @@ Common::Error CometEngine::loadGameStream(Common::SeekableReadStream *stream) {
+ 	// the language the game was saved in, if this install has its text file
+ 	if (!isFloppy() && language >= 1 && language <= 5 && GuiOptionsMenu::languageOfIndex(language - 1) != getLanguage()) {
+ 		bool available[5];
+-		GuiOptionsMenu::languagesAvailable(available);
++		GuiOptionsMenu::languagesAvailable(this, available);
+ 		if (available[language - 1])
+ 			setLanguage(GuiOptionsMenu::languageOfIndex(language - 1));
+ 		else
+diff --git a/engines/comet/shadow.cpp b/engines/comet/shadow.cpp
+index 5c91f0f..ef8022b 100644
+--- a/engines/comet/shadow.cpp
++++ b/engines/comet/shadow.cpp
+@@ -119,8 +119,12 @@ void CometEngine::initAndLoadGlobalData() {
+ 		_heroSprite = _animationMan->loadAnimationResourceFromRaw(resData, resDataSize, 6, 2);
+ 		_iconSprite = _animationMan->loadAnimationResourceFromRaw(resData, resDataSize, 6, 3);
+ 		_inventoryItemSprites = _animationMan->loadAnimationResourceFromRaw(resData, resDataSize, 6, 4);
+-		_gamePalette = _res->loadRawFromRaw(resData, resDataSize, 6, 5);
+-		_flashbakPal = _res->loadRawFromRaw(resData, resDataSize, 6, 6);
++		_gamePalette = _res->loadRawFromRaw(resData, resDataSize, isEarlyDemo() ? 5 : 6, 5);
++		// The older demo's bundle ends with the game palette
++		if (isEarlyDemo())
++			_flashbakPal = nullptr;
++		else
++			_flashbakPal = _res->loadRawFromRaw(resData, resDataSize, 6, 6);
+ 		free(resData);
+ 	} else {
+ 		_screen->loadFont("RES.PAK", 0);
+@@ -1084,7 +1088,7 @@ void CometEngine::cometMainLoop() {
+ 	while (!shouldQuit()) {
+ 		_input->handleEvents();
+ 
+-		if (_currentModuleNumber == 7 && _currentSceneNumber == 1 && _paletteStatus == 0) {
++		if (_flashbakPal && _currentModuleNumber == 7 && _currentSceneNumber == 1 && _paletteStatus == 0) {
+ 			memcpy(_backupPalette, _gamePalette, 768);
+ 			memcpy(_gamePalette, _flashbakPal, 768);
+ 			memcpy(_screenPalette, _flashbakPal, 768);

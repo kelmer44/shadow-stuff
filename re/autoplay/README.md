@@ -56,6 +56,7 @@ session: append commands to the route file while it runs.
 | `intro` | leave the intro |
 | `idle` | wait until the player has had control for a moment |
 | `ticks N`, `msleep N` | wait N game ticks, or N milliseconds |
+| `seed N` | restart the random numbers, so creatures behave the same however the room was reached |
 | `room C/R` | wait for chapter C, room R |
 | `walk X Y` | find a way to the point (or the nearest place within a few pixels) and walk it; also ends if the room changes |
 | `trigger X Y` | walk towards a point until a script takes control away |
@@ -75,6 +76,7 @@ session: append commands to the route file while it runs.
 | `save N`, `load N` | saved games (`load` is what checkpoints use) |
 | `goto C/R`, `cheatitem N V`, `cheatvar N V` | cheats, for reaching a part under test (not yet tried) |
 | `quit` | end; a route must end with it to count as passed |
+| `# nosave` | as a line before `quit`: do not save a checkpoint (for a route that ends where the story goes straight on) |
 
 Speech is skipped automatically, so lines are not checked.
 
@@ -105,7 +107,9 @@ had to change for it: Tobias Jugg answers on the floppy only from a fixed spot i
 
 **Day 2 (3 Dec 2026):** `routes/day2_22_crypt.route` plays on from there to the start of the maze under
 the crypt: pharmacy, darkroom, Jugg's statues and study, the Necronomicon, post office, safe, lighthouse
-and candle, flight, the gypsies' flashback, cemetery. Not yet written: the maze, the houses of the cult
+and candle, flight, the gypsies' flashback, cemetery. `routes/day2_28_maze.route` continues
+through the maze to the cemetery with the four statues, on the CD and the Spanish floppy (4 Dec 2026). It
+needs `random_seed=1` in `test.ini` and puts `seed 1` before each room with creatures. Not yet written: the houses of the cult
 members and the end of the day. Narrated scenes play at real speed, so a full run takes a long time;
 use `-q` and give `-s` room. `path.py 2/16 6/13` prints the chain of exits between two rooms.
 
@@ -117,3 +121,7 @@ A screenshot taken straight after changing rooms can show the previous room: put
 
 Village rooms: chapter 0 rooms 0 to 29 are Day 1 (0/17 outside Dr. Cobble's, 0/13 outside the
 pharmacy), chapter 1 holds interiors (1/2 Parker's room, 1/8 general store, 1/6 and 1/7 town hall).
+
+**Lovecraft Museum (4 Dec 2026):** `./drive.sh -t comet-museum routes/museum_01_tour.route` visits the 8 rooms and 30
+exhibits and saves a picture of each; `comet-museum-de`, `-it`, `-es`, `-fr` for the other languages. All five pass.
+`python3 -I museum_gen.py > routes/museum_01_tour.route` rewrites the route.

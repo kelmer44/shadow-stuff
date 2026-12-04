@@ -1,0 +1,67 @@
+diff --git a/engines/comet/comet_gui.cpp b/engines/comet/comet_gui.cpp
+index c69ec73..4266b78 100644
+--- a/engines/comet/comet_gui.cpp
++++ b/engines/comet/comet_gui.cpp
+@@ -896,9 +896,11 @@ bool GuiMainMenu::askQuit() {
+ 		_vm->_saveBlocked = wasBlocked;
+ 		return quit;
+ 	}
+-	const int x1 = 80, y1 = 90, x2 = 240, y2 = 110;
++	// The demos have a narrower box, with the text at a fixed place
++	const int x1 = _vm->isDemo() ? 100 : 80, y1 = 90, x2 = _vm->isDemo() ? 220 : 240, y2 = 110;
+ 	byte *text = _vm->_globalStrings->getString(0);
+-	const int textX = x1 + (160 - _vm->_screen->getTextWidth(text)) / 2;
++	const int textX = _vm->isDemo() ? 103 : x1 + (160 - _vm->_screen->getTextWidth(text)) / 2;
++	const int textY = _vm->isDemo() ? 97 : y1 + 8;
+ 
+ 	_vm->_input->waitForKeys();
+ 	_vm->_screen->drawLine(x1, y1, x2, y1, 21);
+@@ -907,13 +909,16 @@ bool GuiMainMenu::askQuit() {
+ 	_vm->_screen->drawLine(x1, y2, x2, y2, 17);
+ 	_vm->_screen->fillRect(x1 + 1, y1 + 1, x2 - 1, y2 - 1, 19);
+ 	_vm->_screen->setFontColor(120);
+-	_vm->_screen->drawText(textX + 1, y1 + 9, text);
++	_vm->_screen->drawText(textX + 1, textY + 1, text);
+ 	_vm->_screen->setFontColor(119);
+-	_vm->_screen->drawText(textX, y1 + 8, text);
++	_vm->_screen->drawText(textX, textY, text);
+ 	_vm->_screen->update();
+ 
+ 	_vm->_input->waitForKeyPress();
+-	const bool yes = isQuitYesKey(_vm->getLanguage(), _vm->_input->getKeyCode());
++	bool yes = isQuitYesKey(_vm->getLanguage(), _vm->_input->getKeyCode());
++	// The demos take the French and the English answer in both languages
++	if (_vm->isDemo())
++		yes = _vm->_input->getKeyCode() == Common::KEYCODE_o || _vm->_input->getKeyCode() == Common::KEYCODE_y;
+ 	_vm->_input->waitForKeys();
+ 	_vm->_saveBlocked = wasBlocked;
+ 	return yes;
+diff --git a/engines/comet/input.cpp b/engines/comet/input.cpp
+index a24d326..58b531b 100644
+--- a/engines/comet/input.cpp
++++ b/engines/comet/input.cpp
+@@ -286,8 +286,9 @@ void Input::waitForKeyPress() {
+ }
+ 
+ bool Input::isButtonPressed() {
++	// In the demos Return is not an action key
+ 	if (_vm->isFloppy())
+-		return _lastKey == Common::KEYCODE_RETURN || (_spaceDown && !isCurrentArrowKeyDirectionBlocked() && !_vm->_dialog->isRunning());
++		return (!_vm->isDemo() && _lastKey == Common::KEYCODE_RETURN) || (_spaceDown && !isCurrentArrowKeyDirectionBlocked() && !_vm->_dialog->isRunning());
+ 	// On the CD, Return counts if the in-game key handling took it, even when the key has been released since
+ 	return _returnLatched || _leftButton || _rightButton;
+ }
+diff --git a/engines/comet/shadow.cpp b/engines/comet/shadow.cpp
+index b99c2bd..5c91f0f 100644
+--- a/engines/comet/shadow.cpp
++++ b/engines/comet/shadow.cpp
+@@ -275,6 +275,9 @@ void CometEngine::updateGame() {
+ 	if (isKeyInputEnabled())
+ 		_input->latchDispatchedKey();
+ 	_input->_scriptKeybFlag = _input->isButtonPressed() ? 1 : 0;
++	// The demo then holds the game until the keys are let go
++	if (isDemo() && _input->_scriptKeybFlag)
++		_input->waitForKeys();
+ 	updateWalkToDirection(_input->getWalkDirection());
+ 
+ 	_script->runAllScripts();

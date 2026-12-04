@@ -1,0 +1,18 @@
+include day2_27_slabs3
+ticks 1
+walk 165 136
+walk 215 136
+walk 225 175
+exit 4/26
+walk 85 155
+walk 120 130
+walk 200 130
+walk 220 160
+walk 200 185
+walk 163 172
+expect var 1126 7
+exit 4/1
+ticks 40
+idle
+state
+quit

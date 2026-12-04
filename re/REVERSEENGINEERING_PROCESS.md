@@ -731,3 +731,142 @@ User asked for a plain flag instead of the scope class: `_ownLoopDepth` / `OwnLo
 **What we did.**     gave the test engine the part of ScummVM that writes and lists saves, and read names from the new header. A load request now ends the case instead of failing the load, which would raise the new error message.
 **What we learned.** the save screen and the load screen still choose as the original does in every scenario tried.
 **Not certain.**     no game state is restored in these tests; their wrong variants were not rebuilt or run; autoplay was not checked.
+
+## Step 249: the crypt maze and a fixed random seed (autoplay)
+
+**Question.** Can the harness get through the maze, where rats, spiders, bats and spikes kill Parker, and does fixing ScummVM's random seed make those runs repeat?
+
+**What we did.** Added `avoid` (keep the path off an area), `dodge` (walk to a point, replanning to keep away from creatures) and an immediate failure on death. Wrote routes for the skulls, the four slabs and the statues, and an unfinished one for the second spider room. Then set `random_seed=1` in `re/autoplay/test.ini` and ran legs five times each from checkpoints, with and without it. Engine source not changed.
+
+**What we learned.** The skulls, slabs and statues legs passed 5 of 5 both with and without the seed (the slabs leg uses `dodge`). The second spider room failed 5 of 5 both ways: with the seed always at the same command, without it at two different commands. So the seed appears to make runs repeat, but does not by itself get past that room.
+
+**Not certain.** Five runs is a small sample. Only the commands where runs failed were compared, not creature positions. The Day 1 and Day 2 routes have not been rerun in full with the seed or with the current harness build; their checkpoints were made without the seed. The maze beyond the second spider room is not covered.
+
+**Later the same day.** Full run of `routes/day2_22_crypt.route` from a fresh start, current harness build, `random_seed=1`: English CD passed (985 commands, 974 s) and Spanish floppy passed (985 commands, 954 s). This replaces the "not rerun" remark above. One run each.
+
+## Step 249: crediting the people behind the engine (4 Dec 2026)
+**Question.**        who should the engine's credits name?
+**What we did.**     listed the authors in the engine's history, matched their handles to the names ScummVM already uses, added the user, and checked the credits tool picks the file up.
+**What we learned.** several of the early authors mostly kept the engine compiling as ScummVM changed.
+**Not certain.**     that each person wants to be listed; the built-in credits screen is generated separately and was not regenerated.
+
+## Step 250: naming the rights holder (4 Dec 2026)
+**Question.**        what copyright notice should ScummVM show for the game?
+**What we did.**     replaced the bare title with title, year and publisher. Compiled without building.
+**What we learned.** the executables carry no notice of their own; the publisher shows only in the folder names they use.
+**Not certain.**     the year comes from our notes, not from the game files.
+
+## Step 251: file sizes and the unfinished mark in detection (4 Dec 2026)
+**Question.**        can detection carry what ScummVM asks of a new engine?
+**What we did.**     measured the text and script files whose checksums match our copies, added their sizes, and marked every version as not yet finished. Compiled without building.
+**What we learned.** two versions in our list we do not have: the English floppy and an older Spanish CD text file.
+**Not certain.**     detection was not run on the game folders.
+
+**Note (4 Dec 2026), correcting Step 251:** the missing Spanish text file is the one in the original 2011 entry. We have the other
+Spanish CD version. We do not know which of the two game releases is older.
+
+## Step 252: a second source for the floppy version (4 Dec 2026)
+**Question.**        is the floppy copy we studied different from what five disk images hold?
+**What we did.**     read the file system inside each image, copied the files out to a fresh folder and compared them one by one with ours.
+**What we learned.** every file on the disks is identical to ours, so nothing we learned needs redoing. The configuration file also names the publisher and year.
+**Not certain.**     identical copies do not prove either is untouched; the copy protection question stays open.
+
+## Step 253: tidying spaces and tabs (4 Dec 2026)
+**Question.**        can the layout faults a reviewer's tool would flag be removed without changing the code?
+**What we did.**     rewrote indentation to tabs and removed trailing blanks, then compared ignoring whitespace: no difference. Compiled without building.
+**What we learned.** nothing about the original; most faults were in the music player.
+**Not certain.**     the data tables aligned with spaces after tabs were left as they are.
+
+## Step 254: first look at the two demos (4 Dec 2026)
+**Question.**        what are the two demos made of, and what would the port need to run them?
+**What we did.**     unpacked demo 1's program, decoded both demos' archives, ran the script disassembler over their scripts and decoded the debug table found in demo 2's second program.
+**What we learned.** both use the same file formats as the floppy; demo 2 carries 723 symbol names with addresses (`re/DEMO_ANALYSIS.md`).
+**Not certain.**     nothing was run; start scene, controls, timing and opcode meanings of the demo programs are unread.
+
+## Step 255: reading the first demo's program (4 Dec 2026)
+**Question.**        how does demo 1 differ from the floppy game?
+**What we did.**     compared its functions with the floppy program and demo 2's symbol names, read its main loop, key handling and start-up, and its scripts' use of the mode variable.
+**What we learned.** it is almost the floppy engine: starts at chapter 0 scene 0, the scripts switch between slide show and play, a banner is drawn each tick, save and load are stubs.
+**Not certain.**     nothing was run; menus, data loading and music differences are only listed by the matcher, not read.
+
+## Step 256: demo 1 in the port (4 Dec 2026)
+**Question.**        does the floppy path of the engine run demo 1?
+**What we did.**     added its detection, start, banner, key handling and no-save rule, then drove it by script and looked at screenshots.
+**What we learned.** it runs; the demo's tick lacks the puzzle and caption checks, and its scripts reuse the puzzle's variable.
+**Not certain.**     not compared with the original running; sound and part of the rooms unchecked.
+
+## Step 257: reading the second demo's program (4 Dec 2026)
+**Question.**        how does demo 2 differ from demo 1?
+**What we did.**     disassembled start-up, main loop, tick, keys and quit using its symbol names, and compared the two script handler tables.
+**What we learned.** same design; the banner, death, quit keys and language choice differ; the opcodes it uses behave alike by instruction pattern.
+**Not certain.**     nothing run; menus and windows unread; the pattern comparison ignores numbers.
+
+## Step 258: demo 2 in the port (4 Dec 2026)
+**Question.**        what does demo 2 draw and read differently, and does it run?
+**What we did.**     read its screens, added the differences, ran both demos by script and looked at screenshots.
+**What we learned.** it needs its own bubble, inventory, notebook, options and quit layouts and an action value of 128. Both demos take only Space.
+**Not certain.**     not compared with the original running; some demo 1 constants differ from the floppy and are not handled.
+
+## Step 259: demo 1 against the floppy, with numbers (4 Dec 2026)
+**Question.**        what does demo 1 still do differently from the floppy path the port gives it?
+**What we did.**     compared function pairs keeping constants, and read the ones that differed.
+**What we learned.** six behaviour differences, listed in `re/DEMO_ANALYSIS.md`; most also hold for demo 2.
+**Not certain.**     read only; some menu and drawing functions not compared.
+
+## Step 254: dropping unused version flags (4 Dec 2026)
+**Question.**        which of the engine's own version flags does anything read?
+**What we did.**     removed the two CD flags nothing used and kept the floppy and demo ones. Compiled without building.
+**What we learned.** nothing about the original.
+**Not certain.**     not run; the demos were not tried.
+
+## Step 260: the museum played by the autoplay harness (4 Dec 2026, no engine change)
+**Question.**        does every room and exhibit of Lovecraft Museum work in the port, in all five languages?
+**What we did.**     rebuilt the harness from the current engine, added the museum as a target and wrote `autoplay/routes/museum_01_tour.route`: walk to each exhibit, look, picture, wait for the narration, button, back. Turned off ScummVM's "unsupported game" box in `autoplay/test.ini`, which stalled every run.
+**What we learned.** 8 rooms and 30 exhibits open and return in English, German, Italian, Spanish and French; the pictures show the right art and text. Three route failures were the route's own (long narrations, overlapping exhibit rectangles).
+**Not certain.**     sound was off, so voice is unheard; the text pictured is each exhibit's first page only; menus, saving and quitting not run; nothing compared with the original running.
+
+## Step 261: completing the crypt maze (autoplay, 4 Dec 2026)
+
+**Question.** Can the harness get through the whole maze, with the creatures left in?
+
+**What we did.** Worked in a private copy of the harness (another session was using the shared one), with `random_seed=1` and `enable_unsupported_game_warning=false`. Searched paths room by room from checkpoints. Joined the legs into one route and replayed it from a fresh start. Engine source not changed. Files kept in `re/autoplay/maze_wip/`.
+
+**What we learned.**
+- Spider rooms can be passed by circling them; where a second door exists, leave by it.
+- 4/29 is a lights-out floor (v1128, all nine = 511). 4/31's side door opens with v1126 & 8, set in 4/34, reached through 4/32. 4/35 opens after three circuits of four floor corners.
+- 4/32 has a pit that pulls Parker in. Leaving the room after touching it still leaves v1029 = 1, and 4/37 then kills him on arrival.
+- 4/37: after Jonas's speech there is time to take statues 79-82 and leave; this sets v1122 = 1, and on the way back rooms collapse over the wrong doors.
+- Way out: 36 35 33 31 29 28 27 23 22 21 20 19 17 15 14 13 12 10 9 0 4, then the hole in 4/4 leads through 4/49 to the cemetery (4/46).
+- Leg by leg from checkpoints it reaches the cemetery with the four statues. In one unbroken run from a fresh start it passed 1093 commands and died in 4/18 (second spider room).
+
+**Not certain.** The likely reason is that the random generator is further along in an unbroken run than after a checkpoint load, so the spiders start differently; not checked. The floppy was not tried on the maze.
+
+## Step 262: the finale and the "The end" screen (4 Dec 2026, no engine change)
+**Question.**        where is the game's ending, and how is it reached?
+**What we did.**     read the CD scripts' room changes; in the autoplay build went to room 5/4 with the `goto` cheat and took pictures (`renders/the_end.png`).
+**What we learned.** the ending is room 5/4 (Parker and Griffith) then room 5/3, a still "The end / Call of Cthulhu" picture whose first script only fades it in and leaves control off. Scripts lead there from 0/60 (the photographs), entered from 0/77 once story variable 1063 is 4 (it is set to 5 there); 1063 is set to 2 in 2/20, 3 in 1/82, 4 in 1/81. `goto` works. The drawn "The End" text of command 0x32 index 3 is something else: no CD or Spanish floppy scene script found using it.
+**Not certain.**     the chain was read, not played; other conditions on the way not traced; the original not run; floppy ending not looked at; what keys do on the end picture not tried.
+
+## Step 263 — The whole crypt maze from a fresh start, CD and floppy (4 Dec 2026)
+
+**Question.** Can one route play through the maze from a new game, on both versions?
+
+**What we did.** Added a `seed N` command to the harness (restarts the random numbers) and put `seed 1`
+before each room with creatures. Searched paths through room 4/26 and ways of taking the statues in room
+4/37. Added a `# nosave` line to `drive.sh`. Put these and `routes/day2_28_maze.route` in
+`re/autoplay/`, updated its README and rebuilt the shared build.
+
+**What we learned.**
+- Without reseeding, creatures behave differently after a different history (the CD fresh run died in 4/18).
+- A 4/26 path that suits one version can kill Parker on the other; waiting 10 ticks and then taking the
+  wide path works on both.
+- Room 4/37 starts a timer after the speech (sleep 450, an animation, then death). On the floppy, waiting
+  for control between the four takes runs out of time; taking them one straight after another works.
+- On the floppy the next conversation starts as soon as Parker is at the cemetery, so the checkpoint save
+  at the end never gets an idle moment; hence `# nosave`.
+- In a private copy of the harness the route passed from a fresh start on both (1314 commands each),
+  ending at the cemetery with all four statues.
+
+**Not certain.** The route has not passed from the shared folder: a `-q` check failed there because the
+old checkpoints do not load in the rebuilt program, and the fresh run meant to confirm it was not made.
+The paths depend on the seed and on timing, so a change to creature or walking code can break them.

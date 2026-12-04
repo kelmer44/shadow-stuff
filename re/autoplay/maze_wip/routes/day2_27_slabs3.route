@@ -1,0 +1,32 @@
+include day2_26_slab2
+exit 4/14
+ticks 40
+idle
+exit 4/15
+ticks 40
+idle
+avoid 248 163 292 181
+avoid 46 146 76 176
+exit 4/17
+ticks 40
+idle
+exit 4/19
+ticks 40
+idle
+exit 4/20
+ticks 40
+idle
+exit 4/21
+ticks 40
+idle
+exit 4/22
+ticks 40
+idle
+avoid 138 140 174 160
+exit 4/24
+walk 115 140
+walk 100 170
+walk 130 188
+exit 4/25
+state
+quit

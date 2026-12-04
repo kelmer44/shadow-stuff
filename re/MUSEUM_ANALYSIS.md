@@ -40,9 +40,9 @@ The museum is the Shadow CD engine with its own data and a shorter set of contro
 | M005 | Save slots are read from `C:\INFOGRAM\SHADOW.CD\mus0..9.sav`, not from the game folder. `MUSEE/MUS0.SAV` ("INIT") sits in the game folder and nothing was found that installs it, so the port does not list it (corrected 3 Dec 2026: an earlier entry assumed it was listed) | no change |
 | M006 | New game / restart: only the load request op or a death reaches it, and no museum script has the op (no combat either) | not needed (read) |
 | M007 | Start sequence and street loop 43 -> 42 -> 41 -> 0: check against the original running | unknown |
-| M008 | Exhibit narration: text + voice for all 30 entries in each language | text seen for all 30 in English, one each in D / I / S / T; voice not heard |
+| M008 | Exhibit narration: text + voice for all 30 entries in each language | first text page seen for all 30 in all five languages (Step 260); voice not heard |
 | M009 | Quit path and options: the quit question, exit routine and wipe match Shadow's by skeleton, options differ only in its jump tables and the frame colour. Port run: language switched English to Spanish, quit "no" returns to the menu, quit "yes" ends the game (the wipe itself not captured) | matches |
-| M010 | Play through every room and exhibit in the port | todo |
+| M010 | Play through every room and exhibit in the port | done: 8 rooms, 30 exhibits, five languages, `autoplay/routes/museum_01_tour.route` (Step 260) |
 
 ## 6. Second reading (3 December 2026)
 Tool: `tools/museum_dis.py SEG:OFF LENGTH` (disassembly with calls named after the matching CD function; Ghidra does not decompile the main menu).
