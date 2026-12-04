@@ -1,0 +1,57 @@
+# Day 2, maze: fetch the two skulls and set them on the two columns.
+include day2_22_crypt
+exit 4/5
+ticks 40
+idle
+take 44
+idle
+expect item 44 1
+exit 4/4
+ticks 40
+idle
+exit 4/3
+ticks 40
+idle
+exit 4/2
+ticks 40
+idle
+walk 240 175
+walk 110 175
+walk 110 135
+walk 130 124
+walk 158 122
+exit 4/7
+ticks 40
+idle
+take 45
+idle
+expect item 45 1
+exit 4/2
+ticks 40
+idle
+walk 158 122
+walk 130 124
+walk 110 135
+walk 110 175
+walk 240 175
+exit 4/3
+ticks 40
+idle
+exit 4/4
+ticks 40
+idle
+exit 4/0
+ticks 40
+idle
+zone 118 118 134 128
+use 44
+ticks 150
+idle
+zone 188 118 204 128
+use 45
+ticks 150
+idle
+expect var 1123 3
+state
+shot day2_23_skulls.bmp
+quit

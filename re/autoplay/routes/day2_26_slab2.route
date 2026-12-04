@@ -1,0 +1,20 @@
+# Day 2, maze: the second slab (spiders again) and out.
+include day2_25_statues
+exit 4/15
+ticks 40
+idle
+avoid 248 163 292 181
+avoid 46 146 76 176
+exit 4/17
+ticks 40
+idle
+exit 4/18
+dodge 163 174
+expect var 1126 5
+dodge 284 170
+exit 4/17
+ticks 40
+idle
+state
+shot day2_26_slab2.bmp
+quit

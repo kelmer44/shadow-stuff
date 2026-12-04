@@ -623,3 +623,111 @@ User asked for a plain flag instead of the scope class: `_ownLoopDepth` / `OwnLo
 **What we did.**     not yet: it is a large change that nobody has heard. Saved it as two patch files, one for the engine and one for its test, and put both back as they were.
 **What we learned.** the engine and its test have to be parked together, or the test no longer matches the engine. Steps 228 and 229 describe work that is currently not applied.
 **Not certain.**     the patches apply today; later changes to the same files may need them redone by hand.
+
+## Step 231: letting players remap the controls (3 Dec 2026)
+**Question.**        can keys be remapped and a gamepad used without changing how the game reacts?
+**What we did.**     added ScummVM's key mapping: each action stands for one key or mouse button of the original, so the game receives what it always did. The floppy gets no mouse actions, the museum no inventory, map or journal, and the letter shortcuts are switched off on the save screen. Compiled without building.
+**What we learned.** Ctrl combinations must not fall back to the plain letter, or the debug console key would open the game menu instead.
+**Not certain.**     not run: no key, button or gamepad has been tried.
+
+## Step 232: default controls are the original's only (3 Dec 2026)
+**Question.**        which bindings should a player get without choosing any?
+**What we did.**     removed the gamepad buttons and the keypad Enter added in the last step. The defaults are now the original's keys and mouse buttons.
+**What we learned.** convenience bindings are our additions, not the game's; players can still add them on the remap screen.
+**Not certain.**     not run.
+
+## Step 233: typing a save name with the key mapping off (3 Dec 2026)
+**Question.**        is there a simpler way to keep remapped keys out of a typed save name?
+**What we did.**     switched the whole key mapping off while the original save screen is open, as in the Tot engine, and folded the two key groups into one.
+**What we learned.** the whole screen needs it, not just the name editor, because the first letter typed there is what opens the editor.
+**Not certain.**     not run.
+
+## Step 234: no loading in the middle of a scene (3 Dec 2026)
+**Question.**        should ScummVM's menu be able to load a game during a cutscene or a wait?
+**What we did.**     no, as in the original, whose menu cannot be opened there. Loading now passes the same check as saving; the game's own menu and the load screen after a death are let through. Checked every place the engine reads input.
+**What we learned.** the check for saving was already careful; loading had simply never used it. A visible effect: the intro can no longer be left by loading from ScummVM's menu.
+**Not certain.**     not run, on either version. Loading from the launcher goes straight in and is not affected by the check.
+
+## Step 235: save slots stay put, and the original screens scroll (3 Dec 2026)
+**Question.**        how should deleting a save and reaching more than ten saves work?
+**What we did.**     deleting now removes just that save, and the parked scrolling save screens were brought back, keeping the later "game saved" message.
+**What we learned.** our first idea, removing the delete function altogether, would have stopped deleting from working: ScummVM's default only serves a newer save format. Check what a default does before relying on it. The scrolling is our addition; the original shows ten slots.
+**Not certain.**     not run on either version, and the save screen tests were not run.
+
+## Step 236: scrolling save screens left parked (3 Dec 2026)
+**Question.**        keep the scrolling save screens brought back in the last step?
+**What we did.**     no: they were taken out again and stay parked. Only the change to deleting saves remains.
+**What we learned.** saves above the tenth slot are not reachable from the original screens, as before.
+**Not certain.**     deleting has not been tried in ScummVM.
+
+## Step 237: telling the player when a save or load fails (3 Dec 2026)
+**Question.**        does the game notice when writing or reading a saved game goes wrong?
+**What we did.**     it now checks, reports the error to ScummVM, shows "game saved" only when it was, and does not treat a failed load as loaded.
+**What we learned.** a cut-off save is only noticed after reading it, when the running game is already overwritten; avoiding that would need the old state kept aside.
+**Not certain.**     not run; no failure has been provoked.
+
+## Step 238: the game's own error messages on its save screens (3 Dec 2026)
+**Question.**        did the original say anything when a save or load failed, and does the floppy do the same?
+**What we did.**     found the messages in the game's text files, read the floppy's save and load routines, and added them to our original screens.
+**What we learned.** the versions differ: both report a save that cannot be created and wait for a key, only the CD reports a bad file on loading. So the load message is shown on the CD only.
+**Not certain.**     the floppy was read, not run; the new messages have not been seen in ScummVM.
+
+## Step 239: removing the room warp keys (3 Dec 2026)
+**Question.**        which shortcuts of ours should players not have?
+**What we did.**     removed the keys that jumped between scenes and modules; the debug console still can. The two speed-up keys stay.
+**What we learned.** nothing new about the original; these were development aids.
+**Not certain.**     not run.
+
+## Step 240: waits that let the computer breathe (3 Dec 2026)
+**Question.**        do any of our waiting loops hog the processor or ignore the player?
+**What we did.**     the palette fade and the wait while a chosen line is spoken now read input, pause briefly each round and stop when the player quits.
+**What we learned.** the fade spun without ever reading input; neither loop noticed a request to quit.
+**Not certain.**     not run; the fade speed has not been compared by eye.
+
+## Step 241: ScummVM's own saved game format (3 Dec 2026)
+**Question.**        can our saves use the format ScummVM provides, without losing the existing ones?
+**What we did.**     moved the engine to it and wrote a small converter for old saves; tried the converter on copies of ours and compared the game data byte for byte.
+**What we learned.** the new header sits at the end of the file, so a cut-off save is now noticed before anything is loaded. Our test harnesses depended on the old format.
+**Not certain.**     no converted or new save has been loaded in ScummVM; the harnesses are not updated.
+
+## Step 242: the original save screen asks ScummVM for the names (4 Dec 2026)
+**Question.**        does our save screen need to open the save files itself?
+**What we did.**     no: it now takes the names from ScummVM's list of saves. Compiled without building.
+**What we learned.** nothing new about the original; each row is still one fixed slot.
+**Not certain.**     not run.
+
+## Step 243: leaving the volumes to ScummVM (4 Dec 2026)
+**Question.**        did our own volume refresh add anything to ScummVM's?
+**What we did.**     no: it set the same three volumes a second time, so it was removed. Compiled without building.
+**What we learned.** ScummVM's own version also handles mute; nothing about the original is involved.
+**Not certain.**     not run.
+
+## Step 244: ScummVM's speech and subtitle settings (4 Dec 2026)
+**Question.**        can the launcher's speech, subtitle and text speed settings work without changing how the original behaves?
+**What we did.**     the settings now choose the original's three voice modes and three text speeds. Starting values are the original's. A loaded save still brings its own voice mode, and a changed setting never switches in the middle of a line or a choice. Compiled without building.
+**What we learned.** the CD has no text speed control of its own, so a speed set for all games would silently change it; only a speed set for this game counts.
+**Not certain.**     not run: no mode, speed or save has been tried.
+
+## Step 245: parking the speech and subtitle settings (4 Dec 2026)
+**Question.**        should the new handling of ScummVM's speech settings go in now?
+**What we did.**     not yet: saved it as a patch file and put the engine back as it was.
+**What we learned.** the previous step describes work that is currently not applied.
+**Not certain.**     the patch applies today; later changes to the same files may need it redone by hand.
+
+## Step 246: bringing back the sound chip interface (4 Dec 2026)
+**Question.**        can the parked music change come back in small pieces?
+**What we did.**     brought back the player's use of ScummVM's chip interface together with its volume handling; the unused helper and its test wait for a second step. Compiled without building.
+**What we learned.** the switch and the volume handling cannot be separated, or the volume setting would stop working in between.
+**Not certain.**     not run: sound, tempo, volume, mute and emulator choice are unheard.
+
+## Step 247: one way into the debug console (4 Dec 2026)
+**Question.**        do we need our own key for the debug console?
+**What we did.**     no: removed it; ScummVM's shortcut opens the same console. Compiled without building.
+**What we learned.** nothing about the original; the console is a development tool.
+**Not certain.**     not run.
+
+## Step 248: the save screen tests after the new save format (4 Dec 2026)
+**Question.**        can the save and load screen tests run again?
+**What we did.**     gave the test engine the part of ScummVM that writes and lists saves, and read names from the new header. A load request now ends the case instead of failing the load, which would raise the new error message.
+**What we learned.** the save screen and the load screen still choose as the original does in every scenario tried.
+**Not certain.**     no game state is restored in these tests; their wrong variants were not rebuilt or run; autoplay was not checked.

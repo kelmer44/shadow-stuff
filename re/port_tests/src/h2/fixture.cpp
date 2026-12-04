@@ -23,6 +23,7 @@
 #include "graphics/surface.h"
 #include "backends/graphics/null/null-graphics.h"
 #include "comet/comet.h"
+#include "comet/metaengine.h"
 #include "comet/detection.h"
 #include "fixture.h"
 
@@ -104,14 +105,14 @@ private:
 	Graphics::Surface _screen;
 };
 
-// Save manager that counts openForLoading calls: calls beyond the limit are load requests of the game (the screen's own listing opens each file once); they are logged and refused,
-// so that a load screen can be driven to the end without restoring a whole game.
+// Save manager that counts openForLoading calls: calls beyond the limit are load requests of the game (the screen's own listing opens each file once); they are logged and
+// end the case with FixtureLoad, so that a load screen can be driven up to its choice without restoring a whole game.
 static int saveOpens = 0, saveOpenLimit = 1000000;
 static std::vector<std::string> loadRequests;
 class RecordingSaves : public DefaultSaveFileManager {
 public:
 	Common::InSaveFile *openForLoading(const Common::String &filename) override {
-		if (++saveOpens > saveOpenLimit) { loadRequests.push_back(filename.c_str()); return NULL; }
+		if (++saveOpens > saveOpenLimit) { loadRequests.push_back(filename.c_str()); throw FixtureLoad(); }
 		return DefaultSaveFileManager::openForLoading(filename);
 	}
 };
@@ -233,5 +234,9 @@ Comet::CometEngine *fixtureEngine(bool floppy, const char *language) {
 	d.features = floppy ? Comet::GF_FLOPPY : 0;
 	// The screen tests drive the game's own save / load screens, not ScummVM's dialogs
 	ConfMan.setBool("originalsaveload", true);
-	return new Comet::CometEngine(g_system, &d);
+	Comet::CometEngine *vm = new Comet::CometEngine(g_system, &d);
+	// ScummVM's save header, save list and thumbnail go through the engine's meta engine
+	static CometMetaEngine metaEngine;
+	vm->setMetaEngine(&metaEngine);
+	return vm;
 }

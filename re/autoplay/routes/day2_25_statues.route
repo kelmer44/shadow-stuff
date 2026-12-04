@@ -1,0 +1,30 @@
+# Day 2, maze: swap the two statues between their stands.
+include day2_24_slabs
+exit 4/13
+ticks 40
+idle
+exit 4/14
+ticks 40
+idle
+take 46
+idle
+expect item 46 1
+take 47
+idle
+expect item 47 1
+zone 90 134 104 146
+use 47
+ticks 100
+idle
+zone 208 134 222 146
+use 46
+ticks 100
+idle
+expect var 1125 12
+# the far door opens once Parker steps off the stand
+walk 160 170
+ticks 40
+idle
+state
+shot day2_25_statues.bmp
+quit

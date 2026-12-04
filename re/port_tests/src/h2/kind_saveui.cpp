@@ -31,6 +31,7 @@
 #include "comet/scene.h"
 #include "comet/script.h"
 #include "comet/talktext.h"
+#include "engines/metaengine.h"
 #include "engines/util.h"
 
 namespace {
@@ -128,6 +129,8 @@ static void kindSaveUi(const Case &c, Result &r) {
 	int ret = -1;
 	try {
 		ret = menu.run();
+	} catch (const FixtureLoad &) {
+		ret = 1;		// the screen accepted a slot; run() returns 1 after a load that succeeds
 	} catch (const FixtureHang &) {
 		r.setNum("hang", 1);
 	}
@@ -156,8 +159,8 @@ static void kindSaveUi(const Case &c, Result &r) {
 	for (size_t i = 0; i < sorted.size(); i++) {
 		Common::InSaveFile *in = g_system->getSavefileManager()->openForLoading(sorted[i].c_str());
 		if (!in) continue;
-		Comet::CometEngine::SaveHeader h;
-		if (vm->readSaveHeader(in, false, h) == Comet::CometEngine::kRSHENoError) {
+		ExtendedSavegameHeader h;
+		if (MetaEngine::readSavegameHeader(in, &h)) {
 			if (!files.empty()) files += ";";
 			const std::string &fn = sorted[i];
 			files += fn.substr(fn.size() >= 3 ? fn.size() - 3 : 0) + ":" + h.description.c_str();

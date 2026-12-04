@@ -29,6 +29,8 @@ void fixtureScriptEvents(const std::vector<FixtureEvent> &events);
 void fixtureSaveDir(const std::string &dir);
 void fixtureFrameHook(void (*hook)(const unsigned char *));
 struct FixtureStop {};
+// thrown when a screen asks for a saved game beyond the limit of fixtureSaveOpenLimit()
+struct FixtureLoad {};
 const unsigned char *fixturePalette();
 void fixtureClockAutoAdvance(unsigned ms);
 void fixtureSaveOpenLimit(int limit);

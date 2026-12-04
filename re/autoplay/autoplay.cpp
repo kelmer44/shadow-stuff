@@ -350,6 +350,11 @@ static void dumpState(CometEngine *vm) {
 	printf("state: room %d/%d hero %d,%d dir %d blocked %d input %d talk %d dialog %d\n", vm->_currentModuleNumber,
 		vm->_currentSceneNumber, hero->_x, hero->_y, hero->_direction, vm->_input->getBlockedInput(),
 		vm->isKeyInputEnabled(), vm->_talkText->isActive(), vm->_dialog->isRunning());
+	for (int i = 1; i <= 4; i++) {
+		const Actor *actor = vm->_actors->getActor(i);
+		if (actor->_life > 0)
+			printf("state: actor %d at %d,%d\n", i, actor->_x, actor->_y);
+	}
 	for (uint i = 0; i < vm->_scene->_exits.size(); i++) {
 		int x1, y1, x2, y2;
 		vm->_scene->getExitRect(i, x1, y1, x2, y2);
@@ -514,8 +519,22 @@ static Common::Rect feet(const Actor *hero, int x, int y) {
 	return Common::Rect(x - hero->_deltaX, y - hero->_deltaY, x + hero->_deltaX, y);
 }
 
+// Floor the route says to keep off (traps), for the room it was given in
+static std::vector<std::pair<int, Common::Rect> > &avoided = *new std::vector<std::pair<int, Common::Rect> >();
+
+// Room kept from creatures (actors 1 and 2) by "dodge"; 0 otherwise
+static int dodgeSpace;
+
 static bool unobstructed(CometEngine *vm, Common::Rect rect) {
 	Common::Rect other;
+	for (int i = 1; dodgeSpace && i <= 2; i++)
+		if (vm->_actors->getActor(i)->_life > 0 &&
+			vm->rectCompare(rect, vm->_actors->getActor(i)->getProximityRect(dodgeSpace, dodgeSpace)))
+			return false;
+	for (uint i = 0; i < avoided.size(); i++)
+		if (avoided[i].first == vm->_currentModuleNumber * 1000 + vm->_currentSceneNumber &&
+			vm->rectCompare(avoided[i].second, rect))
+			return false;
 	return !vm->_scene->checkCollisionWithBlockingRects(rect, other) && !vm->_actors->checkCollisionWithActors(0, rect, other);
 }
 
@@ -741,6 +760,12 @@ static void tick(CometEngine *vm) {
 	++ticks;
 
 	const bool free = vm->isKeyInputEnabled() && input->getBlockedInput() != 15 && !(hero->_walkStatus & 3);
+	// chapter 3 is the death scene: stop at once instead of waiting for something that will not happen
+	if (vm->_currentModuleNumber == 3) {
+		finish("FAIL", "Parker died during: " + line);
+		giveUp();
+		return;
+	}
 	const std::string where = line + " (room " + std::to_string(vm->_currentModuleNumber) + "/" +
 		std::to_string(vm->_currentSceneNumber) + " hero " + std::to_string(hero->_x) + "," + std::to_string(hero->_y) + ")";
 
@@ -783,6 +808,36 @@ static void tick(CometEngine *vm) {
 			return;
 		}
 		input->_arrowDirection = bits;
+		input->_scriptKeybFlag = 0;
+	} else if (!strcmp(cmd, "avoid")) {
+		int x1, y1, x2, y2;
+		if (sscanf(line.c_str(), "%*s %d %d %d %d", &x1, &y1, &x2, &y2) != 4) {
+			finish("FAIL", "avoid needs four numbers: " + line);
+			giveUp();
+			return;
+		}
+		avoided.push_back(std::make_pair(room(vm), Common::Rect(x1, y1, x2, y2)));
+		ok();
+	} else if (!strcmp(cmd, "dodge")) {
+		// go to a point while keeping away from creatures that move: plan again every few ticks, keeping
+		// less room if there is no way, and standing still if there is none at all
+		static int bits;
+		if (!free)
+			return;
+		if (ABS(hero->_x - a) <= 4 && ABS(hero->_y - b) <= 4) {
+			ok();
+			return;
+		}
+		if (ticks % 3 == 1) {
+			const Goal goal = { 'p', a, b, 0, 0, 0, 0 };
+			bits = -1;
+			for (dodgeSpace = 36; dodgeSpace >= 20 && bits <= 0; dodgeSpace -= 8) {
+				forgetPath();
+				bits = follow(vm, goal);
+			}
+			dodgeSpace = 0;
+		}
+		input->_arrowDirection = MAX(bits, 0);
 		input->_scriptKeybFlag = 0;
 	} else if (!strcmp(cmd, "slide")) {
 		// hold left or right until the hero passes column a: for ledges the path search cannot handle

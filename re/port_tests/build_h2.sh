@@ -24,8 +24,8 @@ OPLX=(-DOPLWriteReg=h2_OPLWriteReg -DOPLDestroy=h2_OPLDestroy -DYM3812UpdateOne=
 # any engine header newer than an object forces a rebuild of that object (a class layout change must reach every file that includes it)
 NEWEST_H=$(ls -t $SV/engines/comet/*.h | head -1)
 
-# every engine file except the plugin glue (metaengine, detection), unchanged
-ENGINE=(actor animationmgr comet comet_gui console dialog graphics input inventory music resource resourcemgr saveload scene screen script shadow talktext unpack)
+# every engine file except the detection plugin, unchanged (metaengine: saves are written and listed through it)
+ENGINE=(actor animationmgr comet comet_gui console dialog graphics input inventory metaengine music resource resourcemgr saveload scene screen script shadow talktext unpack)
 for f in $ENGINE; do
   X=(); [[ $f == music ]] && X=($OPLX)
   [[ $B/obj/$f.o -nt $SV/engines/comet/$f.cpp && $B/obj/$f.o -nt $NEWEST_H ]] || g++ $FL $X -c $SV/engines/comet/$f.cpp -o $B/obj/$f.o

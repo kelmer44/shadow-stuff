@@ -1,0 +1,31 @@
+
+include day2_22_crypt
+exit 4/5
+ticks 40
+idle
+take 44
+idle
+expect item 44 1
+exit 4/4
+ticks 40
+idle
+exit 4/3
+ticks 40
+idle
+exit 4/2
+ticks 40
+idle
+walk 240 175
+state
+walk 110 175
+state
+walk 110 135
+state
+walk 130 126
+state
+walk 158 124
+state
+shot sp.bmp
+exit 4/7
+state
+quit

@@ -11,6 +11,50 @@ so every defect below is from reading the code. Fidelity to the original is not 
 **Verdict.** Not ready to merge. The game logic is in far better shape than the infrastructure around
 it: resource ownership, saves, music and the nested game loops need work first.
 
+## Work list
+
+State on 4 December 2026, `shadow-adapt` at `f020a84abea`. **This list is the one to work from and
+keep current.** The sections after it are the original findings and their dated updates; their line
+numbers are from `4b7b0c27054`. Everything marked done is committed. None of it has been confirmed
+by running the game as far as this document records.
+
+Status: `open`, `parked`, `done`.
+
+### ScummVM facilities to adopt (added 4 December)
+
+| ID | Item | Where | Size | Status |
+|---|---|---|---|---|
+| A01 | Music through `OPL::Config`, with the music volume applied by the player. Applied 4 December, not run. Left: remove `pacingMusicTickSamples` and its test cases (`patches/opl_config_*.patch`) | `music.cpp` | small | open |
+| A02 | Honour the standard `subtitles`, `speech_mute` and `talkspeed` settings. Written, then parked 4 December: `patches/A02_speech_subtitle_settings.patch` (see "Parked items" in `PORT_WORKLIST.md`) | `talktext.cpp`, `comet_gui.cpp` | patch ready | parked |
+| A03 | Offer `kSupportsChangingSettingsDuringRuntime` and `kSupportsSubtitleOptions` (after A02) | `comet.cpp` | small | open |
+| A04 | Remove the redundant `syncSoundSettings()` override | `comet.cpp` | tiny | done |
+| A05 | Stop reading the displayed picture back with `lockScreen`: fix the row pitch (R12), or keep our own copy or use `Graphics::Screen`; also no new surface per zoomed frame | `screen.cpp` | small to large | open |
+| A06 | Dropped our Ctrl+D console key; ScummVM's debugger shortcut (Ctrl+Alt+D) remains. Not committed | `input.cpp`, `shadow.cpp` | tiny | done |
+| A07 | Join the speech VOC pieces with a queuing audio stream (little benefit) | `resource.cpp` | small | open |
+| A08 | `Common::Array`, `Common::ScopedPtr`, `nullptr` instead of raw `new`, `malloc`, `NULL` | whole engine | gradual | open |
+| A09 | Extended save format and ScummVM's save list | `saveload.cpp`, `metaengine.cpp` | medium | done |
+| A10 | Keymapper | `metaengine.cpp` | small | done |
+
+### Left from the review
+
+| ID | Item | Size | Status |
+|---|---|---|---|
+| W01 | Row pitch when copying the screen (R12; part of A05) | small | open |
+| W02 | Bounds checks for bad data or damaged saves (see "Robustness") | medium | open |
+| W03 | A failed load from the launcher is ignored: the game runs on from its startup state | small | open |
+| W04 | Message 7, "no files available", on the original load screen | small | open |
+| W05 | Waits that never call `updateScreen` (cursor freezes, e.g. pause) | small | open |
+| W06 | Global mutable state (`console.cpp`, `music.cpp` tables, `_driveLetter`) | medium | open |
+| W07 | Cancelling the options screen leaves the previewed music volume: check against the original (`contracts/menus.md` records that the original does too) | tiny | open |
+| W08 | Console `viewCursor` can step past the last cel | tiny | open |
+| W09 | Submission chores: detection file sizes, `ADGF_UNSTABLE`, copyright string, credits and NEWS, whitespace, unused `GF_*` | small, tedious | open |
+| W10 | Cleanup (see "Cleanup") | gradual | open |
+| W11 | Test harnesses after the save change. Port tests done: they have a meta engine, `saveui` 54 / 54 and load screen 34 / 34 agree. Autoplay not checked: its engine copy and checkpoints still need updating | small | open |
+| W12 | Play-test the fixes of 3 and 4 December on CD and floppy | | open |
+
+Done from the review: R01 to R05, R07 to R11, the debug warp keys (Ctrl+F and Ctrl+G kept on
+purpose), the two busy loops, the keymapper and the save format. R06 was not a real defect.
+
 ## Must fix: crashes, lost data, broken platforms
 
 **Update 3 December 2026:** R01, R02, R08 and R10 are fixed in the working tree (not committed,
@@ -39,6 +83,32 @@ The move to `OPL::Config` was written and then **parked**: it is not in the engi
 | R11 | `metaengine.cpp:127-155` | Deleting a save renames all later slots to close the gap (3, 5, 10 minus 3 gives 3, 4). Users' slot numbers move, and cloud sync sees rewrites. | Remove the file only; or drop the override. |
 | R12 | `screen.cpp:72`, `217`, `241` | `lockScreen()` surface copied with `memcpy(320*200)`, ignoring `pitch`. | Copy row by row, or keep an own front buffer. |
 
+**Update, R03:** loading is now refused wherever saving is, as the original cannot open its menu
+there; the game's own menu and title load screen are let through. Both versions. Syntax-checked,
+not run.
+
+**Update, R11:** deleting a save now removes only that file, slot 0 included. The override has to
+stay: the default `removeSaveState` handles only the extended save format. Syntax-checked, not run.
+
+**Update, R09:** save and load errors are now checked and returned. Still open: a save file cut short
+is reported, but only after it has partly replaced the running game. Syntax-checked, not run.
+
+The original screens now show the game's own "error while saving" (both versions) and "FILE ERROR"
+(CD only; the floppy has none). Message 7, "no files available", is still missing. A failed load
+through the launcher is still ignored.
+
+**Update, debug keys:** the scene and module warp keys are removed (the console's `scene` and
+`module` commands remain). Ctrl+F and Ctrl+G are kept on purpose, as many engines have them.
+
+**Update, busy loops:** the fade and spoken-choice loops now read events, sleep and stop on quit.
+The waits that never call `updateScreen` are unchanged. Syntax-checked, not run.
+
+**Update, save format:** saves now use ScummVM's extended format (version 5; ScummVM lists, describes
+and deletes them). A cut-off file is rejected before the running game is touched. Old saves are not
+read by the engine: convert them with `tools/convert_saves.py`. Syntax-checked, not run. The `saveui`
+port test still uses the removed header reader, and saving from the test harnesses (port tests,
+autoplay) needs a meta engine that they do not set up.
+
 ## Robustness: bad data or a bad save writes out of bounds
 
 - `unpack.cpp:156`: a match can run past `size` and overrun `dest`.
@@ -55,7 +125,8 @@ The move to `OPL::Config` was written and then **parked**: it is not in the engi
 
 - **OPL**: `OPL::MAME::makeAdLibOPL` bypasses the user's emulator and hardware choice. Use `OPL::Config::create()`; this is a blocker upstream.
 - **Debug keys ship to players** (`input.cpp:187-213`): Ctrl+F/G speed hacks, Ctrl+`[ ] . ,` scene and module warps. Move them into the debugger.
-- **Keymapper**: none. Keys are hardcoded; the floppy ignores the mouse, so touch and pad devices need actions.
+- **Keymapper**: added (working tree, syntax-checked, not run), with `engines/comet/POTFILES`. The debug
+  keys above are still outside it.
 - **Global mutable state**: `console.cpp:36-41`, the tables and `channelTable` in `music.cpp`, `GuiOptionsMenu::_driveLetter`. It survives return to launcher.
 - **Busy loops**: `screen.cpp:308` (fades: no delay, no events), `dialog.cpp:158` (speech: no delay, no `shouldQuit`).
 - **Waits without `updateScreen`** (`input.cpp:270-300`): cursor and window freeze while waiting for a key, for example on the pause screen.

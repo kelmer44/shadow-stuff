@@ -1,0 +1,233 @@
+diff --git a/engines/comet/comet.cpp b/engines/comet/comet.cpp
+index 08c4c47a0ee..d2cd3f51962 100644
+--- a/engines/comet/comet.cpp
++++ b/engines/comet/comet.cpp
+@@ -80,6 +80,7 @@ CometEngine::CometEngine(OSystem *syst, const CometGameDescription *gameDesc) :
+ 	_animationMan = 0;
+ 	_res = 0;
+ 	_textReader = 0;
++	_talkText = 0;
+ 	_gui = 0;
+ 	_soundResource = 0;
+ 
+@@ -196,13 +197,21 @@ CometEngine::~CometEngine() {
+ 	delete _sceneDecorationSprite;
+ }
+ 
++void CometEngine::syncSoundSettings() {
++	Engine::syncSoundSettings();
++
++	if (_talkText)
++		_talkText->syncSettings();
++}
++
+ Common::Error CometEngine::run() {
+ 	initGraphics(320, 200);
+ 
+ 	syncSoundSettings();
+ 
+ 	// Default values
+-	ConfMan.registerDefault("text_speed", 1);
++	// The original starts with both the written text and the voice
++	ConfMan.registerDefault("subtitles", true);
+ 	ConfMan.registerDefault("copy_protection", true);
+ 	ConfMan.registerDefault("invert_inventory_arrows", false);
+ 	ConfMan.registerDefault("originalsaveload", false);
+@@ -334,6 +343,7 @@ Common::Error CometEngine::run() {
+ 	}
+ 
+ 	delete _talkText;
++	_talkText = 0;
+ 	delete _input;
+ 	delete _systemMouseCursor;
+ 
+diff --git a/engines/comet/comet.h b/engines/comet/comet.h
+index cbcc7621702..c46594fd86e 100644
+--- a/engines/comet/comet.h
++++ b/engines/comet/comet.h
+@@ -155,6 +155,7 @@ public:
+ 	~CometEngine() override;
+ 
+ 	bool hasFeature(EngineFeature f) const override;
++	void syncSoundSettings() override;
+ 
+ 	uint32 getGameID() const;
+ 	uint32 getFeatures() const;
+diff --git a/engines/comet/comet_gui.cpp b/engines/comet/comet_gui.cpp
+index 4fd42dca22c..ec568231d4c 100644
+--- a/engines/comet/comet_gui.cpp
++++ b/engines/comet/comet_gui.cpp
+@@ -1001,7 +1001,7 @@ int GuiOptionsMenu::runFloppy() {
+ 	o.row = _optionsMenuSelectedItem;
+ 	o.music = ConfMan.getInt("music_volume") / kVolumeConversionFactor;
+ 	o.sample = ConfMan.getInt("sfx_volume") / kVolumeConversionFactor;
+-	o.textPosition = CLIP(2 - ConfMan.getInt("text_speed"), 0, 2);
++	o.textPosition = 2 - _vm->_talkText->getTextSpeed();
+ 	o.speed = CLIP(ConfMan.getInt("game_speed"), 0, 15);
+ 	o.drive = _driveLetter;
+ 	o.language = languageIndexOf(_vm->getLanguage());
+@@ -1048,7 +1048,8 @@ int GuiOptionsMenu::runFloppy() {
+ 		_vm->_talkText->setTextSpeed(textSpeedOfPosition(o.textPosition));
+ 		_vm->_gameSpeed = o.speed;
+ 		_driveLetter = o.drive;
+-		ConfMan.setInt("text_speed", textSpeedOfPosition(o.textPosition));
++		static const int kTalkSpeeds[] = { 255, 128, 0 };
++		ConfMan.setInt("talkspeed", kTalkSpeeds[textSpeedOfPosition(o.textPosition)]);
+ 		ConfMan.setInt("game_speed", o.speed);
+ 		ConfMan.setInt("music_volume", o.music * kVolumeConversionFactor);
+ 		ConfMan.setInt("sfx_volume", o.sample * kVolumeConversionFactor);
+@@ -1240,7 +1241,7 @@ int GuiOptionsMenu::run() {
+ 	options.voice = _vm->_talkText->getTalkieMode();
+ 	options.language = languageIndexOf(_vm->getLanguage());
+ 	currMusicVolumeDiv = options.music;
+-	textSpeed = ConfMan.getInt("text_speed");
++	textSpeed = _vm->_talkText->getTextSpeed();
+ 	bool languageAvailable[5];
+ 	languagesAvailable(languageAvailable);
+ 
+@@ -1281,10 +1282,12 @@ int GuiOptionsMenu::run() {
+ 
+ 	_vm->_input->waitForKeys();
+ 
++	// As in the original, a changed voice mode stays even when the screen is cancelled
++	_vm->_talkText->storeVoiceMode();
++	ConfMan.flushToDisk();
++
+ 	if (optionsMenuStatus == 1) {
+-		_vm->_talkText->setTextSpeed(textSpeed);
+ 		_vm->_gameSpeed = options.speed;
+-		ConfMan.setInt("text_speed", textSpeed);
+ 		ConfMan.setInt("game_speed", options.speed);
+ 		ConfMan.setInt("music_volume", options.music * kVolumeConversionFactor);
+ 		ConfMan.setInt("sfx_volume", options.sample * kVolumeConversionFactor);
+diff --git a/engines/comet/detection_tables.h b/engines/comet/detection_tables.h
+index ef0bf70ff8e..a4cb8c00945 100644
+--- a/engines/comet/detection_tables.h
++++ b/engines/comet/detection_tables.h
+@@ -44,7 +44,7 @@ const CometGameDescription gameDescriptions[] = {
+ 			Common::EN_ANY,
+ 			Common::kPlatformDOS,
+ 			ADGF_NO_FLAGS,
+-			GUIO3(GAMEOPTION_COPY_PROTECTION, GAMEOPTION_INVERT_INVENTORY_ARROWS, GAMEOPTION_ORIGINAL_SAVELOAD)
++			GUIO4(GUIO_NOSPEECH, GAMEOPTION_COPY_PROTECTION, GAMEOPTION_INVERT_INVENTORY_ARROWS, GAMEOPTION_ORIGINAL_SAVELOAD)
+ 		},
+ 		GID_COMET,
+ 		GF_FLOPPY
+@@ -146,7 +146,7 @@ const CometGameDescription gameDescriptions[] = {
+ 			Common::ES_ESP,
+ 			Common::kPlatformDOS,
+ 			ADGF_NO_FLAGS,
+-			GUIO3(GAMEOPTION_COPY_PROTECTION, GAMEOPTION_INVERT_INVENTORY_ARROWS, GAMEOPTION_ORIGINAL_SAVELOAD)
++			GUIO4(GUIO_NOSPEECH, GAMEOPTION_COPY_PROTECTION, GAMEOPTION_INVERT_INVENTORY_ARROWS, GAMEOPTION_ORIGINAL_SAVELOAD)
+ 		},
+ 		GID_COMET,
+ 		GF_FLOPPY
+diff --git a/engines/comet/saveload.cpp b/engines/comet/saveload.cpp
+index dcfa8552acc..cff9586d57d 100644
+--- a/engines/comet/saveload.cpp
++++ b/engines/comet/saveload.cpp
+@@ -107,8 +107,10 @@ void CometEngine::sync(Common::Serializer &s) {
+ 	s.syncAsByte(talkieMode, 4);
+ 	if (s.isLoading()) {
+ 		_inventory.selectItem(selectedItem);
+-		if (!isFloppy())
++		if (!isFloppy()) {
+ 			_talkText->setTalkieMode(talkieMode);
++			_talkText->storeVoiceMode();
++		}
+ 	}
+ }
+ 
+diff --git a/engines/comet/talktext.cpp b/engines/comet/talktext.cpp
+index 084fd095078..e7bf88882f4 100644
+--- a/engines/comet/talktext.cpp
++++ b/engines/comet/talktext.cpp
+@@ -36,20 +36,61 @@ TalkText::TalkText(CometEngine *vm)
+ 	: _vm(vm), _textActive(false),	_textBubbleActive(false), _talkieSpeechPlaying(false), _talkAnimIndex(-1), _portraitTalkCounter(0), _portraitTalkAnimNumber(0), _voiceStartTime(0) {
+ 
+ 	_talkieMode = _vm->isFloppy() ? 0 : 1;
+-	// The text speed of the options screen (the original starts with its default, 1); it was only set once the options screen had been closed with OK
+-	_textSpeed = ConfMan.hasKey("text_speed") ? CLIP(ConfMan.getInt("text_speed"), 0, 2) : 1;
++	_configMode = _pendingMode = -1;
++	syncSettings();
+ }
+ 
+ TalkText::~TalkText() {
+ }
+ 
+ 
++void TalkText::syncSettings() {
++	// The text speed has three steps, the original's default being the middle one. ScummVM's setting only counts
++	// when it was set for this game: a global one would silently change the speed of the original.
++	if (ConfMan.hasKey("talkspeed", ConfMan.getActiveDomainName())) {
++		const int talkSpeed = ConfMan.getInt("talkspeed");
++		_textSpeed = talkSpeed > 170 ? 0 : talkSpeed > 84 ? 1 : 2;
++	} else {
++		_textSpeed = ConfMan.hasKey("text_speed") ? CLIP(ConfMan.getInt("text_speed"), 0, 2) : 1;
++	}
++
++	if (_vm->isFloppy())
++		return;
++	const int mode = ConfMan.getBool("speech_mute") ? 0 : ConfMan.getBool("subtitles") ? 1 : 2;
++	// Only a changed setting overrides the mode of the running game
++	if (mode != _configMode) {
++		_configMode = _pendingMode = mode;
++		applyPendingMode();
++	}
++}
++
++void TalkText::applyPendingMode() {
++	// A line or a choice menu was set up for the mode it began in
++	if (_pendingMode < 0 || _textActive || (_vm->_dialog && _vm->_dialog->isRunning()))
++		return;
++	_talkieMode = _pendingMode;
++	_pendingMode = -1;
++}
++
++void TalkText::storeVoiceMode() {
++	_pendingMode = -1;
++	if (_vm->isFloppy() || _talkieMode == _configMode)
++		return;
++	_configMode = _talkieMode;
++	ConfMan.setBool("speech_mute", _talkieMode == 0);
++	ConfMan.setBool("subtitles", _talkieMode != 2);
++	// The mixer must follow at once, a full settings sync would also undo the volumes being previewed
++	const bool muted = ConfMan.hasKey("mute") && ConfMan.getBool("mute");
++	_vm->_mixer->muteSoundType(Audio::Mixer::kSpeechSoundType, muted || _talkieMode == 0);
++}
++
+ void TalkText::deactivate() {
+ 	_textActive = false;
+ 	_talkieSpeechPlaying = false;
+ }
+ 
+ void TalkText::update() {
++	applyPendingMode();
+ 	if (_vm->isFloppy()) {
+ 		updateTextDialog();
+ 	} else {
+diff --git a/engines/comet/talktext.h b/engines/comet/talktext.h
+index 9c97ddfc78e..a717d3c623d 100644
+--- a/engines/comet/talktext.h
++++ b/engines/comet/talktext.h
+@@ -58,6 +58,10 @@ public:
+ 	void sync(Common::Serializer &s);
+ 	int getTalkieMode() const { return _talkieMode; }
+ 	void setTalkieMode(int value) { _talkieMode = value; }
++	// Takes the voice mode and the text speed from ScummVM's subtitle, speech and text speed settings
++	void syncSettings();
++	// Writes the voice mode back to those settings, after the game changed it
++	void storeVoiceMode();
+ 	int getTextSpeed() const { return _textSpeed; }
+ 	void setTextSpeed(int value) { _textSpeed = value; }
+ 	int getTextMaxTextWidth() const { return _textMaxTextWidth; }
+@@ -70,6 +74,9 @@ public:
+ protected:
+ 	CometEngine *_vm;
+ 	int _talkieMode;
++	// The voice mode last read from the settings, and one waiting for the current line or choice to end
++	int _configMode, _pendingMode;
++	void applyPendingMode();
+ 	int _textSpeed;
+ 	byte *_currentText, *_textNextPos;
+ 	int _textMaxTextHeight, _textMaxTextWidth, _textDuration, _textOriginalDuration;

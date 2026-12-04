@@ -1,0 +1,32 @@
+# Day 2, maze: the first floor slab and the room of four slabs.
+include day2_23_skulls
+exit 4/9
+ticks 40
+idle
+avoid 138 140 174 160
+exit 4/10
+ticks 40
+idle
+exit 4/11
+dodge 163 172
+expect var 1126 1
+dodge 160 122
+exit 4/10
+ticks 40
+idle
+exit 4/12
+ticks 40
+idle
+state
+zone 178 166 182 172
+ticks 30
+zone 146 148 150 150
+ticks 30
+zone 172 148 176 150
+ticks 30
+zone 140 168 144 172
+ticks 30
+expect var 1127 15
+state
+shot day2_24_slabs.bmp
+quit
