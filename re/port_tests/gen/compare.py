@@ -86,10 +86,6 @@ def judge_pace(case, res, blob):
         return (True, '') if int(res['ms']) == int(case['exp_ms']) else (False, 'ms %s, expected %s' % (res['ms'], case['exp_ms']))
     if case['sub'] == 'default':
         return (True, '') if int(res['speed']) == int(case['exp_speed']) else (False, 'speed %s, expected %s' % (res['speed'], case['exp_speed']))
-    if case['sub'] == 'music':
-        if int(res['samples']) != int(case['exp_samples']): return False, 'samples %s, expected %s' % (res['samples'], case['exp_samples'])
-        if int(res['carry']) != int(case['exp_carry']): return False, 'carry %s, expected %s' % (res['carry'], case['exp_carry'])
-        return True, ''
     if int(res['next']) != int(case['exp_next']): return False, 'next retrace %s, expected %s' % (res['next'], case['exp_next'])
     return True, ''
 

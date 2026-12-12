@@ -156,9 +156,14 @@ public:
 			case 5: event.type = Common::EVENT_RBUTTONDOWN; break;
 			default: event.type = Common::EVENT_RBUTTONUP; break;
 			}
+			// a real backend reports the pointer's position with every mouse event: a button event takes it from the last motion (a script's or a warp's)
+			if (e.type == 2) {
+				pointerX = e.x;
+				pointerY = e.y;
+			}
 			if (e.type >= 2) {
-				event.mouse.x = e.x;
-				event.mouse.y = e.y;
+				event.mouse.x = pointerX;
+				event.mouse.y = pointerY;
 			}
 			return true;
 		}
@@ -166,6 +171,7 @@ public:
 	}
 private:
 	uint32 _now;
+	int pointerX = 0, pointerY = 0;
 };
 
 bool started = false;

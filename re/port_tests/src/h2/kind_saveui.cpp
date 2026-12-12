@@ -86,9 +86,7 @@ static void kindSaveUi(const Case &c, Result &r) {
 		size_t colon = pre[i].find(':');
 		int slot = atoi(pre[i].substr(0, colon).c_str());
 		std::string desc = pre[i].substr(colon + 1);
-		char fn[64];
-		snprintf(fn, sizeof fn, "%s.%03d", vm->getTargetName().c_str(), slot);
-		vm->savegame(fn, desc.c_str());
+		vm->saveGameState(slot, desc.c_str());
 	}
 
 	// the saved state changes after the files were made, so that saving a slot again can be told from leaving it alone

@@ -870,3 +870,156 @@ before each room with creatures. Searched paths through room 4/26 and ways of ta
 **Not certain.** The route has not passed from the shared folder: a `-q` check failed there because the
 old checkpoints do not load in the rebuilt program, and the fresh run meant to confirm it was not made.
 The paths depend on the seed and on timing, so a change to creature or walking code can break them.
+
+## Step 264: a last code review of the engine as a ScummVM developer (11 Dec 2026, no engine change)
+
+**Question.** Before the engine goes to other ScummVM developers, what would they object to? This time
+the question is not "does it behave like the original" but "is it good ScummVM code": does it use the
+facilities ScummVM already offers, can bad data make it write outside its arrays, what is duplicated,
+and what is dead.
+
+**What we did.** Read every engine file again, with the review of 3 and 4 December at hand so as not
+to report the same things twice. Then let three tools look for what reading misses. The compiler was
+run with many extra warnings switched on but told to stop after checking (it builds nothing). Clang's
+*static analyzer* followed possible paths through each function looking for null pointers, values
+read before they are set, and leaks. A short script listed every function that a header *declares*
+(promises exists) but no source file *defines*. The results went into a new section of
+`re/ENGINE_REVIEW.md` ("Final review", rows FR01 to FR31), next to the existing work list.
+
+**What we learned.**
+- Several places still trust numbers from game data or saved games as array positions, and some
+  are new: the decompressor's tree depth check comes one step too late, scene exits can point past
+  the 320-entry floor table, and some script commands pass an actor or script number straight
+  through. Each can only go wrong with damaged data, which is why play-testing never shows them.
+- 44 functions are declared and never written, left behind when code moved from the main engine
+  class into smaller classes. The compiler does not complain about these, so only a dedicated check
+  finds them.
+- Some code does by hand what ScummVM already does (saving and loading a slot, managed surfaces), and
+  a few uses of ScummVM work against the user (switching off *all* keyboard shortcuts while a save
+  name is typed; updating the screen about a thousand times a second while waiting).
+- The tools mostly agreed with reading. The analyzer also reported things that cannot actually
+  happen; each was checked and set aside, with the reason written down.
+
+**Not certain.** Nothing was run: every finding comes from reading or from the tools. The dangling
+choice text (FR11) needs a choice to open while the opening caption is still shown, which was not
+checked in the scripts. Fidelity to the original was not judged in this step.
+
+## Step 265: adding the bounds checks (11 Dec 2026)
+
+**Question.** The review (Step 264) found places where a bad number from a file makes the engine read or
+write outside an array. Can we add checks without changing anything the real game does?
+
+**What we did.** Before writing any check, we scanned every script of the CD and floppy to see which
+numbers the real data actually uses: actor numbers, script numbers, variables, exit positions, text
+offsets. Then added the checks. To confirm nothing changed, we ran all the port tests once before the
+change and again after it, and compared their outputs case by case.
+
+**What we learned.**
+- The shipped data is not clean. One German text table ends in nonsense offsets, so a strict check at
+  load time would have stopped the German version from starting. The check now happens only when a
+  string is asked for.
+- One script names pictures that are not in their archive. Rejecting them could break that scene, so
+  the archive loader was left alone and this is an open question.
+- A "before and after" comparison catches what reading cannot: one harmless-looking change (a wider
+  number type) altered what a test saw.
+- A false alarm cost time: the test build only recompiles a file when that file changes, not when a
+  header it includes changes, so old and new pieces were mixed and crashed.
+
+**Not certain.** Nothing was played. Whether the game ever runs the script lines that name the missing
+pictures, and what the original does then, is unknown. The two drawing routines parked earlier (P005)
+are still unchecked.
+
+## Step 266: can the game ask for pictures that are not there? (11 Dec 2026, no engine change)
+
+**Question.** Step 265 found script lines in a chapter 2 room that load pictures missing from the
+archive. The engine would stop on them. Can a player get there?
+
+**What we did.** Read the room's script: the lines only run when one *story variable* (a number the
+scripts use to remember progress) has a certain value. Then looked for every script that sets it, and
+followed all the ways from that moment through the rooms. Also loaded the missing pictures with the
+engine itself.
+
+**What we learned.** No. The value is set late in the game, and from then on every path is one-way:
+it leads to a second copy of the same scene, which uses a picture that exists, and then to the ending.
+The broken lines look like an earlier version of that scene that was left in the data. Following the
+conditions on exits, not just the exits, was what settled it: on the map alone the room looks
+reachable.
+
+**Not certain.** Worked out from the scripts, not seen in play. What the original program would do if
+the lines did run was not examined.
+
+## Step 267: fixing the review findings, and keeping the review document honest (11 Dec 2026, engine changes)
+
+**Question.** The review (Step 264) left a list of faults in how the engine talks to ScummVM. Which can be
+fixed without changing how the game behaves, and does the review document say what is done?
+
+**What we did.** Fixed six of them one at a time, each a small change with its own check: the keyboard
+shortcuts while typing a save name, the pointer position on a tap, the music failing to start, the way
+a song is loaded while the sound thread runs, the save and load code that ScummVM already provides,
+the screen being redrawn a thousand times a second while waiting, and which sound devices and options
+the launcher offers. After each, the port tests (the test programs that run the engine's own code
+against the recorded behaviour of the original) were run and compared with the result from before.
+Then the whole review document was read again against the code and every item got a state.
+
+**What we learned.**
+- Several things the engine did by hand were things ScummVM now does itself; the engine had been written
+  before ScummVM offered them. Removing our copy was safer than keeping both.
+- The test programs themselves can be wrong in ways that look like an engine change: one test pressed
+  the mouse at a position no real mouse would report, and another threw an exception through ScummVM
+  code that cannot carry one. Both were fixed in the test programs, not in the engine.
+- A review document goes stale fast: the early sections still said "not committed" for work that had
+  been committed, so the states were added as dated notes instead of rewriting the old text.
+
+**Not certain.** None of it was played. Whether the sound options in the launcher now match what the
+original offered is judged from the data files (the floppy and demos have no speech), not from a run.
+
+## Step 268: the "no files" message of the load screen (12 Dec 2026, engine change)
+
+**Question.** The review said the original shows a message when you open the load screen and there are no
+saves. What exactly does it do, and what does the engine do?
+
+**What we did.** Read the original's load screen again, this time the first few instructions: they scan the
+save slots, and when the scan finds nothing they show message 7 in the same box the save errors use, which
+waits for a key. Then, only if the screen was opened from the title, the original loads its starting state.
+Compared that with the engine, which skipped the message and, outside the title screen, showed an empty list.
+
+**What we learned.** The engine needed three lines: show the message, wait for a key, and then either start
+the new game (title) or close the screen. The test programs only check what the screen returns, not what is
+drawn, so they could not catch the missing message; reading the original's code could.
+
+**Not certain.** The message was not looked at on screen. The floppy's load screen is documented as showing
+the same message, but its box was not checked to wait for a key as the CD's does.
+
+## Step 269: a second look at the engine for newer ScummVM facilities (12 Dec 2026, no engine change)
+
+**Question.** After two days of fixes, is there anything left that newer ScummVM facilities would do
+better, or that the first review missed?
+
+**What we did.** Read most of the engine again as it now stands, looking at each place where it does by
+hand something ScummVM may offer, and checked each candidate against ScummVM's own code before writing it
+down.
+
+**What we learned.** A few real items, listed in the review document. The two that matter to a player: the
+character's mouth can fall out of step with the voice after ScummVM's menu, because the engine times it by
+the clock and not by how much sound has played; and a gamepad has no default buttons. The second look also
+caught a wrong entry of our own: a global-state item had been marked done although one file still had it.
+
+**Not certain.** Found by reading only. The lip-sync effect was not seen in a running game, and some large
+files were read only where a search pointed.
+
+## Step 270: replaying the game on the floppy and the German CD (12 Dec 2026, no engine change)
+
+**Question.** Does the current engine still play through the recorded route, and does it also do so in a
+CD language whose story had not been tried?
+
+**What we did.** Built a fresh, separate copy of the test build from the current engine and played the
+whole recorded route from a new game, on the Spanish floppy and on the German CD (picked at random from
+German, French and Italian). A "route" is a written list of player actions with checks on what the game
+holds afterwards. Then ran the museum tour in German.
+
+**What we learned.** All three runs passed. The same route, written while playing the English CD, worked
+in German without changes.
+
+**Not certain.** The route ends after the crypt maze, not at the end of the game. It skips spoken lines and
+does not compare pictures or sound, so wrong text or voice would not be noticed. The French and Italian
+story was not run.

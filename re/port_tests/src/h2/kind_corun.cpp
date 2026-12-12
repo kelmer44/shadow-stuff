@@ -91,14 +91,11 @@ static void runLikeEngine(Comet::CometEngine *vm) {
 	vm->_itemInSight = false;
 	vm->_sceneDecorationSprite = NULL;
 	vm->_loadgameRequested = false;
-	vm->_portraitTalkCounter = 0;
-	vm->_portraitTalkAnimNumber = 0;
 	vm->_verbs.clear();
 	vm->_inventory.clear();
 	vm->_nextTickMillis = 0;
 	vm->_retraceBase = vm->_system->getMillis();
 	vm->initSystemVars();
-	vm->_isSaveAllowed = true;
 	vm->_startupModuleNumber = 9;
 	vm->_startupSceneNumber = 0;
 	vm->initAndLoadGlobalData();
@@ -119,7 +116,7 @@ static void runLikeEngine(Comet::CometEngine *vm) {
 		}
 		errVm = vm;
 		Common::setErrorHandler(errHandler);
-		vm->loadgame(name.c_str());
+		vm->loadGameState(loadSlot);
 		if (selectItem >= 0) vm->_inventory.selectItem(selectItem);
 		{
 			int i, v, n;
@@ -249,7 +246,7 @@ void onFrame(const unsigned char *px) {
 	if (getenv("CORUN_TRACE")) fputs(b, stderr);
 	if (reenter && heroX >= 0 && frameNo == 5) vm->_actors->getActor(0)->setPosition(heroX, heroY);
 	if (frameNo == saveAt)
-		vm->savegame(Common::String::format("%s.000", vm->getTargetName().c_str()).c_str(), "MAPA ENTER");
+		vm->saveGameState(0, "MAPA ENTER");
 	if (getenv("CORUN_ITEMS")) {
 		static std::string last;
 		char t[160];

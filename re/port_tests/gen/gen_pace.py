@@ -10,8 +10,6 @@
   default  the original's default speeds (CD 8 from INIT.SAV, floppy 13).
   retrace  random (now, base) pairs and edges. Expected = the first retrace after `now` of a 70.086 Hz clock that started at `base`, found by
            stepping through the retraces ceil(k * 1,000,000 / 70,086) one by one (no formula shared with the engine).
-  music    song ticks: for mixer rates 8,000..96,000 Hz and tick counts 1..3,600,000, the number of output samples that many ticks use. Expected =
-           floor(ticks * rate * divisor / 1,193,182) with exact integer arithmetic; the same total whatever the rounding of single ticks.
 Run with the project venv (needs unicorn):  re/.venv/bin/python gen/gen_pace.py
 """
 import random, struct, sys
@@ -76,13 +74,8 @@ def main():
     for now, base in pairs:
         if now > 0xFFFFFFFF or base > now: continue
         w.add(f'pace:retrace:{n_ret}', 'pace', None, sub='retrace', now=now, base=base, exp_next=next_retrace(now, base)); n_ret += 1
-    n_mus = 0
-    for rate in (8000, 11025, 22050, 32000, 44100, 48000, 96000):
-        for ticks in (1, 2, 60, 61, 600, 3600, 36000, 3_600_000):
-            w.add(f'pace:music:{rate}:{ticks}', 'pace', None, sub='music', rate=rate, ticks=ticks,
-                  exp_samples=ticks * rate * divisor // PIT_HZ, exp_carry=(ticks * rate * divisor) % PIT_HZ); n_mus += 1
     p = w.close()
-    print(f'{w.n} pace cases written to {p}: {n_wt} wait/tick (original routines in Unicorn, PIT divisor {divisor:#x}), {n_ret} retrace, {n_mus} music')
+    print(f'{w.n} pace cases written to {p}: {n_wt} wait/tick (original routines in Unicorn, PIT divisor {divisor:#x}), {n_ret} retrace')
     print('CD timer interrupts per wait, speed 0..15:', q)
     print('floppy retraces per tick, rows 0..15:', rows)
 

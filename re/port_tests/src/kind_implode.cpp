@@ -19,7 +19,7 @@ static void kindImplode(const Case &c, Result &r) {
 	std::vector<uint8_t> dest(usize + guard, 0xA5);
 	Common::MemoryReadStream src(&pak[dataOff], pak.size() - dataOff);   // like the open Common::File: runs on past the entry
 
-	DecompressImplode *dec = new DecompressImplode();
+	Comet::DecompressImplode *dec = new Comet::DecompressImplode();
 	dec->decompress(&src, flags, (int)usize, &dest[0]);
 	delete dec;
 

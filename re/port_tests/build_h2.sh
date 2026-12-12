@@ -35,12 +35,15 @@ for f in $HARNESS; do
   X=(); [[ $f == kind_music ]] && X=($OPLX)
   [[ $B/obj/$f.o -nt $HERE/src/h2/$f.cpp && $B/obj/$f.o -nt $HERE/src/h2/fixture.h && $B/obj/$f.o -nt $HERE/src/h2/uiharness.h && $B/obj/$f.o -nt $HERE/src/harness.h && $B/obj/$f.o -nt $NEWEST_H ]] || g++ $FL $X -c $HERE/src/h2/$f.cpp -o $B/obj/$f.o
 done
+# Engine::loadGameState sits between the load screen and the save manager, and the checkout builds engine.cpp without exceptions: the fixture ends a case
+# by throwing from the save manager, which must cross that frame, so the harness compiles the same engine.cpp with exceptions (the checkout's file, unchanged)
+[[ $B/obj/engine_base.o -nt $SV/engines/engine.cpp ]] || g++ $FL -fexceptions -c $SV/engines/engine.cpp -o $B/obj/engine_base.o
 [[ $B/obj/runner.o -nt $HERE/src/runner.cpp ]] || g++ $FL -c $HERE/src/runner.cpp -o $B/obj/runner.o
 [[ $B/obj/codec_stubs.o -nt $HERE/src/codec_stubs.cpp ]] || g++ $FL -c $HERE/src/codec_stubs.cpp -o $B/obj/codec_stubs.o
 
 LIBS=($SVB/engines/libengines.a $SVB/gui/libgui.a $SVB/backends/libbackends.a $SVB/video/libvideo.a $SVB/image/libimage.a $SVB/math/libmath.a
       $SVB/graphics/libgraphics.a $SVB/audio/libaudio.a $SVB/common/libcommon.a $SVB/common/formats/libformats.a $SVB/common/compression/libcompression.a -lz)
-objs=(); for f in $ENGINE $HARNESS runner codec_stubs; do objs+=($B/obj/$f.o); done
+objs=(); for f in $ENGINE $HARNESS runner codec_stubs engine_base; do objs+=($B/obj/$f.o); done
 # lib_stubs.cpp stands in for the image / font / network / plugin code the libraries refer to and no test calls (a call aborts the case)
 g++ $objs $LIBS -o $B/port_h2 2> $B/link.log || { grep -vE 'deprecated|^ld: warning' $B/link.log | head -30; exit 1; }
 echo "built $B/port_h2"
@@ -56,7 +59,7 @@ if [[ ${1:-} == mutants ]]; then
     mobjs=()
     for src in $B/mut/$name/*.cpp; do X=(); [[ ${src:t:r} == music ]] && X=($OPLX); g++ $FL $X -I$B/mut/$name -c $src -o ${src%.cpp}.o; mobjs+=(${src%.cpp}.o); done
     kobjs=()
-    for f in $ENGINE $HARNESS runner codec_stubs; do
+    for f in $ENGINE $HARNESS runner codec_stubs engine_base; do
       [[ -e $B/mut/$name/$f.o ]] || kobjs+=($B/obj/$f.o)
     done
     g++ $kobjs $mobjs $LIBS -o $B/port_h2_mut_$name 2> $B/link_$name.log || { grep -vE 'deprecated|^ld: warning' $B/link_$name.log | head; exit 1; }

@@ -21,6 +21,7 @@ static void kindSampleGate(const Case &c, Result &r) {
 	vm->_talkText = new Comet::TalkText(vm);
 	vm->_currSoundResourceIndex = -1;
 	ConfMan.setInt("sfx_volume", (int)c.num("volume"));
+	vm->syncSoundSettings();	// the game reads the volume from the mixer, which the options screen updates the same way
 	vm->playSample((int)c.num("sample"), (int)c.num("loops"));
 	r.setNum("started", vm->_mixer->isSoundHandleActive(vm->_sampleHandle) ? 1 : 0);
 	r.setNum("loaded", vm->_currSoundResourceIndex);
