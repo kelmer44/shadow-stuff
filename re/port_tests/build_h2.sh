@@ -10,7 +10,7 @@ SVB=${SCUMMVM_BUILD:-/Users/gabriel/Desktop/source/scummvm-shadow-build}
 B=$HERE/build/h2
 mkdir -p $B/obj
 
-FL=(-std=c++11 -g -O1 -DHAVE_CONFIG_H -fno-operator-names -DMACOSX -DPOSIX -DHAS_FSEEKO_OFFT_64 -DSDL_BACKEND -DUSE_SDL2 -D_THREAD_SAFE -Wno-undefined-var-template
+FL=(-std=c++11 -g -O1 -DHAVE_CONFIG_H -fno-operator-names -DMACOSX -DPOSIX -DHAS_FSEEKO_OFFT_64 -DSDL_BACKEND -DUSE_SDL2 -D_THREAD_SAFE -Wno-undefined-var-template -fno-access-control
     -I$HERE/src -I$HERE/src/h2 -I$SVB -I$SV -I$SV/engines -I/usr/local/include/SDL2 -I/usr/local/include)
 
 # compile flags are part of every object: when they change (build.sh / build_h2.sh edited) all objects are rebuilt

@@ -14,7 +14,7 @@ B=$HERE/build
 mkdir -p $B/obj $B/mut
 
 # same defines / include roots as the checkout's own build (config.mk), plus our src/ folder
-FL=(-std=c++11 -g -O1 -DHAVE_CONFIG_H -fno-operator-names -DMACOSX -DPOSIX -DHAS_FSEEKO_OFFT_64 -DSDL_BACKEND -DUSE_SDL2 -D_THREAD_SAFE -Wno-undefined-var-template
+FL=(-std=c++11 -g -O1 -DHAVE_CONFIG_H -fno-operator-names -DMACOSX -DPOSIX -DHAS_FSEEKO_OFFT_64 -DSDL_BACKEND -DUSE_SDL2 -D_THREAD_SAFE -Wno-undefined-var-template -fno-access-control
     -I$HERE/src -I$SVB -I$SV -I$SV/engines -I/usr/local/include/SDL2 -I/usr/local/include)
 
 # compile flags are part of every object: when they change (build.sh / build_h2.sh edited) all objects are rebuilt

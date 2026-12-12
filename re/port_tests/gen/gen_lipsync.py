@@ -41,7 +41,7 @@ def main():
     rig.stub(0x1FB1, 0x00B5, 'playing', 0, lambda r, a: 1)
     rig.stub(0x168F, 0x0F68, 'set_anim', 3, None, lambda r, a: log.append(a) or None)
     w = CaseWriter('lipsync'); made = 0; silent = 0; tries = 0
-    pool = []; quiet = []
+    pool = []; quiet = []; loud = []
     for f in ('D00.NAR', 'D01.NAR', 'D02.NAR', 'D03.NAR', 'D04.NAR', 'D05.NAR', 'D07.NAR'):
         pool += [(f, i, e) for i, e in entries(f) if len(e) > 0x1000 and e[0x1E] == 194]
     while made < n:
@@ -67,12 +67,17 @@ def main():
         pos = struct.unpack_from('<I', rig.ds(), 0x62A6)[0]
         if pos != position: sys.exit(f'position {pos} but the model says {position} (ms {ms}, ticks {ticks})')
         silent += closed
-        if closed: quiet.append((f, idx, ms))
-        if closed: quiet.append((f, idx, ms))
+        total_ms_left = total_ms - ms
+        if total_ms_left > 500 and ms > 100: (quiet if closed else loud).append((f, idx, ms))
         w.add(f'lipsync:{made}', 'lipsync', None, group='piece0' if piece == 0 else 'later', dir=str(CD), nar=f, index=idx, ms=ms, exp=closed); made += 1
     # a voice at a silent moment while no portrait is on screen: the portrait actor is left alone (the speech goes on, its animation stays what it was)
     for k, (f, idx, ms) in enumerate(quiet[:40]):
         w.add(f'lipsync:portrait:{k}', 'lipsync', None, group='portrait', dir=str(CD), nar=f, file=int(f[1:3]), index=idx, ms=ms, portrait=1, exp_playing=1, exp_anim=7)
+    # with the portrait on screen the mouth closes at the silent moments only, going by how much of the voice has been played: a pause of the mixer does not count
+    for name, moments, anim in (('quiet', quiet[:40], 0), ('loud', loud[:40], 7)):
+        for k, (f, idx, ms) in enumerate(moments):
+            for pause in (0, 3000):
+                w.add(f'lipsync:{name}:{k}:{pause}', 'lipsync', None, group='paused' if pause else 'visible', dir=str(CD), nar=f, file=int(f[1:3]), index=idx, ms=ms, portrait=1, visible=1, pause=pause, exp_playing=1, exp_anim=anim)
     p = w.close(); print(f'{w.n} cases written to {p} (mouth closed in {silent}; {tries} tried)')
 
 

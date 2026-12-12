@@ -3,4 +3,4 @@
 import sys; from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "mutants"))
 from _mk import patch
-patch('portraitActor->_life != 0 && portraitActor->_animationSlot >= 0 &&\n\t\t', '', 'ls_portrait', "talktext.cpp", needs="the lip sync patch, re/pending_engine/lipsync_P047.patch")
+patch(' && portraitActor->_life != 0 && portraitActor->_animationSlot >= 0', '', 'ls_portrait', "talktext.cpp", needs="the lip sync patch, re/pending_engine/lipsync_P047.patch")

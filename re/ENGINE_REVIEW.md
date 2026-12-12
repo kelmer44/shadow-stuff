@@ -225,7 +225,7 @@ passes missed. Most engine files were read; `comet_gui.cpp`, `script.cpp`, `acto
 
 | ID | Weight | Where | Finding | Suggestion | State |
 |---|---|---|---|---|---|
-| N01 | medium | `talktext.cpp` (`updateTalkAnims`, `playVoice`) | The portrait's mouth follows `getMillis() - _voiceStartTime`. ScummVM's global menu pauses the mixer but not the clock, so after it the mouth is out of step with the voice for the rest of the line. CD only. | `_mixer->getSoundElapsedTime(_sampleHandle)`. The lip-sync port test uses a virtual clock and would need the same change. | open |
+| N01 | medium | `talktext.cpp` (`updateTalkAnims`, `playVoice`) | The portrait's mouth follows `getMillis() - _voiceStartTime`. ScummVM's global menu pauses the mixer but not the clock, so after it the mouth is out of step with the voice for the rest of the line. CD only. | `_mixer->getSoundElapsedTime(_sampleHandle)`. The lip-sync port test uses a virtual clock and would need the same change. | done (in the working tree) |
 | N02 | medium | `metaengine.cpp` (`initKeymaps`) | No gamepad defaults: nothing is mapped to `JOY_A` and friends, so on a console or handheld the click and verb actions start unbound. 76 engines set them. | Add `JOY_*` defaults to the actions. | open |
 | N03 | low | `resource.cpp` (`AnimationResource::internalLoad`, `loadOffsets`, `SoundResource::makeAudioStream`), `shadow.cpp` (`initAndLoadGlobalData`) | The sprite parser has no bounds checks (the offset count and cel sizes come from the file and can underflow or ask for gigabytes); the joined voice pieces trust their block sizes; the palettes are copied as 768 bytes without checking the entry's size. Only damaged data. This is a gap in W02. | Same treatment as the other loaders. | open |
 | N04 | low | `console.cpp:32`-`37`, `console.h` | Six debug flags are mutable globals. W06 wrongly said the file had none. | Make them members and reach them through the console. | open |
@@ -369,3 +369,5 @@ document is superseded by the work list.
 2. R04 to R07 together with the move to `OPL::Config`.
 3. R03 and R09, then R11 and R12.
 4. Bounds checks, debug keys and keymapper, then the chores.
+
+**N01 done, 12 December 2026** (not committed, not played): the mouth is timed by `getSoundElapsedTime`, `_voiceStartTime` is gone. Kind `lipsync`: 3,200 of 3,200, including 80 runs with the mixer paused half way; mutant `ls_clock` (the old clock) fails 40 of those 80.

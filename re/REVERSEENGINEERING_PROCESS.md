@@ -1023,3 +1023,22 @@ in German without changes.
 **Not certain.** The route ends after the crypt maze, not at the end of the game. It skips spoken lines and
 does not compare pictures or sound, so wrong text or voice would not be noticed. The French and Italian
 story was not run.
+
+## Step 271: the talking mouth now follows the voice, not the clock (12 Dec 2026)
+
+**Question.** The second review found that the portrait's mouth is timed by the computer's clock. Can it
+be timed by the voice itself?
+
+**What we did.** ScummVM's mixer (the part that plays sounds) can say how much of a sound it has played so
+far. The engine now asks that, where before it noted the time the voice started and subtracted. Then we
+extended the lip-sync test: a portrait on screen, the voice really being played by a stand-in mixer, and in
+half of the runs the sound paused half way, as ScummVM's menu does. As a check on the test, we gave it a
+deliberately wrong copy of the engine that still uses the clock.
+
+**What we learned.** The new engine agrees in every case, and the wrong copy fails when there is a pause.
+The first version of the test was fooled twice: the stand-in mixer only advances when told to, and left to
+itself it runs about twice as fast as the test's clock. A test that passes because nothing is playing looks
+the same as one that passes because the code is right.
+
+**Not certain.** Not watched or listened to in a running game. The original has no such menu, so there is
+nothing to compare the pause against; the rule for where the mouth closes is unchanged.

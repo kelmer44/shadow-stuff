@@ -192,7 +192,7 @@ set +e
 SV=${SCUMMVM_SHADOW:-/Users/gabriel/Desktop/source/scummvm-shadow}
 SVB=${SCUMMVM_BUILD:-/Users/gabriel/Desktop/source/scummvm-shadow-build}
 [[ -f $SVB/config.h ]] || SVB=$SV
-FLG=(-std=c++11 -g -DHAVE_CONFIG_H -fno-operator-names -DMACOSX -DPOSIX -DHAS_FSEEKO_OFFT_64 -DSDL_BACKEND -DUSE_SDL2 -D_THREAD_SAFE -Wno-undefined-var-template -Isrc -I$SVB -I$SV -I$SV/engines -I/usr/local/include/SDL2 -I/usr/local/include)
+FLG=(-std=c++11 -g -DHAVE_CONFIG_H -fno-operator-names -DMACOSX -DPOSIX -DHAS_FSEEKO_OFFT_64 -DSDL_BACKEND -DUSE_SDL2 -D_THREAD_SAFE -Wno-undefined-var-template -fno-access-control -Isrc -I$SVB -I$SV -I$SV/engines -I/usr/local/include/SDL2 -I/usr/local/include)
 LIBS=($SVB/graphics/libgraphics.a $SVB/common/libcommon.a $SVB/common/formats/libformats.a)
 mkdir -p build/opt
 : > $RE/port_implode_optlevels_result.txt
