@@ -36,7 +36,12 @@ verbs, items, dialogue choices, room changes during a replay, anything past the 
 ## Rebuilding `build/` from the current engine
 
 Remove `build/`, copy the engine checkout there, copy `autoplay.cpp` and `autoplay.h` into
-`engines/comet/`, apply `hooks.patch`, then `make`.
+`engines/comet/`, apply `hooks.patch`, make the engine's members reachable for the tool (in the copy
+only), then `make`:
+
+```bash
+sed -i '' -E 's/^([[:space:]]*)(private|protected):([[:space:]]*)$/\1public:\3/' build/engines/comet/*.h
+```
 
 ## Drive mode: play from a written route
 

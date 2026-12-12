@@ -1,78 +1,16 @@
---- a/engines/comet/module.mk
-+++ b/engines/comet/module.mk
-@@ -3,6 +3,7 @@
- MODULE_OBJS = \
- 	actor.o \
- 	animationmgr.o \
-+	autoplay.o \
- 	console.o \
- 	comet.o \
- 	comet_gui.o \
---- a/engines/comet/shadow.cpp
-+++ b/engines/comet/shadow.cpp
-@@ -31,6 +31,7 @@
- #include "audio/softsynth/pcspk.h"
- 
- #include "comet/comet.h"
-+#include "comet/autoplay.h"
- #include "common/config-manager.h"
- #include "comet/pacing.h"
- #include "comet/actor.h"
-@@ -246,6 +247,8 @@
- 		tickMillis = 0;
- 	else if (fastMode & 1)
- 		tickMillis /= 2;
-+	if (Autoplay::fast())
-+		tickMillis = 0;
- 	if (!isTickDue(tickMillis)) {
- 		_system->updateScreen();
- 		_system->delayMillis(1);
-@@ -264,6 +267,8 @@
- 		updateSceneNumber();
- 
- 	_screen->copyFromScreenResource(_sceneBackgroundResource);
-+
-+	Autoplay::requestVerb(this);
- 
- 	// The banner is part of the background, so a newly loaded room lacks it for one frame
- 	if (isDemo() && !newRoom)
-@@ -283,6 +288,7 @@
- 	// The newer demo then holds the game until the keys are let go
- 	if (isDemo() && !isEarlyDemo() && _input->_scriptKeybFlag)
- 		_input->waitForKeys();
-+	Autoplay::tick(this);
- 	updateWalkToDirection(_input->getWalkDirection());
- 
- 	_script->runAllScripts();
-@@ -1063,6 +1069,7 @@
- void CometEngine::useCurrentInventoryItem() {
- 	_inventory.resetStatus();
- 	_inventory.requestUseSelectedItem();
-+	Autoplay::itemUsed(this);
- }
- 
- void CometEngine::checkCurrentInventoryItem() {
-@@ -1099,6 +1106,9 @@
- 		if (_currentSceneNumber == 0 && _currentModuleNumber == 0)
- 			_endIntroLoop = true;
- 
-+		if (Autoplay::replaying())
-+			_endIntroLoop = true;
-+
- 		updateGame();
- 
- 	}
+diff --git a/engines/comet/comet_gui.cpp b/engines/comet/comet_gui.cpp
+index f9cbe3cd93d..45af8752f85 100644
 --- a/engines/comet/comet_gui.cpp
 +++ b/engines/comet/comet_gui.cpp
-@@ -28,6 +28,7 @@
+@@ -27,6 +27,7 @@
+ #include "graphics/cursorman.h"
  
+ #include "comet/animationmgr.h"
++#include "comet/autoplay.h"
  #include "comet/comet.h"
  #include "comet/comet_gui.h"
-+#include "comet/autoplay.h"
- #include "comet/animationmgr.h"
- #include "comet/input.h"
- #include "comet/music.h"
-@@ -334,9 +335,13 @@
+ #include "comet/console.h"
+@@ -325,9 +326,13 @@ int GuiInventory::run() {
  		case kIAUse:
  			_vm->_inventory.resetStatus();
  			_vm->_inventory.selectItem(items[currentItem]);
@@ -87,17 +25,19 @@
  			inventoryStatus = 1;
  			break;
  		default:
+diff --git a/engines/comet/dialog.cpp b/engines/comet/dialog.cpp
+index 48fcdaff5e1..f80943df610 100644
 --- a/engines/comet/dialog.cpp
 +++ b/engines/comet/dialog.cpp
 @@ -21,6 +21,7 @@
   */
  
- #include "comet/dialog.h"
-+#include "comet/autoplay.h"
  #include "comet/actor.h"
++#include "comet/autoplay.h"
  #include "comet/comet.h"
+ #include "comet/dialog.h"
  #include "comet/input.h"
-@@ -152,7 +153,10 @@
+@@ -158,7 +159,10 @@ void Dialog::update() {
  
  	drawTextBubbles();
  
@@ -109,17 +49,19 @@
  		if (_vm->_talkText->getTalkieMode() == 1) {
  			_vm->_talkText->actorTalkWithAnim(0, _items[_selectedItemIndex].index, 0);
  			while (_vm->_mixer->isSoundHandleActive(_vm->_sampleHandle) && !_vm->shouldQuit()) {
+diff --git a/engines/comet/input.cpp b/engines/comet/input.cpp
+index 1eb109416b5..e1e3245b6de 100644
 --- a/engines/comet/input.cpp
 +++ b/engines/comet/input.cpp
-@@ -21,6 +21,7 @@
-  */
+@@ -23,6 +23,7 @@
+ #include "graphics/cursorman.h"
  
- #include "comet/input.h"
+ #include "comet/actor.h"
 +#include "comet/autoplay.h"
  #include "comet/comet.h"
- #include "comet/actor.h"
- #include "comet/animationmgr.h"
-@@ -112,6 +113,7 @@
+ #include "comet/dialog.h"
+ #include "comet/input.h"
+@@ -101,6 +102,7 @@ int Input::arrowDirectionToWalkDirection(int arrowDirection) {
  }
  
  void Input::handleEvents() {
@@ -127,13 +69,71 @@
  	Common::Event event;
  	while (_vm->_system->getEventManager()->pollEvent(event)) {
  		handleEvent(event);
---- a/engines/comet/scene.h
-+++ b/engines/comet/scene.h
-@@ -84,6 +84,7 @@
- 	void sync(Common::Serializer &s);
- protected:
- 	CometEngine *_vm;
-+public:	// for the drive tool
- 	Common::Array<Common::Rect> _blockingRects;
- 	Common::Array<SceneExitItem> _exits;
- 	Common::Array<SceneItem> _sceneItems;
+diff --git a/engines/comet/module.mk b/engines/comet/module.mk
+index 230788acf94..4c6499b670e 100644
+--- a/engines/comet/module.mk
++++ b/engines/comet/module.mk
+@@ -3,6 +3,7 @@ MODULE := engines/comet
+ MODULE_OBJS = \
+ 	actor.o \
+ 	animationmgr.o \
++	autoplay.o \
+ 	comet.o \
+ 	comet_gui.o \
+ 	console.o \
+diff --git a/engines/comet/shadow.cpp b/engines/comet/shadow.cpp
+index 5bc6607cb84..6578abecf94 100644
+--- a/engines/comet/shadow.cpp
++++ b/engines/comet/shadow.cpp
+@@ -25,6 +25,7 @@
+ #include "graphics/cursorman.h"
+ 
+ #include "comet/actor.h"
++#include "comet/autoplay.h"
+ #include "comet/animationmgr.h"
+ #include "comet/comet.h"
+ #include "comet/comet_gui.h"
+@@ -233,6 +234,8 @@ void CometEngine::updateGame() {
+ 		tickMillis = 0;
+ 	else if (fastMode & 1)
+ 		tickMillis /= 2;
++	if (Autoplay::fast())
++		tickMillis = 0;
+ 	if (!isTickDue(tickMillis)) {
+ 		presentAndSleep(_nextTickMillis);
+ 		return;
+@@ -251,6 +254,8 @@ void CometEngine::updateGame() {
+ 
+ 	_screen->copyFromScreenResource(_sceneBackgroundResource);
+ 
++	Autoplay::requestVerb(this);
++
+ 	// The banner is part of the background, so a newly loaded room lacks it for one frame
+ 	if (isDemo() && !newRoom)
+ 		drawDemoBanner();
+@@ -269,6 +274,7 @@ void CometEngine::updateGame() {
+ 	// The newer demo then holds the game until the keys are let go
+ 	if (isDemo() && !isEarlyDemo() && _input->_scriptKeybFlag)
+ 		_input->waitForKeys();
++	Autoplay::tick(this);
+ 	updateWalkToDirection(_input->getWalkDirection());
+ 
+ 	_script->runAllScripts();
+@@ -1061,6 +1067,7 @@ void CometEngine::initSystemVars() {
+ void CometEngine::useCurrentInventoryItem() {
+ 	_inventory.resetStatus();
+ 	_inventory.requestUseSelectedItem();
++	Autoplay::itemUsed(this);
+ }
+ 
+ void CometEngine::checkCurrentInventoryItem() {
+@@ -1097,6 +1104,9 @@ void CometEngine::introMainLoop() {
+ 		if (_currentSceneNumber == 0 && _currentModuleNumber == 0)
+ 			_endIntroLoop = true;
+ 
++		if (Autoplay::replaying())
++			_endIntroLoop = true;
++
+ 		updateGame();
+ 
+ 	}

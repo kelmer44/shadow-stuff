@@ -1042,3 +1042,206 @@ the same as one that passes because the code is right.
 
 **Not certain.** Not watched or listened to in a running game. The original has no such menu, so there is
 nothing to compare the pause against; the rule for where the mouth closes is unchanged.
+
+## Step 272: replaying the game on the English floppy (12 Dec 2026, no engine change)
+
+**Question.** We had only played the CD and the Spanish floppy. The English floppy disks were now at hand
+as disk images (byte-for-byte copies of the five disks). Does the engine play them?
+
+**What we did.** We copied the files out of the images into a new folder and built a scratch copy of the
+replay tool with today's engine. ScummVM did not recognise the folder: it identifies a game by a
+checksum (a short fingerprint) of a few files, and this release differs from the English floppy it
+already knew. We added its fingerprint to the scratch copy only. The first replay then failed at the town
+hall, where the route checks that a game variable has the expected value. A script variable is a numbered
+box in which the game remembers what has happened. We compared the room scripts of the CD and these disks
+line by line and found that this release uses other numbers for the same boxes. We translated the
+numbers in the routes' checks and ran everything again from the start.
+
+**What we learned.** With the checks translated, the whole route passes on the English floppy, from the
+arrival to the end of the crypt maze. Every variable the routes check matched exactly one floppy number,
+and item numbers are the same. So the failure came from the test, not from the engine. It also shows that
+a saved game or a cheat that names a variable by number cannot be carried between these releases.
+
+**Not certain.** As before, speech and text are skipped, so lines are not checked, and nothing after the
+maze is covered. We did not compare these disks with the Spanish floppy's numbering, or run the original
+program. The fingerprint still has to be added to the engine itself (row F044 of `FLOPPY_WORKLIST.md`).
+
+*Added later the same day (12 Dec 2026):* the fingerprint of this release is now in the engine's list of
+known releases, not yet committed. ScummVM built with it recognises the English and Spanish floppy
+folders and all five CD languages.
+
+*Second note (12 Dec 2026):* the older English floppy fingerprint, which came from the earlier engine and
+for which we have no files to check, was removed at the user's request. Only the release on these disks
+is now recognised as the English floppy.
+
+## Step 273: point and click brought up to the current engine (12 Dec 2026, engine change)
+
+**Question.** The optional "point and click" prototype (Step 106) was parked on an old line of the engine. Can it
+run on today's engine?
+
+**What we did.** Made a new branch, `point-and-click-v2`, from the current engine and applied the two old changes on
+top. Where both had touched the same lines, we kept today's code and added the click handling to it. Then built it and
+started the game with the option on, with no window on screen.
+
+**What we learned.** The engine had moved on in ways that mattered: loading and restarting now go through one shared
+step (the click state is cleared there), and several engine values became private (the click code was given access).
+The option stays off by default and is offered only for the CD game and the Museum, not the floppy or the demos.
+
+**Not certain.** Nothing was clicked: the start test only shows that the game runs for a few seconds. The old limits
+remain (no route finding, no characters or script zones). The port tests and the recorded route were not rerun.
+The change is staged, not committed.
+
+## Step 273: replaying the game on the Spanish floppy and the French CD (12 Dec 2026, no engine change)
+
+**Question.** After today's last changes, does the whole recorded route still play on the floppy? And does it
+play in French, a CD language whose story had not been tried?
+
+**What we did.** Built a new scratch copy of the replay tool from the current engine and played the route
+from a new game on both, side by side. The tool no longer fitted the engine: it adds a few lines to the
+engine's files, and the lines around them had moved since include lines were sorted; it also reads parts of
+the engine that have since been closed to outside code. We redid the added lines and opened that access in
+the scratch copy only, and saved the updated patch with the tool.
+
+**What we learned.** Both runs passed every check, up to the end of the crypt maze. The French run showed
+French item names and speech text. The floppy run also printed the same warning about the mouse pointer
+thousands of times: the engine asks for a pointer picture on every game step, the floppy release has none,
+and the engine says so each time. It does no harm to play but fills the log.
+
+**Not certain.** As before, spoken lines are skipped and pictures and sound are not compared. There are no
+French floppy files here, so the French floppy was not tried.
+
+*Added later the same day (12 Dec 2026):* the warning was removed; the engine now just does nothing there on the floppy. A short floppy replay passed with no such warnings. Not committed.
+
+## Step 274: point and click shows what a click will do (12 Dec 2026, engine change)
+
+**Question.** Can the cursor say what is under the mouse (look, talk, stand here, take, leave), and can one click
+walk there and do it?
+
+**What we did.** First checked every room script: the game only asks "is the hero in this rectangle?" (a
+*zone*), and every look and talk zone is asked about even when nothing has been pressed. So the engine can collect
+the zones while the scripts run. One function now decides both the cursor and the click. The cursor pictures are
+the game's own: the eye, face and hand of the verb bar, the little walking figure of the map, and the word EXIT.
+Tried in a throwaway copy of the engine with a hook that moves the mouse and saves pictures.
+
+**What we learned.** Look, talk, take, stand-here and exit clicks all did their job in the rooms tried. Three things
+needed a decision: a few rooms have a zone as large as the screen, which would leave nowhere to just walk, so those
+only work with a chosen verb; where someone can be both talked to and looked at, talking wins; and a walk that
+gets nowhere is now given up after about two seconds. One dead end: the test hook counted program loops as game
+ticks, which made walking look far too slow; once counted properly, the old walk time limit was enough.
+
+**Not certain.** Only a few rooms were tried, entered by jumping straight into them. Zones are places on the floor,
+not outlines of objects, so the icon appears where the hero must stand. The quick waiting zones have no icon. The
+floppy and demos do not have the option. The change is staged, not committed.
+
+## Step 275: a path search for point and click (12 Dec 2026, engine change)
+
+**Question.** A click on the trunk in the first room left the hero walking in circles. Why, and can point and
+click find a better way?
+
+**What we did.** Loaded the user's saved game and followed the walk step by step. Then read how the game walks: it
+heads straight for a spot and, when it bumps into something, steps round it on a side picked by chance. The
+obstacles of a room are simple rectangles under a single floor line, so every spot the hero can stand on can be
+searched at once (a *path search*). Point and click now picks a free spot that does what the click asked and feeds
+the game's own walking straight legs to it. The game's walking itself is unchanged. To compare, we walked the same
+200 random trips in 20 rooms with both.
+
+**What we learned.** The click on the trunk asked for a spot *inside* the trunk's obstacle, which can never be
+reached; the hero passed places from which the look would have worked, but the old code only checked at the end of
+a walk. Of the trips no room script interrupted, the game's walking failed on about one in thirty; the search on
+none. Dead end: the first comparison showed many failures that were the test's own fault (a script's text from an
+earlier trip cancelled the later ones), so those trips were rerun one at a time.
+
+**Not certain.** Random free spots are easier than real clicks on objects. Moving characters were only met by
+chance. Only CD rooms from a jumped-to state were tried. The change is staged, not committed.
+
+## Step 276: the talk icon on people (12 Dec 2026, engine change)
+
+**Question.** Why does the talk icon not appear on characters?
+
+**What we did.** Counted the two ways a room script can notice "talk": *stand in this rectangle and talk*, and
+*talk while near this character*. Point and click only knew the first. The engine now also collects the characters
+the scripts are asking about, notes which part of the screen each one covers as it is drawn, and on a click walks
+within range and talks.
+
+**What we learned.** The second kind is about as common as the first, so most people were being missed. The scripts
+only ask once the story has reached that point, so a room entered by jumping has nobody ready: for the test we set
+the story value one scene needs, then saw the face icon, the walk and the conversation.
+
+**Not certain.** One character in one room was tried. A character the story is not ready to let you talk to shows
+no icon, even though you can see them. The change is staged, not committed.
+
+## Step 277: choosing among what a spot offers (12 Dec 2026, engine change)
+
+**Question.** Talking should come before looking, and a right click should only go through what the spot under the
+mouse can really do. Can the debug view also show the characters?
+
+**What we did.** Each point now yields a list: take, talk, leave, look, stand here, in that order, and a right
+click steps through it. Where there is nothing, it does nothing; we also stopped a right click counting as the
+game's action button. The character outlines are kept by the room itself, so the `zones` console command can
+draw them without point and click.
+
+**What we learned.** The woman at the gate is only "talkable" while her first meeting is pending; her room's
+scripts stop asking afterwards, so then there is nothing to talk to. The outlines show that doors, a gate and the
+coach are animated objects to the game, the same kind of thing as people.
+
+**Not certain.** Which of the two states the reported case was in: no saved game of it. Using an item cannot be
+known in advance, so it is offered on any spot but an exit while one is held. The change is staged, not committed.
+
+## Step 278: no way found from the top of the floor (12 Dec 2026, engine change)
+
+**Question.** In a saved game on the square, clicking the woman on the bench or the spot in front of her did
+nothing. Why?
+
+**What we did.** Loaded the save and printed the room's floor line, obstacles and the hero's position.
+
+**What we learned.** The hero stood exactly on the floor's upper line, where entering a room can leave them. That
+counts as outside the floor, yet the game still lets the hero walk *down* from there. Our search demanded that every
+step be on the floor, so it could not take the first one, and concluded nothing could be reached. It now allows the
+same downward steps the game does. With that, the talk and the look both happened.
+
+**Not certain.** The earlier random walks all started well inside the floor, which is why they never showed this.
+Being stuck against an obstacle in a similar way was not tried. The change is staged, not committed.
+
+## Step 279: right click not closing speech (12 Dec 2026, engine change)
+
+**Question.** With point and click, a right click sometimes does not dismiss spoken text. Why?
+
+**What we did.** Drove one conversation from the user's save with right clicks of two kinds: held for a moment, and
+pressed and released at once.
+
+**What we learned.** The game asks "is the button down *now*?" (*polling*). A click that starts and ends between two
+looks is never seen: all the fast ones were ignored. With point and click we also remember that a click happened and
+use that. Separately, an earlier change had stopped the right button counting as the game's action button
+everywhere; now it only stops while the hero is free to walk.
+
+**Not certain.** The report said it stayed stuck until Escape was pressed; we could not reproduce that part. The
+choice menu never takes a right click, as in the original. The change is staged, not committed.
+
+## Step 280: walking past a door that opens by itself (12 Dec 2026, engine change)
+
+**Question.** In a saved hallway, clicking something to look at on the far left took the hero out of the room. Why?
+
+**What we did.** Traced the walk and read the room's script.
+
+**What we learned.** Not every door is an *exit* in the room's table. Here a script waits for the hero to step into a
+small area in front of the door and then walks them through. Our path cut across it. The search now treats such
+areas, and the "is the hero here?" areas, as a very long way round: it goes through one only if there is no other
+way, or if the click itself asks for it. We chose this over switching scripts off during a walk, which would change
+what the game does. The debug view draws the waiting areas in magenta.
+
+**Not certain.** Only this room was tried. The change is staged, not committed.
+
+## Step 281: stuck against the side of the screen (12 Dec 2026, engine change)
+
+**Question.** In a saved game, clicking the rope ladder did nothing. Why?
+
+**What we did.** Loaded the save and printed where the hero stood.
+
+**What we learned.** The same trap as with the floor line, on another side: entering the room had left the hero almost
+touching the left edge of the screen, which our search counted as off the floor, so it could not take a step. The
+game checks each direction on its own, so the search now does the same when the hero starts in such a spot. If it
+still finds no step, it lets the game's own walking try. Afterwards the ladder was picked up and the room's own
+pick-up scene played.
+
+**Not certain.** Starting stuck against an obstacle or a character has not been seen. The change is staged, not
+committed.
