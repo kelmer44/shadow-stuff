@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hotspot tracer</title>
+<style>
+	body { margin: 0; display: flex; height: 100vh; font: 13px system-ui, sans-serif; background: #1d1f23; color: #ddd; }
+	#scenes { width: 130px; overflow-y: auto; border-right: 1px solid #333; flex: none; }
+	#scenes div { padding: 4px 8px; cursor: pointer; display: flex; flex-wrap: wrap; gap: 0 6px; align-items: center; }
+	#scenes small { width: 100%; color: #9aa; }
+	#test { margin-bottom: 6px; }
+	code { background: #000; padding: 1px 5px; border-radius: 3px; }
+	#scenes div.on { background: #2f3a4d; }
+	#scenes img { width: 64px; height: 40px; image-rendering: pixelated; }
+	#main { flex: 1; overflow: auto; padding: 8px 12px; }
+	#zones { width: 260px; overflow-y: auto; border-left: 1px solid #333; flex: none; }
+	#zones div { padding: 6px 8px; cursor: pointer; border-bottom: 1px solid #2a2a2a; }
+	#zones div.on { background: #2f3a4d; }
+	.tag { display: inline-block; width: 38px; font-weight: 600; }
+	.look { color: #fff; } .talk { color: #ffa040; } .walk { color: #ffe040; } .item { color: #ff60d0; } .exit { color: #40c0ff; } .door { color: #40c0ff; }
+	.said { color: #9aa; font-style: italic; }
+	#about { min-height: 74px; max-height: 120px; overflow-y: auto; margin-bottom: 6px; padding: 6px 10px; background: #2a2d34; font-size: 15px; }
+	#about .es { color: #9aa; font-style: italic; }
+	canvas { display: block; cursor: crosshair; image-rendering: pixelated; }
+	button, select { margin: 0 6px 6px 0; }
+	#status { color: #8c8; margin-left: 8px; }
+	#total { margin-left: 8px; }
+</style>
+</head>
+<body>
+<div id="scenes"></div>
+<div id="main">
+	<div id="bar">
+		<select id="view"></select>
+		<button id="close">Close polygon (Enter)</button>
+		<button id="undo">Undo point / shape (Backspace)</button>
+		<button id="skip">Keep original (K)</button>
+		<button id="next">Next untraced (N)</button>
+		<label><input type="checkbox" id="others" checked> show other zones</label>
+		<label><input type="checkbox" id="ctxwalk"> their walk-into zones</label>
+		<label><input type="checkbox" id="ctxnames"> all names (else on hover)</label>
+		<label>fade picture <input type="range" id="fade" min="0" max="90" value="55"></label>
+		<label><input type="checkbox" id="walk"> trace walk-into zones too</label>
+		<span id="total"></span><span id="status"></span>
+	</div>
+	<div id="test"></div>
+	<div id="about"></div>
+	<canvas id="canvas"></canvas>
+	<p>Drag to draw a rectangle. Click point by point for a polygon, then press Enter or click the first point again. A zone can have several shapes.
+	The dashed rectangle is where the game has the character stand, or, for an item, where the item is.</p>
+	<p><span style="color:#40c0ff">■ exit</span> and <span style="color:#ff60d0">■ item</span> win over a look area, so keep shapes off them (the thin blue line is how far an exit reaches).
+	<span style="color:#ffe040">▧ walk-into</span> loses to a look or talk area: covering it hides its walk icon there. The red line is the top of the floor.
+	White and orange are this picture's other look and talk zones. Characters are not shown.
+	Everything the room can have at any point in the story is shown at once, so the game's <code>zones</code> view, which has only what is active now, shows less.</p>
+</div>
+<div id="zones"></div>
+<script>
+const $ = id => document.getElementById(id);
+const canvas = $('canvas'), ctx = canvas.getContext('2d');
+let scenes, saved, scene = 0, zone = 0, points = [], dragStart = null, mouse = null, scale = 3;
+const picture = new Image();
+
+const shown = z => $('walk').checked || z.kind !== 'walk';
+const entry = z => saved[z.refs[0]] || {};
+const done = z => entry(z).skip || (entry(z).shapes || []).length > 0;
+
+// The chapter is what the game's console calls the module
+const roomsOf = z => [...new Set(z.refs.map(r => r.split('.').slice(0, 2).join('/')))];
+function chapters(rooms) {
+	const found = {};
+	for (const room of rooms) {
+		const [chapter, scene] = room.split('/');
+		(found[chapter] = found[chapter] || []).push(scene);
+	}
+	return Object.entries(found).map(([chapter, list]) => 'chapter ' + chapter + ', scene ' + list.join(', ')).join(' · ');
+}
+
+// What to type in the game's console (Ctrl+Alt+D) to get to the rooms of a zone
+function howToTest(z) {
+	$('test').innerHTML = 'To test (console, Ctrl+Alt+D): ' + roomsOf(z).map(room => {
+		const [chapter, scene] = room.split('/');
+		return '<code>module ' + chapter + '</code> <code>scene ' + scene + '</code>';
+	}).join(' &nbsp;or&nbsp; ');
+}
+
+function store(z, value) {
+	const changes = {};
+	for (const ref of z.refs) {
+		if (value.skip || value.shapes.length)
+			saved[ref] = changes[ref] = value;
+		else {
+			delete saved[ref];
+			changes[ref] = null;
+		}
+	}
+	fetch('/save', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(changes) })
+		.then(r => $('status').textContent = r.ok ? 'saved' : 'NOT SAVED (' + r.status + ')')
+		.catch(() => $('status').textContent = 'NOT SAVED: is the tool still running?');
+}
+
+function current() { return scenes[scene].zones[zone]; }
+
+function addShape(shape) {
+	const z = current();
+	store(z, { shapes: [...(entry(z).shapes || []), shape] });
+	points = [];
+	refresh();
+}
+
+function closePolygon() {
+	if (points.length >= 3)
+		addShape(points);
+}
+
+function undo() {
+	if (points.length) {
+		points.pop();
+		draw();
+		return;
+	}
+	const z = current();
+	store(z, { shapes: (entry(z).shapes || []).slice(0, -1) });
+	refresh();
+}
+
+function skip() {
+	const z = current();
+	store(z, entry(z).skip ? { shapes: [] } : { shapes: [], skip: true });
+	points = [];
+	refresh();
+}
+
+function nextUntraced() {
+	for (let i = 0; i <= scenes.length; i++) {
+		const s = (scene + i) % scenes.length;
+		const j = scenes[s].zones.findIndex((z, k) => shown(z) && !done(z) && (i > 0 || k > zone));
+		if (j >= 0)
+			return select(s, j);
+	}
+}
+
+function select(s, z) {
+	const changed = s !== scene || !picture.src;
+	scene = s;
+	zone = z === undefined ? Math.max(0, scenes[s].zones.findIndex(shown)) : z;
+	points = [];
+	if (changed) {
+		$('view').innerHTML = '';
+		scenes[s].views.forEach((v, i) => $('view').add(new Option(v.name.replace(/room (\d+)\/(\d+)/, 'chapter $1, scene $2'), i)));
+		picture.src = scenes[s].views[0].png;
+	}
+	refresh();
+}
+
+function refresh() {
+	const list = $('scenes'), zones = $('zones');
+	let total = 0, traced = 0;
+	list.querySelectorAll('div').forEach((row, i) => {
+		const own = scenes[i].zones.filter(shown);
+		const n = own.filter(done).length;
+		total += own.length;
+		traced += n;
+		row.style.display = own.length ? '' : 'none';
+		row.className = i === scene ? 'on' : '';
+		row.querySelector('span').textContent = n + '/' + own.length;
+	});
+	$('total').textContent = traced + ' of ' + total + ' done';
+	zones.innerHTML = '';
+	scenes[scene].zones.forEach((z, i) => {
+		if (!shown(z))
+			return;
+		const row = document.createElement('div');
+		row.className = i === zone ? 'on' : '';
+		const n = (entry(z).shapes || []).length;
+		row.innerHTML = '<span class="tag ' + z.kind + '">' + z.kind + '</span>' + (entry(z).skip ? 'keep original' : n ? n + ' shape(s)' : 'untraced') +
+			'<br><span class="said"></span><br><small></small>';
+		row.querySelector('.said').textContent = z.kind === 'item' ? z.said.en.join(', ') : z.said.en[0] || '';
+		row.querySelector('small').textContent = chapters(roomsOf(z));
+		row.onclick = () => select(scene, i);
+		zones.appendChild(row);
+		if (i === zone)
+			row.scrollIntoView({ block: 'nearest' });
+	});
+	list.children[scene].scrollIntoView({ block: 'nearest' });
+	describe(current());
+	howToTest(current());
+	draw();
+}
+
+function path(shape, close) {
+	ctx.beginPath();
+	shape.forEach(([x, y], i) => ctx[i ? 'lineTo' : 'moveTo']((x + 0.5) * scale, (y + 0.5) * scale));
+	if (close)
+		ctx.closePath();
+}
+
+// What the character says there, which tells what the zone is about
+function describe(z) {
+	const about = $('about');
+	about.innerHTML = '';
+	const line = (text, className) => {
+		const row = document.createElement('div');
+		row.textContent = text;
+		row.className = className;
+		about.appendChild(row);
+	};
+	line((z.kind !== 'item' ? z.kind.toUpperCase() + ' zone' : z.items.length > 1 ? z.items.length + ' ITEMS that share this spot' : 'ITEM to pick up') + ' — ' + chapters(roomsOf(z)), z.kind);
+	for (const language of ['en', 'es'])
+		if (z.kind === 'item')
+			line(z.said[language].join(', '), language);
+		else
+			for (const text of z.said[language].slice(0, 4))
+				line(text, language);
+	if (z.kind === 'item')
+		line('The dashed square is where the game has the item. Trace the object you see there.', 'es');
+	else if (!z.said.en.length)
+		line('Nothing is said here: ' + (z.kind === 'walk' ? 'walking in only triggers something.' : 'the action only plays an animation or changes the game.'), 'es');
+}
+
+let labels = [];
+
+function box([x1, y1, x2, y2], colour, fill, label) {
+	ctx.strokeStyle = colour;
+	ctx.fillStyle = fill;
+	ctx.lineWidth = 1;
+	const w = Math.max(1, x2 - x1) * scale, h = Math.max(1, y2 - y1) * scale;
+	ctx.fillRect(x1 * scale, y1 * scale, w, h);
+	ctx.strokeRect(x1 * scale, y1 * scale, w, h);
+	if (label && ($('ctxnames').checked || (mouse && mouse[0] >= x1 && mouse[0] <= Math.max(x2, x1 + 4) && mouse[1] >= y1 && mouse[1] <= Math.max(y2, y1 + 4))))
+		labels.push([x1, y1, colour, label]);
+}
+
+function drawLabels() {
+	const taken = [];
+	for (const [x1, y1, colour, label] of labels) {
+		ctx.font = '12px system-ui';
+		const width = ctx.measureText(label).width + 6;
+		const x = Math.max(0, Math.min(canvas.width - width, x1 * scale));
+		let y = Math.max(0, Math.min(canvas.height - 15, y1 * scale - 15));
+		while (y >= 15 && taken.some(([l, t, w]) => x < l + w && l < x + width && Math.abs(y - t) < 15))
+			y -= 15;
+		taken.push([x, y, width]);
+		ctx.fillStyle = 'rgba(0,0,0,0.7)';
+		ctx.fillRect(x, y, width, 15);
+		ctx.fillStyle = colour;
+		ctx.fillText(label, x + 3, y + 11);
+	}
+}
+
+// Everything else the mouse reacts to, in all the rooms that show this picture
+function drawOthers() {
+	const s = scenes[scene];
+	labels = [];
+	ctx.strokeStyle = '#ff0000';
+	ctx.lineWidth = 2;
+	for (const floor of s.floors) {
+		path(floor, false);
+		ctx.stroke();
+	}
+	if (!$('walk').checked && $('ctxwalk').checked)
+		for (const z of s.zones)
+			if (z.kind === 'walk')
+				box(z.rect, 'rgba(255,224,64,0.6)', 'rgba(255,224,64,0.06)', 'walk-into');
+	for (const [[x1, y1, x2, y2], label] of s.exits) {
+		box([x1 - 10, y1 - 10, x2 + 10, y2 + 10], 'rgba(64,192,255,0.3)', 'transparent');
+		box([x1, y1, Math.max(x2, x1 + 4), Math.max(y2, y1 + 4)].map((v, i) => Math.min(v, i % 2 ? 200 : 320)), '#40c0ff', 'rgba(64,192,255,0.25)', label);
+	}
+	for (const [rect, label] of s.items)
+		box(rect, '#ff60d0', 'rgba(255,96,208,0.15)', label);
+	drawLabels();
+}
+
+function draw() {
+	scale = Math.max(1, Math.min(6, ($('main').clientWidth - 24) / 320));
+	canvas.width = 320 * scale;
+	canvas.height = 200 * scale;
+	ctx.imageSmoothingEnabled = false;
+	ctx.drawImage(picture, 0, 0, canvas.width, canvas.height);
+	ctx.fillStyle = 'rgba(0,0,0,' + $('fade').value / 100 + ')';
+	ctx.fillRect(0, 0, canvas.width, canvas.height);
+	const overlay = $('others').checked;
+	if (overlay)
+		drawOthers();
+	scenes[scene].zones.forEach((z, i) => {
+		if (!shown(z))
+			return;
+		const on = i === zone, [x1, y1, x2, y2] = z.rect;
+		const colour = { look: '#ffffff', talk: '#ffa040', item: '#ff60d0', exit: '#40c0ff', door: '#40c0ff', walk: '#ffe040' }[z.kind];
+		ctx.strokeStyle = colour;
+		ctx.lineWidth = on ? 2 : 1;
+		ctx.globalAlpha = on ? 1 : overlay ? 0.5 : 0.35;
+		ctx.setLineDash([6, 4]);
+		ctx.strokeRect(x1 * scale, y1 * scale, (x2 - x1) * scale, (y2 - y1) * scale);
+		ctx.setLineDash([]);
+		for (const shape of entry(z).shapes || []) {
+			path(shape, true);
+			ctx.strokeStyle = on ? '#40ff80' : colour;
+			ctx.stroke();
+			if (on) {
+				ctx.fillStyle = 'rgba(64,255,128,0.5)';
+				ctx.fill();
+			}
+		}
+		ctx.globalAlpha = 1;
+	});
+	ctx.strokeStyle = '#ff40ff';
+	ctx.lineWidth = 2;
+	if (dragStart && mouse)
+		ctx.strokeRect(dragStart[0] * scale, dragStart[1] * scale, (mouse[0] - dragStart[0]) * scale, (mouse[1] - dragStart[1]) * scale);
+	if (points.length) {
+		path(mouse && !dragStart ? [...points, mouse] : points, false);
+		ctx.stroke();
+		ctx.fillStyle = '#ff40ff';
+		for (const [x, y] of points)
+			ctx.fillRect(x * scale, y * scale, scale, scale);
+	}
+}
+
+function position(e) {
+	const r = canvas.getBoundingClientRect();
+	const clip = (v, max) => Math.max(0, Math.min(max, Math.floor(v / scale)));
+	return [clip(e.clientX - r.left, 319), clip(e.clientY - r.top, 199)];
+}
+
+canvas.onmousedown = e => { if (e.button === 0) dragStart = mouse = position(e); };
+canvas.onmousemove = e => { mouse = position(e); draw(); };
+window.onmouseup = e => {
+	if (!dragStart)
+		return;
+	const [x1, y1] = dragStart, [x2, y2] = position(e);
+	dragStart = null;
+	if (!points.length && Math.abs(x2 - x1) > 2 && Math.abs(y2 - y1) > 2) {
+		const l = Math.min(x1, x2), r = Math.max(x1, x2), t = Math.min(y1, y2), b = Math.max(y1, y2);
+		addShape([[l, t], [r, t], [r, b], [l, b]]);
+		return;
+	}
+	if (points.length >= 3 && Math.abs(x2 - points[0][0]) <= 2 && Math.abs(y2 - points[0][1]) <= 2)
+		closePolygon();
+	else {
+		points.push([x2, y2]);
+		draw();
+	}
+};
+
+window.onkeydown = e => {
+	if (e.key === 'Enter') closePolygon();
+	else if (e.key === 'Backspace') undo();
+	else if (e.key === 'Escape') { points = []; draw(); }
+	else if (e.key === 'n') nextUntraced();
+	else if (e.key === 'k') skip();
+	else return;
+	e.preventDefault();
+};
+
+$('close').onclick = closePolygon;
+$('undo').onclick = undo;
+$('skip').onclick = skip;
+$('next').onclick = nextUntraced;
+$('fade').oninput = () => draw();
+$('walk').onchange = () => { $('walk').blur(); select(scenes[scene].zones.some(shown) ? scene : 0); };
+$('others').onchange = () => { $('others').blur(); draw(); };
+$('ctxwalk').onchange = () => { $('ctxwalk').blur(); draw(); };
+$('ctxnames').onchange = () => { $('ctxnames').blur(); draw(); };
+$('view').onchange = () => { picture.src = scenes[scene].views[$('view').value].png; $('view').blur(); };
+document.addEventListener('click', e => { if (e.target.tagName === 'BUTTON') e.target.blur(); });
+picture.onload = draw;
+window.onresize = draw;
+
+fetch('/data').then(r => r.json()).then(data => {
+	scenes = data.scenes;
+	saved = data.saved;
+	scenes.forEach((s, i) => {
+		const row = document.createElement('div');
+		row.innerHTML = '<img><span></span><small></small>';
+		row.querySelector('small').textContent = chapters(s.rooms);
+		row.querySelector('img').src = s.views[0].png;
+		row.title = chapters(s.rooms);
+		row.onclick = () => select(i);
+		$('scenes').appendChild(row);
+	});
+	select(scenes.findIndex(s => s.zones.some(shown)));
+});
+</script>
+</body>
+</html>

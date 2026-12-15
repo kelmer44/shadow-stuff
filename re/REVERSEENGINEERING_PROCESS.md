@@ -1245,3 +1245,344 @@ pick-up scene played.
 
 **Not certain.** Starting stuck against an obstacle or a character has not been seen. The change is staged, not
 committed.
+
+## Step 282: an inventory item in the hand (12 Dec 2026, engine change)
+
+**Question.** Can an item be picked in the inventory, follow the mouse, and be used on something in the room?
+
+**What we did.** Read how the game uses an item: it only marks the item "in use", and each room's scripts look for
+that mark, usually together with where the hero is. So with point and click, clicking an item in the inventory now
+takes it in hand; a click on a spot walks there and sets the mark; a right click puts it away. The cursor is the
+item's own picture, gaining the arrow over a spot where it can be tried. We tried the telegram at the trunk and the
+rope ladder at the well.
+
+**What we learned.** Both worked, and the scripts reacted as they do to the key. A spot here is where the hero
+stands: at the well the area is the ground in front of it, not the well's drawing. The notebook is still read at
+once. A first attempt stopped the game on an impossible rectangle in our own cursor code.
+
+**Not certain.** The game does not say in advance which spots accept which item. The well scene was tried from a
+made-up saved game: we jumped there and put the ladder in the bag. The change is staged, not committed.
+
+## Step 283: walking on the spot, and the bag on the hero (12 Dec 2026, engine change)
+
+**Question.** After walking to the trunk the hero sometimes kept making walking steps. Why? And can clicking the
+hero open the inventory?
+
+**What we did.** Logged the hero's state tick by tick at the moment of arrival.
+
+**What we learned.** Ending a walk only *asks* for the standing pose; the next animation update applies it. Our
+click made the room's script turn the hero toward the trunk before that update. A turn to the direction already
+faced cancels the request, so the walking cycle stayed. Point and click now waits one tick for the pose before
+asking to look, talk or use. (A first guess, about our walking in legs, was wrong.) The hero is now a spot of his
+own: hovering shows the verb bar's inventory picture, clicking opens the inventory.
+
+**Not certain.** Whether the original can show the same stuck steps when a key is released just as a script turns
+the hero was not checked. The change is staged, not committed.
+
+## Which sound hardware the original supports (13 Dec 2026)
+
+**Question.** Is AdLib the only music option, or did the game also support MT-32, General MIDI, Gravis
+Ultrasound or the PC speaker?
+
+**What we did.** Listed the driver programs shipped with the CD game, read the identification text inside each,
+and searched the programs of both releases for sound hardware names.
+
+**What we learned.** Music has one driver only, for AdLib. No MIDI, MT-32 or Ultrasound driver or name turned up.
+The other drivers play digital samples: PC speaker, Sound Blaster variants, Sound Master, Voice Master, Disney
+Sound Source and simple printer-port converters. The program also holds a list of card names, including Tandy.
+Details are in `re/contracts/sound.md`.
+
+**Not certain.** The floppy's setup program is packed, so only its visible text was searched. We found no code
+that reads the card-name list, and no Tandy driver among the CD files.
+
+## Step 284: the exit sign that fell off the screen (13 Dec 2026, engine change)
+
+**Question.** The marks at the bottom of a room show a way out. Why did no exit cursor appear over them?
+
+**What we did.** Hovered over the marks in a saved game and captured the cursor picture the engine built. Then
+looked at every picture in the game's icon, cursor and inventory files on one numbered sheet, to choose a clearer
+one for "inventory".
+
+**What we learned.** The exit cursor had been chosen all along. Its word hangs below the arrow, so at the bottom
+of the screen it was cut off. The picture now goes above the arrow near the bottom, and left of it near the right
+edge. The clickable area of a bottom way out also covers the whole two-pixel mark. The walking figure means a
+spot the room's script watches for the hero to step into. The game has no bag picture; the verb bar's fifth
+button is only a carved panel.
+
+**Not certain.** The inventory picture is not changed yet. Normal play was not tried.
+
+## Step 285: a satchel of our own (13 Dec 2026, engine change)
+
+**Question.** What picture should stand for "inventory", when the game has none?
+
+**What we did.** Looked through the game's pictures and through the cursors built into other ScummVM engines,
+then drew a small satchel and put it in as the cursor shown over the hero.
+
+**What we learned.** Neither source has a bag. Our own drawing uses whichever colours of the current room are
+closest to the ones we wanted, so it needs no new palette entries. It is our addition, not part of the original,
+and appears only with point and click switched on.
+
+**Not certain.** Checked in one room; a room with a very different palette could tint it oddly.
+
+## Step 286: drawing a matching set of cursors (13 Dec 2026, mock-ups only)
+
+**Question.** Can the other cursor pictures be redrawn to match the satchel?
+
+**What we did.** Drew new pictures outside the engine and placed them over two rooms. The first eye and hand were
+typed pixel by pixel and looked crude. The second pair was built from smooth shapes, shrunk to cursor size with a
+few shades and given an outline.
+
+**What we learned.** Shading and curves make far more difference than size. The walking figure stays the game's
+own.
+
+**Not certain.** Nothing here is in the engine yet.
+
+## Step 287: the whole cursor set is drawn by us now (13 December 2026)
+
+**Question.** Can the pictures beside the point-and-click arrow look like one family?
+
+**What we did.** After the satchel we drew more pictures as mock-ups and put them over real rooms at game size, so they could be judged as they would be seen. The first eye and hand were too crude. The hand was redrawn in the pose of the game's own hand picture, and two eyes were offered; the user chose the first. The talk bubble, the hand, the eye, the exit door and the satchel then went into the port as rows of letters, one letter per colour. Each colour becomes the nearest one in the room's palette (its list of 256 colours). The walking figure is still the game's own picture. The old verb-bar cut-outs and the "EXIT" word are no longer used.
+
+**What we learned.** A picture that looks fine enlarged can turn to mud at its real size, so both sizes are worth looking at before choosing. In a test copy of the game each of the six cursors was captured over a room and showed in its intended colours.
+
+**Not certain.** Each was checked in one or two rooms only; a room with a very different palette might shift a colour. No ordinary play-testing yet. This is our own optional feature, not something the original had.
+
+## Step 288: a click from a doorway that went nowhere (13 December 2026)
+
+**Question.** In a saved game in front of a house, clicking the street to look at it left the character standing still. Why?
+
+**What we did.** Loaded the save in a test copy, clicked several points, and printed the route the planner chose and what the walking code ran into.
+
+**What we learned.** The route was "go left, then down". The character stood in the doorway, where the top edge of the floor steps down by a pixel. The planner looks for routes on a grid of every second pixel, but the character can stop on any pixel. The pixel in between was blocked, so the first step failed, the planner made the same plan again, and after a few tries it gave up. The planner now also checks the floor's edge on the in-between pixel, so here it goes down first and then left. The character walks to the house's name plate and comments on it.
+
+**Not certain.** The same in-between pixel is not checked against obstacles and other characters: doing that as well left one test room with no routes at all from an artificial starting spot. Reachable places were compared before and after in thirteen rooms, from one starting point each.
+
+## Step 289: is one branch in the collision code ever used? (13 December 2026, question only, engine untouched)
+
+**Question.** An old comment in `comet` says that one branch, for when a character bumps into the player, never runs in the CD version. Is that true?
+
+**What we did.** The branch only runs when a certain value on the character equals a particular number. We read the original branch again, searched the program for every instruction that stores into that value, and looked at what the starting saved game puts there. A search like this is useful because "I never saw it happen" is weak, while "nothing can put that number there" is much stronger.
+
+**What we learned.** The original has the same branch. The program only ever stores two other numbers, and the starting state holds zero, so the branch is dead code on the CD. We also found an old mistake in our notes: what we had called a sound inside the branch actually takes life away from the player.
+
+**Not certain.** A write that works out its target address while running would escape the search. The floppy version was not checked. Why the branch exists (another game, or a cut feature) is unknown.
+
+## Step 290: a frame number past the end of its animation (13 December 2026, question only, engine untouched)
+
+**Question.** `comet` resets the frame number to zero when it has run past the end of the animation, and its comment says this was seen after the ritual, cause unknown. What does the original do?
+
+**What we did.** Read the original routine that advances animations, the speech routine that saves and restores a character's animation, and the script command that freezes a character on one frame. Then listed every use of that command in the CD scripts, because a strange argument there would have explained the problem.
+
+**What we learned.** The original does not check before reading. It reads whatever lies past the end, steps, sees that it is past the end and goes back to zero, so the mistake passes unnoticed. That is a general lesson: old programs often survive bad values that a modern engine stops on. `comet`'s rescue lands one frame later than the original would. The freeze command also sets the stored frame count to zero in the original, which the reference copy of `comet` does not do. Its arguments in the scripts are all ordinary, so it is not by itself the cause.
+
+**Not certain.** The cause after the ritual was not reproduced. One guess is that the character's picture set changes while an old frame number is kept, but that is untested. Only the reference copy of `comet` was read, not the port.
+
+## Step 291: the ritual's bad frame number, traced (13 December 2026, engine untouched)
+
+**Question.** Why is the hero's frame number past the end of the animation after the ritual?
+
+**What we did.** Built a private copy of the port with a log line at the rescue, and let the automatic player run from the start through the ritual. When the line appeared we ran it again, logging every change to the hero's animation in that room, and then read the room's script and the original command it uses. A first build failed because the copy brought along compiled files from the real checkout; removing them fixed it.
+
+**What we learned.** The ritual dresses the hero in a second set of pictures, plays a long animation from it, waits for the last frame and switches back to the normal set. Switching the set does not restart the animation, so the last frame number of the long one is now applied to a short walking one. The original command does the same thing; the original simply reads past the end and wraps to the first frame in the same step. So this is not a porting mistake. The guess in Step 290 was right about the picture set; the speech code played no part.
+
+**Not certain.** What the original reads past the end was not checked against the picture file, and it was not watched running. Only this route was traced.
+
+**Step 291, added later the same day.** The guard in the port was changed to go to the first frame and stop there, with a comment giving the reason, and the ritual replayed to the end. We then saved every frame of the ritual room: the hero is the large figure in the foreground, who has already walked off the screen when the picture set is switched, so nothing visible changes at that moment. The sequence is kept in `captures/ritual_switch.png`. These are pictures of the port, not of the original.
+
+## Step 292: the second rescue, for an animation number that does not exist (13 December 2026, question only, engine untouched)
+
+**Question.** `comet` also resets a character when its animation *number* is past the last one the picture set has. Does that ever happen?
+
+**What we did.** Put a log line on both such checks in a private copy and let the automatic player run its longest route, to the end of the crypt maze. Then read the script of the room where a line appeared.
+
+**What we learned.** It happens once on that route, when the hero picks up the statue of the old man. It is the same pattern as the ritual: the script dresses the hero in a special set, plays its animations up to number 28, and switches back to the normal set, which stops at 25. This time nothing restarts the animation, so the rescue is what puts a sensible picture back. The original has no such check and would look up an entry that is not there.
+
+**Not certain.** What the original shows on screen at that moment is unknown: it depends on the bytes that follow the table. Only one route was played; other places may do the same.
+
+## Step 293: who gets switched off on entering a room (13 December 2026, question only, engine untouched)
+
+**Question.** A note in `comet` says that the hero's life is left alone when the other characters' lives are reset. Is that how the original does it?
+
+**What we did.** Read the original's routine that prepares a room's scripts, and the small routine it calls to clear the characters.
+
+**What we learned.** It matches: the original starts its loop at the second character, so the hero is skipped. The value cleared is both a character's life and the sign that they exist, so the reset removes the previous room's people. It is skipped when a saved game is being restored, as in the port. Our own name for the original routine calls the value "busy", which is misleading.
+
+**Not certain.** Read from the program's instructions only, not watched running.
+
+## Step 294: a third kind of picture set that nothing uses (13 December 2026, question only, engine untouched)
+
+**Question.** `comet` has a commented-out third case where it picks a built-in picture set. Does the original have one?
+
+**What we did.** Read the original routine that hands out the built-in sets, searched the program for anything that fills the third one, and listed which kind the CD scripts ask for.
+
+**What we learned.** The original does have a third case. Nothing in the program ever fills the buffer it points to, so asking for it would get an empty pointer. The scripts only ever ask for the first kind. Leaving the case out of the port loses nothing on the CD. This is the usual look of a feature that was planned or used by another game on the same code, but we have no evidence which.
+
+**Not certain.** The search would miss a write whose target address is computed while running. The floppy version was not checked.
+
+## Step 295: tracing the doubtful comments (13 December 2026, question only, engine untouched)
+
+**Question.** The port still has comments that guess ("maybe", "check the floppy", "is this needed?"). Which of them can be answered?
+
+**What we did.** For each one, looked for the cheapest evidence that settles it: the original routine, a count of how often the game's scripts use a command, or a scan of every animation file in the CD and floppy data.
+
+**What we learned.** Most are now answered. Two drawing commands the port doubts never occur, and the extra data section of the animation files is empty everywhere. Two screen effects the port left as notes (sparks, and a patch of TV-like noise) exist in the original, but no script of either version ever switches them on. The port's "beams" are the original's lightning. The extra screen copy after a cutscene is what the original does too. One comment that shows a different "original" condition for a key is right about the original: the port's code differs from it. Reading the data was quicker and firmer than reading code for the "is it ever used?" questions.
+
+**Not certain.** "Never used" here means the game's data never asks for it; the floppy program itself was not searched for other ways of starting the effects. The music driver's doubts were not looked at. Guesses about another game (Eternam) cannot be checked with what we have.
+
+## Step 296: can the scaled-drawing gap ever show? (13 December 2026, question only, engine untouched)
+
+**Question.** When a shape is drawn enlarged or shrunk, the original gives any shape or picture nested inside it a mirroring setting left over from an earlier draw. The port does not copy this. Can a player ever see the difference?
+
+**What we did.** Instead of trying to imitate the leftover, we asked whether the case exists: scanned every animation in the CD and floppy data for frames drawn scaled, and looked at what their shapes are made of.
+
+**What we learned.** Scaled frames exist in only two animations, and their shapes are plain polygons, rectangles and dots: nothing nested and no pictures. Their frames also ask for no mirroring. So the gap cannot show with the game's data, and there is nothing to port. Checking whether a case can happen is often much cheaper than reproducing it.
+
+**Not certain.** Only the animation files inside the packed archives were scanned.
+
+## Step 297: the music driver's "should never happen" spots (14 December 2026, question only, engine untouched)
+
+**Question.** The port's music code has commented-out "stop here" lines and two questioning comments. Can the game's music ever get to them?
+
+**What we did.** A spot can only be reached if the port sends the right command or a song holds the right bytes. So we listed the commands the port sends, scanned every song of the CD, floppy and museum releases, and counted the music commands in their scripts. The original driver's command list was already known from running it.
+
+**What we learned.** The port only ever asks "is a song playing", stops and starts. The songs never use the one setting that would reach the frequency spot, and no melodic song has a track in the two slots that have no sound operator. The original driver can also fade and loop, which the port leaves out; the only script command that would fade is never used by any release. So there is nothing to port. The useful method here: before rebuilding a missing feature, check whether the data can ask for it.
+
+**Not certain.** The songs were scanned, not played through the port for this. The floppy program's own direct calls to its driver were not read.
+
+## Step 298: a tool for drawing the clickable areas by hand (14 December 2026)
+
+**Question.** The rectangles the room scripts test are places for the character to *stand*, usually on the ground in front of the thing. For point and click we would like to point at the thing itself. How much hand work is that, and can we make it easy?
+
+**What we did.** We read every room script again and collected each rectangle that is tested for looking, talking or walking into. A *script* is the small program that runs a room. We grouped rooms that show the same background picture (the same street on two different days), and made a small local web page that shows each picture, says which line the character speaks for each rectangle, and lets us draw rectangles or polygons over the real object. The drawings are saved as data, and also written out as a source file that the engine can include later.
+
+**What we learned.** There are a few hundred rooms but far fewer pictures that need work: about eighty have anything to mark, and roughly a hundred and fifty places are for looking or talking. The walk-into rectangles are mostly invisible triggers, so the tool hides them unless asked. The spoken line is found by reading what the script does when the test succeeds, which tells us what the rectangle is about. A few look rectangles say nothing at all.
+
+**Not certain.** The pictures show the background and its fixed scenery only, so something that a script draws as a moving figure is missing from them. Two rooms are treated as the same picture when most of their pixels match; a detail that differs between them would need checking. The line shown is the first branch of the script, so a room that says different things later in the story may show more than one. The engine does not use the drawings yet.
+
+## Step 299: showing what else is on each picture (14 December 2026)
+
+**Question.** While drawing a hotspot, what must it stay clear of?
+
+**What we did.** We added a layer to the drawing tool that shows everything else the mouse reacts to: ways out of the room, items that can be picked up, the walk-into rectangles, and the upper edge of the floor. All of it is read from the room scripts, and the floor edge is worked out the same way the game works it out from the floor's corner points.
+
+**What we learned.** Ways out and items take priority over looking, so a drawn shape must not rely on the space they cover. A walk-into rectangle gives way to a look shape, so covering one hides its walk icon there. Most ways out are a line only a pixel thick, which the tool has to fatten to make visible.
+
+**Not certain.** Scripts set up some items and exits only at certain points in the story, and the tool shows all of them at once. Characters are not shown, because where they stand changes while the game runs.
+
+## Step 300: tracing the items too (14 December 2026)
+
+**Question.** Items to pick up are also pointed at with the mouse. Can they be drawn like the other areas?
+
+**What we did.** We added every item that any room script places to the drawing tool, with its name in English and Spanish taken from the game's text files. We also changed saving so that the page sends only what it changed, which stops a second open tab from erasing work done in the first.
+
+**What we learned.** The game does not draw items as pictures of their own. An item is an invisible square placed over something in the scene, so the square shows where to look and the drawing goes over whatever is painted there. There are several dozen of them.
+
+**Not certain.** Where an item is not visible in the background, because a script draws it or it is too small to see, the only guide is the square. All items are shown, including ones that appear only later in the story or are already taken.
+
+## Step 301: making the game use the drawn shapes (14 December 2026)
+
+**Question.** A drawn shape marks the object, but the game only reacts when the character stands in the script's own rectangle. Can one be used for pointing and the other for walking?
+
+**What we did.** On a new branch of the engine, point and click now asks the drawings first. Where a rectangle or an item has shapes, only those respond to the mouse; a click then walks to the original rectangle or item, as before, so the scripts run exactly as they did. Anything not drawn behaves as before. The drawing tool writes the file the engine includes, so a new drawing needs only a rebuild. We tried it in a test copy with made-up shapes: pointing at a window of a house walked the character to the street below, and pointing at a shop sign picked up an item lying elsewhere.
+
+**What we learned.** The character can stand on a shape. Clicking him opens the inventory, which comes first, so a shape over the place where he is standing cannot be clicked until he moves. We also explained why the tool shows more in some rooms than the game's own debug view: the tool lists everything a room can have at any point of the story, while the game shows only what is being tested at that moment. Several items are placed on one spot at different times, so the tool now offers that spot once.
+
+**Not certain.** Only the made-up shapes have been tried, and no real play with drawn ones.
+
+## Step 302: seeing the drawn shapes inside the game (14 December 2026)
+
+**Question.** The drawing tool shows the shapes on still pictures. How can we check, while playing, that each one still belongs to the rectangle it was drawn for?
+
+**What we did.** We added a command to the game's debug console that lists the room's drawn shapes and draws them over the picture. Each shape gets the same number and colour as the script rectangle or item it stands for, with a line joining them when they are apart. It uses the same matching as the mouse does, so what it shows is what will respond. We looked at a few rooms in a test copy.
+
+**What we learned.** A room can have many drawn shapes of which only a few respond at a given moment, because the scripts test different rectangles at different points of the story and items come and go. The command therefore draws only those that respond now and marks the others as not active in its list.
+
+**Not certain.** The game only remembers the rectangles its scripts have tested recently. With point and click switched off, the first use of the command shows nothing until the console has been closed and the game has run for a moment.
+
+## Step 303: knowing where to go to try a traced room (14 December 2026)
+
+**Question.** The tracing tool shows a picture, but how do you get to that room in the game to try it?
+
+**What we did.** The tool now labels each picture and zone with its chapter and scene, and prints what to type in the game's debug console to jump there. The console calls a chapter a "module".
+
+**What we learned.** A chapter has its own data and script files, and a scene is one room inside it. One picture is often shared by several scenes, so there can be several ways to reach it.
+
+**Not certain.** Jumping does not move the story forward, so some zones may stay inactive until the right events have happened. The jump itself was not tried in the game for this change.
+
+## Step 304: bringing old saves to the current format (14 Dec 2026)
+**Question.**        can saves made before the last format change be loaded again?
+**What we did.**     extended the converter and ran it on copies of the old saves; checked that each result reads to exactly its end, then loaded all of them in a temporary build without a window.
+**What we learned.** only the version number and the two values added earlier differ. A failed load leaves ScummVM running behind an error box, so "still running" is no test: check against a save that must fail. Most converted saves load.
+**Not certain.**     nothing was played after loading. One save stops on a missing animation file, with or without conversion, and the empty autosaves were already unusable.
+
+## Step 305: a look zone with the wrong words (15 December 2026)
+**Question.** The tracing tool showed a "look" zone in chapter 8, scene 1 whose description was a line of conversation with Miss Picott. Is the zone a mistake in the game, or is the tool misreading it?
+**What we did.** Read the room's script around that zone and the room's text sets. A room can load several sets of lines and pick one depending on a game variable, as the story moves on.
+**What we learned.** The zone is real: looking at that spot makes the hero remark on a small hidden passage. The tool had only ever read the first text set, so it showed lines meant for another moment of the story. It now reads every set the room can use and tags each line with the set it came from, so a zone with several possible remarks shows all of them.
+**Not certain.** Which set is active depends on story progress, so when jumping to a room to test, the remark you hear may be any of those listed. The same fix could change a few other descriptions; we did not review them all.
+
+## Step 306: trying traced shapes without rebuilding (15 December 2026)
+**Question.** Every time a shape was traced, the game had to be rebuilt to try it. Can the game read the shapes from a plain file instead, at least while tracing?
+**What we did.** The tracing tool now also writes the shapes as a small text file, one line per zone or item. The game reads that file when it starts, if it is in the game's "extra path" folder (a setting every ScummVM game already has), and a new console command reads it again on demand. With no setting, the game uses the shapes built into it, as before.
+**What we learned.** The loop becomes: trace, save, type the command in the game's console, point and click. A start-up run with the file set did not crash; we did not check in a room that a changed shape takes effect.
+**Not certain.** This is a temporary aid for tracing, not meant for the finished engine. The check that shapes read from the file are used in play is still to be done by hand.
+
+*Note, 15 December 2026:* saving in the tool now writes only the text file; the engine's built-in header is written only when asked (running the tool with `--header`), so tracing no longer leaves changes in the engine's source.
+
+## Step 307: tracing the doors, and starting the tracing over (15 December 2026)
+**Question.** Some ways out in town hall room (chapter 0, scene 10) did not respond to the traced shapes. Can doors be traced too, and can the tracing start again from nothing?
+**What we did.** Looked at which zones the game really has in that room: the two shapes traced as "walk-into" were not active, and the real way into the hall is a separate exit marker, not one of those zones. So doors are now their own kind of zone in the tool: the ways out that go through the picture (up into a door) can be traced like the others, and the game points at the shape instead of the thin marker. Ways out on the screen's edges stay as they are. The earlier tracing was copied to a backup folder, then the work was emptied. The tool also got a slider that fades the picture, and the traced fill is stronger.
+**What we learned.** A zone that only exists while a script is running can be inactive when you jump to a room, which is why some traced shapes seemed dead. A way out is always there, so it is a safer thing to trace.
+**Not certain.** Not yet tried in the running game: the exit shapes were only built and compiled. The built-in shapes in the engine still hold the earlier tracing until the header is regenerated.
+
+*Note, 15 December 2026:* the first version only offered ways out that lead upward, and missed doors on the left and right sides of a picture (for example chapter 1, scene 2). Now every way out with some width is offered; only the ones along the screen's bottom edge and the thin ones on the left and right edges are left out.
+
+*Note, 15 December 2026:* some doors are not in the room's list of ways out at all. In the town hall room a script waits for the hero to step into a rectangle and then sends the game to another scene. The tool now reads those too (and walk-into zones that end the same way) and calls them "door"; 25 were found. In the game, a traced door shows the exit icon and the hero walks into it. We tried it in a test copy with a hand-made shape for the town hall room; it was active and showed the exit icon.
+
+## Step 308: the descriptions in chapter 1, scene 54 look wrong in the tool (15 December 2026)
+**Question.** In the tracing tool, the texts next to the zones of the mayor's office (chapter 1, scene 54) do not seem to match what they point at. Why?
+**What we did.** Listed what the tool shows for that room, read the room's scripts, and clicked on the desk in a test copy of the game. We also tried making the tool ignore conversation scripts that a zone only pauses and restarts; it changed nothing for this room, so we took it out again.
+**What we learned.** The room uses three sets of lines, one per stage of the story, and the tool shows all three for every zone. Many lines in sets 0 and 2 are lines of another scene (a goodbye, a cry from a later scene) because the room's scripts only make sense in one set at a time; the lines that fit the objects (desk, books, binoculars) are in set 1. In the test copy the desk gave a goodbye line, because jumping into a room skips the story state that decides which set is in use.
+**Not certain.** Which zone is really active in which set was not worked out, so no filter was added yet.
+
+## Step 309: using the drawing on the table in the first bedroom (15 December 2026)
+**Question.** In saved game 49 (chapter 1, scene 2) the hero turns the drawing down when it is used on the table by clicking it, and it only works from the spot below the table. Can point and click take him to the right spot?
+**What we did.** Loaded the save in a test copy, listed the zones the room's scripts had registered, and read the scripts that deal with the drawing. In the original an item is used where the hero stands: the room's scripts only react when he stands inside a "stand here" zone, which is a different rectangle from the one used to look at the table.
+**What we learned.** The mouse mode was walking to the look zone, so he could stop at a spot that is inside it but outside the stand-here zones; also, it avoided those zones on purpose, because stepping into them can start things. For an item it now prefers a spot inside a stand-here zone that overlaps the look zone, and does not count those as accidents.
+**Not certain.** The result of using the drawing (a scene change, or a refusal) was not seen in the test copy; the hero reached the spot and the use was passed to the game, but the story state needed for the scene to play was not worked out. The change is in the working tree only, not committed.
+
+## Step 310: a traced stand-here zone comes first when an item is used (15 December 2026)
+**Question.** If the user traces the stand-here zone (the yellow "walk" kind in the tool) under the table, should that be what an item is used on, instead of the look area drawn over the table?
+**What we did.** Made the engine, when an item is held and the cursor is over a traced stand-here shape, use that zone as the target before any look area. Without such a shape it falls back to the overlap rule of Step 309. Tried it in the test copy with a made-up shape for the first bedroom.
+**What we learned.** With the shape, the hero walks into the stand-here zone (a different spot than before) and the use is passed to the game; the test copy still shows no result for the drawing because of the story state, as in Step 309.
+**Not certain.** The shape used in the test was made up for the test and removed again; the user's real `hotspots.txt` has no stand-here shape for that room yet.
+
+*Note, 15 December 2026 (to Step 309):* the automatic fallback of Step 309 (steering the hero into any stand-here zone that overlaps the clicked one) was taken out again. It could not tell an item zone from a door or trigger zone, so it risked walking the hero into one. Only the rule of Step 310 stays: a stand-here zone the user traced is what an item is used on.
+
+*Note, 15 December 2026 (to Step 310):* the stand-here zone the drawing needs in the first bedroom is listed in the tool as a "door", not a "walk" zone, because its script goes on to another scene. So the rule of Step 310 now also takes a traced door shape as the place to use a held item. Tried in the test copy with a made-up door shape: the hero walked round the room into the zone and the use was passed to the game.
+
+## Step 311: the bat on the fighting men, and a tool that was hard to read (15 December 2026)
+**Question.** In the fight outside the Dead Horse Inn (save 050) the bat is rejected when used on the picture of the men, and only works when used on the stand-here zone below them. Do we need a new kind of hotspot for such zones?
+**What we did.** Loaded the save in the test copy and listed the zones the scene has at that moment: only the stand-here zone along the bottom edge. Then traced a made-up walk shape over the men, held the bat and clicked on the men.
+**What we learned.** No new kind is needed. A traced shape of the "walk" kind over the men is already what the engine uses for a held item (Step 310): the hero walked into the stand-here zone and the fight scene played ("¡Lo sentirás! ¿No, BEN?"). The user only has to trace that walk zone over the men in the tool. The made-up shape was removed.
+**Not certain.** Which exact area the user wants to trace; and why the extra path of a game entry does not stay set. A likely cause is in ScummVM itself: a development build run from the source folder fills in a default extra path that wins over the one saved for a game. This was read in the code and not tried in the launcher.
+
+*Note, 15 December 2026 (to the tracing tool):* its overlay was made quieter, because the user could not tell the boxes apart: names of other zones show only under the mouse, other zones' walk-into boxes are hidden unless asked for, and the shading is lighter. Only checked that the page loads.
+
+## Step 312: a double click on a way out leaves at once (15 December 2026)
+**Question.** Walking to a way out takes a while; can a second quick click on it skip the walk?
+**What we did.** Read how the mouse mode leaves a room: it walks the hero to a spot at the edge and then keeps pushing in that direction until the game changes the room. Made a second click (within 0.4 seconds, in nearly the same place) on the way out being walked to put the hero straight on that spot, so the push starts at once. Tried it in the test copy on the inn's bottom exit: after twelve frames a single click had the hero still walking in the first room, a double click had already changed the room.
+**What we learned.** Nothing in the game's own rules is touched: the room still changes the way it does after a normal walk, only the walking is skipped. Scripted triggers lying on the way are skipped too, which is what a skip means.
+**Not certain.** Whether the new room always sets the hero up as well after a jump as after a walk; only one exit was tried. The change is in the working tree, not committed, and only acts with Point and click on.
+
+## Step 313: no way down the storeroom ladder with the mouse (15 December 2026)
+**Question.** In the pharmacy's back room, once Parker has climbed the ladder to the high shelf, a click does nothing and he cannot get down. Why?
+**What we did.** Read the room's script (from the notes in the autoplay folder): while Parker is on the ladder it keeps checking whether the down arrow is held, and climbs down when it is. In the original the mouse can stand in for the arrows (hold the button below him), but the point and click mode switched that off and only plans walks. Reproduced it in the test copy by setting the story variables the room needs, climbing, and clicking below him: nothing happened. Then made a click on the floor or air, while a script holds Parker in a pose and he is not walking, press the arrow of the click's direction for a few ticks.
+**What we learned.** Clicking below him on the ladder now makes him climb down, and the next click walks as usual; clicking a bottle on the high shelf still picks it up. Item and character clicks, and clicks with an item in hand, are left as they were.
+**Not certain.** Only this ladder was tried. Other scripted poses that wait for an arrow would now react to clicks the same way, which is what the original's mouse did, but none was checked. Only active with Point and click on; not committed.
+
+## Step 314: the Necronomicon on the table, where the stand-here zone only exists during the use (15 December 2026)
+**Question.** In save 058 (the study at the town hall) the user traced a stand-here shape for using the Necronomicon on the table, but clicking it did nothing. Why?
+**What we did.** Loaded the save in the test copy and listed the zones the room has. Only the three book look areas were there; the stand-here zone below the table was missing. Then read the room's script: the check for where Parker stands is inside a branch that only runs once the item is already being used, so the zone is announced to the engine only at that moment, never before. The engine looked for the traced shape among the zones announced so far, so it found nothing.
+**What we learned.** When an item is held and the cursor is over a traced stand-here (walk or door) shape, the engine now also takes the shape's own rectangle from the traced data, even if the script has not announced the zone yet. Tried with the user's traced shape: the hero walked to the spot below the table, the item was used there, the zone appeared in the list, and the game answered with a line of its own.
+**Not certain.** The answer seen ("I'll put it back in its place") comes from the story state of the save; whether it is the one the player is meant to get was not checked. Other rooms with the same pattern should now work but were not tried. Only active with Point and click on; not committed.

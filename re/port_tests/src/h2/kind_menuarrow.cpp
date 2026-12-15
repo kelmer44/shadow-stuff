@@ -1,5 +1,5 @@
 // kind=menuarrow : the REAL engine's pointer position after an arrow key moves the selection of the verb bar, the main menu or the inventory
-// (GuiCommandBar / GuiMainMenu / GuiInventory ::arrowPointer).
+// (GuiCommandBar / GuiMainMenu / GuiInventory ::getPointerFollowingSelection).
 #include <stdio.h>
 #include <string>
 #include <stdexcept>
@@ -13,11 +13,11 @@ static void kindMenuArrow(const Case &c, Result &r) {
 	int x = (int)c.num("x"), y = (int)c.num("y"), nx = x, ny = y;
 	int sel = (int)c.num("sel");
 	if (menu == "verb")
-		Comet::GuiCommandBar::arrowPointer(sel, key == "right" ? +1 : -1, x, y, nx, ny);
+		Comet::GuiCommandBar::getPointerFollowingSelection(sel, key == "right" ? +1 : -1, x, y, nx, ny);
 	else if (menu == "menu")
-		Comet::GuiMainMenu::arrowPointer(sel, key == "down", x, y, nx, ny);
+		Comet::GuiMainMenu::getPointerFollowingSelection(sel, key == "down", x, y, nx, ny);
 	else if (menu == "inventory")
-		Comet::GuiInventory::arrowPointer(key == "down", sel, (int)c.num("first"), (int)c.num("count"), x, y, nx, ny);
+		Comet::GuiInventory::getPointerFollowingSelection(key == "down", sel, (int)c.num("first"), (int)c.num("count"), x, y, nx, ny);
 	else
 		throw std::runtime_error("unknown menu " + menu);
 	// the original clamps the pointer to the screen every tick

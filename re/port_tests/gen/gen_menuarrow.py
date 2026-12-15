@@ -5,7 +5,7 @@ Original: the REAL routines in Unicorn (SHADOWCD/SHADOW.EXE): the verb popup 112
 (tools/emu_screens.py rig; the screen models of both rigs are proven identical to them). The arrow bit is held for one input poll with the pointer put at (x, y), the
 screen is then closed (right button / Esc); the pointer words DS:5A14 / 5A16 afterwards are the expectation. Pointers on the selected row, on its edges, on other rows,
 outside every row; every selection; both directions; inventories of 1 to 60 items (the selection and the first row of the page are those the screen derives itself).
-Engine: GuiCommandBar::arrowPointer, GuiMainMenu::arrowPointer, GuiInventory::arrowPointer (a call that returns false leaves the pointer where it is).
+Engine: GuiCommandBar::getPointerFollowingSelection, GuiMainMenu::getPointerFollowingSelection, GuiInventory::getPointerFollowingSelection (a call that returns false leaves the pointer where it is).
 Run with the project venv:  re/.venv/bin/python gen/gen_menuarrow.py"""
 import random, struct, sys
 from pathlib import Path

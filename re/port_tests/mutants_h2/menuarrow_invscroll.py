@@ -3,6 +3,6 @@
 import sys; from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "mutants"))
 from _mk import patch
-patch('''	if (!canStepSelection(down, selected, first, itemCount))
+patch('''	if (!canMoveSelectionOnPage(down, selected, first, itemCount))
 		return false;
 	const int row''', '''	const int row''', 'menuarrow_invscroll', "comet_gui.cpp")

@@ -3,4 +3,4 @@
 import sys; from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "mutants"))
 from _mk import patch
-patch('\t\to.row = o.row < kCdOptionsLastRow ? o.row + 1 : 0;', '\t\to.row = o.row < 6 ? o.row + 1 : 0;', 'optrows_down6', "comet_gui.cpp")
+patch('\t\to.row = o.row < kCdRowOk ? o.row + 1 : 0;', '\t\to.row = o.row < kCdOkButton ? o.row + 1 : 0;', 'optrows_down6', "comet_gui.cpp")

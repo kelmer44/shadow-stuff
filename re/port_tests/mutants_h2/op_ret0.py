@@ -3,4 +3,4 @@
 import sys; from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "mutants"))
 from _mk import patch
-patch('return optionsMenuStatus == 1 ? 1 : 0;', 'return 0;', 'op_ret0', "comet_gui.cpp")
+patch('return optionsMenuStatus == kOptionsAccept ? 1 : 0;', 'return 0;', 'op_ret0', "comet_gui.cpp")

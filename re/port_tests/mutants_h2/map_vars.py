@@ -3,4 +3,4 @@
 import sys; from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "mutants"))
 from _mk import patch
-patch('\tstatus3 = scriptVars[3];', '\tstatus3 = scriptVars[89];', 'map_vars', "comet_gui.cpp")
+patch('\tchapterChange = scriptVars[3];', '\tchapterChange = scriptVars[89];', 'map_vars', "comet_gui.cpp")

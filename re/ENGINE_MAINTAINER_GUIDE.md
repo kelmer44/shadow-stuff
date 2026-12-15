@@ -131,7 +131,7 @@ The engine also reads a few story variables itself, for example index 9 to open 
 
 ## 11. Sound and saves
 
-- **Music:** our own AdLib player in `music.cpp`, driven by the OPL timer. Three hardware voices stay silent in some songs **on purpose**, because the original does that too.
+- **Music:** an AdLib player in `music.cpp`, driven by the OPL timer. **Known difference:** in 13 songs the original never sounds voices 6–8, but the engine plays them. A faithful version exists and is parked (see section 16).
 - **Samples and voice** share one handle (`_sampleHandle`), so only one plays at a time, as in the original.
 - **Saves:** `sync()` in `saveload.cpp` lists everything that is saved. Version 5, oldest accepted 3. To add a field, raise the version and pass it as the minimum version of that field.
 - A new game restart reads the original's `INIT.SAV`. That importer is not exposed for a player's old DOS saves.
@@ -187,3 +187,14 @@ As of 12 December, the story routes had passed on Spanish floppy and on German a
 - `module` means chapter and `item` sometimes means actor. These names are inherited.
 - The engine is still flagged unstable in detection.
 - `re/CD_REAUDIT.md` row A8 is open: after "game over, no save", the first lines can use the death scene's text table and voice file, and the game speed is not reset.
+
+## 17. Parked work (not in the engine)
+
+| What | Where | Note |
+|---|---|---|
+| Silent AdLib voices (P061), option `music_all_voices` | `git stash list`: "music option reapplied 2 Dec" | Faithful behaviour was decided on 25 November; applying it is still your call |
+| Original save/load screens with scrolling and more slots | `git stash list`: "scrolling original save/load screens" | |
+| "Game saved" and other save messages (P058) | `re/pending_engine/save_messages_P058.patch` | The box vanished almost at once when tried |
+| Bounds checks for bitmap and polygon drawing (P005) | `re/patches/P005_bounds_graphics.patch` | Left for last |
+
+Stash positions shift, so find them by their message. Other stashes and patches exist that were not reviewed for this document.

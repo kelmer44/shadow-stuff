@@ -4,7 +4,7 @@ Original: the REAL floppy map routine 108b:21a1 in Unicorn (tools/floppy_rig.py;
 (start place = scene mod 30), the story variables (DS:30EE + 2 n; random values in all 128, the five the map uses set on purpose) and a script of key states per frame (DS:41C4 direction bits, DS:41C8 last key: 0, Esc 1,
 Enter 0x1C); after the script the player presses Esc. Observed: the cursor at the end (read from the routine's stack frame just before it returns) and the module and
 scene it stores in DS:23B8 / DS:23BE when Enter is pressed over an unlocked place (a marker value otherwise).
-Engine: GuiTownMap::startCursor, moveCursorFloppy, findPlace and destination frame by frame.
+Engine: GuiTownMap::startCursor, moveCursorFloppy, findUnlockedPlace and destination frame by frame.
 Run with the project venv:  re/.venv/bin/python gen/gen_map.py [cases] [seed]"""
 import random, struct, sys
 from pathlib import Path

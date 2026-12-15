@@ -4,7 +4,7 @@ Original: the REAL journal screen 112a:24bd in Unicorn (tools/emu_screens.py rig
 arrow bit is held at entry, the pointer put at (x, y), the loop run until it has handled the key; the pointer word DS:5A14 afterwards is the expectation. A script presses
 Enter later so the screen closes. Cases: pointer left of, inside both pages and right of them, above and below, on the page edges, both keys, journal with no page to turn to
 and with pages.
-Engine: GuiJournal::arrowPointerShift (the shift applied to the pointer x).
+Engine: GuiJournal::getPageTurnPointerShift (the shift applied to the pointer x).
 Run with the project venv:  re/.venv/bin/python gen/gen_journalarrow.py"""
 import random, struct, sys
 from pathlib import Path

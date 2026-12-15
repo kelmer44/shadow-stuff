@@ -1,4 +1,4 @@
-// kind=map : the town map's rules in the REAL engine (GuiTownMap::startCursor / moveCursorFloppy / findPlace / destination), frame by frame, floppy.
+// kind=map : the town map's rules in the REAL engine (GuiTownMap::startCursor / moveCursorFloppy / findUnlockedPlace / destination), frame by frame, floppy.
 #include <stdlib.h>
 #include <string>
 #include <vector>
@@ -40,7 +40,7 @@ static void kindMap(const Case &c, Result &r) {
 		int b = f < bits.size() ? bits[f] : 0;
 		char k = f < keys.size() ? keys[f] : 'E';
 		GuiTownMap::moveCursorFloppy(x, y, b);
-		const int place = GuiTownMap::findPlace(x, y, mask);
+		const int place = GuiTownMap::findUnlockedPlace(x, y, mask);
 		if (k == 'E') status = 1;
 		else if (k == 'R' && place != -1) {
 			GuiTownMap::destination(place, location, v3, v4, v5, v6, module, sceneOut);
