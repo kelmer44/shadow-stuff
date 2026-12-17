@@ -98,7 +98,7 @@ Status words: **verified-run** = the real handler was run in Unicorn and its who
 | 40 | 18dd:1944 | `if_flag_60e2` | `R` | 1 | - | verified-run (Step 26: whole data segment vs model) |
 | 41 | 18dd:1999 | `if_flag_60e2_near` | `bR` | 0 | 234a:000e boxes_overlap (real) via 18dd:1722 | verified-run (Step 33, all real) |
 | 42 | 18dd:1965 | `if_flag_60e2_rect` | `xbxbR` | 206 | 234a:000e boxes_overlap (real) via 18dd:162e / 1b35 | verified-run (Step 33, all real) |
-| 43 | 18dd:19da | `add_verb_5ef2` | `xbxb` | 15 | - | verified-run (Step 26: whole data segment vs model) |
+| 43 | 18dd:19da | `lightning_bolt` | `xbxb` | 15 | - | verified-run (Step 26: whole data segment vs model) |
 | 44 | 18dd:1ac4 | `patch_table_3544` | `bb` | 24 | - | verified-run (Step 26: whole data segment vs model) |
 | 45 | 18dd:1df1 | `set_actor_1c` | `b` | 144 | - | verified-run (Step 26: whole data segment vs model) |
 | 46 | 18dd:204e | `set_actor_1e` | `xb` | 37 | - | verified-run (Step 26: whole data segment vs model) |

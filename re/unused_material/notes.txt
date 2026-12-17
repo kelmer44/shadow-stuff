@@ -1,0 +1,43 @@
+DEWART0.VA2 (A00 #7): 52 elements, 52 drawn
+DINGDONG.VA2 (A00 #45): 14 elements, 14 drawn
+OBEDWH01.VA2 (A00 #84): 48 elements, 42 drawn
+BATDOOR4.VA2 (A00 #90): 10 elements, 9 drawn
+PILULE.VA2 (A01 #54): 22 elements, 22 drawn
+SECRET.VA2 (A01 #55): 2 elements, 2 drawn
+BLAST2.VA2 (A01 #83): 9 elements, 9 drawn
+FIRE.VA2 (A01 #103): 8 elements, 8 drawn
+SKYNT12.VA2 (A02 #45): 1 elements, 1 drawn
+SERTTEA.VA2 (A04 #20): 26 elements, 26 drawn
+CARTER3.VA2 (A06 #23): 21 elements, 21 drawn
+F01CORD.VA2 (A06 #36): 1 elements, 1 drawn
+BRI.VA2 (A07 #22): 1 elements, 1 drawn
+DOSSIER.VA2 (A09 #3): 9 elements, 9 drawn
+C11.VOC: 8000 Hz, 1.1 s
+C16.VOC: 8000 Hz, 2.6 s
+C18.VOC: 8403 Hz, 3.1 s
+K2B.VOC: 8000 Hz, 5.2 s
+C22.VOC: 4901 Hz, 1.2 s
+K37B.VOC: 8000 Hz, 1.1 s
+K27.VOC: 8000 Hz, 2.2 s
+K26.VOC: 8000 Hz, 0.7 s
+J3.VOC: 8000 Hz, 6.0 s
+D00.NAR line 333 (3.8 s): Perfect! Now, I'll set my camera up on this makeshift tripod.
+D00.NAR line 515 (0.4 s): Nobody!
+D00.NAR line 528 (2.0 s): A fine fire. He can't be far away.
+D00.NAR line 620 (4.7 s): The calvary at last... How inspiring to be walking in BOLESKINE's footsteps!
+D00.NAR line 650 (3.6 s): Do not forget, PARKER. In 2 nights...
+D00.NAR line 714 (1.2 s): Well, thank you kindly.
+D02.NAR line 333 (3.6 s): Yes, I know about it. I've come to buy some photographic plates.
+D02.NAR line 335 (4.8 s): There you go. The price hasn't changed.   Thank you and good day.
+D02.NAR line 340 (1.1 s): Thank you and goodbye.
+D05.NAR line 2 (10.4 s): Fthagn CTHULHU ha, ha, ha, ha, ... haaaaaaaaaaaaaaaaa!
+D05.NAR line 7 (4.3 s): It's entirely up to you, but given Sir Boleskine's condition...
+D05.NAR line 8 (3.3 s): You smell like they do, Doctor!
+D05.NAR line 9 (2.4 s): Hmm, excuse me, my things...
+D05.NAR line 10 (1.2 s): I understand.
+D05.NAR line 11 (4.4 s): You have their smell, Doctor, damn you...
+item 29: Tripod
+item 54: Developed plate
+item 86: Arrow
+item 87: Arrow
+item 88: Arrow

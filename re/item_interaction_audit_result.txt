@@ -1,0 +1,22 @@
+## /Users/gabriel/Desktop/ags/SHADOWCD/SHADOW
+
+obtainable but no script ever reacts to "item n in use" (==2): [(0, 'Notebook'), (7, 'Rubbed drawing'), (16, 'Lens'), (48, 'Second statue'), (49, 'First statue'), (74, 'Open parcel'), (85, 'Arrow'), (99, 'Can of nitroglycerine'), (118, 'Exposed plate'), (119, 'Exposed plate'), (120, 'Exposed plate')]
+
+obtained, never tested, never consumed or removed: [(0, 'Notebook'), (74, 'Open parcel'), (118, 'Exposed plate'), (119, 'Exposed plate'), (120, 'Exposed plate')]
+
+hot spot placed, never removed by script (relies on the take verb only): [(7, 'Rubbed drawing'), (30, 'Creeper'), (31, 'Key'), (44, 'Skull'), (45, 'Skull'), (48, 'Second statue'), (49, 'First statue'), (50, 'Rope'), (51, 'Bar'), (72, 'Rotten fish'), (90, 'Lantern'), (94, 'Stick'), (97, 'Can of acid'), (98, 'Can of tar'), (99, 'Can of nitroglycerine'), (103, 'Ruby'), (106, 'Diamond'), (113, 'Fragment of comet')]
+
+hot spots placed per scene vs. verb tests: scenes with hot spots but no look and no use/talk test at all:
+[(0, 31), (1, 4), (1, 111), (1, 112), (1, 113), (2, 6), (2, 8), (2, 14), (4, 6), (4, 14), (4, 37), (4, 45), (6, 6)]
+scenes with use/talk tests but no look test: 22  look but no use/talk: 56
+## /Users/gabriel/Desktop/ags/SHADOW
+
+obtainable but no script ever reacts to "item n in use" (==2): [(0, 'Diario'), (7, 'Dibujo borrado'), (16, 'Catalejo'), (48, 'Segunda estatua'), (49, 'Primera estatua'), (74, 'Paquete abierto'), (85, 'Flecha'), (99, 'Lata de nitroglicerina'), (118, 'Placa expuesta'), (119, 'Placa expuesta'), (120, 'Placa expuesta')]
+
+obtained, never tested, never consumed or removed: [(0, 'Diario'), (74, 'Paquete abierto'), (118, 'Placa expuesta'), (119, 'Placa expuesta'), (120, 'Placa expuesta')]
+
+hot spot placed, never removed by script (relies on the take verb only): [(7, 'Dibujo borrado'), (30, 'Liana'), (31, 'Llave'), (44, 'Calavera'), (45, 'Calavera'), (48, 'Segunda estatua'), (49, 'Primera estatua'), (50, 'Cuerda'), (51, 'Barra'), (72, 'Pescado podrido'), (90, 'Linterna'), (94, 'Palo'), (97, 'Lata de \xa0cido'), (98, 'Lata de alquitr\xa0n'), (99, 'Lata de nitroglicerina'), (103, 'Rub¡'), (106, 'Diamante'), (113, 'Fragmento de cometa')]
+
+hot spots placed per scene vs. verb tests: scenes with hot spots but no look and no use/talk test at all:
+[(0, 31), (1, 4), (1, 111), (1, 112), (1, 113), (2, 6), (2, 8), (2, 14), (4, 6), (4, 14), (4, 37), (4, 45), (6, 6)]
+scenes with use/talk tests but no look test: 22  look but no use/talk: 57

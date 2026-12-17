@@ -1,0 +1,5 @@
+item 29: Tripod
+item 54: Developed plate
+item 86: Arrow
+item 87: Arrow
+item 88: Arrow

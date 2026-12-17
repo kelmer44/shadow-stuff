@@ -45,3 +45,6 @@ re/autoplay/checkpoints/
 re/demo/
 sotcdemo1/
 sotcdemo2/
+
+# room pictures for the hotspot tool (game art)
+re/hotspots/views/

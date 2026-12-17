@@ -7481,10 +7481,10 @@
  {
   "addr": "18dd:19da",
   "size_bytes": 89,
-  "name": "confirmed_op_43_add_verb_5ef2",
+  "name": "confirmed_op_43_lightning_bolt_row",
   "status": "emu-compared",
   "engine": "",
-  "notes": "Step 26 emu-compared (emu_script.py, whole data segment vs model): script op 0x43",
+  "notes": "Step 26 emu-compared (emu_script.py, whole data segment vs model): script op 0x43 | Step 319: renamed from add_verb_5ef2; row (x1,y1,x2,y2) at DS:5EF2 is drawn as a lightning bolt by 1d54:04a4, not a verb",
   "tier": "game",
   "seg": "18dd",
   "off": "19da",

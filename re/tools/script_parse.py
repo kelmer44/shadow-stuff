@@ -77,7 +77,7 @@ OPS = {
  0x40: ('if_flag_60e2', 'R', 'as 0x3d with DS:60E2'),
  0x41: ('if_flag_60e2_near', 'bR', 'as 0x3e with DS:60E2'),
  0x42: ('if_flag_60e2_rect', 'xbxbR', 'as 0x3f with DS:60E2'),
- 0x43: ('add_verb_5ef2', 'xbxb', 'entry appended to DS:5EF2 (8-byte rows, count DS:3D42)'),
+ 0x43: ('lightning_bolt', 'xbxb', 'row (x1,y1,x2,y2) appended to DS:5EF2 (count DS:3D42); 1d54:04a4 draws it as a lightning bolt for one frame'),
  0x44: ('patch_table_3544', 'bb', 'for entries (b1,b2): entry[2]=entry[0]'),
  0x45: ('set_actor_1c', 'b', 'owner actor [+0x1C]=b'),
  0x46: ('set_actor_1e', 'xb', 'owner [+0x1E]=2*x, [+0x20]=b'),

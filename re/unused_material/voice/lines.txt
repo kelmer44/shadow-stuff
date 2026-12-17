@@ -1,0 +1,15 @@
+D00.NAR line 333 (3.8 s): Perfect! Now, I'll set my camera up on this makeshift tripod.
+D00.NAR line 515 (0.4 s): Nobody!
+D00.NAR line 528 (2.0 s): A fine fire. He can't be far away.
+D00.NAR line 620 (4.7 s): The calvary at last... How inspiring to be walking in BOLESKINE's footsteps!
+D00.NAR line 650 (3.6 s): Do not forget, PARKER. In 2 nights...
+D00.NAR line 714 (1.2 s): Well, thank you kindly.
+D02.NAR line 333 (3.6 s): Yes, I know about it. I've come to buy some photographic plates.
+D02.NAR line 335 (4.8 s): There you go. The price hasn't changed.   Thank you and good day.
+D02.NAR line 340 (1.1 s): Thank you and goodbye.
+D05.NAR line 2 (10.4 s): Fthagn CTHULHU ha, ha, ha, ha, ... haaaaaaaaaaaaaaaaa!
+D05.NAR line 7 (4.3 s): It's entirely up to you, but given Sir Boleskine's condition...
+D05.NAR line 8 (3.3 s): You smell like they do, Doctor!
+D05.NAR line 9 (2.4 s): Hmm, excuse me, my things...
+D05.NAR line 10 (1.2 s): I understand.
+D05.NAR line 11 (4.4 s): You have their smell, Doctor, damn you...

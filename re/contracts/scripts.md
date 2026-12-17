@@ -106,7 +106,7 @@ Names are mine (inferred); the "count" column is the number of occurrences in th
 | 40 | 18dd:1944 | `if_flag_60e2` | `R` | 1 | run | as 0x3d with DS:60E2 |
 | 41 | 18dd:1999 | `if_flag_60e2_near` | `bR` | 0 | read | as 0x3e with DS:60E2 |
 | 42 | 18dd:1965 | `if_flag_60e2_rect` | `xbxbR` | 206 | read | as 0x3f with DS:60E2 |
-| 43 | 18dd:19da | `add_verb_5ef2` | `xbxb` | 15 | run | entry appended to DS:5EF2 (8-byte rows, count DS:3D42) |
+| 43 | 18dd:19da | `lightning_bolt` | `xbxb` | 15 | run | row (x1, y1, x2, y2) appended to DS:5EF2 (count DS:3D42); drawn by 1d54:04a4 as a lightning bolt for one frame (not a verb) |
 | 44 | 18dd:1ac4 | `patch_table_3544` | `bb` | 24 | run | for entries (b1,b2): entry[2]=entry[0] |
 | 45 | 18dd:1df1 | `set_actor_1c` | `b` | 144 | run | owner actor [+0x1C]=b |
 | 46 | 18dd:204e | `set_actor_1e` | `xb` | 37 | run | owner [+0x1E]=2*x, [+0x20]=b |

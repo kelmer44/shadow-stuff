@@ -16,6 +16,7 @@
 	#zones { width: 260px; overflow-y: auto; border-left: 1px solid #333; flex: none; }
 	#zones div { padding: 6px 8px; cursor: pointer; border-bottom: 1px solid #2a2a2a; }
 	#zones div.on { background: #2f3a4d; }
+	#zones button { float: right; margin: 0; font-size: 11px; }
 	.tag { display: inline-block; width: 38px; font-weight: 600; }
 	.look { color: #fff; } .talk { color: #ffa040; } .walk { color: #ffe040; } .item { color: #ff60d0; } .exit { color: #40c0ff; } .door { color: #40c0ff; }
 	.said { color: #9aa; font-style: italic; }
@@ -47,6 +48,7 @@
 	<div id="about"></div>
 	<canvas id="canvas"></canvas>
 	<p>Drag to draw a rectangle. Click point by point for a polygon, then press Enter or click the first point again. A zone can have several shapes.
+	<b>copy from</b> on a traced zone in the list adds its shapes to the selected zone; hover the row to see which they are.
 	The dashed rectangle is where the game has the character stand, or, for an item, where the item is.</p>
 	<p><span style="color:#40c0ff">■ exit</span> and <span style="color:#ff60d0">■ item</span> win over a look area, so keep shapes off them (the thin blue line is how far an exit reaches).
 	<span style="color:#ffe040">▧ walk-into</span> loses to a look or talk area: covering it hides its walk icon there. The red line is the top of the floor.
@@ -57,7 +59,7 @@
 <script>
 const $ = id => document.getElementById(id);
 const canvas = $('canvas'), ctx = canvas.getContext('2d');
-let scenes, saved, scene = 0, zone = 0, points = [], dragStart = null, mouse = null, scale = 3;
+let scenes, saved, scene = 0, zone = 0, points = [], dragStart = null, mouse = null, scale = 3, preview = null;
 const picture = new Image();
 
 const shown = z => $('walk').checked || z.kind !== 'walk';
@@ -130,6 +132,20 @@ function skip() {
 	refresh();
 }
 
+// Adds another zone's shapes to the selected one, leaving out those it already has
+function copyFrom(other) {
+	const z = current();
+	const shapes = [...(entry(z).shapes || [])];
+	const have = new Set(shapes.map(shape => JSON.stringify(shape)));
+	for (const shape of entry(other).shapes)
+		if (!have.has(JSON.stringify(shape)))
+			shapes.push(shape.map(point => [...point]));
+	store(z, { shapes });
+	points = [];
+	preview = null;
+	refresh();
+}
+
 function nextUntraced() {
 	for (let i = 0; i <= scenes.length; i++) {
 		const s = (scene + i) % scenes.length;
@@ -144,6 +160,7 @@ function select(s, z) {
 	scene = s;
 	zone = z === undefined ? Math.max(0, scenes[s].zones.findIndex(shown)) : z;
 	points = [];
+	preview = null;
 	if (changed) {
 		$('view').innerHTML = '';
 		scenes[s].views.forEach((v, i) => $('view').add(new Option(v.name.replace(/room (\d+)\/(\d+)/, 'chapter $1, scene $2'), i)));
@@ -177,6 +194,16 @@ function refresh() {
 		row.querySelector('.said').textContent = z.kind === 'item' ? z.said.en.join(', ') : z.said.en[0] || '';
 		row.querySelector('small').textContent = chapters(roomsOf(z));
 		row.onclick = () => select(scene, i);
+		if (i !== zone && n) {
+			const copy = document.createElement('button');
+			copy.textContent = 'copy from';
+			copy.title = 'Add these shapes to the selected zone';
+			copy.onclick = e => { e.stopPropagation(); copyFrom(z); };
+			row.prepend(copy);
+			// Which of the shapes on the picture this row stands for
+			row.onmouseenter = () => { preview = z; draw(); };
+			row.onmouseleave = () => { preview = null; draw(); };
+		}
 		zones.appendChild(row);
 		if (i === zone)
 			row.scrollIntoView({ block: 'nearest' });
@@ -303,6 +330,16 @@ function draw() {
 		}
 		ctx.globalAlpha = 1;
 	});
+	if (preview) {
+		ctx.strokeStyle = '#40ff80';
+		ctx.lineWidth = 2;
+		ctx.setLineDash([3, 3]);
+		for (const shape of entry(preview).shapes || []) {
+			path(shape, true);
+			ctx.stroke();
+		}
+		ctx.setLineDash([]);
+	}
 	ctx.strokeStyle = '#ff40ff';
 	ctx.lineWidth = 2;
 	if (dragStart && mouse)

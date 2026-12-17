@@ -200,8 +200,13 @@ class Pictures:
             self.cache[(ch, index)] = R.load_entry(GAME / f'D0{ch}.PAK', index)[1]
         return self.cache[(ch, index)]
 
-    def png(self, ch, index):
+    def png(self, ch, scene, index):
         """The background with the room's fixed scenery on top, as a data URI."""
+        # What a room script draws itself, a mask on a wall say, is not in the data's pictures; a saved picture
+        # of the room stands in for those
+        shown = OUT / 'views' / f'{ch}-{scene}.png'
+        if shown.exists():
+            return 'data:image/png;base64,' + base64.b64encode(shown.read_bytes()).decode()
         screen = Screen()
         screen.px[:] = self.background(ch, index)
         try:
@@ -244,7 +249,9 @@ def build_scenes():
             data = pictures.background(ch, index)
             if data not in group['view_keys']:
                 group['view_keys'].add(data)
-                group['views'].append({'name': f'room {ch}/{scene}, picture {index}', 'png': pictures.png(ch, index)})
+                view = {'name': f'room {ch}/{scene}, picture {index}', 'png': pictures.png(ch, scene, index)}
+                # A saved picture shows more than the data's own, so it is the one the page opens with
+                group['views'].insert(0 if (OUT / 'views' / f'{ch}-{scene}.png').exists() else len(group['views']), view)
         for (kind, rect), said in zones.items():
             zone = next((z for z in group['zones'] if z['kind'] == kind and overlap(z['rect'], rect) > SAME_ZONE), None)
             if not zone:
