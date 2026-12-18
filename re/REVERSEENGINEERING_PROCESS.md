@@ -1632,3 +1632,157 @@ own.
 **What we did.** We read the starting state of a new game (its save file is lightly scrambled) to see whether the "impossible" conditions could be true at the start, looked at what the two suspicious conditions guard, and checked whether the unused voice lines repeat text that is spoken elsewhere.
 **What we learned.** The starting state does not explain the impossible conditions, so they are dead code in the data itself. None of the unused voice lines duplicates a used one; the doctor exchange reads like one cut conversation. Assessment in `re/DATA_USAGE_AUDIT.md` section 6.
 **Not certain.** Whether the exit guarded by the first condition is truly unreachable needs a run of the original.
+
+## Step 322: two more copies of the CD (18 Dec 2026)
+**Question.** The user added two disc rips to `refs/`. How different are they from the CD files we work from, and does any difference touch what we reverse engineer?
+**What we did.** A BIN/CUE is a raw copy of every sector of a disc, so the files cannot be read until the sector wrappers are peeled off. One rip is the plain data kind, the other the multimedia kind with a longer wrapper, so we cut out the 2048 data bytes of each sector and unpacked the result. Then we fingerprinted (hashed) every file and lined the trees up against our known CD. For each file that differed we compared bytes, headers and dates to see whether it is a small patch or a different build.
+**What we learned.** Almost all files are identical everywhere. The second rip adds a Windows launcher and extras; the first has our file list. Six data and program files differ, and our known CD turns out to be a mixture of the two pressings. The first rip's program files are a different link of the same program: same size, same text, but about half the bytes and many address fixups differ.
+**Not certain.** What the data differences contain, which pressing the user played, and whether the program difference is real code change or only shifted addresses. Notes: `re/REF_IMAGES.md`.
+
+## Step 323: why two builds of the same program differ (18 Dec 2026)
+**Question.** The first disc rip has a `SHADOW.EXE` of the same size and text as ours, but half its bytes differ. Is it a different program, and what is the Windows program on the second disc?
+**What we did.** A program file is a header, a list of "fix-up" spots, and the code. We first checked that the headers agree, then lined the two code images up to see whether bytes had simply slid. They had: by one byte after one place and by two after another, and the file size stayed the same because each code block is padded to a 16-byte boundary. Reading the machine code of both with a disassembler (a tool that turns bytes back into instructions) and ignoring the numbers that merely point at moved code left only one genuine change: a division in the frame-speed wait is signed in one build and unsigned in the other. The second change (a vanished padding byte) is a consequence. For the Windows file we read its header and the text inside it.
+**What we learned.** The two builds are the same engine with a one-line source difference (a number declared signed instead of unsigned), which does not change play. Everything else is code and pointers sliding. The same difference sits in the museum program. The Windows program is a Director "projector": a multilingual help and menu screen that starts the DOS installer, with a tiny launcher that Autorun starts. It holds no game code. We also found a layout change of about 600 bytes of tables in a few blitting segments that we could not yet explain.
+**Not certain.** Which build is later, whether the table change hides a real behaviour change, and whether the pace compare can ever matter. Notes: `re/REF_IMAGES.md`.
+
+## Step 324: trying to run the Windows front end, and why the data differs (18 Dec 2026)
+**Question.** Can the 16-bit Windows program on the second disc be started, and why does that disc carry different data files?
+**What we did.** We tried to run it with Wine in a throw-away setup of its own; it stops while setting up its 16-bit layer on this Apple-silicon Mac. Then we split the changed data files into their entries and compared them one by one.
+**What we learned.** The big file differs only by a short leftover chunk (the start of a ZIP header) tacked onto the end of each entry, which points to a side effect of how that disc was prepared. The room-script file has small real edits, so it is a later fix.
+**Not certain.** Whether the engine ignores the tail; what the script edits change; no run of the Windows program yet. Notes: `re/REF_IMAGES.md`.
+
+## Step 325: running the Windows front end in DOSBox-X (18 Dec 2026)
+**Question.** Wine could not start the 16-bit Windows program. Does it run inside a real Windows 3.11 under DOSBox-X?
+**What we did.** We copied a ready-made Windows 3.11 setup from another project into a scratch folder, put the program in it, mounted the second disc as the CD drive and made the emulator start Windows with the program. We could not look at the screen, so we judged by what changed on the emulated disk.
+**What we learned.** Windows came up and the program started: it unpacked its own helper files into the Windows folder, which only a running projector does, and the emulator stayed busy at 640x480.
+**Not certain.** What the program shows on screen and whether its buttons work; that needs eyes on the window. Notes: `re/REF_IMAGES.md`.
+
+## Step 344: third of seven controls pieces staged, ways out (18 December 2026)
+
+**Question.** What is the next thing a click should do, now that it can walk?
+
+**What we did.** Staged the piece that makes the ways out of a room clickable. A click on an exit, or just next to it, walks the hero to the edge and keeps pushing him through. A second click on the same exit within 0.4 seconds puts him at the edge at once. To tell what a click points at, the piece reads the traced shapes from the data committed earlier and falls back to the exit's own rectangle where no shape was traced. The earlier piece was merged with the author's edited comments, not copied over them, so those edits survive. It compiles on its own.
+
+**What we learned.** The traced shapes are matched to an exit by room, direction, destination and the exit's span, since the game gives exits no number of their own.
+
+**Not certain.** Not run on its own. The shape lookup for items and zones comes in the next piece.
+
+## Step 345: fourth of seven controls pieces staged, items, zones and characters (18 December 2026)
+
+**Question.** How does a click do what the verb bar does, such as look, take or talk?
+
+**What we did.** Staged the piece that makes a click act on what is under it. It lists what a click could do there (take an item, talk to a character, use a talk or look zone, leave by an exit, walk into a door zone), takes the first, and walks the hero to a spot from which the action works. When he arrives it sends the same request the verb bar sends, so the room's own script does the rest. The route search is retried on shifted grids for narrow floors. The scripts' zones are noted whenever the option is on, and characters are measured for the same reason. The earlier pieces were merged with the author's edited comments. It compiles on its own.
+
+**What we learned.** The click code never carries out an action itself. It walks to the right place and raises the request flag the verb bar raises. That keeps every special case in the scripts untouched.
+
+**Not certain.** Not run on its own. Choosing between several things under one click is simply the first for now. Cursors and the right button come later. The item and zone shapes are only used once data exists for the room, otherwise the original rectangles are used.
+
+## Step 346: fifth of seven controls pieces staged, the right button (18 December 2026)
+
+**Question.** Where a click could do several things, how does the player choose?
+
+**What we did.** Staged the piece that gives the right button a job. When the hero is free to act, a right click over a spot where more than one thing can be done steps to the next one, and the next left click does that. The list is kept while the pointer stays over the same hotspot and starts again at the first when it moves to another. Where there is nothing to choose, the right button does nothing. Tab still opens the verb bar. A right click also closes a text balloon without being read by anything else. The earlier pieces were merged with the author's edited comments. It compiles on its own.
+
+**What we learned.** The original game uses the right button to open the verb bar, so it had to be taken away from that only when point and click is on. A fast click can be over before the game looks at the button, which is why the click is read from the saved presses of the earlier piece.
+
+**Not certain.** Without the cursors from a later piece, the player cannot yet see which action is chosen.
+
+## Step 347: sixth of seven controls pieces staged, the inventory and held items (18 December 2026)
+
+**Question.** How does a mouse player open the inventory and use an item on something in the room?
+
+**What we did.** Staged the piece that connects the inventory to the clicks. A click on the hero opens the inventory. An item chosen there stays in hand, and the next click uses it where the click lands: on the hero himself, on an item, a zone or a character, or on a spot a script marks as the place to use it. A right click puts it away. Because some scenes grab the hero at the place an item is used, the item keeps being used for a few seconds until the script has finished. The earlier pieces were merged with the author's edited comments. It compiles on its own.
+
+**What we learned.** The original uses an item by selecting it and pressing a key, once. A scene that takes the hero over after the first press, such as the rope or the statue, expects another press from the player. A click is a single press, so the code repeats the request while the script holds him.
+
+**Not certain.** The repeat's time limits (about 300 ticks in all, and 50 for a script to take over) come from trying scenes in play and not from the original. The museum has no inventory, so the bag target is left out there.
+
+## Step 348: calling the hero Parker in the point and click code (18 December 2026)
+
+**Question.** The code and its comments speak of "the hero", but the game's character has a name. Can the feature use it?
+
+**What we did.** Changed every mention of the hero in the point and click code to Parker: the comments, the variable that holds him and the two function and parameter names that had the word in them. Only lines the feature added were changed. The game's own code, such as the hero sprite, keeps its original names. The prepared later pieces were changed the same way so they still fit. The engine builds with no new warnings.
+
+**What we learned.** The change touches lines in all of the earlier commits and in the piece being reviewed, so it is a separate edit on top of them and not part of any one piece.
+
+**Not certain.** Not run. It is only text, a variable and two names, but the later pieces (steering, cursors and debug tools) are not yet changed on disk and will be adjusted when they are staged.
+
+## Step 349: removing comments that only restate the code (18 December 2026)
+
+**Question.** Which comments in the point and click code say nothing the code does not already say?
+
+**What we did.** Read every comment in the feature's files and kept those that give a reason, a limit, a rule of the game or a warning. Removed six that only repeated the next line: the note above the table of traced shapes, "the arrow keys take over", two lines about clicking Parker and sight of an item, and the one-line notes on the target structure and its first fields. The prepared later pieces had the same lines taken out. The engine builds with no new warnings.
+
+**What we learned.** Most of the comments already explain a reason, a limit or a game rule, for example why a walk is given up or why a zone counts for a number of ticks, so there were fewer to remove than expected.
+
+**Not certain.** What counts as obvious is a judgment. Comments written by the author were left unless they plainly repeated the code.
+
+## Step 350: last of the seven controls pieces staged, steering (18 December 2026)
+
+**Question.** What does a mouse player do when a script holds Parker in a pose where he only moves with the arrow keys?
+
+**What we did.** Staged the last controls piece. In scenes such as a ladder or a staircase the game does not walk Parker to a point. It moves him a step for each arrow key, and in the original the held mouse button did the same, steering him towards the side the pointer was on. Earlier pieces turned that off, so a click now stands in for the arrow key of that side for four ticks. Clicks on items, characters and the inventory bag still do their own thing there. The earlier pieces were merged with the author's edits. It compiles on its own.
+
+**What we learned.** The original's held button and our click do the same job, so the piece reuses the direction the game already works out for the pointer. This is the case that was missing at the pharmacy stairs.
+
+**Not certain.** Four ticks is a number found by trying. It was not checked against how long a key press lasts in the original.
+
+## Step 351: the cursors staged, what a click will do (18 December 2026)
+
+**Question.** The click code can now do many things. How does the player see what a click will do before clicking?
+
+**What we did.** Took the cursor slice from the earlier series and fitted it to the current branch, with the Parker naming and the new folder. Because it was still large, it was cut in two: the cursors now, the item name above the pointer next. The cursor is the game's arrow with a small picture beside it for talking, taking, looking, leaving and the inventory bag, and the walking figure for everything else. A held inventory item becomes the cursor itself. The picture goes to the other side near the edges of the screen. The pictures are drawn from text rows and coloured from the room's own palette. The first attempt did not compile, because the cursor object was a protected part of the engine, so a read-only getter was added next to the other two. It compiles on its own.
+
+**What we learned.** The engine knows what its cursor shows only by a pointer to its sprite data, so each cursor made here is given a stable address as its identity to avoid rebuilding it every tick.
+
+**Not certain.** Not run on its own. The pictures were hand drawn earlier in play and are matched to palette colours only approximately.
+
+## Step 352: one function for the arrow instead of two openings (18 December 2026)
+
+**Question.** The cursor piece opened two parts of the engine just to get the arrow's pixels. Is there a narrower way?
+
+**What we did.** Took both openings out (a public method on the base cursor class and a getter for the engine's cursor object) and added one free function next to the existing one that decompresses a sprite. The arrow's data moved out of its function to the top of its section, so the function and the class both read it. The cursor code calls the function. The piece compiles on its own and the engine builds with no new warnings.
+
+**What we learned.** The cursor code never needed the engine's cursor object. It only needed the picture of the arrow, so a function that returns the picture is all that has to be public.
+
+**Not certain.** Not run. The arrow's data is only moved, not changed.
+
+## Step 353: the item name above the pointer staged (18 December 2026)
+
+**Question.** Can the player see what an item is called before clicking it?
+
+**What we did.** Staged the small piece cut from the cursor slice. When the pointer is over an item that can be picked up, its name from the game's inventory text is drawn above the pointer, in up to three lines, centred and kept on screen. It uses the same lookup that finds the item under a click. It is drawn once per game tick after the talk text. It compiles on its own.
+
+**What we learned.** The game's item names are a list of lines ending with a star, so the number of lines has to be counted before drawing, to place the block above the pointer.
+
+**Not certain.** Not run on its own. The name is drawn in white with a black outline, a choice made in play and not taken from the original.
+
+## Step 354: the hotspot view staged, first half of the debug tools (18 December 2026)
+
+**Question.** How does the person tracing hotspots, or a reviewer, see which traced shapes belong to a room and what each stands for?
+
+**What we did.** Took the debug-tools slice from the earlier series and cut it in two. This first half is the console command that lists a room's traced hotspots and draws them on the game screen. Each shape is outlined, numbered and joined by a line to the zone, item or exit it stands for, and the list says which ones are in use at that moment. The scripts note their zones while the view is on, so it works with point and click off. The second half, which reads an optional file in place of the built-in shapes, is still to come. The first try did not need a friend class this time, because the engine now has the getters the code reads. It compiles on its own.
+
+**What we learned.** A shape's identity is the rectangle or item it was traced for, so the view has to match it to what the scripts have noted in the room. A shape with no match shows as "not active now", for example one for a door that opens only later.
+
+**Not certain.** Not run on its own. The numbers are drawn so as not to overlap, which only matters in rooms with many shapes.
+
+## Step 355: the file override staged, second half of the debug tools (18 December 2026)
+
+**Question.** While the hotspots are still being traced, can the engine read them from a file instead of the built-in table?
+
+**What we did.** Staged the second half of the debug tools: a hotspots.txt file in the game's folder or extra path, if there is one, replaces the built-in shapes when the point and click object is created, and a console command `reloadHotspots` reads it again without leaving the game. With no file the built-in shapes are used, so a player never sees a difference. The file is read line by line (zones, items and exits, each followed by its shapes), and anything that doesn't fit is skipped. It compiles on its own. With it all prepared pieces are on the review branch.
+
+**What we learned.** This piece is only useful during tracing. It is the part a reviewer may prefer to leave out of what is submitted, since a stray file could change where clicks land.
+
+**Not certain.** Not run on its own. The file format has no check for a broken file beyond skipping short lines.
+
+## Step 356: the file override kept as a patch (18 December 2026)
+
+**Question.** Should the reader for a traced-hotspots file stay in the engine we hand in?
+
+**What we did.** On the author's choice, took the last piece out of the review branch and saved it as a patch beside the other parked engine changes. The branch keeps the console view of the traced shapes but no longer reads a file. The patch was checked to apply cleanly on the branch as it now stands, so the override can be put back for another round of tracing.
+
+**What we learned.** The built-in shapes alone are enough to play. The file only helps while tracing, and a stray file could change where clicks land.
+
+**Not certain.** The patch changes the object's start-up to read the file first, so it needs to be applied before any further tracing session and removed again afterwards.

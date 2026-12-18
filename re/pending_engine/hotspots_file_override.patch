@@ -1,0 +1,144 @@
+diff --git a/engines/comet/console.cpp b/engines/comet/console.cpp
+index e5882bec04c..73d48b38e82 100644
+--- a/engines/comet/console.cpp
++++ b/engines/comet/console.cpp
+@@ -42,6 +42,7 @@ CometConsole::CometConsole(CometEngine *vm) : GUI::Debugger(), _vm(vm) {
+ 	registerCmd("toggleRects", WRAP_METHOD(CometConsole, Cmd_ToggleDebugRectangles));
+ 	registerCmd("walkBoxes", WRAP_METHOD(CometConsole, Cmd_ToggleWalkBoxes));
+ 	registerCmd("zones", WRAP_METHOD(CometConsole, Cmd_ToggleZones));
++	registerCmd("reloadHotspots", WRAP_METHOD(CometConsole, Cmd_ReloadHotspots));
+ 	registerCmd("hotspots", WRAP_METHOD(CometConsole, Cmd_ToggleHotspots));
+ 	registerCmd("showActorNum", WRAP_METHOD(CometConsole, Cmd_ShowActorNum));
+ 	registerCmd("module", WRAP_METHOD(CometConsole, Cmd_Module));
+@@ -78,6 +79,11 @@ bool CometConsole::Cmd_ToggleZones(int argc, const char **argv) {
+ 	return true;
+ }
+ 
++bool CometConsole::Cmd_ReloadHotspots(int argc, const char **argv) {
++	debugPrintf(PointClick::reloadHotspots() ? "Traced hotspots read from the file\n" : "No hotspots file, using the built-in ones\n");
++	return true;
++}
++
+ bool CometConsole::Cmd_ToggleHotspots(int argc, const char **argv) {
+ 	debugHotspots = !debugHotspots;
+ 	debugPrintf("Traced hotspots: %s\n", debugHotspots ? "Enabled" : "Disabled");
+diff --git a/engines/comet/console.h b/engines/comet/console.h
+index a79c51b8e5d..6c788bb00a6 100644
+--- a/engines/comet/console.h
++++ b/engines/comet/console.h
+@@ -47,6 +47,7 @@ private:
+ 	bool Cmd_ToggleDebugRectangles(int argc, const char **argv);
+ 	bool Cmd_ToggleWalkBoxes(int argc, const char **argv);
+ 	bool Cmd_ToggleZones(int argc, const char **argv);
++	bool Cmd_ReloadHotspots(int argc, const char **argv);
+ 	bool Cmd_ToggleHotspots(int argc, const char **argv);
+ 	bool Cmd_ShowActorNum(int argc, const char **argv);
+ 	bool Cmd_Module(int argc, const char **argv);
+diff --git a/engines/comet/pointandclick/pointclick.cpp b/engines/comet/pointandclick/pointclick.cpp
+index 40171e93f23..6a917aa8670 100644
+--- a/engines/comet/pointandclick/pointclick.cpp
++++ b/engines/comet/pointandclick/pointclick.cpp
+@@ -31,7 +31,9 @@
+ #include "comet/pointandclick/pointclick_hotspots.h"
+ #include "comet/scene.h"
+ #include "comet/screen.h"
++#include "common/file.h"
+ #include "common/system.h"
++#include "common/tokenizer.h"
+ #include "graphics/cursorman.h"
+ #include "graphics/palette.h"
+ #include "graphics/paletteman.h"
+@@ -42,6 +44,8 @@ static bool isDoorZone(const ScriptZone &zone) {
+ 	return zone.kind == ScriptZone::kOther || zone.kind == ScriptZone::kTrigger;
+ }
+ 
++// The traced shapes in use: the built-in ones, or those of a hotspots.txt in the game's extra path
++// while they are still being traced
+ struct HotspotTables {
+ 	Common::Array<HotspotPoint> points;
+ 	Common::Array<HotspotShape> shapes;
+@@ -75,6 +79,62 @@ static void useBuiltInHotspots() {
+ 		hotspotTables().exits.push_back(kHotspotExits[i]);
+ }
+ 
++// Lines of "A module scene kind x1 y1 x2 y2 | x y x y ... | ...", "I module scene item x y | ..." and
++// "E module scene direction toModule toScene x1 x2 | ..."
++bool PointClick::reloadHotspots() {
++	Common::File file;
++	if (!file.open("hotspots.txt")) {
++		useBuiltInHotspots();
++		return false;
++	}
++	hotspotTables().points.clear();
++	hotspotTables().shapes.clear();
++	hotspotTables().areas.clear();
++	hotspotTables().items.clear();
++	hotspotTables().exits.clear();
++	while (!file.eos()) {
++		const Common::String line = file.readLine();
++		Common::Array<int> head;
++		bool isItem = line.hasPrefix("I "), isArea = line.hasPrefix("A "), isExit = line.hasPrefix("E ");
++		if (!isItem && !isArea && !isExit)
++			continue;
++		const uint firstShape = hotspotTables().shapes.size();
++		Common::StringTokenizer parts(line.substr(2), "|");
++		bool first = true;
++		for (Common::String part = parts.nextToken(); !part.empty(); part = parts.nextToken()) {
++			Common::StringTokenizer numbers(part, " ");
++			Common::Array<int> values;
++			for (Common::String n = numbers.nextToken(); !n.empty(); n = numbers.nextToken())
++				values.push_back(atoi(n.c_str()));
++			if (first) {
++				head = values;
++				first = false;
++				continue;
++			}
++			HotspotShape shape = { (uint16)hotspotTables().points.size(), (uint16)(values.size() / 2) };
++			for (uint i = 0; i + 1 < values.size(); i += 2) {
++				HotspotPoint point = { (int16)values[i], (int16)values[i + 1] };
++				hotspotTables().points.push_back(point);
++			}
++			hotspotTables().shapes.push_back(shape);
++		}
++		const uint16 count = hotspotTables().shapes.size() - firstShape;
++		if (isArea && head.size() == 7) {
++			HotspotArea area = { (byte)head[0], (byte)head[1], (byte)head[2], (int16)head[3], (int16)head[4], (int16)head[5],
++				(int16)head[6], (uint16)firstShape, count };
++			hotspotTables().areas.push_back(area);
++		} else if (isExit && head.size() == 7) {
++			HotspotExit exit = { (byte)head[0], (byte)head[1], (byte)head[2], (byte)head[3], (byte)head[4], (int16)head[5], (int16)head[6],
++				(uint16)firstShape, count };
++			hotspotTables().exits.push_back(exit);
++		} else if (isItem && head.size() == 5) {
++			HotspotItem item = { (byte)head[0], (byte)head[1], (byte)head[2], (int16)head[3], (int16)head[4], (uint16)firstShape, count };
++			hotspotTables().items.push_back(item);
++		}
++	}
++	return true;
++}
++
+ // Gives up on a walk that keeps bouncing off an obstacle
+ static const int kMaxWalkTicks = 200;
+ // or that no longer gets anywhere
+@@ -199,7 +259,7 @@ static const int kTalkRange = 40;
+ static const int kExitMargin = 10;
+ 
+ PointClick::PointClick(CometEngine *vm) : _vm(vm), _action(kNoVerb), _cursorShown(false), _heldItem(-1), _inventoryRequested(false), _choice(0), _lastClickTime(0), _steerBits(0), _steerTicks(0), _moduleNumber(-1), _sceneNumber(-1), _repeatItem(-1), _repeatTicks(0) {
+-	useBuiltInHotspots();
++	reloadHotspots();
+ 	reset();
+ }
+ 
+diff --git a/engines/comet/pointandclick/pointclick.h b/engines/comet/pointandclick/pointclick.h
+index e118835d6ab..bbffc8ec64f 100644
+--- a/engines/comet/pointandclick/pointclick.h
++++ b/engines/comet/pointandclick/pointclick.h
+@@ -56,6 +56,8 @@ struct TracedHotspot {
+ class PointClick {
+ public:
+ 	PointClick(CometEngine *vm);
++	// Reads the traced shapes again from hotspots.txt, if there is one in the game or extra path; returns whether it was read
++	static bool reloadHotspots();
+ 	static void getTracedHotspots(const CometEngine *vm, Common::Array<TracedHotspot> &hotspots);
+ 	static void drawDebugHotspots(CometEngine *vm);
+ 	void reset();
