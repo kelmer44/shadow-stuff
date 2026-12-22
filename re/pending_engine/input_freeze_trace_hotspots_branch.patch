@@ -1,0 +1,313 @@
+diff --git a/engines/comet/comet.h b/engines/comet/comet.h
+index 2f35cfc957c..21fe63f5d49 100644
+--- a/engines/comet/comet.h
++++ b/engines/comet/comet.h
+@@ -296,6 +296,10 @@ public:
+ 	void delayMillis(int ms);
+ 	int calcDirection(int fromX, int fromY, int toX, int toY);
+ 
++	int16 getCurrentModule() const { return _currentModuleNumber; }
++	int16 getCurrentScene() const { return _currentSceneNumber; }
++	bool isKeyInputEnabled();
++
+ protected:
+ 	friend class PointClick;
+ 
+@@ -343,7 +347,6 @@ protected:
+ 	void loadGlobalTextData();
+ 	void initData();
+ 
+-	bool isKeyInputEnabled();
+ 	void handleKeyInput();
+ 	bool isTickDue(uint32 millis);
+ 	void presentAndSleep(uint32 dueMillis);
+diff --git a/engines/comet/input.cpp b/engines/comet/input.cpp
+index eaf72d91bfe..6ee5ed0bda8 100644
+--- a/engines/comet/input.cpp
++++ b/engines/comet/input.cpp
+@@ -26,16 +26,24 @@
+ #include "comet/dialog.h"
+ #include "comet/input.h"
+ #include "comet/pointclick.h"
++#include "comet/screen.h"
+ #include "comet/talktext.h"
+ 
++#include "common/textconsole.h"
++
+ namespace Comet {
+ 
++// How long a wait or a spell of dead keys goes on before it is reported, and how often after that
++static const uint32 kWaitReportMillis = 3000;
++static const uint32 kWaitRepeatMillis = 10000;
++static const uint32 kDisabledReportMillis = 20000;
++
+ Input::Input(CometEngine *vm)
+ 	: _vm(vm), _mouseX(0), _mouseY(0), _keyCode(Common::KEYCODE_INVALID), _lastKey(Common::KEYCODE_INVALID), _spaceDown(false), _returnDispatched(false), _returnLatched(false),
+ 	_keyDirection(0), _arrowDirection(0), _scriptKeybFlag(0),
+ 	_mouseWalking(false), _mouseCursorDirection(0), _leftButton(false), _rightButton(false),
+ 	_hasClick(false), _hasRightClick(false),
+-	_fastMode(0) {
++	_fastMode(0), _traceCount(0), _keysDownCount(0), _leftDownSince(0), _rightDownSince(0), _disabledSince(0), _disabledNextReport(0) {
+ 	_blockedInput = 0;
+ }
+ 
+@@ -161,6 +169,7 @@ bool Input::isModifierKey(Common::KeyCode code) const {
+ }
+ 
+ void Input::handleEvent(Common::Event &event) {
++	traceEvent(event);
+ 	switch (event.type) {
+ 	case Common::EVENT_KEYDOWN: {
+ 		// Direction keys, and on the floppy the space bar and the modifiers, do not become the "last key"
+@@ -252,31 +261,43 @@ void Input::handleMouseEvent(Common::Event &event) {
+ }
+ 
+ void Input::waitForKeys() {
++	const uint32 start = _vm->_system->getMillis();
++	uint32 nextReport = start + kWaitReportMillis;
+ 	while ((_keyCode != Common::KEYCODE_INVALID || _keyDirection != 0 || _spaceDown || _leftButton || _rightButton) && !_vm->shouldQuit()) {
+ 		handleEvents();
+ 		_vm->_system->updateScreen();
+ 		_vm->delayMillis(20);
++		watchWait("waitForKeys", start, nextReport);
+ 	}
++	endWait("waitForKeys", start, nextReport);
+ 	// A click that was for a menu must not move the hero afterwards
+ 	clearClicks();
+ }
+ 
+ void Input::waitForButtonRelease() {
+ 	// Waits until Enter and space, which act as the button on the floppy, are released
++	const uint32 start = _vm->_system->getMillis();
++	uint32 nextReport = start + kWaitReportMillis;
+ 	while ((_lastKey == Common::KEYCODE_RETURN || _spaceDown) && !_vm->shouldQuit()) {
+ 		handleEvents();
+ 		_vm->_system->updateScreen();
+ 		_vm->delayMillis(20);
++		watchWait("waitForButtonRelease", start, nextReport);
+ 	}
++	endWait("waitForButtonRelease", start, nextReport);
+ }
+ 
+ void Input::waitForLastKeyRelease() {
+ 	// Direction keys and space never become the last key, so only the other keys are waited for
++	const uint32 start = _vm->_system->getMillis();
++	uint32 nextReport = start + kWaitReportMillis;
+ 	while (_lastKey != Common::KEYCODE_INVALID && !_vm->shouldQuit()) {
+ 		handleEvents();
+ 		_vm->_system->updateScreen();
+ 		_vm->delayMillis(20);
++		watchWait("waitForLastKeyRelease", start, nextReport);
+ 	}
++	endWait("waitForLastKeyRelease", start, nextReport);
+ }
+ 
+ void Input::waitForKeyPress() {
+@@ -326,4 +347,145 @@ void Input::updateArrowDirection() {
+ 	}
+ }
+ 
++// Freeze diagnostics
++
++static const char *eventName(int type) {
++	switch (type) {
++	case Common::EVENT_KEYDOWN: return "key down";
++	case Common::EVENT_KEYUP: return "key up";
++	case Common::EVENT_LBUTTONDOWN: return "left down";
++	case Common::EVENT_LBUTTONUP: return "left up";
++	case Common::EVENT_RBUTTONDOWN: return "right down";
++	case Common::EVENT_RBUTTONUP: return "right up";
++	case Common::EVENT_MBUTTONDOWN: return "middle down";
++	case Common::EVENT_MBUTTONUP: return "middle up";
++	case Common::EVENT_WHEELUP: return "wheel up";
++	case Common::EVENT_WHEELDOWN: return "wheel down";
++	case Common::EVENT_SCREEN_CHANGED: return "screen changed";
++	case Common::EVENT_FOCUS_GAINED: return "focus gained";
++	case Common::EVENT_FOCUS_LOST: return "focus lost";
++	case Common::EVENT_MAINMENU: return "main menu";
++	case Common::EVENT_RETURN_TO_LAUNCHER: return "return to launcher";
++	case Common::EVENT_QUIT: return "quit";
++	case Common::EVENT_CUSTOM_ENGINE_ACTION_START: return "action start";
++	case Common::EVENT_CUSTOM_ENGINE_ACTION_END: return "action end";
++	default: return "other";
++	}
++}
++
++static Common::String keyName(int key) {
++	return key >= 32 && key < 127 ? Common::String::format("%d '%c'", key, key) : Common::String::format("%d", key);
++}
++
++void Input::traceEvent(const Common::Event &event) {
++	uint32 now = _vm->_system->getMillis();
++	switch (event.type) {
++	case Common::EVENT_MOUSEMOVE:
++		return;
++	case Common::EVENT_KEYDOWN: {
++		uint i = 0;
++		while (i < _keysDownCount && _keysDown[i].key != event.kbd.keycode)
++			i++;
++		// A key held down repeats its press, which keeps the first time
++		if (i == _keysDownCount && _keysDownCount < kMaxKeysDown) {
++			_keysDown[_keysDownCount].key = event.kbd.keycode;
++			_keysDown[_keysDownCount++].time = now;
++		}
++		break;
++	}
++	case Common::EVENT_KEYUP:
++		for (uint i = 0; i < _keysDownCount; i++) {
++			if (_keysDown[i].key == event.kbd.keycode) {
++				_keysDown[i] = _keysDown[--_keysDownCount];
++				break;
++			}
++		}
++		break;
++	case Common::EVENT_LBUTTONDOWN:
++		_leftDownSince = now;
++		break;
++	case Common::EVENT_RBUTTONDOWN:
++		_rightDownSince = now;
++		break;
++	default:
++		break;
++	}
++	TracedEvent &entry = _trace[_traceCount++ % kTraceSize];
++	entry.time = now;
++	entry.type = event.type;
++	entry.key = event.kbd.keycode;
++	entry.flags = event.kbd.flags;
++	entry.x = event.mouse.x;
++	entry.y = event.mouse.y;
++}
++
++void Input::reportWait(const char *loop, uint32 start) {
++	const uint32 now = _vm->_system->getMillis();
++	warning("Input freeze trace: %s has waited %u ms in module %d scene %d", loop, now - start, _vm->getCurrentModule(), _vm->getCurrentScene());
++	warning("  state: keyCode %s, lastKey %s, keyDirection %d, space %d, left %d%s, right %d%s, click %d/%d, blocked %d, shouldQuit %d",
++		keyName(_keyCode).c_str(), keyName(_lastKey).c_str(), _keyDirection, _spaceDown,
++		_leftButton, _leftButton ? Common::String::format(" (down %u ms)", now - _leftDownSince).c_str() : "",
++		_rightButton, _rightButton ? Common::String::format(" (down %u ms)", now - _rightDownSince).c_str() : "",
++		_hasClick, _hasRightClick, _blockedInput, _vm->shouldQuit());
++	if (_keysDownCount == 0)
++		warning("  no key is down as far as the events say");
++	for (uint i = 0; i < _keysDownCount; i++)
++		warning("  key %s down for %u ms with no key up", keyName(_keysDown[i].key).c_str(), now - _keysDown[i].time);
++	const uint count = MIN<uint>(_traceCount, kTraceSize);
++	warning("  the last %u events, oldest first (no mouse moves):", count);
++	for (uint i = 0; i < count; i++) {
++		const TracedEvent &entry = _trace[(_traceCount - count + i) % kTraceSize];
++		if (entry.type == Common::EVENT_KEYDOWN || entry.type == Common::EVENT_KEYUP)
++			warning("    %6u ms ago: %s, key %s, flags 0x%x", now - entry.time, eventName(entry.type), keyName(entry.key).c_str(), entry.flags);
++		else
++			warning("    %6u ms ago: %s at %d,%d", now - entry.time, eventName(entry.type), entry.x, entry.y);
++	}
++}
++
++void Input::watchWait(const char *loop, uint32 start, uint32 &nextReport) {
++	const uint32 now = _vm->_system->getMillis();
++	if (now < nextReport)
++		return;
++	reportWait(loop, start);
++	nextReport = now + kWaitRepeatMillis;
++}
++
++void Input::endWait(const char *loop, uint32 start, uint32 nextReport) {
++	const uint32 now = _vm->_system->getMillis();
++	// A report was made if the first report time has been passed
++	if (now - start < kWaitReportMillis || nextReport == start + kWaitReportMillis)
++		return;
++	warning("Input freeze trace: %s ended after %u ms%s", loop, now - start, _vm->shouldQuit() ? " (quitting)" : "");
++	const uint count = MIN<uint>(_traceCount, 4);
++	for (uint i = 0; i < count; i++) {
++		const TracedEvent &entry = _trace[(_traceCount - count + i) % kTraceSize];
++		warning("    %6u ms ago: %s, key %s, flags 0x%x", now - entry.time, eventName(entry.type), keyName(entry.key).c_str(), entry.flags);
++	}
++}
++
++// The game loop itself can run and still do nothing with the keys: a dialog, a text, a fade, a script
++// holding Parker or the input blocked. Reports the reasons if that goes on for long
++void Input::watchDisabledInput() {
++	const bool disabled = !_vm->isKeyInputEnabled() || _blockedInput == 0x0F;
++	const uint32 now = _vm->_system->getMillis();
++	if (!disabled) {
++		if (_disabledSince != 0 && _disabledNextReport > _disabledSince + kDisabledReportMillis)
++			warning("Input freeze trace: the keys work again after %u ms", now - _disabledSince);
++		_disabledSince = 0;
++		return;
++	}
++	if (_disabledSince == 0) {
++		_disabledSince = now;
++		_disabledNextReport = now + kDisabledReportMillis;
++		return;
++	}
++	if (now < _disabledNextReport)
++		return;
++	_disabledNextReport = now + kDisabledReportMillis;
++	warning("Input freeze trace: the keys have done nothing for %u ms in module %d scene %d", now - _disabledSince, _vm->getCurrentModule(), _vm->getCurrentScene());
++	warning("  dialog running %d, talk text active %d, Parker's value6 %d, palette fade %d, blocked input %d, keyCode %s, keyDirection %d, left %d, right %d",
++		_vm->_dialog->isRunning(), _vm->_talkText->isActive(), _vm->_actors->getActor(0)->_value6, _vm->_screen->_palFlag, _blockedInput,
++		keyName(_keyCode).c_str(), _keyDirection, _leftButton, _rightButton);
++}
++
+ } // End of namespace Comet
+diff --git a/engines/comet/input.h b/engines/comet/input.h
+index 82a13c60e92..d2400a651d9 100644
+--- a/engines/comet/input.h
++++ b/engines/comet/input.h
+@@ -48,6 +48,8 @@ public:
+ 	void handleEvent(Common::Event &event);
+ 	void handleMouseEvent(Common::Event &event);
+ 	void waitForKeys();
++	// Freeze diagnostics: reports in the log how long the keys have done nothing, and why
++	void watchDisabledInput();
+ 	void waitForLastKeyRelease();
+ 	void waitForButtonRelease();
+ 	void waitForKeyPress();
+@@ -102,6 +104,28 @@ protected:
+ 	int directionKeyBits(Common::KeyCode code) const;
+ 	bool isModifierKey(Common::KeyCode code) const;
+ 	byte _fastMode;
++
++	// Freeze diagnostics. The latest events and the keys and buttons seen going down and not up yet, to say
++	// in the log what a wait that never ends was waiting for
++	enum { kTraceSize = 32, kMaxKeysDown = 8 };
++	struct TracedEvent {
++		uint32 time;
++		int type, key, flags, x, y;
++	};
++	struct KeyDown {
++		int key;
++		uint32 time;
++	};
++	TracedEvent _trace[kTraceSize];
++	uint _traceCount;
++	KeyDown _keysDown[kMaxKeysDown];
++	uint _keysDownCount;
++	uint32 _leftDownSince, _rightDownSince;
++	uint32 _disabledSince, _disabledNextReport;
++	void traceEvent(const Common::Event &event);
++	void reportWait(const char *loop, uint32 start);
++	void watchWait(const char *loop, uint32 start, uint32 &nextReport);
++	void endWait(const char *loop, uint32 start, uint32 nextReport);
+ };
+ 
+ } // End of namespace Comet
+diff --git a/engines/comet/shadow.cpp b/engines/comet/shadow.cpp
+index 9f94a37433c..17436f60b4d 100644
+--- a/engines/comet/shadow.cpp
++++ b/engines/comet/shadow.cpp
+@@ -1111,6 +1111,7 @@ void CometEngine::introMainLoop() {
+ void CometEngine::cometMainLoop() {
+ 	while (!shouldQuit()) {
+ 		_input->handleEvents();
++		_input->watchDisabledInput();
+ 
+ 		if (_flashbakPal && _currentModuleNumber == 7 && _currentSceneNumber == 1 && _paletteStatus == 0) {
+ 			memcpy(_backupPalette, _gamePalette, 768);
+@@ -1192,6 +1193,7 @@ void CometEngine::runLoadScreenRequest() {
+ void CometEngine::museumMainLoop() {
+ 	while (!shouldQuit()) {
+ 		_input->handleEvents();
++		_input->watchDisabledInput();
+ 		if (isKeyInputEnabled()) {
+ 			handleKeyInput();
+ 		} else if (_talkText->isActive() && (_input->getKeyCode() == Common::KEYCODE_RETURN || _input->rightButton() ||

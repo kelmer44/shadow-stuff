@@ -1,0 +1,71 @@
+intro
+idle
+goto 2/25
+ticks 80
+state
+shot s00.bmp
+cheatvar 1119 15
+cheatitem 15 2
+ticks 12
+shot s01.bmp
+ticks 12
+shot s02.bmp
+ticks 12
+shot s03.bmp
+ticks 12
+shot s04.bmp
+ticks 12
+shot s05.bmp
+ticks 12
+shot s06.bmp
+ticks 12
+shot s07.bmp
+ticks 12
+shot s08.bmp
+ticks 12
+shot s09.bmp
+ticks 12
+shot s10.bmp
+ticks 12
+shot s11.bmp
+ticks 12
+shot s12.bmp
+ticks 12
+shot s13.bmp
+ticks 12
+shot s14.bmp
+ticks 12
+shot s15.bmp
+ticks 12
+shot s16.bmp
+ticks 12
+shot s17.bmp
+ticks 12
+shot s18.bmp
+ticks 12
+shot s19.bmp
+ticks 12
+shot s20.bmp
+ticks 12
+shot s21.bmp
+ticks 12
+shot s22.bmp
+ticks 12
+shot s23.bmp
+ticks 12
+shot s24.bmp
+ticks 12
+shot s25.bmp
+ticks 12
+shot s26.bmp
+ticks 12
+shot s27.bmp
+ticks 12
+shot s28.bmp
+ticks 12
+shot s29.bmp
+ticks 12
+shot s30.bmp
+state
+# nosave
+quit

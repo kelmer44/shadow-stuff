@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 640" font-family="Helvetica,Arial,sans-serif" font-size="13">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#444"/></marker></defs>
+<rect width="720" height="640" fill="#ffffff"/>
+<text x="360" y="24" text-anchor="middle" font-size="15" fill="#333" font-weight="bold">One tick: CometEngine::updateGame() (order matters)</text>
+<rect x="160" y="44" width="400" height="44" rx="8" fill="#e6f4ea" stroke="#2f7d32" stroke-width="1.5"/>
+<text x="360.0" y="62.0" text-anchor="middle" font-weight="bold" fill="#2f7d32">1. Change chapter / room?</text>
+<text x="360.0" y="78.0" text-anchor="middle" fill="#222">loads files, runs script 0</text>
+<rect x="160" y="103" width="400" height="44" rx="8" fill="#e6f4ea" stroke="#2f7d32" stroke-width="1.5"/>
+<text x="360.0" y="129.0" text-anchor="middle" font-weight="bold" fill="#2f7d32">2. Copy background to work screen</text>
+<polyline points="360,88 360,103" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="160" y="162" width="400" height="44" rx="8" fill="#e6f4ea" stroke="#2f7d32" stroke-width="1.5"/>
+<text x="360.0" y="180.0" text-anchor="middle" font-weight="bold" fill="#2f7d32">3. Apply look / get verbs</text>
+<text x="360.0" y="196.0" text-anchor="middle" fill="#222">engine picks items up itself</text>
+<polyline points="360,147 360,162" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="160" y="221" width="400" height="44" rx="8" fill="#e6f4ea" stroke="#2f7d32" stroke-width="1.5"/>
+<text x="360.0" y="247.0" text-anchor="middle" font-weight="bold" fill="#2f7d32">4. Held direction -&gt; hero walks</text>
+<polyline points="360,206 360,221" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="160" y="280" width="400" height="44" rx="8" fill="#e8f0fe" stroke="#1a56b0" stroke-width="1.5"/>
+<text x="360.0" y="298.0" text-anchor="middle" font-weight="bold" fill="#1a56b0">5. runAllScripts()</text>
+<text x="360.0" y="314.0" text-anchor="middle" fill="#222">scripts 1..16, in order</text>
+<polyline points="360,265 360,280" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="160" y="339" width="400" height="44" rx="8" fill="#e6f4ea" stroke="#2f7d32" stroke-width="1.5"/>
+<text x="360.0" y="357.0" text-anchor="middle" font-weight="bold" fill="#2f7d32">6. drawExits, updateAnimations, updateMovement</text>
+<text x="360.0" y="373.0" text-anchor="middle" fill="#222">actors take a step</text>
+<polyline points="360,324 360,339" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="160" y="398" width="400" height="44" rx="8" fill="#e6f4ea" stroke="#2f7d32" stroke-width="1.5"/>
+<text x="360.0" y="424.0" text-anchor="middle" font-weight="bold" fill="#2f7d32">7. Build draw list, sort by y, draw</text>
+<polyline points="360,383 360,398" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="160" y="457" width="400" height="44" rx="8" fill="#e6f4ea" stroke="#2f7d32" stroke-width="1.5"/>
+<text x="360.0" y="475.0" text-anchor="middle" font-weight="bold" fill="#2f7d32">8. TalkText update</text>
+<text x="360.0" y="491.0" text-anchor="middle" fill="#222">speech bubbles, dialogue menu</text>
+<polyline points="360,442 360,457" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="160" y="516" width="400" height="44" rx="8" fill="#e6f4ea" stroke="#2f7d32" stroke-width="1.5"/>
+<text x="360.0" y="534.0" text-anchor="middle" font-weight="bold" fill="#2f7d32">9. updateScreen()</text>
+<text x="360.0" y="550.0" text-anchor="middle" fill="#222">beams, fades, transitions</text>
+<polyline points="360,501 360,516" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="160" y="575" width="400" height="44" rx="8" fill="#f3e8fd" stroke="#5b2a86" stroke-width="1.5"/>
+<text x="360.0" y="593.0" text-anchor="middle" font-weight="bold" fill="#5b2a86">10. Clear verb flags</text>
+<text x="360.0" y="609.0" text-anchor="middle" fill="#222">look / talk / get last one tick</text>
+<polyline points="360,560 360,575" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="560,597 640,597 640,66 560,66" fill="none" stroke="#444" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="648" y="330" text-anchor="start" font-size="12" fill="#333">next tick</text>
+<text x="648" y="348" text-anchor="start" font-size="12" fill="#333">~66 ms (CD)</text>
+</svg>

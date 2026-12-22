@@ -291,13 +291,12 @@ dl.fns dd { margin: 0; min-width: 0; }
 <dl class="fns">
   <dt><code>pacingWaitMillis</code></dt><dd>How long one wait lasts for a given speed: CD beats or floppy refreshes, turned into milliseconds.</dd>
   <dt><code>pacingTickMillis</code></dt><dd>How long a game tick lasts: two waits on the CD, one on the floppy.</dd>
-  <dt><code>pacingNextRetraceMillis</code></dt><dd>When the next screen refresh comes, counted from a fixed start so the 70&nbsp;Hz rhythm stays exact.</dd>
-  <dt><code>pacingMusicTickSamples</code></dt><dd>How many sound samples to play before the next music step, so the music moves at exactly 60.0011 steps a second.</dd>
+  <dt><code>pacingNextRetraceMillis</code></dt><dd>When the next screen refresh comes, counted from a fixed start so the 70&nbsp;Hz rhythm stays exact.</dd><dd>How many sound samples to play before the next music step, so the music moves at exactly 60.0011 steps a second.</dd>
   <dt><code>pacingDefaultGameSpeed</code></dt><dd>The starting speed: 8 for the CD, 13 for the floppy.</dd>
 </dl>
 <p>Each turn of the engine's loop does this:</p>
 <ol class="steps">
-  <li>Ask the clock whether the next tick is due (<code>isTickDue</code>). If not, show the screen and sleep 1&nbsp;ms.</li>
+  <li>Ask the clock whether the next tick is due (<code>isTickDue</code>). If not, show the screen and sleep up to 10&nbsp;ms.</li>
   <li>If it is due, run one tick and set the next due time one tick later.</li>
   <li>If the game fell more than a whole tick behind, start counting again from now instead of rushing to catch up. That matches the CD, which drops lost time.</li>
 </ol>
@@ -318,5 +317,5 @@ dl.fns dd { margin: 0; min-width: 0; }
   <li>How long palette fades should last. The original fades as fast as the processor allows; the port steps them every 10&nbsp;ms. The intro fades take about 0.2&nbsp;s in both.</li>
   <li>Walking in the port was confirmed by eye, not timed. Speeds other than the two defaults were not seen in a recording.</li>
 </ul>
-<p class="lede" style="font-size:.9rem">Details and evidence: <code>re/contracts/pacing.md</code>, Steps 86–89 of the process guide, rows P007 and D11 of <code>re/PORT_WORKLIST.md</code>.</p>
+<p class="lede" style="font-size:.9rem">Details and evidence: <a href="../re/contracts/pacing.md"><code>re/contracts/pacing.md</code></a>, Steps 86–89 of the process guide, rows P007 and D11 of <code>re/PORT_WORKLIST.md</code>.</p>
 </main>

@@ -2,7 +2,11 @@
 
 Where things are in `engines/comet`, and how they fit together.
 
-Written 12 December 2026 from the `point-and-click-v2` checkout of `scummvm-shadow` (that is `shadow-adapt`, plus the point and click work, plus three staged files). It replaces the 27–28 November `ENGINE_OVERVIEW.html` and `ENGINE_GUIDE.html`, which predate most of the December changes. It was written by reading the source; nothing was built or run for it.
+Written 12 December 2026 from the `point-and-click-v2` checkout of `scummvm-shadow` (that is `shadow-adapt`, plus the point and click work, plus three staged files). It replaces the 27–28 November [overview](archive/ENGINE_OVERVIEW.html) and [code guide](archive/ENGINE_GUIDE.html), which predate most of the December changes. It was written by reading the source; nothing was built or run for it.
+
+[Index](README.md) · [Glossary](glossary.md) · previous: [Timing](05-timing.md) · next: [Exploring and debugging](07-exploring.md)
+
+**Note, 22 December 2026:** on the current branch the optional point and click files are in `engines/comet/pointandclick/`, and `walkpath.*` is now `pathfinding.*`.
 
 ## 1. The engine in one paragraph
 
@@ -166,7 +170,7 @@ Debugger commands: `module`, `scene`, `var`, `giveItem`, `takeItem`, `voice`, `w
 
 ## 14. Testing
 
-No tests live in the engine, by project rule. They are in `shadow-stuff/re`:
+No tests live in the engine, by project rule. They are in [`shadow-stuff/re`](../re/):
 
 - `port_tests/` (`./run.sh`): compiles the engine's own `.cpp` files and compares their output with the original routines.
 - `autoplay/`: replays written routes through the game. It works on a **copy** of the engine with a patch applied, so recopy and rebuild after engine changes.

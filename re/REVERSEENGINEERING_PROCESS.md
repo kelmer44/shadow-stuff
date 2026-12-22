@@ -1786,3 +1786,163 @@ own.
 **What we learned.** The built-in shapes alone are enough to play. The file only helps while tracing, and a stray file could change where clicks land.
 
 **Not certain.** The patch changes the object's start-up to read the file first, so it needs to be applied before any further tracing session and removed again afterwards.
+
+## Step 357: tracing the freeze (18 December 2026)
+
+**Question.** The freeze, where only Escape got the game going again, could not be reproduced, and the fix for it is not applied. Which key or button is stuck, or what else keeps the game from taking input?
+
+**What we did.** Added diagnostic lines to the log instead of a fix. The input code now remembers the last 32 events (key, button and focus events, not pointer moves) and which keys it has seen go down without a matching release. Every place that waits for the keys or buttons to be let go reports after 3 seconds, and every 10 seconds after that: how long it has waited, the state of each key and button, any key still down with the time since it went down, and the recent events, oldest first. It also says when such a wait ends and by which events. The game loop reports after 20 seconds of the keys doing nothing: whether a dialog, a text, a fade, a script holding Parker or blocked input is the reason, so a freeze that is not a wait is covered too. The changes are saved as patches for the review branch and for the branch the playing was done on, and are not part of any commit.
+
+**What we learned.** The input keeps one "current key" and clears it on any key release, so a release of the wrong key, or a lost release, can leave state behind. The log will say which, if it happens again. A wait that is reported and then ends with an Escape press would fit the earlier theory.
+
+**Not certain.** Not triggered yet, since the freeze has not happened again. It was only built and checked for warnings. The 3 and 20 second limits are guesses, and a long legitimate wait (a key held on purpose) will also be reported.
+
+## Step 358: the file override brought back (18 December 2026)
+
+**Question.** The author wants to amend the reader for the traced-hotspots file, so it has to be on the branch again.
+
+**What we did.** Applied the saved patch to the review branch and staged it, as it was before it was parked. It applies cleanly and the engine builds with no new warnings. The freeze diagnostics stay as separate, unstaged changes.
+
+**What we learned.** The parked patch still fitted the branch exactly, since nothing it touches changed in between.
+
+**Not certain.** The earlier decision to keep this out of the submitted engine is not undone. The patch file is kept in case the amended version should be parked again.
+
+## Step 359: the freeze caught in the log (18 December 2026)
+
+**Question.** What does the freeze trace say about the freeze that just happened, right after the `reloadHotspots` console command was used?
+
+**What we did.** Read the report the new diagnostics printed. It showed the input waiting for the keys to be let go, with the left Alt key and the left Ctrl key listed as pressed seven and a half seconds earlier and never released. The events before them were all mouse clicks, so nothing else was stuck.
+
+**What we learned.** Alt and Ctrl together are what opens the ScummVM console, so the console took the key releases and the game never saw them. The input keeps the last key pressed as the "current key" and waits for it to be let go before it carries on, so a press without a release leaves it waiting. Escape fixes it because its own press and release replace the current key. This is not specific to point and click. Earlier reports in the same trace show focus being lost and regained, which loses key releases the same way, and may explain the freeze seen while playing.
+
+**Not certain.** Whether the first freeze, seen with no console, was a lost release as well. The fix is not applied. It needs a decision on how the original treats the modifier keys.
+
+## Step 360: how the original treats the modifier keys (18 December 2026)
+
+**Question.** Before changing how the engine handles a lost key release, what does the original do with Ctrl, Alt and Shift?
+
+**What we did.** Did not open the program again. The keyboard routine had already been read and run against a model in the first weeks, so we read those notes (the input layer contract) for the answer.
+
+**What we learned.** The original's key table has entries only for the four arrow keys. Every other key, modifiers included, has no special meaning but is still stored as "the last key pressed", and the release of any key clears it. After a handled key the game waits until that last key is released. So the original depends on a release arriving in exactly the way the engine does, and the engine's treatment of Alt and Ctrl as a last key matches it. The difference is the machine: on DOS the keyboard routine sees every release, while on today's systems the console or a change of window can swallow one.
+
+**Not certain.** Nothing was seen in the running original. The notes say the keyboard routine was only compared in an emulator, not played.
+
+## Step 361: the freeze fix, placed under the point and click work (18 December 2026)
+
+**Question.** The freeze comes from the input waiting for a key release that never arrives, which has nothing to do with point and click. Where should the fix live?
+
+**What we did.** Checked that the waiting code and the treatment of Alt and Ctrl are identical in the code before the point and click work, so the bug was already there. Put the fix in its own commit on the branch that the point and click work is built on, and moved the review branch on top of it. The input now forgets every held key and button when the window loses focus and when the console closes, which are the two ways a release got lost. The freeze log lines stay out of the commit, as separate unstaged changes.
+
+**What we learned.** The console has a hook that runs when it closes, so no polling is needed. Moving the review branch needed one small fix by hand, in the list of includes of the console file.
+
+**Not certain.** Not played yet: the fix should be tried by opening the console while holding Alt and Ctrl, and by switching windows with a key held. The branch with the hotspot tracing and the old review slices were not moved.
+
+## Step 362: a mistake in the freeze fix, and its correction (18 December 2026)
+
+**Question.** Why does opening the console twice quickly stop with "Tried to assign to an already busy PauseToken"?
+
+**What we did.** Read the console's own code. When it opens, it pauses the engine and keeps a token for that pause. When it closes, the closing hook gives the token back. The freeze fix replaced that closing hook with its own and did not call the original, so the token was never given back and the second opening collided with it. The fix now calls the original first. The commit on the base branch was amended and the review branch moved onto it again.
+
+**What we learned.** Replacing a hook of a library class needs a call to the original unless the replacement is meant to cancel it. The error appeared only on the second opening, so a single test of the first one could not have shown it.
+
+**Not certain.** Not played again. The test is to open and close the console several times in a row, and then to try the Alt and Ctrl case.
+
+## Step 363: the debugging changes taken out of the tree (18 December 2026)
+
+**Question.** With the freeze fix committed, what is left to remove from the working tree?
+
+**What we did.** Checked that the two remaining sets of changes, the reader for the traced-hotspots file and the freeze log lines, each match a patch saved in the notes folder, then discarded them from the working tree. The engine was rebuilt without them.
+
+**What we learned.** Nothing new; this is housekeeping. The working tree matches the last commit of the review branch.
+
+**Not certain.** Not played with the diagnostics removed. If the freeze comes back, the log patch needs to go on again.
+
+## Step 364: the freeze fix under the branch we play on (18 December 2026)
+
+**Question.** How does the reworded freeze fix get under the point and click branches, keeping the history in one straight line?
+
+**What we did.** Moved the three branches onto the reworded fix, one after another: the point and click branch without the hotspots, then the hotspots branch on top of it, then the review branch. No merges, no pushes. One conflict came up, in the list of includes of the console file, and both lines were kept. The engine was rebuilt on the hotspots branch.
+
+**What we learned.** The reworded fix has the same content as ours, so the review branch moved without trouble. The hotspots branch has 20 commits above the base, the review branch 14, the plain point and click branch 9.
+
+**Not certain.** Not played. The hotspots and point and click branches were already pushed, so their old versions are still on the remote until the author pushes the new ones.
+
+## Step 326: does the first disc have Spanish? (18 Dec 2026)
+**Question.** The first disc's text file for Spanish is a different size. Is Spanish missing?
+**What we did.** We ran the project's text decoder over all five language files of that disc and compared the Spanish one with ours, line by line.
+**What we learned.** Spanish is there. It is an earlier edit of the same text: diary pages wrapped differently, one save message still in English, one name spelled in full. The other four languages are identical to ours.
+**Not certain.** Which edits were intended fixes, and which text the original Spanish players saw first. Notes: `re/REF_IMAGES.md`.
+
+## Step 327: why ScummVM does not recognise the first disc's Spanish (18 Dec 2026)
+**Question.** ScummVM does not recognise one of the new discs. Which, and why?
+**What we did.** We ran ScummVM's game detector on the game folder of each disc and of our own CD. It recognises a game by the fingerprint of two small files: one shared by every language and one holding that language's text.
+**What we learned.** The second disc is recognised in all five languages. The first disc loses only Spanish, because its Spanish text file is the earlier edit from Step 326, so its fingerprint is not in the table. We wrote the extra table row as a patch and left the engine alone.
+**Not certain.** The row has not been built or tried, so we do not yet know that the game starts and plays from that disc. Notes: `re/REF_IMAGES.md`.
+
+## Step 328: adding the first disc's Spanish to the detector (18 Dec 2026)
+**Question.** Does the extra table row from Step 327 make ScummVM recognise the first disc's Spanish?
+**What we did.** We applied the row to the engine's working copy, rebuilt, and ran the detector on that disc again.
+**What we learned.** All five languages are now listed for that disc.
+**Not certain.** Recognising a disc is not playing it; nobody has started the game from it yet. The change is not committed. Notes: `re/REF_IMAGES.md`.
+
+## Step 329: every difference in the first disc's Spanish version (18 Dec 2026)
+**Question.** What exactly differs between the first disc's Spanish release and ours?
+**What we did.** We listed every file that differs, then compared the decoded Spanish text string by string, separating real wording changes from changed line breaks.
+**What we learned.** Beyond the two program files (Step 323) only the Spanish text file differs: 30 strings, of which 4 are wording and 26 are line breaks in the diary pages. Full list in `re/REF_SPANISH_INFOGRAMES_DIFF.txt`.
+**Not certain.** Whether the wider diary lines fit the on-screen diary box in the engine; not tried.
+
+## Step 330: the point-and-click option for the first disc's Spanish (18 Dec 2026)
+**Question.** The new detector row for the first disc had no point-and-click option. Why, and what is the right row?
+**What we did.** We compared the detector tables of the engine branches. The branch we edited has no such option; the three point-and-click branches give it to every CD row, so the row needs it there. We wrote a second version of the patch for those branches and test-applied it to copies of the file.
+**What we learned.** Both versions exist; the right one depends on the branch the user builds from.
+**Not certain.** The second version was not built or run, and no branch was switched.
+
+## Step 331: putting the first disc's Spanish into the point-and-click branch (18 Dec 2026)
+**Question.** Can the point-and-click branch get the new disc row, with the point-and-click option on it?
+**What we did.** The user had committed the row on the base branch, so we rebased the review branch onto it (replaying its 14 commits; no conflicts) and then edited the row to carry the option. The edit is not committed. We rebuilt and ran the detector again.
+**What we learned.** The disc is recognised in Spanish on that branch with the option available.
+**Not certain.** Nobody has launched the game from that disc with point and click on. The other two point-and-click branches were not changed.
+
+## Step 332: playing Day 1 and Day 2 on the two new discs (18 Dec 2026)
+**Question.** Does the game get through Day 1 and Day 2 on the two new Spanish discs?
+**What we did.** We used the project's scripted player (it plays the game from a written list of moves and checks the game's own state after each). We rebuilt it against the current engine, added the two discs as targets and ran the whole route from a fresh start on both, side by side.
+**What we learned.** Both discs passed every one of the 1313 checked moves, to the cemetery with the four statues. So the text edits on the first disc and the data differences on the second do not break the story path.
+**Not certain.** The player checks game state, not what is on screen or said, so changed wording and the edited Dice room script are not judged; nothing past the maze, and no point-and-click run.
+
+## Step 333: the game freezes when talking to Mr. Myer in the street (21 Dec 2026)
+**Question.** Why does the game hang when Parker talks to the shopkeeper outside the store in the first part, and is it the original's behaviour or the port's?
+**What we did.** Read the user's trace: Parker keeps bumping into a character, walks to one side, then goes back to the same spot and bumps again. Matched the target spot to a script step ("walk to height 183", which keeps Parker's own column). Reproduced it in the scripted player on the older, pre-point-and-click build by standing Parker right in front of Myer and talking. Then read the walking notes (contracts/actors.md and script_commands.md).
+**What we learned.** It is not specific to point and click: the original's rules do the same. A "walk to height" step marks the walk as finished as soon as the height matches, and a detour sideways keeps the height, so it counts as finished at once and the old target is taken up again, through Myer. In the original a player on the keyboard rarely stands exactly in line with him; the point-and-click code did, because it preferred a spot just in front. The talk spot is now rated worse when Parker would stand in line with the character (engine change, builds).
+**Not certain.** Not played with the mouse (the scripted player has no point-and-click build). Other characters whose scripts walk Parker up or down are covered by the same rule but not checked one by one.
+
+## Step 333: what the edited room script on the Dice disc does (21 Dec 2026)
+**Question.** The second disc has a changed room-script file. What exactly changed, and could it affect play?
+**What we did.** The room scripts are short programs of game commands. We used the project's script reader to turn the file from both discs into lists of commands and compared them command by command. Almost every line differed at first, but only because every jump had moved by four bytes; once we compared the commands and left the jump targets out, one change remained. Earlier we had guessed six changed places, which turned out to come from cutting the file up wrongly; we noted that correction.
+**What we learned.** There is a single change, in one cutscene of one room: one character is placed at the bottom edge of the screen instead of the top-left corner, and a short pause with one animation is removed. It reads like a later bug fix.
+**Not certain.** Which character it is and whether the old version showed something wrong on screen. Our scripted playthrough never enters that room, so it did not test this. Next: reach the room on both discs and compare. Notes: `re/REF_IMAGES.md`.
+
+## Step 334: seeing the changed cutscene in the game (21 Dec 2026)
+**Question.** What does the changed room script look like when it actually plays?
+**What we did.** We used the scripted player's shortcuts to drop straight into the room and set the two game flags that start the cutscene, then took a screenshot every twelve game ticks on both discs and compared them pixel by pixel, marking the differences in red.
+**What we learned.** The scene is Parker surveying the stone circle with a tripod instrument and sight lines to the stones. The first seven frames are identical; then the old script keeps Parker at the instrument for a few more moments, where the Dice script has him already walking away. That matches the removed pause and animation. After that only blinking lights on a few stones differ.
+**Not certain.** The shortcuts force the situation, so this is not a real playthrough. The blinking-light difference is unexplained.
+
+Note to Step 334 (21 Dec 2026): we ran the same scene on the user's own disc too. It matched the first disc exactly in every frame and differed from the second disc in the same frames, so the changed scene is only on the second disc.
+
+## Step 335: the rest of the differences between the discs (21 Dec 2026)
+**Question.** What is left unexplained between the three discs, and can we close the list?
+**What we did.** (1) Lined up the drawing-code part of the second disc's program with ours: the same instructions, but a small extra routine at its start that nothing calls pushes everything after it 14 bytes along. We then ran the drawing code from that program in our processor emulator, with the addresses moved by 14, on all the game's bitmaps; it drew them exactly as ours does. (2) Unpacked each picture file of the third disc and compared the contents: only one picture file differs, and it is the sprite for the same cutscene as the script change; every point in it was moved up 199 lines and the script moves the actor down 199, so the lines stay where they were. (3) Located the single changed byte in the voice file: a one-sample click. (4) Ran the game's real loader on the third disc's picture archive: it reads all entries fine.
+**What we learned.** Every data difference is accounted for: one cutscene (script plus sprite), one audio glitch, and the program edits. No other room can differ.
+**Not certain.** Why the authors re-based the sprite; the few tiny differences in other program segments were not examined one by one.
+
+## Step 336: testing the draw-order idea (21 Dec 2026)
+**Question.** Does the changed actor position in the Dice cutscene change what is in front of what?
+**What we did.** To separate the two changes in that cutscene we made a scratch copy of the first disc with only one of them: the actor placed at the bottom instead of the top (plus the third disc's matching sprite file). Then we played the scene on all three and compared frames, so differences between the first disc and the copy can only come from drawing order, and between the copy and the third disc only from timing.
+**What we learned.** The order theory holds. With the old placement two coloured lights on the nearest stones are hidden behind the stone; with the new placement they show on top. The earlier "blinking lights" difference splits into this (two lights visible or not) and a timing part: after the scene the old version freezes the lights, the third disc keeps them cycling.
+**Not certain.** Which of those two end states was meant. This was an experiment on a hand-made disc copy, not a real disc.
+
+## Step 337: a set of documents on how the engine works (22 Dec 2026)
+**Question.** Can the way scripts and engine talk to each other be explained well enough to learn from?
+**What we did.** We read the port's source and wrote a set of guides in the `docs/` folder, moving the earlier overviews there. To have real examples we wrote a small *disassembler* (a tool that turns a script's bytes back into command names) and a second tool that draws a room's floor, exits and test rectangles from its scripts.
+**What we learned.** The disassembler read all of the CD's room scripts without an error, and its counts for the commands we compared agree with the project's earlier, separately written reader. Two command names mislead: "break" switches a script off for good, and "stop script" does not end the current turn.
+**Not certain.** The guides come from reading code; the engine was not built or run for them. The old "Timing" page was moved and lightly corrected, not rechecked number by number. Notes: `docs/README.md`.

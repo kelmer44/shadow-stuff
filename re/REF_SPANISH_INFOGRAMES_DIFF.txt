@@ -1,0 +1,96 @@
+[0:19] TEXT
+  ours: Juego memorizado
+  inf : Game Saved
+    word diff: 'Juego memorizado' -> 'Game Saved'
+[2:1] rewrap only
+  ours: Acabo de llegar al | bonito pueblo de | pescadores de | ILLSMOUTH. Cálida | acogida por parte del | Dr. COBBLE, quien | me está hospedando, y | de A. ARLINGTON, | el alcalde.
+  inf : Acabo de llegar al bonito | pueblo de pescadores de | ILLSMOUTH. Cálida | acogida por parte del | Dr. COBBLE, quien me está | hospedando, y de | A. ARLINGTON, el alcalde.
+[2:2] rewrap only
+  ours: Las placas fotográficas | no han llegado con el | resto de mi equipaje. | Fragmento del libro | de BOLESKINE: | "Conocí a un niño de | 12 años dispuesto a | guiarme a través del | bosque. ¡Qué vista! | Parecía que las | estrellas estaban | a tiro de rifle. El | sujetaba las antorchas | y yo dibujaba nuevas | constelaciones. | Las llamé | OCTOPUS, STALKER..." | ¿Quién era ese niño? | Debe haber un registro | de nacimientos de esa | época. ¿Dónde estará | el registro civil | del pueblo?
+  inf : Las placas fotográficas | no han llegado con el | resto de mi equipaje. | Fragmento del | libro de BOLESKINE: | "Conocí a un niño de 12 | años dispuesto a guiarme a | través del bosque. | ¡Qué vista! Parecía | que las estrellas estaban | a tiro de rifle. El | sujetaba las antorchas y | yo dibujaba nuevas | constelaciones. Las llamé | OCTOPUS, STALKER..." | ¿Quién era ese niño? Debe | haber un registro de | nacimientos de esa época. | ¿Dónde estará el registro | civil del pueblo?
+[2:3] rewrap only
+  ours: En 1822 nacieron: | 3 niños: | GREENWOOD: | Su casa está junto a | la del Dr. COBBLE. | COLDSTONE: | Al sur de la casa | de JUGG. | CURTIS: | En el almacén de | pescado cercano | al puerto.
+  inf : En 1822 nacieron: | 3 niños: | GREENWOOD: | Su casa está junto a la | del Dr. COBBLE. | COLDSTONE: | Al sur de la casa de JUGG. | CURTIS: | En el almacén de pescado | cercano al puerto.
+[2:4] rewrap only
+  ours: He encontrado al guía | de BOLESKINE. | Se niega a ayudarme.
+  inf : He encontrado | al guía de BOLESKINE. | Se niega a | ayudarme.
+[2:5] rewrap only
+  ours: Mi información apunta a | un claro en el interior | del bosque. Debo conocer | su posición exacta | en el mapa.
+  inf : Mi información apunta a | un claro en el interior | del bosque. Debo conocer | su posición exacta en el mapa.
+[2:6] rewrap only
+  ours: Un extraño mensaje | escrito por | BOLESKINE: | "E. ST ... " | El resto ha | sido borrado.
+  inf : Un extraño mensaje | escrito por BOLESKINE: | "E. ST ... " | El resto ha sido borrado.
+[2:8] rewrap only
+  ours: El joven WEBSTER | accede a ser mi guía. | Voy a preparar mi | equipo.
+  inf : El joven WEBSTER accede | a ser mi guía. Voy a | preparar mi equipo.
+[2:9] rewrap only
+  ours: WEBSTER es | simpático, pero se | fue tan rápido | que se olvidó de | darme el trípode. | Por suerte, soy | bastante mañoso.
+  inf : WEBSTER es simpático, | pero se fue tan rápido | que se olvidó de | darme el trípode. | Por suerte, soy | bastante mañoso.
+[2:10] rewrap only
+  ours: Ya he tomado 3 fotos. | Espero que las placas | del Sr. MYER | estén bien.
+  inf : Ya he tomado 3 fotos. | Espero que las placas | del Sr. MYER estén bien.
+[2:11] rewrap only
+  ours: ¡Vaya noche! ¡Tropecé | con una reunión secreta | en el círculo de | piedra! El indio | encargado de la | ceremonia casi me | mata. Tuve que correr | como nunca antes en mi | vida. Perdí el | conocimiento. | El Doctor COBBLE | me ha recetado unas | píldoras para volverme | a poner en forma.
+  inf : ¡Vaya noche! ¡Tropecé con | una reunión secreta en | el círculo de piedra! El | indio encargado de la | ceremonia casi me mata. | Tuve que correr como | nunca antes en mi | vida. Perdí el | conocimiento. El Doctor | COBBLE me ha recetado unas | píldoras para volverme | a poner en forma.
+[2:12] rewrap only
+  ours: Algo extraño ha | sucedido hoy... | Revelé mis fotografías | en casa de MATTHEW. | Me resulta difícil | describir lo que ví. | ¡En una de las placas | aparece una | visión horrible! | De todas formas, | perdí la prueba, ya | que la placa cayó y | se hizo añicos.
+  inf : Algo extraño ha | sucedido hoy... Revelé | mis fotografías en casa | de MATTHEW. Me resulta | difícil describir lo | que ví. ¡En una de | las placas aparece una | visión horrible! | De todas formas, | perdí la prueba, ya que | la placa cayó y se | hizo añicos.
+[2:14] rewrap only
+  ours: Los Ancianos fueron. | Los Ancianos son. | Los Ancianos serán. | YOG SOTHOTH | conoce la puerta. | YOG SOTHOTH | es la puerta. | YOG SOTHOTH | es el guardián y la | llave de la puerta. | Para conjurarlo, | colócate dentro del | círculo a la hora | indicada. | Ygnaiih thfthkh ngha | YOG SOTHOTH. | Dí este encanto varias | veces. La luz se | encenderá. | La puerta se cerrará.
+  inf : Los Ancianos fueron. | Los Ancianos son. | Los Ancianos serán. | YOG SOTHOTH conoce | la puerta. | YOG SOTHOTH es | la puerta. | YOG SOTHOTH es el | guardián y la llave | de la puerta. Para | conjurarlo, colócate | dentro del círculo a | la hora indicada. | Ygnaiih thfthkh | ngha YOG SOTHOTH. | Dí este encanto varias | veces. La luz se encenderá. | La puerta se cerrará.
+[2:16] rewrap only
+  ours: Conocí al | Sr. UNDERHOUSE. | Afirma que hay | un diario | guardado en el | interior de la | caja fuerte | del alcalde. | No conoce la | combinación, pero | sugiere que | relea la Biblia | y busque las | figuras que | simbolizan al | demonio.
+  inf : Conocí al Sr. UNDERHOUSE. | Afirma que hay un | diario guardado | en el interior de la | caja fuerte del alcalde. | No conoce la | combinación, pero | sugiere que relea la | Biblia y busque las | figuras que simbolizan | al demonio.
+[2:17] TEXT
+  ours: He encontrado el diario | de que me habló el Sr. | UNDERHOUSE. Todo | empieza con JONAS | H., padre de WILBUR y | CURTIS. Después, en | 1834, 4 familias de | ILLSMOUTH hicieron | un pacto con | NARACKAMOUS, quien | les prometió la | immortalidad a cambio | de su ayuda para traer | de vuelta a los grandes | Ancianos. Para derrotar | a esas 4 familias e | impedir el regreso de | CTHULHU, debo | encontrar 4 estatuas | en la cripta de JONAS | H. Después, debo | esperar el paso del | cometa. Nadie sabe si | el viejo JONAS está | realmente muerto.
+  inf : He encontrado el diario | de que me habló el | Sr. UNDERHOUSE. | Todo empieza con JONAS | HAMBLETON, padre de | WILBUR y CURTIS. Después, | en 1834, 4 familias de | ILLSMOUTH hicieron un | pacto con NARACKAMOUS, | quien les prometió la | immortalidad a cambio | de su ayuda para traer | de vuelta a los grandes | Ancianos. Para | derrotar a esas 4 | familias e impedir el | regreso de CTHULHU, | debo encontrar 4 estatuas | en la cripta de J. | HAMBLETON. Después, | debo esperar el paso | del cometa. Nadie sabe | si el viejo JONAS está | realmente muerto.
+    word diff: 'H.,' -> 'HAMBLETON,'
+    word diff: 'JONAS H.' -> 'J. HAMBLETON.'
+[9:19] TEXT
+  ours: Juego memorizado
+  inf : Game Saved
+    word diff: 'Juego memorizado' -> 'Game Saved'
+[10:1] rewrap only
+  ours: Acabo de llegar al | bonito pueblo de | pescadores de | ILLSMOUTH. Cálida | acogida por parte del | Dr. COBBLE, quien | me está hospedando, y | de A. ARLINGTON, | el alcalde.
+  inf : Acabo de llegar al bonito | pueblo de pescadores de | ILLSMOUTH. Cálida | acogida por parte del | Dr. COBBLE, quien me está | hospedando, y de | A. ARLINGTON, el alcalde.
+[10:2] rewrap only
+  ours: Las placas fotográficas | no han llegado con el | resto de mi equipaje. | Fragmento del libro | de BOLESKINE: | "Conocí a un niño de | 12 años dispuesto a | guiarme a través del | bosque. ¡Qué vista! | Parecía que las | estrellas estaban | a tiro de rifle. El | sujetaba las antorchas | y yo dibujaba nuevas | constelaciones. | Las llamé | OCTOPUS, STALKER..." | ¿Quién era ese niño? | Debe haber un registro | de nacimientos de esa | época. ¿Dónde estará | el registro civil | del pueblo?
+  inf : Las placas fotográficas | no han llegado con el | resto de mi equipaje. | Fragmento del | libro de BOLESKINE: | "Conocí a un niño de 12 | años dispuesto a guiarme a | través del bosque. | ¡Qué vista! Parecía | que las estrellas estaban | a tiro de rifle. El | sujetaba las antorchas y | yo dibujaba nuevas | constelaciones. Las llamé | OCTOPUS, STALKER..." | ¿Quién era ese niño? Debe | haber un registro de | nacimientos de esa época. | ¿Dónde estará el registro | civil del pueblo?
+[10:3] rewrap only
+  ours: En 1822 nacieron: | 3 niños: | GREENWOOD: | Su casa está junto a | la del Dr. COBBLE. | COLDSTONE: | Al sur de la casa | de JUGG. | CURTIS: | En el almacén de | pescado cercano | al puerto.
+  inf : En 1822 nacieron: | 3 niños: | GREENWOOD: | Su casa está junto a la | del Dr. COBBLE. | COLDSTONE: | Al sur de la casa de JUGG. | CURTIS: | En el almacén de pescado | cercano al puerto.
+[10:4] rewrap only
+  ours: He encontrado al guía | de BOLESKINE. | Se niega a ayudarme.
+  inf : He encontrado | al guía de BOLESKINE. | Se niega a | ayudarme.
+[10:5] rewrap only
+  ours: Mi información apunta a | un claro en el interior | del bosque. Debo conocer | su posición exacta | en el mapa.
+  inf : Mi información apunta a | un claro en el interior | del bosque. Debo conocer | su posición exacta en el mapa.
+[10:6] rewrap only
+  ours: Un extraño mensaje | escrito por | BOLESKINE: | "E. ST ... " | El resto ha | sido borrado.
+  inf : Un extraño mensaje | escrito por BOLESKINE: | "E. ST ... " | El resto ha sido borrado.
+[10:8] rewrap only
+  ours: El joven WEBSTER | accede a ser mi guía. | Voy a preparar mi | equipo.
+  inf : El joven WEBSTER accede | a ser mi guía. Voy a | preparar mi equipo.
+[10:9] rewrap only
+  ours: WEBSTER es | simpático, pero se | fue tan rápido | que se olvidó de | darme el trípode. | Por suerte, soy | bastante mañoso.
+  inf : WEBSTER es simpático, | pero se fue tan rápido | que se olvidó de | darme el trípode. | Por suerte, soy | bastante mañoso.
+[10:10] rewrap only
+  ours: Ya he tomado 3 fotos. | Espero que las placas | del Sr. MYER | estén bien.
+  inf : Ya he tomado 3 fotos. | Espero que las placas | del Sr. MYER estén bien.
+[10:11] rewrap only
+  ours: ¡Vaya noche! ¡Tropecé | con una reunión secreta | en el círculo de | piedra! El indio | encargado de la | ceremonia casi me | mata. Tuve que correr | como nunca antes en mi | vida. Perdí el | conocimiento. | El Doctor COBBLE | me ha recetado unas | píldoras para volverme | a poner en forma.
+  inf : ¡Vaya noche! ¡Tropecé con | una reunión secreta en | el círculo de piedra! El | indio encargado de la | ceremonia casi me mata. | Tuve que correr como | nunca antes en mi | vida. Perdí el | conocimiento. El Doctor | COBBLE me ha recetado unas | píldoras para volverme | a poner en forma.
+[10:12] rewrap only
+  ours: Algo extraño ha | sucedido hoy... | Revelé mis fotografías | en casa de MATTHEW. | Me resulta difícil | describir lo que ví. | ¡En una de las placas | aparece una | visión horrible! | De todas formas, | perdí la prueba, ya | que la placa cayó y | se hizo añicos.
+  inf : Algo extraño ha | sucedido hoy... Revelé | mis fotografías en casa | de MATTHEW. Me resulta | difícil describir lo | que ví. ¡En una de | las placas aparece una | visión horrible! | De todas formas, | perdí la prueba, ya que | la placa cayó y se | hizo añicos.
+[10:14] rewrap only
+  ours: Los Ancianos fueron. | Los Ancianos son. | Los Ancianos serán. | YOG SOTHOTH | conoce la puerta. | YOG SOTHOTH | es la puerta. | YOG SOTHOTH | es el guardián y la | llave de la puerta. | Para conjurarlo, | colócate dentro del | círculo a la hora | indicada. | Ygnaiih thfthkh ngha | YOG SOTHOTH. | Dí este encanto varias | veces. La luz se | encenderá. | La puerta se cerrará.
+  inf : Los Ancianos fueron. | Los Ancianos son. | Los Ancianos serán. | YOG SOTHOTH conoce | la puerta. | YOG SOTHOTH es | la puerta. | YOG SOTHOTH es el | guardián y la llave | de la puerta. Para | conjurarlo, colócate | dentro del círculo a | la hora indicada. | Ygnaiih thfthkh | ngha YOG SOTHOTH. | Dí este encanto varias | veces. La luz se encenderá. | La puerta se cerrará.
+[10:16] rewrap only
+  ours: Conocí al | Sr. UNDERHOUSE. | Afirma que hay | un diario | guardado en el | interior de la | caja fuerte | del alcalde. | No conoce la | combinación, pero | sugiere que | relea la Biblia | y busque las | figuras que | simbolizan al | demonio.
+  inf : Conocí al Sr. UNDERHOUSE. | Afirma que hay un | diario guardado | en el interior de la | caja fuerte del alcalde. | No conoce la | combinación, pero | sugiere que relea la | Biblia y busque las | figuras que simbolizan | al demonio.
+[10:17] TEXT
+  ours: He encontrado el diario | de que me habló el Sr. | UNDERHOUSE. Todo | empieza con JONAS | H., padre de WILBUR y | CURTIS. Después, en | 1834, 4 familias de | ILLSMOUTH hicieron | un pacto con | NARACKAMOUS, quien | les prometió la | immortalidad a cambio | de su ayuda para traer | de vuelta a los grandes | Ancianos. Para derrotar | a esas 4 familias e | impedir el regreso de | CTHULHU, debo | encontrar 4 estatuas | en la cripta de JONAS | H. Después, debo | esperar el paso del | cometa. Nadie sabe si | el viejo JONAS está | realmente muerto.
+  inf : He encontrado el diario | de que me habló el | Sr. UNDERHOUSE. | Todo empieza con JONAS | HAMBLETON, padre de | WILBUR y CURTIS. Después, | en 1834, 4 familias de | ILLSMOUTH hicieron un | pacto con NARACKAMOUS, | quien les prometió la | immortalidad a cambio | de su ayuda para traer | de vuelta a los grandes | Ancianos. Para | derrotar a esas 4 | familias e impedir el | regreso de CTHULHU, | debo encontrar 4 estatuas | en la cripta de J. | HAMBLETON. Después, | debo esperar el paso | del cometa. Nadie sabe | si el viejo JONAS está | realmente muerto.
+    word diff: 'H.,' -> 'HAMBLETON,'
+    word diff: 'JONAS H.' -> 'J. HAMBLETON.'
